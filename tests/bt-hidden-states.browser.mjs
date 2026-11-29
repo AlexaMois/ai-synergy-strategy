@@ -40,7 +40,20 @@ const assertCTA=async(locator,primary=true)=>{
  assert.equal(s.color,primary?"rgb(255, 255, 255)":"rgb(33, 33, 33)");
  assert(s.height>=47,JSON.stringify(s));
 };
-const closeInside=async(dialog,close)=>{const a=await dialog.boundingBox(),b=await close.boundingBox();assert(a&&b&&b.x>=a.x-1&&b.y>=a.y-1&&b.x+b.width<=a.x+a.width+1&&b.y+b.height<=a.y+a.height+1,"close button inside modal");};
+const closeInside=async(dialog,close)=>{
+ await close.waitFor({state:"visible"});
+ const target=await close.elementHandle();
+ const result=await dialog.evaluate(async(el,button)=>{
+  // Decode images and settle finite opening animations before measuring both boxes in the same frame.
+  await Promise.all([...el.querySelectorAll("img")].map(img=>img.decode().catch(()=>{})));
+  await Promise.all(el.getAnimations({subtree:true}).filter(a=>Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a=>a.finished.catch(()=>{})));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const rect=node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};};
+  return {dialog:rect(el),close:rect(button),scrollTop:el.scrollTop,viewport:{width:innerWidth,height:innerHeight},state:el.getAttribute("data-state"),className:el.className};
+ },target);
+ const a=result.dialog,b=result.close;
+ assert(a.width>0&&a.height>0&&b.width>0&&b.height>0&&b.x>=a.x-1&&b.y>=a.y-1&&b.x+b.width<=a.x+a.width+1&&b.y+b.height<=a.y+a.height+1,"close button inside modal: "+JSON.stringify(result));
+};
 const record=async(width,name,page,action)=>{try{await action();report.push({width,state:name,status:"pass"});}catch(error){failures.push({width,state:name,error:String(error)});await screenshot(page,name+"-failure",width).catch(()=>{});}};
 try{
  for(const viewport of sizes){
