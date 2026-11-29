@@ -473,14 +473,13 @@ const PlaudGuidePage = () => {
                 <div className="md:col-span-7">
                   
                   <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tight text-foreground mb-6">
-                    PLAUD Note на русском:{" "}
+                    PLAUD Note:{" "}
                     <span className="font-iriska font-normal italic text-accent">
-                      понятная инструкция
-                    </span>{" "}
-                    без путаницы в английском интерфейсе
+                      инструкция на русском языке
+                    </span>
                   </h1>
                   <p className="text-lg md:text-xl text-foreground/75 mb-8 max-w-2xl leading-snug">
-                    Показываю, что означают кнопки в приложении, как запустить запись, получить расшифровку и краткое содержание, где смотреть минуты и как не переплатить за подписку.
+                    Разберитесь в кнопках приложения: запустите запись, получите расшифровку и краткое содержание. Проверьте доступные минуты и выберите, как сохранить результат встречи.
                   </p>
                   <ul className="grid sm:grid-cols-2 gap-2 mb-10 max-w-2xl">
                     {heroBullets.map((b) => (
@@ -1098,12 +1097,13 @@ const PlaudGuidePage = () => {
 
 
         {/* 10. FAQ */}
-        <FAQTeaser title="Ответы на частые вопросы" items={faqItems.map(item => ({question:item.q, answer:item.a}))} showAllLink={false} />
+        <FAQTeaser title="Ответы на частые вопросы" items={[{question:"Где искать итоги встречи?", answer:"В приложении откройте запись встречи. Расшифровка содержит текст разговора, а краткое содержание выделяет основные темы и договорённости."}, ...faqItems.map(item => ({question:item.q, answer:item.a}))]} showAllLink={false} />
 
         {/* 11. Итог */}
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-4 max-w-4xl">
             <h2 className="text-2xl font-bold text-foreground mb-4">Как использовать PLAUD эффективно</h2>
+            <p className="mb-4 text-foreground/80">Если команда регулярно оформляет итоги встреч, посмотрите, как устроены <Link className="underline underline-offset-4" to="/mini-agents/plaud-meetings">автоматические протоколы из PLAUD</Link>.</p>
             <div className="space-y-3 text-muted-foreground mb-6">
               <p>Начните с короткой тестовой записи. Проверьте звук, режим Meeting или Call, затем нажмите Generate и посмотрите Transcript и Summary.</p>
               <p>Для рабочих встреч сохраняйте два результата: краткое содержание для быстрого просмотра и расшифровку как полную базу разговора. Если нужно передать итог коллегам или клиенту, выгрузите результат через Export.</p>

@@ -19,11 +19,6 @@ const PillarPage = () => {
   if (!data) return <Navigate to="/services" replace />;
 
   const route = serviceJourneyById(slug === "cifrovizaciya-biznesa" ? "priority" : "operation");
-  const routeTitle = slug === "cifrovizaciya-biznesa"
-    ? "Цифровизация бизнеса: приоритеты, процессы и управление"
-    : slug === "vnedrenie-ii-v-biznes"
-      ? "Внедрение ИИ в рабочий бизнес-процесс с контролем результата"
-      : "Автоматизация бизнес-процессов: ручные операции и измеримый результат";
   const routeLead = slug === "cifrovizaciya-biznesa"
     ? "Сначала выясняем, где компания теряет время и управляемость. Затем выбираем главное ограничение, ответственного и последовательность изменений."
     : slug === "vnedrenie-ii-v-biznes"
@@ -78,7 +73,7 @@ const PillarPage = () => {
                     {route.eyebrow} · Подробный разбор
                   </p>
                   <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tight text-foreground mb-6 max-w-4xl">
-                    {routeTitle}
+                    {data.seo.h1}
                   </h1>
                   <p className="text-lg md:text-xl text-foreground/75 mb-10 max-w-3xl leading-snug">
                     {routeLead}

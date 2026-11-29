@@ -67,7 +67,7 @@ const TenderServicePage = () => (
         <section className="bg-white py-14 text-foreground md:py-20">
           <div className="container mx-auto max-w-7xl px-4">
             <h2 className="max-w-3xl text-3xl font-bold leading-tight text-foreground md:text-4xl">Что проверяем перед запуском</h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-foreground/80">Составляем профиль закупок, проверяем релевантность первичного отбора и согласуем работу со спорными случаями.</p>
+            <p className="mt-4 max-w-3xl leading-relaxed text-foreground/80">Уточняем направления, территорию и стоп-условия. На примерах закупок сравниваем отбор с оценкой специалиста и фиксируем причины расхождений, чтобы скорректировать критерии.</p>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {[
                 ["Профиль компании","Направления, территории, стоп-условия и критерии подходящей закупки."],
@@ -89,6 +89,7 @@ const TenderServicePage = () => (
               <h2 className="text-2xl font-bold text-foreground md:text-3xl">Три реальных сценария работы</h2>
               <img src="/cases/neurotenderolog/tender_card_public.webp" alt="Реальная карточка закупки из опубликованного кейса" loading="lazy" className="mt-5 rounded-xl max-w-full max-h-[420px] object-contain"/>
               <p className="mt-3 font-semibold text-foreground">Стоимость подключения и использования согласуем по профилю закупок.</p>
+              <p className="mt-3 leading-relaxed text-foreground/75"><strong>Кто принимает решение об участии в закупке?</strong> Специалист компании. Сервис отбирает закупки по согласованным критериям и отправляет карточку с обоснованием, чтобы сотрудник мог изучить предложение.</p>
               <p className="mt-3 leading-relaxed text-foreground/75">В кейсе собраны скриншоты карточки закупки, дня с подходящим предложением и дня полного отсева. Изображения увеличиваются поверх страницы.</p>
             </div>
             <Link to="/cases/neurotenderolog" className="bt-cta-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 font-semibold text-background md:col-span-4">
