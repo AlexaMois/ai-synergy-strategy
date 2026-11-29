@@ -39,7 +39,7 @@ const MaterialsPage = () => {
                 Материалы
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl">
-                Чек-листы, гайды и статьи для самостоятельной оценки AI-готовности компании
+                Выберите материал по задаче: автоматизация процессов, ИИ-агенты, корпоративные знания, выбор технологий, экономика внедрения или обучение сотрудников.
               </p>
             </div>
           </section>
@@ -59,7 +59,7 @@ const MaterialsPage = () => {
                     Ресурсы
                   </h2>
                   <p className="text-muted-foreground mb-6">
-                    Чек-лист готовности бизнеса к цифровизации: 30 вопросов для самопроверки
+                    30 вопросов для проверки ИИ-ассистента по корпоративной базе знаний
                   </p>
                   <div className="flex items-center text-primary font-medium">
                     Открыть чек-лист
@@ -89,6 +89,10 @@ const MaterialsPage = () => {
             </div>
           </section>
 
+          <div className="container mx-auto max-w-4xl px-4 py-5">
+            <p className="text-muted-foreground">Практические инструкции: <Link to="/materials/plaud-guide" className="text-primary-dark underline underline-offset-4">инструкция PLAUD Note</Link>.</p>
+            <p className="mt-2 text-muted-foreground">Рабочая задача уже определена? <Link to="/services" className="text-primary-dark underline underline-offset-4">Выберите решение</Link> или <Link to="/start" className="text-primary-dark underline underline-offset-4">проверьте один процесс</Link>.</p>
+          </div>
           <Partners />
         </main>
         

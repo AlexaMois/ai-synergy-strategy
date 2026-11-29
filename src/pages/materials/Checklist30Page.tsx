@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import PillButton from "@/components/PillButton";
 import { Printer, Phone, CheckCircle2, AlertTriangle, XCircle, HelpCircle } from "lucide-react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
@@ -86,7 +87,7 @@ const blocks = [
 ];
 
 const interpretationRows = [
-  { range: "90–100%", label: "Отлично", color: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300", description: "Ассистент работает стабильно, можно масштабировать." },
+  { range: "90–100%", label: "Отлично", color: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300", description: "Высокая доля точных ответов в этой выборке. Решение о масштабировании учитывает критичные ошибки и права доступа." },
   { range: "70–89%", label: "Хорошо", color: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300", description: "Есть точечные проблемы, которые стоит закрыть до масштабирования." },
   { range: "50–69%", label: "Требует доработки", color: "bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300", description: "Системные ошибки — нужна ревизия промптов и/или базы знаний." },
   { range: "Ниже 50%", label: "Критично", color: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300", description: "Ассистент не готов к использованию. Требуется переработка архитектуры." },
@@ -102,15 +103,6 @@ const errorPatterns = [
 ];
 
 const Checklist30Page = () => {
-  const scrollToContact = () => {
-    const element = document.querySelector('#contact');
-    if (element) {
-      const navHeight = 100;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-    }
-  };
 
   return (
     <PageTransition>
@@ -153,7 +145,7 @@ const Checklist30Page = () => {
               Чек-лист: 30 вопросов для тестирования ИИ-ассистента по базе знаний компании
             </h1>
             <p className="text-lg text-primary font-medium">
-              Используйте как шаблон для аудита вашего корпоративного ИИ-ассистента
+              Шаблон для владельца процесса, специалиста по корпоративным знаниям или команды, которая проверяет пилот. Сверьте точность фактов, источники и поведение ассистента в спорных ситуациях.
             </p>
           </div>
 
@@ -182,7 +174,7 @@ const Checklist30Page = () => {
             <div className="mt-6 bg-background/60 rounded-md p-4 border border-primary/20">
               <p className="text-sm font-medium text-foreground flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-primary" />
-                Минимальный порог: 80% ответов на ✅ «Точно» — для безопасного использования в продакшене.
+                Установите порог точности до проверки. Ошибки доступа, публикация чувствительных данных и ошибки в критичных инструкциях оцениваются отдельно.
               </p>
             </div>
           </section>
@@ -320,18 +312,19 @@ const Checklist30Page = () => {
           <section className="bg-muted p-6 md:p-10 rounded-lg text-center no-print">
             <h2 className="text-2xl font-medium text-foreground mb-3">Что дальше?</h2>
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Сохраните чек-лист и проведите аудит самостоятельно — или доверьте тестирование эксперту с готовой методологией и опытом в корпоративных RAG-системах.
+              Сгруппируйте ошибки по процессам и последствиям. Выберите тот, где ошибочный ответ дороже всего или встречается чаще. Сохраните результаты в PDF и сравните их с требованиями к корпоративной базе знаний. Для разбора самого процесса доступна бесплатная проверка.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <PillButton size="lg" variant="outline-dark" onClick={() => window.print()} className="gap-2">
                 <Printer size={20} />
                 Распечатать / Сохранить PDF
               </PillButton>
-              <PillButton size="lg" variant="dark" onClick={scrollToContact} className="gap-2">
+              <PillButton size="lg" variant="dark" to="/products/knowledge-management" className="gap-2">
                 <Phone size={20} />
-                Запросить аудит вашей системы
+                Посмотреть корпоративный портал знаний
               </PillButton>
             </div>
+            <p className="mt-4 text-muted-foreground"><Link className="underline" to="/materials/blog/testirovanie-ii-assistenta-baza-znanii">Статья о тестировании ассистента</Link>{" · "}<Link className="underline" to="/start">Бесплатная проверка одного процесса</Link></p>
           </section>
         </main>
 

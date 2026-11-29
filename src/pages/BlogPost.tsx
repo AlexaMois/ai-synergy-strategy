@@ -78,7 +78,7 @@ const BlogPost = () => {
       "headline": post.title,
       "description": post.seo.metaDescription,
       "datePublished": isoDate,
-      "dateModified": isoDate,
+      "dateModified": post.updatedAt ?? isoDate,
       "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
       "image": articleImage,
       "inLanguage": "ru",
@@ -169,7 +169,7 @@ const BlogPost = () => {
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
                 <span className="flex items-center gap-2">
                   <Calendar className="h-4 w-4" />
-                  {post.date}
+                  {post.date}{post.updatedAt && <> · Обновлено <time dateTime={post.updatedAt}>{post.updatedAt.split("-").reverse().join(".")}</time></>}
                 </span>
                 <span className="flex items-center gap-2">
                   <Clock className="h-4 w-4" />
@@ -226,6 +226,10 @@ const BlogPost = () => {
                   <h2 className="text-2xl text-foreground mb-4 border-l-4 border-primary pl-4">
                     <span className="font-semibold">{section.heading}</span>
                   </h2>
+
+                  {["Из чего складывается стоимость голосового бота", "Из чего складывается бюджет RAG", "Что включить в бюджет чат-бота", "OpenClaw, Hermes и индивидуальная разработка"].includes(section.heading) && (
+                    <p className="mb-3"><Link className="text-primary-dark underline underline-offset-4" to="/pricing">Действующие цены и условия НейроРешений</Link></p>
+                  )}
 
                   {/* Content + single image side by side */}
                   {hasImage ? (
@@ -352,33 +356,37 @@ const BlogPost = () => {
               </div>
             )}
 
+            {post.editorial && (
+              <section className="mb-10">
+                <h2 className="text-2xl font-semibold text-foreground mb-4 border-l-4 border-primary pl-4">{post.editorial.heading}</h2>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-4">{post.editorial.practice}</p>
+                <ul className="space-y-2">
+                  {post.editorial.links.map(link => <li key={link.href}><Link className="text-primary-dark underline underline-offset-4" to={link.href}>{link.label}</Link></li>)}
+                </ul>
+                {post.editorial.sources.length > 0 && (
+                  <div className="mt-5">
+                    <h3 className="font-semibold">Документация, проверено 29.11.2026</h3>
+                    <ul className="mt-2 space-y-2">
+                      {post.editorial.sources.map(link => <li key={link.href}><a className="text-primary-dark underline underline-offset-4" href={link.href}>{link.label}</a></li>)}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            )}
+
             {post.content.faq && post.content.faq.length > 0 && (
               <FAQTeaser items={post.content.faq} title="Часто задаваемые вопросы" showAllLink={false} embedded />
             )}
           </div>
 
-          <div className="border-t border-border pt-12 mt-12">
+          {post.editorial && <div className="border-t border-border pt-12 mt-12">
             <div className="bg-muted rounded-2xl p-4 sm:p-6 md:p-8 text-center">
-              <h3 className="text-2xl text-foreground mb-4">
-                Хотите проверить <span className="font-semibold">вашего ИИ-ассистента?</span>
-              </h3>
-              <p className="text-lg text-muted-foreground mb-6">
-                Запросите аудит — разберём на примерах ваших документов
-              </p>
-              <PillButton size="lg" variant="dark" onClick={() => {
-                trackCTAClick({ location: 'blog_post' });
-                const element = document.querySelector('#contact');
-                if (element) {
-                  const navHeight = 100;
-                  const elementPosition = element.getBoundingClientRect().top;
-                  const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-                  window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-                }
-              }}>
-                Запросить аудит ИИ-ассистента
-              </PillButton>
+              <h3 className="text-2xl text-foreground mb-4">Следующий шаг</h3>
+              <div onClickCapture={() => trackCTAClick({ location: 'blog_post' })}>
+                <PillButton size="lg" variant="dark" to={post.editorial.cta.href}>{post.editorial.cta.label}</PillButton>
+              </div>
             </div>
-          </div>
+          </div>}
         </div>
       </article>
 
