@@ -6,7 +6,7 @@ const MaxIcon = ({ className }: { className?: string }) => (
 import DisabledLink from "@/components/DisabledLink";
 import Contact from "@/components/Contact";
 import Partners from "@/components/Partners";
-const Footer = () => {
+const Footer = ({ showContact = true }: { showContact?: boolean }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -26,7 +26,7 @@ const Footer = () => {
     }
   };
   return <>
-    <Contact />
+    {showContact && <Contact />}
     {location.pathname !== '/' && <Partners placement="after-contact" />}
     <footer className="bg-dark-bg text-background py-12">
       <div className="container mx-auto px-4">
