@@ -188,6 +188,12 @@ try {
         await anchor.waitFor({state:"visible"});
         await page.waitForFunction(id=>{const r=document.querySelector(id)?.getBoundingClientRect();return r&&r.top>=0&&r.top<innerHeight;},expected.hash);
       }
+      if (desktop && label === "ДПО") {
+        await page.evaluate(() => scrollTo({ top: document.body.scrollHeight / 3, behavior: "instant" }));
+        await nav.getByRole("link", { name: parent, exact: true }).hover();
+        await nav.getByRole("link", { name: "Выездная консультация", exact: true }).click();
+        await page.waitForFunction(() => location.pathname === "/expert" && !location.hash && scrollY === 0);
+      }
       console.log("PASS menu",viewport.width,label,target);
     }
     await page.goto(BASE+"/pricing");

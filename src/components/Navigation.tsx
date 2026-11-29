@@ -1,5 +1,3 @@
-<stdin>:3: SyntaxWarning: invalid escape sequence '\$'
-<stdin>:3: SyntaxWarning: invalid escape sequence '\$'
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -227,7 +225,7 @@ const Navigation = () => {
                       </DisabledLink>
                       
                       {/* Dropdown */}
-                      <div className={`absolute top-full left-0 bg-card border border-border rounded-xl shadow-card py-2 min-w-[300px] max-h-[calc(100dvh-6rem)] overflow-y-auto whitespace-normal transition-all duration-200 ${openSubmenu === link.label ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}`}>
+                      <div className={`absolute top-full left-0 bg-card border border-border rounded-xl shadow-card py-2 min-w-[300px] max-h-[calc(100dvh-6rem)] overflow-y-auto whitespace-normal ${openSubmenu === link.label ? 'visible' : 'invisible'}`}>
                         {link.submenu.map(subItem => <DisabledLink key={subItem.label} to={subItem.href} className={`block px-4 py-2 text-sm font-medium transition-colors duration-200 ${location.pathname + location.hash === subItem.href ? "text-primary bg-muted" : "text-foreground hover:text-primary hover:bg-muted"}`} onClick={() => setOpenSubmenu(null)} onMouseEnter={() => handleLinkHover(subItem.href)}>
                             {subItem.label}
                           </DisabledLink>)}
