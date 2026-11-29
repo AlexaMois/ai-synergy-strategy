@@ -1,109 +1,267 @@
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import BrandSketch from "@/components/BrandSketch";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
-import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, CheckCircle2, FileSearch, ListChecks, MessageSquareText, UserCheck } from "lucide-react";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
-import { setContactIntent } from "@/lib/contactIntent";
+import PillButton from "@/components/PillButton";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { rubles, tenderCoverage, tenderEconomics, tenderFaq, tenderPlans, tenderPlatforms, tenderReport, tenderResults, tenderSetupDeadline, tenderStages, tenderTrial } from "@/data/tenderCommercial";
+import TenderCalculator from "./TenderCalculator";
+import TenderTrialForm, { tenderTrialAction } from "./TenderTrialForm";
+import "./tender-commercial.css";
 
-const stages = [
-  { icon: FileSearch, n:"01", title:"Поиск", text:"Система собирает закупки из подключённого источника по расписанию." },
-  { icon: ListChecks, n:"02", title:"Предварительный отбор", text:"Правила и ИИ помогают сопоставить закупку с профилем компании." },
-  { icon: MessageSquareText, n:"03", title:"Карточка в MAX", text:"Специалист получает описание закупки, ссылку и обоснование предварительного отбора." },
-  { icon: UserCheck, n:"04", title:"Решение специалиста", text:"Человек оценивает соответствие требованиям и выбирает дальнейшие действия." },
+const proofPath = "/cases/neurotenderolog";
+const resultExamples = [
+  { file: "tender-card", title: "Карточка закупки", description: "Предмет, цена, срок, ссылки и предварительное объяснение ИИ, почему закупка подходит.", width: 1250, height: 1250 },
+  { file: "daily-summary", title: "Дневная сводка", description: "Результаты поиска по каждому профилю и закупки, которые ждут решения специалиста.", width: 1250, height: 1250 },
+  { file: "weekly-summary", title: "Excel: итоги недели", description: "Общий итог отбора и разбивка по направлениям поиска.", width: 1250, height: 938 },
+  { file: "selected-tenders", title: "Excel: подходящие закупки", description: "Сроки подачи заявок и пояснения, почему закупки вошли в подборку.", width: 1250, height: 938 },
+] as const;
+const onboarding = [
+  ["Оставьте заявку", "Укажите компанию, телефон и удобный мессенджер."],
+  ["Заполните анкету и оплатите тест", "Расскажите о компании и закупках, которые хотите получать."],
+  ["Согласуйте профиль", "Проверим настройки и запустим поиск " + tenderSetupDeadline + "."],
+  ["Оцените подборку за семь дней", "Проверяйте карточки, ежедневные итоги и спорные закупки."],
+  ["Выберите подписку", "Если формат подходит, согласуйте один из трёх периодов."],
+] as const;
+
+const quality = [
+  ["Ежедневная статистика", "Сверяйте объём поиска и результаты отбора."],
+  ["Excel-сверка", "По пятницам проверяйте итоги недели, статусы актуальных закупок и причины отсева."],
+  ["Оценка в мессенджере", "Отмечайте подходящие и спорные предложения."],
+  ["Разбор исключений", "Передайте номер закупки для проверки причины отсева."],
+  ["Настройка профиля", "Уточняйте критерии по результатам проверки."],
+  ["Контроль обработки", "При сбое команда проверяет статус операции и возможность повторной обработки."],
+  ["Исключение дублей", "Закупки с тем же номером исключаются из повторной рассылки в пределах компании."],
+] as const;
+
+const metrics = tenderEconomics(600, 193, 1, tenderPlans[0].monthly);
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ["Главная", "https://aleksamois.ru/"],
+      ["Услуги", "https://aleksamois.ru/services/"],
+      ["НейроТендеролог", "https://aleksamois.ru/services/neurotenderolog/"],
+    ].map(([name, item], index) => ({ "@type": "ListItem", position: index + 1, name, item })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "НейроТендеролог",
+    applicationCategory: "BusinessApplication",
+    url: "https://aleksamois.ru/services/neurotenderolog/",
+    description: "Поиск и первичный отбор закупок по профилю компании с доставкой в MAX или Telegram.",
+    offers: {
+      "@type": "Offer",
+      name: "Индивидуальное тестирование на семь дней",
+      price: tenderTrial.price,
+      priceCurrency: "RUB",
+      url: "https://aleksamois.ru/services/neurotenderolog/#contact",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: tenderFaq.flatMap(({ items }) => items.map(({ question, answer }) => ({
+      "@type": "Question", name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    }))),
+  },
 ];
-const TenderServicePage = () => (
-  <PageTransition>
-    <Helmet>
-      <title>НейроТендеролог: поиск и первичный отбор закупок | НейроРешения</title>
-      <meta name="description" content="НейроТендеролог находит и первично отбирает закупки по профилю компании. Настройка критериев, карточки в MAX, обратная связь специалиста и контроль релевантности." />
-      <link rel="canonical" href="https://aleksamois.ru/services/neurotenderolog/" />
-      <meta property="og:title" content="НейроТендеролог: поиск и первичный отбор закупок | НейроРешения" />
-      <meta property="og:description" content="НейроТендеролог находит и первично отбирает закупки по профилю компании. Настройка критериев, карточки в MAX, обратная связь специалиста и контроль релевантности." />
-      <meta property="og:url" content="https://aleksamois.ru/services/neurotenderolog/" />
-      <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
-    </Helmet>
-    <div className="min-h-screen bg-background">
-      <PageBreadcrumbs currentPage="НейроТендеролог" parentPages={[{label:"Услуги",href:"/services"}]} />
-      <main>
-        <section className="px-4 pt-4 md:px-6 md:pt-5">
-          <div className="container mx-auto max-w-7xl">
-            <div className="min-w-0 rounded-[30px] bg-surface-mint px-5 py-8 shadow-plate sm:px-7 md:rounded-[40px] md:p-12 bt-sketch-layout">
-              <div>
 
-                <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-foreground">Автоматизация закупок</p>
-                <h1 className="max-w-4xl break-words text-[27px] font-bold leading-tight text-foreground [overflow-wrap:anywhere] sm:text-3xl md:text-5xl">НейроТендеролог</h1>
-                <h2 className="mt-4 max-w-3xl font-bold text-foreground">Закупки по профилю вашей компании прямо в MAX</h2>
-                <p className="mt-4 max-w-3xl text-base leading-relaxed text-foreground/75 md:text-xl">НейроТендеролог анализирует поток закупок из подключённого источника, оценивает соответствие вашим требованиям и отправляет карточки с обоснованием отбора. Специалист изучает подходящие предложения и принимает решение об участии.</p>
-                <dl className="mt-6 grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div><dt className="bt-display-number text-4xl text-foreground">До 750</dt><dd className="text-sm text-foreground">закупок в день на одно направление</dd></div>
-                  <div><dt className="bt-display-number text-4xl text-foreground">3</dt><dd className="text-sm text-foreground">постоянных клиента сервиса</dd></div>
-                </dl>
-                <p className="mt-3 text-sm text-foreground/80">По данным опубликованного кейса. Эксплуатационные показатели; финансовый эффект оценивается отдельно.</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link to="/start?offer=product-neurotenderolog&format=demo#contact" onClick={()=>setContactIntent({kind:"implementation",offerId:"product-neurotenderolog",offerLabel:"НейроТендеролог",format:"demo",sourcePath:"/services/neurotenderolog",context:null,process:"Запрос демонстрации НейроТендеролога"})} className="bt-cta-primary inline-flex min-h-12 w-full min-w-0 items-center justify-center gap-2 rounded-full bg-foreground px-4 text-center text-sm font-semibold text-background hover:bg-foreground/85 sm:w-auto sm:px-6 sm:text-base">
-                    Запросить демонстрацию <ArrowRight className="h-4 w-4"/>
-                  </Link>
-                  <Link to="/cases/neurotenderolog" className="bt-cta-text inline-flex min-h-12 w-full min-w-0 items-center justify-center gap-2 px-2 text-center text-sm font-semibold text-primary-dark hover:underline sm:w-auto sm:px-4 sm:text-base">
-                    Реальный кейс и скриншоты <ArrowUpRight className="h-4 w-4"/>
-                  </Link>
-                </div>
-              </div>
-              <BrandSketch name="audit" className="bt-editorial-sketch"/>
+const TrialLink = () => <PillButton href="#contact" size="md">{tenderTrialAction}</PillButton>;
+
+export default function TenderServicePage() {
+  return (
+    <PageTransition>
+      <Helmet><script type="application/ld+json">{JSON.stringify(schema)}</script></Helmet>
+      <PageBreadcrumbs currentPage="НейроТендеролог" parentPages={[{ label: "Услуги", href: "/services" }]} />
+      <main className="nt-page container mx-auto max-w-7xl px-4">
+        <section className="nt-section nt-hero">
+          <div>
+            <p className="nt-kicker">Программный продукт для бизнеса</p>
+            <h1>НейроТендеролог</h1>
+            <h2>Подходящие вашему бизнесу закупки каждый день</h2>
+            <p className="nt-lead">НейроТендеролог анализирует государственные и коммерческие закупки, отбирает предложения по профилю вашей компании и отправляет их в MAX или Telegram.</p>
+            <dl className="nt-metrics">
+              <div><dt className="bt-display-number">{tenderCoverage}</dt><dd>Закупочных площадок</dd></div>
+              <div><dt className="bt-display-number">{tenderTrial.days} дней</dt><dd>Тестирования</dd></div>
+              <div><dt className="bt-display-number">{rubles(tenderTrial.price)}</dt><dd>Стоимость теста</dd></div>
+            </dl>
+            <div className="nt-actions"><TrialLink /><a className="bt-cta-text" href="#tender-plans">Тарифы <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+            <p className="nt-note">Индивидуальная настройка одного профиля включена.</p>
+          </div>
+          <BrandSketch name="audit" className="bt-editorial-sketch" />
+        </section>
+
+        <section className="nt-section" id="tender-coverage">
+          <h2>Закупки под специфику вашего бизнеса</h2>
+          <p className="nt-lead">Поиск по {tenderCoverage} площадкам и торговым секциям. ИИ сопоставляет содержание закупки с деятельностью, географией и ограничениями вашей компании.</p>
+          <div className="nt-grid nt-two">
+            <article className="nt-card nt-blue"><h3>Государственные закупки</h3><p>Закупки по 44-ФЗ и 223-ФЗ.</p></article>
+            <article className="nt-card"><h3>Коммерческие закупки</h3><p>Тендеры частных компаний и корпоративных заказчиков.</p></article>
+          </div>
+          <p className="nt-platforms"><strong>Среди площадок</strong> {tenderPlatforms.join(", ")}.</p>
+          <div className="nt-criteria">
+            <h3>Индивидуальные критерии поиска</h3>
+            <ul className="nt-list">
+              {["Виды товаров, работ и услуг", "Регионы исполнения", "Стоимость закупки", "Ключевые слова и смысловые требования", "Исключаемые работы и заказчики", "Ограничения вашей компании"].map(item => <li key={item}>{item}</li>)}
+            </ul>
+            <p>Один профиль может объединять связанные работы. Например, проектирование, монтаж и обслуживание оборудования.</p>
+          </div>
+        </section>
+
+        <section className="nt-section" id="tender-process">
+          <h2>Как работает НейроТендеролог</h2>
+          <ol className="nt-steps">
+            {tenderStages.map(([title, detail]) => <li key={title}><div><h3>{title}</h3><p>{detail}</p></div></li>)}
+          </ol>
+        </section>
+
+        <section className="nt-section" id="tender-results">
+          <h2>Что получает ваша компания</h2>
+          <div className="nt-grid nt-two nt-outcomes">
+            {tenderResults.map(([title, detail]) => <article className="nt-card" key={title}><h3>{title}</h3><p>{detail}</p></article>)}
+          </div>
+          <h3 className="nt-examples-title">Как выглядят результаты</h3>
+          <div className="nt-grid nt-two nt-examples">
+            {resultExamples.map(({ file, title, description, width, height }) => {
+              const src = "/neurotenderolog/examples/" + file + ".webp";
+              return (
+                <figure className="nt-card nt-example" key={file}>
+                  <figcaption><strong>{title}</strong><p>{description}</p></figcaption>
+                  <a href={src} target="_blank" rel="noopener" aria-label={`Открыть изображение «${title}» в новой вкладке`}>
+                    <img src={src} alt={title} width={width} height={height} loading="lazy" />
+                    <span>Увеличить <ArrowUpRight size={16} aria-hidden="true" /></span>
+                  </a>
+                </figure>
+              );
+            })}
+          </div>
+          <figure className="nt-card nt-blue nt-excel-example" aria-labelledby="nt-excel-title">
+            <h3 id="nt-excel-title">Фрагмент рабочего Excel-отчёта</h3>
+            <dl className="nt-metrics">
+              <div><dt className="bt-display-number">1 037</dt><dd>Проверено закупок</dd></div>
+              <div><dt className="bt-display-number">516</dt><dd>Исключено автоматически</dd></div>
+              <div><dt className="bt-display-number">227</dt><dd>Отправлено клиенту</dd></div>
+            </dl>
+            <figcaption>Обезличенные показатели со страницы «Сводка» за 1 октября – 29 ноября 2026 года. Причины исключения доступны на отдельном листе: 337 закупок отсеяно по ключевым словам, 169 по стоп-фразам, 10 по цене или сроку.</figcaption>
+          </figure>
+        </section>
+
+        <section className="nt-section" id="tender-economics">
+          <h2>Сколько рабочего времени можно высвободить?</h2>
+          <p className="nt-lead">В реальной сводке исключены 193 закупки. При одной минуте на просмотр и стоимости часа 600 ₽ получаем расчётную оценку.</p>
+          <dl className="nt-metrics nt-cost-metrics">
+            <div><dt className="bt-display-number">193</dt><dd>Исключено закупок</dd></div>
+            <div><dt className="bt-display-number">3 ч 13 мин</dt><dd>Расчётное время</dd></div>
+            <div><dt className="bt-display-number">{rubles(metrics.value)}</dt><dd>Стоимость этого времени</dd></div>
+            <div><dt className="bt-display-number">≈ 6 ч</dt><dd>Порог окупаемости за месяц при ставке 600 ₽/ч и подписке {rubles(tenderPlans[0].monthly)}</dd></div>
+          </dl>
+          <TenderCalculator />
+        </section>
+
+        <section className="nt-section" id="tender-evidence">
+          <h2>Как НейроТендеролог работает на реальных закупках</h2>
+          <div className="nt-grid nt-two">
+            <figure className="nt-card nt-proof">
+              <h3>193 проверено · 193 исключено · 0 подошло</h3>
+              <img src={proofPath + "/tender_daily_zero_public.webp"} alt="Дневная сводка 18 октября: 193 новых закупки исключены при первичной проверке" width={517} height={555} loading="lazy" />
+              <figcaption>18 октября 2026. Полный отсев по двум активным направлениям.</figcaption>
+            </figure>
+            <figure className="nt-card nt-proof">
+              <h3>Одна подходящая закупка найдена</h3>
+              <img src={proofPath + "/tender_daily_match_public.webp"} alt="Сводка 7 октября: одна подходящая закупка и четыре для оценки специалистом" width={587} height={917} loading="lazy" />
+              <figcaption>7 октября 2026. Ещё четыре предложения поступили на оценку специалиста.</figcaption>
+            </figure>
+          </div>
+          <Link className="bt-cta-text nt-inline" to={proofPath}>Открыть полный кейс <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </section>
+
+        <section className="nt-section" id="tender-quality">
+          <h2>Вы контролируете качество поиска</h2>
+          <dl className="nt-quality">
+            {quality.map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}
+          </dl>
+          <p className="nt-report-detail">{tenderReport}</p>
+          <p className="nt-card nt-blue">Нашли перспективную закупку среди исключённых? Сообщите её номер. Проверим причину отсева и уточним критерии, если они расходятся с согласованным профилем.</p>
+        </section>
+
+        <section className="nt-section" id="tender-plans">
+          <h2>Выберите удобный период подписки</h2>
+          <div className="nt-card nt-trial">
+            <div>
+              <h3>Индивидуальное тестирование</h3>
+              <p className="bt-display-number nt-price">{rubles(tenderTrial.price)} <span>за {tenderTrial.days} дней</span></p>
+              <p>Отдельный оплачиваемый этап перед подключением подписки.</p>
+              <TrialLink />
             </div>
+            <ul className="nt-list">
+              {["Настройка одного профиля", "Семь дней работы после запуска", "Смысловой отбор закупок", "Разбор доступных документов по подходящим закупкам", "Корректировка критериев", "Итоговая сводка"].map(item => <li key={item}>{item}</li>)}
+            </ul>
           </div>
-        </section>
-        <section className="container mx-auto max-w-7xl px-4 py-14 md:py-20">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-dark">Рабочий сценарий</p>
-          <h2 className="mb-8 text-3xl font-bold text-foreground md:text-4xl">От публикации закупки до решения специалиста</h2>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {stages.map(({icon:Icon,n,title,text})=>(
-              <article key={n} className="rounded-[22px] border border-border bg-card p-5 shadow-sm">
-                <div className="flex items-center justify-between"><span className="text-sm font-bold text-primary-dark">{n}</span><Icon className="h-7 w-7 text-primary-dark" aria-hidden="true" /></div>
-                <h3 className="mt-5 text-xl font-bold text-foreground">{title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-foreground/75">{text}</p>
-              </article>
-            ))}
+          <div className="nt-grid nt-plans">
+            {tenderPlans.map(plan => {
+              const total = plan.monthly * plan.months;
+              const discount = (tenderPlans[0].monthly - plan.monthly) * plan.months;
+              return (
+                <article className="nt-card" key={plan.months}>
+                  <h3>{plan.months} {plan.months === 3 ? "месяца" : "месяцев"}</h3>
+                  <p className="bt-display-number nt-price">{rubles(plan.monthly)} <span>в месяц</span></p>
+                  <p><strong>{rubles(total)}</strong> за весь период</p>
+                  {discount > 0 && <p>Выгода {rubles(discount)}</p>}
+                </article>
+              );
+            })}
           </div>
+          <p className="nt-note">Выгода рассчитана от ставки {rubles(tenderPlans[0].monthly)} в месяц. Стоимость фиксируется на оплаченный период. Минимальный период подписки составляет три месяца.</p>
+          <h3>Во все тарифы входит</h3>
+          <ul className="nt-list">
+            {["Ежедневный поиск по 400+ площадкам", "Один индивидуальный профиль", "Смысловой отбор с ИИ", "Углублённый разбор доступных документов по подходящим уникальным закупкам", "Доставка результатов в MAX или Telegram", "Подключение сотрудников компании", "Ежедневная статистика и пятничный Excel в MAX", "Корректировка критериев и техническая поддержка"].map(item => <li key={item}>{item}</li>)}
+          </ul>
         </section>
-        <section className="bg-white py-14 text-foreground md:py-20">
-          <div className="container mx-auto max-w-7xl px-4">
-            <h2 className="max-w-3xl text-3xl font-bold leading-tight text-foreground md:text-4xl">Что проверяем перед запуском</h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-foreground/80">Уточняем направления, территорию и стоп-условия. На примерах закупок сравниваем отбор с оценкой специалиста и фиксируем причины расхождений, чтобы скорректировать критерии.</p>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {[
-                ["Профиль компании","Направления, территории, стоп-условия и критерии подходящей закупки."],
-                ["Проверка на примерах","Сравнение оценок системы с решениями специалиста на реальных закупках."],
-                ["Обратная связь","Причины принятого решения используются для уточнения правил отбора."]
-              ].map(([title,text])=>(
-                <div key={title} className="rounded-2xl border border-border bg-white p-5">
-                  <CheckCircle2 className="mb-4 h-6 w-6 text-foreground" />
-                  <h3 className="text-xl font-bold text-foreground">{title}</h3><p className="mt-3 text-base leading-relaxed text-foreground/85">{text}</p>
-                </div>
+
+        <section className="nt-section" id="tender-onboarding">
+          <h2>Как подключиться</h2>
+          <ol className="nt-steps">
+            {onboarding.map(([title, detail]) => <li key={title}><div><h3>{title}</h3><p>{detail}</p></div></li>)}
+          </ol>
+          <p>Семь дней тестирования отсчитываются с запуска поиска. При своевременной оплате основная подписка начинается на следующий день после окончания теста.</p>
+        </section>
+
+        <section className="nt-section bt-faq bt-faq-embedded" id="tender-faq">
+          <div className="bt-faq-layout">
+            <h2 className="bt-faq-heading">Частые вопросы</h2>
+            <div className="bt-faq-body">
+              {tenderFaq.map(({ title, items }) => (
+                <section className="nt-faq-group" key={title}>
+                  <h3>{title}</h3>
+                  <Accordion type="single" collapsible className="bt-faq-list">
+                    {items.map(({ question, answer }) => (
+                      <AccordionItem key={question} value={question} className="bt-faq-item">
+                        <AccordionTrigger className="bt-faq-trigger">{question}</AccordionTrigger>
+                        <AccordionContent className="bt-faq-answer">{answer}</AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </section>
               ))}
             </div>
           </div>
         </section>
-        <section className="container mx-auto max-w-7xl px-4 py-14 md:py-14">
-          <div className="grid gap-7 rounded-[28px] bg-surface-lavender p-7 md:grid-cols-12 md:items-center md:p-10">
-            <div className="md:col-span-8">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-dark">Доказательства</p>
-              <h2 className="text-2xl font-bold text-foreground md:text-3xl">Три реальных сценария работы</h2>
-              <img src="/cases/neurotenderolog/tender_card_public.webp" alt="Реальная карточка закупки из опубликованного кейса" loading="lazy" className="mt-5 rounded-xl max-w-full max-h-[420px] object-contain"/>
-              <p className="mt-3 font-semibold text-foreground">Стоимость подключения и использования согласуем по профилю закупок.</p>
-              <p className="mt-3 leading-relaxed text-foreground/75"><strong>Кто принимает решение об участии в закупке?</strong> Специалист компании. Сервис отбирает закупки по согласованным критериям и отправляет карточку с обоснованием, чтобы сотрудник мог изучить предложение.</p>
-              <p className="mt-3 leading-relaxed text-foreground/75">В кейсе собраны скриншоты карточки закупки, дня с подходящим предложением и дня полного отсева. Изображения увеличиваются поверх страницы.</p>
-            </div>
-            <Link to="/cases/neurotenderolog" className="bt-cta-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 font-semibold text-background md:col-span-4">
-              Смотреть кейс <ArrowUpRight className="h-4 w-4"/>
-            </Link>
-          </div>
-        </section>
+
+        <TenderTrialForm />
+        <nav className="nt-related" aria-label="Связанные разделы">
+          <Link to="/products">Программные продукты</Link>
+          <Link to="/pricing">Цены и условия подключения</Link>
+          <Link to="/services/automation">Комплексная автоматизация</Link>
+        </nav>
       </main>
-      <Footer />
-    </div>
-  </PageTransition>
-);
-export default TenderServicePage;
+      <Footer showContact={false} />
+    </PageTransition>
+  );
+}
