@@ -174,9 +174,9 @@ const StartPage = () => {
           #start-brand-page .bt-start-wrap{width:min(1240px,calc(100% - 64px));margin:auto;color:#212121;font-family:Raleway,Arial,sans-serif;font-size:17px;line-height:1.55}
           #start-brand-page :is(.bt-start-hero,.bt-start-choices,.bt-start-consult) :is(h1,h2,h3){font-family:"Golos Text",Arial,sans-serif!important;font-weight:700!important;line-height:1.12!important;letter-spacing:-.035em;color:inherit!important;margin:0}
           #start-brand-page .bt-start-wrap em{font-family:Georgia,"Times New Roman",serif!important;font-style:italic;font-weight:400!important;color:inherit!important}
-          #start-brand-page .bt-start-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:40px;padding:20px 0 24px}
+          #start-brand-page .bt-start-hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:14px;padding:20px 0 24px}
           #start-brand-page .bt-start-hero h1{font-size:clamp(30px,3.35vw,48px)!important;line-height:1.04!important;letter-spacing:-.045em}
-          #start-brand-page .bt-start-hero p{font-size:20px;max-width:480px;line-height:1.5;color:#3d3d3d;margin:0}
+          #start-brand-page .bt-start-hero p{font-size:20px;max-width:720px;line-height:1.5;color:#3d3d3d;margin:0}
           #start-brand-page .bt-start-line{display:block;width:60px;height:4px;background:var(--bt-cyan);margin-bottom:24px}
           #start-brand-page .bt-start-choices{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px}
           #start-brand-page .bt-start-tile{border-radius:30px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;box-shadow:var(--bt-shadow)}
@@ -192,11 +192,8 @@ const StartPage = () => {
           #start-brand-page .bt-start-tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
           #start-brand-page .bt-start-tags span{font-size:13px;font-weight:700;border:1px solid #21212166;border-radius:999px;padding:5px 12px}
           #start-brand-page .bt-start-tile .bt-start-summary{margin-top:15px;font-size:15px}
-          #start-brand-page .bt-start-cta{max-width:100%;min-height:52px;white-space:normal;text-align:left;background:#212121!important;color:#fff!important;font-size:15px}
-          #start-brand-page .bt-start-tile .bt-start-cta{margin-top:auto}
-          #start-brand-page .bt-start-cta>span:last-child{background:var(--bt-cyan)!important;color:#212121!important;flex-shrink:0}
-          #start-brand-page .bt-start-free .bt-start-cta{background:#fff!important;color:#212121!important}
-          #start-brand-page .bt-start-free .bt-start-cta>span:last-child{background:var(--bt-gloss)!important;color:#fff!important}
+          #start-brand-page .start-tile-action{max-width:100%;white-space:normal;text-align:left}
+          #start-brand-page .bt-start-tile .start-tile-action{margin-top:auto}
           #start-brand-page .bt-start-other{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:24px;font-size:15px;color:#212121}
           #start-brand-page .bt-start-other :is(a,button){color:#212121!important;font-weight:700;text-decoration:underline;text-underline-offset:5px}
           #start-brand-page .bt-start-consult{padding:44px 0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:52px;align-items:start}
@@ -224,7 +221,7 @@ const StartPage = () => {
           #start-brand-page #contact .grid:has(>form)>div:first-child,#start-brand-page #contact .grid:has(>form)>form{opacity:1!important;transform:none!important;animation:none!important}
           @media(max-width:800px){
             #start-brand-page .bt-start-wrap{width:calc(100% - 36px)}
-            #start-brand-page .bt-start-hero,#start-brand-page .bt-start-choices,#start-brand-page .bt-start-consult{grid-template-columns:minmax(0,1fr);gap:22px}
+            #start-brand-page .bt-start-choices,#start-brand-page .bt-start-consult{grid-template-columns:minmax(0,1fr);gap:22px}
             #start-brand-page .bt-start-hero{padding:14px 0 26px}#start-brand-page .bt-start-hero p{font-size:17px}
             #start-brand-page .bt-start-tile{padding:25px;border-radius:24px}#start-brand-page .bt-start-tile .bt-start-eyebrow{margin-bottom:20px}#start-brand-page .bt-start-tile .bt-start-price{margin-top:24px}
             #start-brand-page .bt-start-other{flex-direction:column;align-items:flex-start;gap:12px}
@@ -248,7 +245,7 @@ const StartPage = () => {
                 <p>Ответьте на вопросы об одном рабочем процессе: где сотрудники повторяют действия, ждут или исправляют ошибки. Получите предварительную оценку и первый шаг в PDF.</p>
                 <p className="bt-start-price">Бесплатно</p>
                 <p className="bt-start-terms">Без регистрации и обязательного звонка.</p>
-                <PillButton onClick={startDiagnostic} variant="light" size="md" className="bt-start-cta">Проверить свой процесс</PillButton>
+                <PillButton onClick={startDiagnostic} variant="light" size="md" className="start-tile-action">Проверить свой процесс</PillButton>
               </article>
               <article className="bt-start-tile bt-start-paid">
                 <p className="bt-start-eyebrow">С Александрой</p>
@@ -258,7 +255,7 @@ const StartPage = () => {
                 <p className="bt-start-summary">Результат: краткое письменное заключение с рекомендациями, возможным решением, ориентиром бюджета и следующим шагом.</p>
                 <p className="bt-start-price">8 000 ₽</p>
                 <p className="bt-start-terms">Стоимость полностью засчитывается в оплату последующего проекта автоматизации. Место и время согласуем заранее.</p>
-                <PillButton onClick={bookMeeting} variant="dark" size="md" className="bt-start-cta">Пригласить специалиста</PillButton>
+                <PillButton onClick={bookMeeting} variant="dark" size="md" className="start-tile-action">Пригласить специалиста</PillButton>
               </article>
             </section>
             <div className="bt-start-other">
@@ -280,7 +277,7 @@ const StartPage = () => {
                 <h2>Что Вы получите после <em>консультации</em></h2>
                 {results.map(r=><div className="bt-start-result" key={r.title}><Check aria-hidden="true"/><div><h3>{r.title}</h3><p>{r.text}</p></div></div>)}
                 <p className="bt-start-document">Вы получите краткое письменное заключение с рекомендациями, возможным решением, ориентиром бюджета и следующим шагом. Гипотезы и предполагаемые результаты выделяются отдельно. Дальнейшие действия Вы выбираете самостоятельно.</p>
-                <PillButton onClick={bookMeeting} variant="dark" size="md" className="bt-start-cta">Пригласить специалиста</PillButton>
+                <PillButton onClick={bookMeeting} variant="dark" size="md" className="start-tile-action">Пригласить специалиста</PillButton>
               </article>
             </section>
           </div>

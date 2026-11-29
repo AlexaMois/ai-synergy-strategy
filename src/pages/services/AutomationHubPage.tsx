@@ -1,6 +1,7 @@
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, CheckCircle2, FileText, Mail, Database, UserRound } from "lucide-react";
+import PillButton from "@/components/PillButton";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
@@ -28,10 +29,9 @@ const faq = [
 ];
 
 const Inquiry = ({ label, className = "" }: {label:string;className?:string})=>(
-  <Link to="/start?offer=automation-process&format=project#contact" onClick={()=>setContactIntent({kind:"implementation",offerId:"automation-process",offerLabel:"Автоматизация бизнеса",format:"project",sourcePath:"/services/automation",context:null,process:"Автоматизация рабочего процесса"})}
-    className={["inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-foreground transition-colors hover:bg-accent/85",className].join(" ")}>
-    {label} <ArrowRight className="h-4 w-4" />
-  </Link>
+  <PillButton to="/start?offer=automation-process&format=project#contact" onClick={()=>setContactIntent({kind:"implementation",offerId:"automation-process",offerLabel:"Автоматизация бизнеса",format:"project",sourcePath:"/services/automation",context:null,process:"Автоматизация рабочего процесса"})} className={`bt-automation-cta ${className}`}>
+    {label}
+  </PillButton>
 );
 
 const AutomationHubPage = () => (
