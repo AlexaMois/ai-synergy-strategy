@@ -7,7 +7,7 @@ Routing and task illustrations cover message intake, memory and work routing, an
 
 ## Black Titanium Sketch 1.1
 
-The six new assets are derived from the corresponding approved 2.3.1 reference files.
+The five new assets are derived from the corresponding approved 2.3.1 reference files.
 The original composition and pencil marks are retained. The derivatives are trimmed and optimized as transparent WebP.
-The paper background was removed from the four sheet crops and the residual paper matte was removed from the sieve.
-These six assets are assigned to their respective approved placements. The older illustrations above remain available in their current slots while replacement artwork awaits approval.
+The paper background was removed from the three sheet crops and the residual paper matte was removed from the sieve.
+These five assets are assigned to their respective approved placements. The older illustrations above remain available in their current slots while replacement artwork awaits approval.

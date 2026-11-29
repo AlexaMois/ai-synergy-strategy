@@ -176,7 +176,6 @@ try{
      ["/products/knowledge-management","knowledgeBookKey"],
      ["/mini-agents","readyAgentsMultitool"],
      ["/services/digital-audit","auditLeakingPipe"],
-     ["/","overloadCoffeeMachine"],
     ];
     for(const [path,sketch] of approved){
      await visit(page,path);
@@ -190,14 +189,16 @@ try{
      assert(metrics.loaded&&metrics.width>0&&metrics.height>0&&metrics.left>=-1&&metrics.right<=metrics.screen+1,JSON.stringify(metrics));
      assert.equal(metrics.filter,"none",path);
      assert.equal(metrics.fit,"contain",path);
-     if(path==="/"){
-      const industry=page.locator("#industry-questions");
-      assert.equal(await industry.locator(".bt-industry-row").count(),6);
-      await industry.locator(".bt-industry-row").first().click();
-      await industry.locator("#industry-question-answer").waitFor({state:"visible"});
-      assert.equal(await industry.locator(".bt-industry-row").first().getAttribute("aria-expanded"),"true");
-     }
     }
+   });
+   await record(width,"industry-without-sketch",page,async()=>{
+    await visit(page,"/");
+    const industry=page.locator("#industry-questions");
+    assert.equal(await industry.locator("img[data-bt-sketch]").count(),0);
+    assert.equal(await industry.locator(".bt-industry-row").count(),6);
+    await industry.locator(".bt-industry-row").first().click();
+    await industry.locator("#industry-question-answer").waitFor({state:"visible"});
+    assert.equal(await industry.locator(".bt-industry-row").first().getAttribute("aria-expanded"),"true");
    });
    await record(width,"catalog-filters",page,async()=>{
     await visit(page,"/mini-agents");const filters=page.locator(".nr-filters button");
