@@ -1,3 +1,7 @@
+import agentJack from "@/assets/sketches/black-titanium/agent-jack.webp";
+import agentStamp from "@/assets/sketches/black-titanium/agent-stamp.webp";
+import hermesPlanner from "@/assets/sketches/black-titanium/hermes-planner.webp";
+import agentKey from "@/assets/sketches/black-titanium/agent-key.webp";
 import tenderSieve from "@/assets/sketches/black-titanium/tender-sieve.webp";
 import automationCables from "@/assets/sketches/black-titanium/automation-cables.webp";
 import knowledgeBookKey from "@/assets/sketches/black-titanium/knowledge-book-key.webp";
@@ -11,6 +15,10 @@ import agents from "@/assets/sketches/black-titanium/agents.webp";
 import audit from "@/assets/sketches/black-titanium/audit.webp";
 
 const sketches = {
+  agentJack: {src: agentJack, width: 608, height: 478},
+  agentStamp: {src: agentStamp, width: 266, height: 186},
+  hermesPlanner: {src: hermesPlanner, width: 257, height: 182},
+  agentKey: {src: agentKey, width: 313, height: 120},
   tenderSieve: {src: tenderSieve, width: 839, height: 790},
   automationCables: {src: automationCables, width: 860, height: 372},
   knowledgeBookKey: {src: knowledgeBookKey, width: 469, height: 425},

@@ -13,6 +13,10 @@
 .nt-page :is(h2, h3) + p { margin-top: 10px; }
 .nt-page .nt-hero { display: grid; align-items: center; gap: var(--nt-gap); padding-top: 12px; }
 .nt-hero > div { min-width: 0; }
+.nt-page .nt-hero .bt-editorial-sketch {
+  width: min(100%, 450px);
+  height: clamp(165px, 29vw, 330px);
+}
 .nt-page .nt-hero h1 { margin-bottom: 10px; }
 .nt-page .nt-hero h2 { font-weight: 600; max-width: 27ch; }
 .nt-kicker { margin-bottom: 12px; text-transform: uppercase; font-size: .75rem; font-weight: 700; letter-spacing: .09em; }
