@@ -1,3 +1,4 @@
+import BrandSketch from "@/components/BrandSketch";
 
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
@@ -75,13 +76,17 @@ const Blog = () => {
       <main>
       {/* Hero Section */}
       <section className="pt-4 md:pt-6 pb-8 bg-background">
-        <div className="container mx-auto px-4 max-w-7xl text-left">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium text-foreground mb-6">
-            Блог об автоматизации <span className="font-semibold">бизнеса</span>
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl">
-            Практические статьи для руководителей и специалистов. Выберите тему: от заявок и корпоративных знаний до расчёта окупаемости и обучения команды.
-          </p>
+        <div className="container mx-auto px-4 max-w-7xl text-left bt-sketch-layout">
+          <div>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium text-foreground mb-6">
+              Блог об автоматизации <span className="font-semibold">бизнеса</span>
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-3xl">
+              Практические статьи для руководителей и специалистов. Выберите тему: от заявок и корпоративных знаний до расчёта окупаемости и обучения команды.
+            </p>
+          </div>
+          <BrandSketch name="audit" tone="graphite" className="bt-editorial-sketch"/>
+
         </div>
       </section>
 
@@ -114,9 +119,9 @@ const Blog = () => {
       {/* Blog Posts Grid */}
       <section className="py-10 md:py-14 lg:py-16 bg-muted">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, index) => (
-              <Link to={`/materials/blog/${post.slug}`} key={index}>
+          <div className="bt-card-grid bt-blog-grid">
+            {filteredPosts.map((post) => (
+              <Link to={`/materials/blog/${post.slug}`} key={post.slug}>
                 <article className="bg-card rounded-2xl p-4 sm:p-6 shadow-soft hover:shadow-card transition-all duration-300 cursor-pointer h-full border border-border">
                   <div className="flex items-center gap-3 mb-4">
                     <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">

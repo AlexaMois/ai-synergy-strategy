@@ -259,7 +259,7 @@ try {
       assert.deepEqual(topLabels.map(x=>x.trim()),["С чего начать","Продукты и автоматизация","Экспертная работа","Кейсы","Об Александре"]);
       for(const [label,expected] of [
         ["Продукты и автоматизация",["/services/neurotenderolog","/products/knowledge-management","/ai-agents","/services/automation"]],
-        ["Экспертная работа",["/expert#onsite","/services/digital-audit","/services/digital-tools-program","/expert#dpo"]]
+        ["Экспертная работа",["/expert","/services/digital-audit","/services/digital-tools-program","/expert"]]
       ]){
         const trigger=nav.getByRole(desktop?"link":"button",{name:label,exact:true});
         if(desktop) await trigger.hover(); else await trigger.click();
@@ -321,7 +321,12 @@ try {
       await page.locator('[data-commercial-intent="mini-01"]').waitFor({timeout:10000});
       await page.reload();await page.locator('[data-commercial-intent="mini-01"]').waitFor({timeout:10000});
       const restored=await page.evaluate(()=>JSON.parse(sessionStorage.getItem("aleksamois.contactIntent")));assert.equal(restored.sourcePath,"/mini-agents/max-files");assert.equal(restored.licensePlan,"plus");
-      stage="reset commercial context";await page.getByRole("button",{name:"Обычное обращение",exact:true}).click();await page.waitForURL(url=>!url.searchParams.has("offer"));assert.equal(await page.locator("[data-commercial-intent]").count(),0);
+      stage="reset commercial context";
+      const resetIntent = page.getByRole("button",{name:"Обычное обращение",exact:true});
+      await resetIntent.evaluate(button=>button.scrollIntoView({block:"center",behavior:"instant"}));
+      await resetIntent.click();
+      await page.waitForURL(url=>!url.searchParams.has("offer")&&url.hash==="#contact");
+      assert.equal(await page.locator("[data-commercial-intent]").count(),0);
       for(const [route,id] of [["/services/digital-audit","expert-audit"],["/services/digital-solution-design","automation-custom-software"],["/services/digital-tools-program","expert-training"]]){stage="service route "+id;await page.goto(new URL(route,BASE).href);await page.locator('main a[href*="offer='+id+'"]').first().click();await page.waitForURL(url=>url.searchParams.get("offer")===id);await page.locator('[data-commercial-intent="'+id+'"]').waitFor();assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("aleksamois.contactIntent")).offerId),id);}
       report.push({width:viewport.width,path:"commercial CTA and form intent",status:"pass"});
     }catch(e){report.push({width:viewport.width,path:"commercial CTA and form intent",status:"fail",stage,message:String(e),payloadReceived:!!payload,visibleErrors:await page.locator("#contact .text-destructive").allTextContents().catch(()=>[])});await page.screenshot({path:folder+"/"+viewport.width+"-form-failure.png",fullPage:true}).catch(()=>{});}

@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 
 import Footer from "@/components/Footer";
@@ -47,10 +47,6 @@ const BlogPost = () => {
     setLightboxIndex(index);
     setLightboxOpen(true);
   };
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
 
   // Convert Russian date to ISO format
   const russianMonths: Record<string, string> = {

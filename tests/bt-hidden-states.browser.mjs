@@ -146,8 +146,8 @@ try{
      }
     });
    }
-   await record(width,"bt-sketch-three-blocks",page,async()=>{
-    for(const [path,selector,name,count] of [["/","#commercial-directions","home-sketches",4],["/expert",".nr-hero","expert-sketch",1],["/services/digital-audit","[data-bt-audit-hero]","audit-sketch",1]]){
+   await record(width,"bt-sketch-blocks",page,async()=>{
+    for(const [path,selector,name,count] of [["/","#commercial-directions","home-sketches",4],["/expert",".nr-hero","expert-sketch",1],["/ai-agents",".nr-hero","routing-sketch",1],["/mini-agents",".nr-hero","task-sketch",1],["/services/digital-audit","[data-bt-audit-hero]","audit-sketch",1]]){
      await visit(page,path);
      const block=page.locator(selector).first();await block.waitFor({state:"visible"});
      const art=block.locator("img[data-bt-sketch]");assert.equal(await art.count(),count,name+" artwork count");
@@ -157,7 +157,7 @@ try{
       assert(evidence.loaded&&evidence.w>0&&evidence.h>0&&evidence.fit==="contain",name+" "+JSON.stringify(evidence));
      }
      if(path==="/"){
-      assert.deepEqual(await art.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-bt-sketch"))),["automation","products","agents","audit"]);
+      assert.deepEqual(await art.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-bt-sketch"))),["automation","products","routing","audit"]);
       const geometry=await block.evaluate(el=>{const cards=[...el.querySelectorAll(".nr-dir")].map(n=>{const r=n.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};});return {height:el.getBoundingClientRect().height,cards};});
       if(width>=1024){const [a,b,c,d]=geometry.cards;assert(geometry.height<=650,"one-screen home artwork "+JSON.stringify(geometry));assert(Math.abs(a.top-b.top)<3&&Math.abs(a.bottom-c.bottom)<3&&c.top>b.top&&Math.abs(b.left-c.left)<3&&d.top>=a.bottom,"approved card geometry");}
      }
