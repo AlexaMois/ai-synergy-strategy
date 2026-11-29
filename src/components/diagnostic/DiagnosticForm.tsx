@@ -427,7 +427,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
           <AssessmentReport report={clientReport} scenarioId={scenarioId} />
           <div className="px-4 pb-4 sm:px-6 sm:pb-6">
           <div className="flex flex-col sm:flex-row flex-wrap gap-2">
-            <PillButton variant="outline-dark" size="md" className="w-full min-w-0 text-center sm:w-auto justify-between" disabled={pdfBusy} onClick={async () => {
+            <PillButton variant="outline-dark" size="md" className="bt-pdf-download w-full min-w-0 sm:w-auto justify-between" disabled={pdfBusy} onClick={async () => {
               setPdfBusy(true); setPdfError("");
               try {
                 await saveAssessmentPdf(form, result, clientReport);
@@ -435,7 +435,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
               }
               catch { setPdfError("Не удалось сохранить PDF. Попробуйте ещё раз."); }
               finally { setPdfBusy(false); }
-            }}><Download className="h-4 w-4 mr-2 shrink-0" />{pdfBusy ? "Готовим PDF…" : "Сохранить результат в PDF"}</PillButton>
+            }}><span className="inline-flex items-center gap-2 whitespace-nowrap"><Download aria-hidden="true" className="h-4 w-4 shrink-0" />{pdfBusy ? "Готовим PDF…" : "Сохранить результат в PDF"}</span></PillButton>
             <Button variant="ghost" className="!text-[#212121] hover:!bg-[#F3F5F6] focus-visible:!ring-[#212121]" onClick={() => { setCompleted(false); setStep(1); scrollTop(); }}>Изменить ответы</Button>
           </div>
           {pdfError && <p role="alert" className="!text-[#962D3A] mt-3">{pdfError}</p>}

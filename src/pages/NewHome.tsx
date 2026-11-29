@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, ChevronRight, Quote, Phone } from "lucide-react
 import { scrollToContact } from "@/lib/scrollToContact";
 import { setContactIntent } from "@/lib/contactIntent";
 import { CommercialHome } from "@/pages/commercial/CommercialPages";
+import PillButton from "@/components/PillButton";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import TrustMarquee from "@/components/TrustMarquee";
@@ -42,52 +43,6 @@ const stats: Array<{
   { value: 85, suffix: "%", label: "клиентов возвращаются" },
   { value: 3, suffix: "", label: "месяца — средняя окупаемость решений" },
 ];
-
-/**
- * Pill-кнопка в стиле Точки: круглая, с иконкой-стрелкой в круге справа.
- */
-const PillButton = ({
-  to,
-  onClick,
-  children,
-  variant = "dark",
-  className = "",
-}: {
-  to?: string;
-  onClick?: () => void;
-  children: React.ReactNode;
-  variant?: "dark" | "light" | "turquoise" | "ghost-light";
-  className?: string;
-}) => {
-  const styles = {
-    dark: "bg-foreground text-background hover:bg-foreground/90",
-    light: "bg-background text-foreground hover:bg-background/90",
-    turquoise: "bg-accent text-accent-foreground hover:bg-primary-dark",
-    "ghost-light": "bg-transparent text-background border border-background/40 hover:bg-background/10",
-  }[variant];
-  const iconBg = {
-    dark: "bg-accent text-accent-foreground",
-    light: "bg-foreground text-background",
-    turquoise: "bg-background text-foreground",
-    "ghost-light": "bg-background text-foreground",
-  }[variant];
-  const buttonClass = `group inline-flex items-center gap-2.5 sm:gap-3 pl-4 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full font-semibold text-sm sm:text-base md:text-lg shadow-card hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300 ${styles} ${className}`;
-  const content = (
-    <>
-      <span>{children}</span>
-      <span
-        className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full ${iconBg} group-hover:translate-x-0.5 transition-transform`}
-      >
-        <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:h-5 md:w-5" />
-      </span>
-    </>
-  );
-  return to ? (
-    <Link to={to} className={buttonClass}>{content}</Link>
-  ) : (
-    <button type="button" onClick={onClick} className={buttonClass}>{content}</button>
-  );
-};
 
 const NewHome = () => {
   return (
@@ -131,17 +86,16 @@ const NewHome = () => {
                     Сокращаем потери времени и денег, автоматизируем рабочие процессы и возвращаем собственнику контроль над бизнесом. Выберите готовое решение или начните с проверки одного процесса
                   </p>
                   <div className="relative z-10 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 items-stretch sm:items-start">
-                    <PillButton to="/services" variant="light" className="!bg-white !text-[#212121] [&>span:last-child]:!bg-[#212121] [&>span:last-child]:!text-white hover:!bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#212121]">Выбрать решение</PillButton>
+                    <PillButton to="/services" variant="light">Выбрать решение</PillButton>
                     <PillButton
                       variant="light"
-                      className="!bg-white !text-[#212121] [&>span:last-child]:!bg-[#212121] [&>span:last-child]:!text-white hover:!bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#212121]"
                       onClick={() =>
                         document.getElementById("industry-questions")?.scrollIntoView({ behavior: "smooth", block: "start" })
                       }
                     >
                       Узнать свою задачу
                     </PillButton>
-                    <PillButton variant="ghost-light" className="!bg-transparent !text-white !border-white/40 [&>span:last-child]:!bg-white [&>span:last-child]:!text-[#212121] hover:!bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#212121]" onClick={() => { setContactIntent(null); scrollToContact(); }}>
+                    <PillButton variant="outline-light" onClick={() => { setContactIntent(null); scrollToContact(); }}>
                       Обсудить задачу
                     </PillButton>
                   </div>

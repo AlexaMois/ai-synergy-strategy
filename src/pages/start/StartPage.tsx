@@ -174,9 +174,9 @@ const StartPage = () => {
           #start-brand-page .bt-start-wrap{width:min(1240px,calc(100% - 64px));margin:auto;color:#212121;font-family:Raleway,Arial,sans-serif;font-size:17px;line-height:1.55}
           #start-brand-page :is(.bt-start-hero,.bt-start-choices,.bt-start-consult) :is(h1,h2,h3){font-family:"Golos Text",Arial,sans-serif!important;font-weight:700!important;line-height:1.12!important;letter-spacing:-.035em;color:inherit!important;margin:0}
           #start-brand-page .bt-start-wrap em{font-family:Georgia,"Times New Roman",serif!important;font-style:italic;font-weight:400!important;color:inherit!important}
-          #start-brand-page .bt-start-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:40px;padding:20px 0 24px}
+          #start-brand-page .bt-start-hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:14px;padding:20px 0 24px}
           #start-brand-page .bt-start-hero h1{font-size:clamp(30px,3.35vw,48px)!important;line-height:1.04!important;letter-spacing:-.045em}
-          #start-brand-page .bt-start-hero p{font-size:20px;max-width:480px;line-height:1.5;color:#3d3d3d;margin:0}
+          #start-brand-page .bt-start-hero p{font-size:20px;max-width:720px;line-height:1.5;color:#3d3d3d;margin:0}
           #start-brand-page .bt-start-line{display:block;width:60px;height:4px;background:var(--bt-cyan);margin-bottom:24px}
           #start-brand-page .bt-start-choices{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px}
           #start-brand-page .bt-start-tile{border-radius:30px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;box-shadow:var(--bt-shadow)}
@@ -224,7 +224,7 @@ const StartPage = () => {
           #start-brand-page #contact .grid:has(>form)>div:first-child,#start-brand-page #contact .grid:has(>form)>form{opacity:1!important;transform:none!important;animation:none!important}
           @media(max-width:800px){
             #start-brand-page .bt-start-wrap{width:calc(100% - 36px)}
-            #start-brand-page .bt-start-hero,#start-brand-page .bt-start-choices,#start-brand-page .bt-start-consult{grid-template-columns:minmax(0,1fr);gap:22px}
+            #start-brand-page .bt-start-choices,#start-brand-page .bt-start-consult{grid-template-columns:minmax(0,1fr);gap:22px}
             #start-brand-page .bt-start-hero{padding:14px 0 26px}#start-brand-page .bt-start-hero p{font-size:17px}
             #start-brand-page .bt-start-tile{padding:25px;border-radius:24px}#start-brand-page .bt-start-tile .bt-start-eyebrow{margin-bottom:20px}#start-brand-page .bt-start-tile .bt-start-price{margin-top:24px}
             #start-brand-page .bt-start-other{flex-direction:column;align-items:flex-start;gap:12px}

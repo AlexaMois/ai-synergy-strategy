@@ -332,7 +332,6 @@
 }
 #home-black-titanium #home-start .bt-start-price{font-size:clamp(34px,3.2vw,46px);line-height:1.1;letter-spacing:-.035em}
 #home-black-titanium #home-start .bt-start-card .text-accent{color:#212121!important}
-#home-black-titanium #home-start .bt-start-card button>span:last-child{background:#fff!important;color:#212121!important}
 #home-black-titanium #home-start .bt-start-card button:focus-visible{outline-color:#212121!important}
 #home-black-titanium #home-process .bt-process-accent{font-family:Georgia,"Times New Roman",serif!important;font-style:italic;font-weight:400!important;color:#fff!important}
 #home-black-titanium #home-process .bt-process-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 clamp(24px,5vw,64px) 12px;padding:0;list-style:none}
@@ -394,7 +393,7 @@
 #home-black-titanium #industry-questions .bt-industry-row[aria-expanded="false"]:hover>span{background:#454545}
 #home-black-titanium #industry-questions .bt-industry-row>span>span:first-child{flex:none;font-size:13px;color:inherit}
 #home-black-titanium #industry-questions .bt-industry-row>span>svg{margin-left:auto;flex:none}
-#home-black-titanium #contact[data-compact-contact]{max-width:min(1120px,calc(100% - 32px));margin:16px auto;background-color:#34393B;background-image:var(--bt-titan)}
+#home-black-titanium #contact[data-compact-contact]{max-width:min(1120px,calc(100% - 32px));margin:16px auto}
 @media screen and (min-width:768px){
  #home-black-titanium .nr-home-commerce #commercial-directions{padding-block:24px}
  #home-black-titanium .nr-home-commerce #commercial-directions .nr-directions{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"automation products" "automation agents" "expert expert";gap:12px}
@@ -430,3 +429,31 @@
 @media screen and (min-width:1024px) and (max-width:1199px){
  #home-black-titanium .nr-home-commerce #commercial-directions .nr-dir{padding-block:12px}
 }
+
+.nr-commercial .nr-expert-grid { align-items: stretch; }
+.nr-commercial .nr-expert-grid > .nr-flat { display: grid; gap: 10px; align-content: start; }
+.nr-commercial .nr-expert-grid > .nr-flat > * { margin: 0; }
+.nr-commercial .nr-expert-grid > .nr-flat > :is(.nr-cta,.nr-text-link) {
+  justify-self: start;
+  margin-top: 4px;
+}
+.nr-commercial .nr-expert-grid .nr-expert-terms { display: block; }
+
+@media (min-width: 641px) {
+  .nr-commercial .nr-expert-grid { row-gap: 12px; grid-auto-flow: row; }
+  .nr-commercial .nr-expert-grid > .nr-flat {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: inherit;
+  }
+  .nr-commercial .nr-expert-grid > .nr-flat > :is(.nr-cta,.nr-text-link) {
+    grid-row: 5;
+    align-self: start;
+  }
+}
+
+.bt-solutions .bt-sol-art { object-fit: contain; }
+.bt-solutions :is(.bt-sol-products,.bt-sol-expert) .bt-sol-art {
+  filter: grayscale(1) brightness(.43);
+}
+.bt-solutions .bt-sol-ai .bt-sol-art { filter: grayscale(1) brightness(1.18); }
