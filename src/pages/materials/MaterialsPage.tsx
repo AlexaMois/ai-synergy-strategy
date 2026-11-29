@@ -90,7 +90,7 @@ const MaterialsPage = () => {
           </section>
 
           <div className="container mx-auto max-w-4xl px-4 py-5">
-            <p className="text-muted-foreground">Практические инструкции: <Link to="/materials/plaud-guide" className="text-primary-dark underline underline-offset-4">инструкция PLAUD Note</Link>.</p>
+            <p className="text-muted-foreground">Практические инструкции: <Link to="/materials/plaud-guide" className="text-primary-dark underline underline-offset-4">инструкция PLAUD Note</Link> и <Link to="/materials/hermes-guide" className="text-primary-dark underline underline-offset-4">гайд по Hermes Agent</Link>.</p>
             <p className="mt-2 text-muted-foreground">Рабочая задача уже определена? <Link to="/services" className="text-primary-dark underline underline-offset-4">Выберите решение</Link> или <Link to="/start" className="text-primary-dark underline underline-offset-4">проверьте один процесс</Link>.</p>
           </div>
           <Partners />

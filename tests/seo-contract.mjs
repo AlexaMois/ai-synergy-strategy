@@ -39,5 +39,11 @@ for(const [r,to] of Object.entries(m.redirects)){
   assert.ok(html.includes('http-equiv="refresh" content="0; url='+escaped(to)+'"'),r+' redirect');
   assert.ok(html.includes('noindex,follow'),r);
 }
+const hermes = read('/materials/hermes-guide');
+const hermesContent = fs.readFileSync('src/pages/materials/hermes-guide-content.html', 'utf8');
+assert.ok(hermes.includes('<div id="root">' + hermesContent + '</div>'), 'Hermes: full content before JavaScript');
+assert.equal((hermesContent.match(/<section id=/g) || []).length, 14);
+assert.equal((hermesContent.match(/<details>/g) || []).length, 18);
+assert.ok(hermes.includes('"@type":"Article"') && hermes.includes('"@type":"BreadcrumbList"'));
 assert.ok(fs.readFileSync('dist/404.html','utf8').includes('noindex,nofollow'));
 console.log('SEO static contract passed: '+expected.length+' indexable; '+Object.keys(m.pages).length+' content/service routes; '+Object.keys(m.redirects).length+' redirects.');
