@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { X, ZoomIn, ZoomOut } from "lucide-react";
 import PillButton from "@/components/PillButton";
@@ -323,6 +324,7 @@ const NeuroTenderologContent = () => {
           <h2 className="!text-2xl !leading-tight !text-background md:!text-3xl">
             Обсудим отбор закупок для вашей компании
           </h2>
+              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/neurotenderolog" className="text-sm font-semibold underline underline-offset-4 text-background">Перейти к подключению НейроТендеролога</Link></div>
         </div>
         <PillButton onClick={scrollToContact} variant="light" size="md" className="self-start shrink-0">
           Обсудить задачу

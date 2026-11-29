@@ -535,6 +535,7 @@ const AkTransServiceContent = () => {
             <p className="text-base md:text-lg text-foreground/80 leading-relaxed max-w-3xl mb-6">
               Если документы, Excel, 1С, мессенджеры и рабочие процессы существуют в разных контурах, первый шаг — увидеть всю систему целиком.
             </p>
+              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/automation" className="text-sm font-semibold underline underline-offset-4 text-foreground">Комплексная автоматизация</Link> <Link to="/products/knowledge-management" className="text-sm font-semibold underline underline-offset-4 text-foreground">Корпоративный портал знаний</Link></div>
             <ul className="space-y-2 mb-9 border-l-2 border-accent pl-6">
               {[
                 "Что уже работает.",

@@ -128,7 +128,7 @@ const NewHome = () => {
                     Программные продукты, ИИ-агенты и <span className="font-iriska font-normal italic bt-hero-accent">автоматизация бизнеса</span>
                   </h1>
                   <p className="font-raleway text-base md:text-lg !text-white mb-6 md:mb-8 max-w-xl leading-relaxed">
-                    Выявляем потери, сокращаем ручную работу и проверяем результат на данных компании.
+                    Сокращаем потери времени и денег, автоматизируем рабочие процессы и возвращаем собственнику контроль над бизнесом. Выберите готовое решение или начните с проверки одного процесса
                   </p>
                   <div className="relative z-10 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 items-stretch sm:items-start">
                     <PillButton to="/services" variant="light" className="!bg-white !text-[#212121] [&>span:last-child]:!bg-[#212121] [&>span:last-child]:!text-white hover:!bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#212121]">Выбрать решение</PillButton>
@@ -368,7 +368,7 @@ const NewHome = () => {
                 <div className="mt-4 flex items-center justify-between">
                   <div>
                     <div className="brand-large-number text-2xl font-bold text-accent leading-none">1,3 млн ₽</div>
-                    <p className="text-xs text-muted-foreground mt-1">Сохранено на покупке оборудования</p>
+                    <p className="text-xs text-muted-foreground mt-1">Предотвращённые расходы на серверы</p>
                   </div>
                   <ArrowRight className="h-5 w-5 text-foreground/60 group-hover:translate-x-1 transition-transform shrink-0 ml-3" />
                 </div>

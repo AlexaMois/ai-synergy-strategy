@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import PillButton from "@/components/PillButton";
 import { scrollToContact } from "@/lib/scrollToContact";
 import type { CaseStudy } from "@/data/caseStudies";
@@ -20,20 +21,26 @@ interface Props {
 
 const conciseSummaries: Record<string, { task: string; solution: string; result: string }> = {
   "production-doc-search": {
-    task: "Быстрый доступ к техническим инструкциям на рабочем месте",
+    task: "Оператор искал техническую документацию на рабочем месте. Для доступа к ответу внедрили поиск с входом через QR-код.",
     solution: "Поиск по документации с входом через QR-код",
     result: "Ответ на технический запрос за 3 секунды",
   },
   "caregiver-matching": {
-    task: "Единый контур заявок, подбора и сопровождения сиделок",
+    task: "Организации по уходу требовалось связать приём заявок, модерацию, подбор сиделок и сопровождение в одном контуре учёта.",
     solution: "Telegram-бот с учётом в Google Таблицах",
     result: "Решение реализовано в 2025 году",
   },
   "business-travel": {
-    task: "Организация рабочих командировок",
+    task: "Двум компаниям требовалось решение для организации рабочих командировок. В открытых материалах подтверждены внедрение и рабочее использование.",
     solution: "Решение внедрено в двух компаниях",
     result: "Система используется в рабочих процессах",
   },
+};
+
+const relatedCaseOffers: Record<string, { label: string; to: string }> = {
+  "production-doc-search": { label: "Корпоративный портал знаний", to: "/products/knowledge-management" },
+  "caregiver-matching": { label: "Разработка цифрового решения", to: "/services/digital-solution-design" },
+  "business-travel": { label: "ИИ-агент для отчётов о выездах", to: "/mini-agents/field-trip-reports" },
 };
 
 const BusinessCaseContent = ({ story, project }: Props) => (
@@ -117,6 +124,10 @@ const BusinessCaseContent = ({ story, project }: Props) => (
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">Следующий шаг</p>
           <h2 className="!text-2xl !leading-tight !text-background md:!text-3xl">Обсудим вашу задачу</h2>
+          {project && relatedCaseOffers[project.id] && <div className="mt-4">
+            <p className="mb-2 text-background">Для аналогичной задачи</p>
+            <Link to={relatedCaseOffers[project.id].to} className="text-sm font-semibold text-background underline underline-offset-4">{relatedCaseOffers[project.id].label}</Link>
+          </div>}
         </div>
         <PillButton onClick={scrollToContact} variant="light" size="md" className="self-start shrink-0">Обсудить похожую задачу</PillButton>
       </div>

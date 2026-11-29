@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
@@ -561,13 +562,12 @@ const CaseStudyCargoExpress = () => {
                 Следующий шаг
               </h2>
               <p className="text-lg text-foreground/75 mb-6 max-w-2xl">
-                Если у вас похожая ситуация —<br />
-                начните с ожидаемого результата<br />
-                и разбора процесса приёма заявок.
+                Если менеджеры переносят заявки вручную, начните с разбора одного обращения. Для похожих задач доступны комплексная автоматизация, обработка голосовых заявок и контроль транспорта.
               </p>
               <PillButton variant="light" size="md" onClick={scrollToContact}>
                 Обсудить похожую задачу
               </PillButton>
+              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/automation" className="text-sm font-semibold underline underline-offset-4 text-background">Комплексная автоматизация</Link> <Link to="/mini-agents/customer-voice-requests" className="text-sm font-semibold underline underline-offset-4 text-background">Голосовые заявки</Link> <Link to="/mini-agents/fleet-docs-maintenance" className="text-sm font-semibold underline underline-offset-4 text-background">Контроль транспорта</Link></div>
             </div>
           </div>
         </section>
