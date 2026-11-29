@@ -1,3 +1,5 @@
+<stdin>:3: SyntaxWarning: invalid escape sequence '\$'
+<stdin>:3: SyntaxWarning: invalid escape sequence '\$'
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -218,7 +220,7 @@ const Navigation = () => {
             <nav aria-label="Основное меню" className="flex min-w-0 flex-nowrap items-center gap-x-3 whitespace-nowrap xl:gap-x-4">
               {navLinks.map(link => {
                 if (link.submenu) {
-                  return <div key={link.href} className="relative" onMouseEnter={() => handleMouseEnter(link.label, link.href)} onMouseLeave={handleMouseLeave} onFocus={() => handleMouseEnter(link.label, link.href)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenSubmenu(null); }}>
+                  return <div key={link.href} className="relative" onMouseEnter={() => handleMouseEnter(link.label, link.href)} onMouseLeave={handleMouseLeave} onFocus={() => handleMouseEnter(link.label, link.href)} onBlur={e => { if (!e.currentTarget.matches(":hover") && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenSubmenu(null); }}>
                       <DisabledLink to={link.href} onMouseEnter={() => handleLinkHover(link.href)} className={`flex items-center gap-1 transition-colors duration-200 text-base font-medium relative py-2 ${location.pathname === link.href || link.submenu.some(s => location.pathname === s.href.split("#")[0]) ? "text-primary font-semibold" : "text-foreground hover:text-primary"}`}>
                         {link.label}
                         <ChevronDown size={16} className={`transition-transform duration-200 ${openSubmenu === link.label ? 'rotate-180' : ''}`} />
