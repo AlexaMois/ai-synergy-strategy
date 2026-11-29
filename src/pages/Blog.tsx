@@ -80,11 +80,14 @@ const Blog = () => {
             Блог об автоматизации <span className="font-semibold">бизнеса</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl">
-            В блоге я разбираю конкретные сценарии: как автоматизировать ввод данных с помощью голоса и OCR, как не потерять заявки между мессенджерами и CRM, как считать окупаемость ИИ‑проектов. Это тексты для директоров и руководителей, без «магии нейросетей», а с простым языком, цифрами и пошаговыми примерами.
+            Практические статьи для руководителей и специалистов. Выберите тему: от заявок и корпоративных знаний до расчёта окупаемости и обучения команды.
           </p>
         </div>
       </section>
 
+      <div className="container mx-auto max-w-7xl px-4 pb-3">
+        <Link to="/materials/plaud-guide" className="text-primary-dark underline underline-offset-4">Практическая инструкция по PLAUD Note</Link>
+      </div>
       {/* Category Tabs */}
       <section className="py-8 bg-background">
         <div className="container mx-auto px-4 max-w-6xl">
