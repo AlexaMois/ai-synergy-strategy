@@ -105,8 +105,8 @@
 .bt-site #contact form a{color:#212121;text-decoration:underline}
 .bt-site #contact form button[type=submit]>span:last-child{background:#3DDCE8;color:#212121}
 .bt-site #contact form input,.bt-site #contact form textarea,.bt-site #contact form select{max-width:100%;min-width:0}
-.bt-site footer{--primary:0 0% 94.901961%;--muted-foreground:0 0% 85.098039%}
-.bt-site footer p:not([class*="text-background/"]){color:inherit}
+:is(.bt-site,#start-brand-page) footer{--primary:0 0% 94.901961%;--muted-foreground:0 0% 85.098039%}
+:is(.bt-site,#start-brand-page,#home-black-titanium) footer p:not([class*="text-background/"]){color:inherit}
 @media(max-width:900px){.bt-site #contact .grid:has(>form){grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .bt-site #contact>.container>div{padding:20px;border-radius:24px}
@@ -448,12 +448,18 @@
 }
 
 @media (max-width: 390px) {
-  #start-brand-page .bt-pdf-download {
-    gap: 6px;
-    padding-inline-start: 12px !important;
-    font-size: 13px;
+  #start-brand-page .bt-cta-secondary.bt-pdf-download {
+    gap: 4px;
+    padding-inline: 8px 5px !important;
+    font-size: 12px !important;
   }
-  #start-brand-page .bt-pdf-download > span:first-child > span { gap: 5px; }
+  #start-brand-page .bt-pdf-download > span:first-child > span { gap: 4px; }
+  #start-brand-page .bt-cta-secondary.bt-pdf-download > span:last-child {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+    padding: 6px;
+  }
 }
 @media (max-width: 767px) {
   :is(.bt-site,#start-brand-page,#home-black-titanium) .bt-cta-primary.bt-automation-cta {
