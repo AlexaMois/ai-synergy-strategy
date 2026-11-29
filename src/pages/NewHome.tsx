@@ -86,7 +86,7 @@ const NewHome = () => {
                     Сокращаем потери времени и денег, автоматизируем рабочие процессы и возвращаем собственнику контроль над бизнесом. Выберите готовое решение или начните с проверки одного процесса
                   </p>
                   <div className="relative z-10 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 items-stretch sm:items-start">
-                    <PillButton to="/services" variant="light">Выбрать решение</PillButton>
+                    <PillButton to="/services">Выбрать решение</PillButton>
                     <PillButton
                       variant="light"
                       onClick={() =>
@@ -95,9 +95,9 @@ const NewHome = () => {
                     >
                       Узнать свою задачу
                     </PillButton>
-                    <PillButton variant="outline-light" onClick={() => { setContactIntent(null); scrollToContact(); }}>
-                      Обсудить задачу
-                    </PillButton>
+                    <button type="button" className="bt-cta-text inline-flex min-h-12 items-center gap-2 self-start px-3 font-semibold text-white" onClick={() => { setContactIntent(null); scrollToContact(); }}>
+                      Обсудить задачу <ArrowRight size={18} aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
                 <div className="md:col-span-5 relative flex justify-center md:justify-end items-end self-end pointer-events-none">

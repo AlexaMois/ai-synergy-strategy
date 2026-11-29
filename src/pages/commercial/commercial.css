@@ -193,7 +193,6 @@
 #home-black-titanium #brand-hero [data-brand-signature],#home-black-titanium #brand-hero h1 .bt-hero-accent{color:var(--bt-cyan)!important;font-family:"Iriska",cursive!important;font-weight:400!important}
 #home-black-titanium #brand-hero [data-brand-panel] p{color:#F2F2F2!important}
 #home-black-titanium #brand-hero [data-brand-panel] :is(a,button):focus-visible{outline-color:var(--bt-cyan)!important}
-#home-black-titanium #brand-hero [data-brand-panel] :is(a,button):not([class*="!bg-transparent"])>span:last-child{background:var(--bt-gloss)!important;color:#fff!important;box-shadow:inset 0 1px 1px #ffffff40}
 #home-black-titanium .marquee-container{color:#212121}
 #home-black-titanium .marquee-item :is(.text-primary,.text-accent){color:#212121!important}
 #home-black-titanium #home-metrics{background:#212121;margin-top:0}
@@ -377,8 +376,10 @@
 #home-black-titanium {--bt-blue-titan:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 2px),linear-gradient(115deg,#9CCBD1,#E0F8FA 30%,#A5D4DA 58%,#C6E9ED 80%,#9CCBD1);}
 #home-black-titanium #brand-hero [data-brand-panel]{background-color:#212121;background-image:var(--bt-gloss);box-shadow:0 14px 32px #0002,inset 0 1px 1px #ffffff30}
 #home-black-titanium #brand-hero [data-brand-name]{font-size:28px!important}
-#home-black-titanium #brand-hero [data-brand-panel] :is(a,button){font-size:14px;gap:8px;padding:5px 6px 5px 14px}
-#home-black-titanium #brand-hero [data-brand-panel] :is(a,button)>span:last-child{width:34px;height:34px;flex:none}
+#home-black-titanium #brand-hero :is(.bt-cta-primary,.bt-cta-secondary){line-height:1.2;gap:8px}
+@media (max-width:767px){
+ #home-black-titanium #brand-hero :is(.bt-cta-primary,.bt-cta-secondary){justify-content:space-between;padding-inline:12px 5px!important;font-size:14px!important}
+}
 #home-black-titanium #home-metrics [class~="md:col-span-7"]>div:not(:last-child) :is(.font-iriska,.brand-large-number){font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;font-style:italic!important}
 #home-black-titanium .nr-home-commerce .nr-mini-card:nth-child(2){background-color:#C6E9ED!important;background-image:var(--bt-blue-titan)!important}
 #home-black-titanium .nr-home-commerce .nr-mini-card:nth-child(3){background-color:#34393B!important;background-image:var(--bt-titan)!important}

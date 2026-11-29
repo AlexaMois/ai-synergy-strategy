@@ -101,7 +101,13 @@ try {
           assert.equal(await page.locator("header img[alt=\"Нейрорешения\"]").first().getAttribute("src")!==null,true);
           // Black Titanium supersedes the historical low-contrast cyan hero exception.
           assert(evidence.text.every(x=>["rgb(255, 255, 255)","rgb(242, 242, 242)"].includes(x.color)&&x.ratio>=7),"Graphite hero text contrast "+JSON.stringify(evidence));
-          assert(evidence.ctas.length===3&&evidence.ctas.slice(0,2).every(x=>x.background==="rgb(255, 255, 255)"&&x.ratio>=7)&&evidence.ctas[2].transparent&&evidence.ctas[2].color==="rgb(255, 255, 255)"&&evidence.ctas[2].ratio>=7,"White capsule and ghost CTA contrast "+JSON.stringify(evidence));
+          const [primary, secondary, textAction] = evidence.ctas;
+          assert.equal(evidence.ctas.length,3);
+          assert(primary.background==="rgb(33, 33, 33)"&&primary.color==="rgb(255, 255, 255)"&&primary.ratio>=7,"Gloss hero CTA contrast "+JSON.stringify(primary));
+          assert(secondary.background==="rgb(217, 217, 217)"&&secondary.color==="rgb(33, 33, 33)"&&secondary.ratio>=7,"Steel hero CTA contrast "+JSON.stringify(secondary));
+          assert(textAction.transparent&&textAction.color==="rgb(255, 255, 255)"&&textAction.ratio>=7,"Hero text CTA contrast "+JSON.stringify(textAction));
+          const heroCircles=await hero.locator(".bt-cta-primary > span:last-child, .bt-cta-secondary > span:last-child").evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).backgroundColor));
+          assert.deepEqual(heroCircles,["rgb(61, 220, 232)","rgb(33, 33, 33)"],"Hero capsule arrow circle colors");
           assert(evidence.fit,"Hero text or CTA overflow "+JSON.stringify(evidence));
           assert.equal(await hero.getByRole("link",{name:"Выбрать решение",exact:true}).getAttribute("href"),"/services");
           await hero.getByRole("button",{name:"Узнать свою задачу",exact:true}).waitFor();
