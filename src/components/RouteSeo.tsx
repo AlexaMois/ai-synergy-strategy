@@ -3,7 +3,7 @@ import { Helmet as OriginalHelmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import manifest from "@/data/seoRoutes.json";
 
-type Meta = { title: string; description: string; ogType: string; robots: string };
+type Meta = { title: string; description: string; ogType: string; robots: string; structuredData?: object };
 const pages: Record<string, Meta> = manifest.pages;
 const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
 const canonical = (p: string) => manifest.origin + (p === "/" ? "/" : p + "/");
@@ -31,6 +31,7 @@ function PageHead({ meta, path, children }: { meta: Meta; path: string; children
     <meta name="twitter:description" content={meta.description} />
     <meta name="twitter:url" content={url} />
     <meta name="twitter:image" content={manifest.defaultImage} />
+    {meta.structuredData && <script type="application/ld+json">{JSON.stringify(meta.structuredData).replace(/</g, "\\u003c")}</script>}
     {children}
   </OriginalHelmet>;
 }

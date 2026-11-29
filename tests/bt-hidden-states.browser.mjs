@@ -253,7 +253,7 @@ try{
     assert.equal(await main.locator("[data-result=difference]").count(),0);
     assert.equal(await main.locator(".bt-faq-trigger").count(),34);
     assert.match(await main.locator(".nt-platforms").innerText(),/РТС-тендер/);
-    assert.match(await main.locator(".nt-excel-example").innerText(),/1\s037/);
+    assert.match(await main.locator(".nt-excel-example").innerText(),/350[\s\S]*341[\s\S]*20–27 ноября 2026/);
     const examples=main.locator(".nt-example");
     assert.equal(await examples.count(),4);
     for(const image of await examples.locator("img").all()){

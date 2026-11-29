@@ -42,6 +42,7 @@ for (const [route,meta] of Object.entries(pages)) {
     ...Object.entries({'og:title':meta.title,'og:description':meta.description,'og:url':url,'og:type':meta.ogType,'og:locale':'ru_RU','og:image':defaultImage,'og:image:type':'image/png','og:image:width':'1200','og:image:height':'630'}).map(([k,v])=>tag(k,v,'property')),
     ...Object.entries({'twitter:card':'summary_large_image','twitter:title':meta.title,'twitter:description':meta.description,'twitter:url':url,'twitter:image':defaultImage}).map(([k,v])=>tag(k,v))
   ];
+  if (meta.structuredData) entries.push('<script type="application/ld+json" data-rh="true">'+JSON.stringify(meta.structuredData).replace(/</g,'\\u003c')+'</script>');
   html = html.replace('</head>',entries.join('\n')+'\n</head>');
   output(route,html);
 }
