@@ -220,7 +220,12 @@ try{
     assert.match(await main.locator("[data-result=difference]").innerText(),/7\s010/);
     await main.locator("[name=exclusions]").fill("-1");
     assert.equal(await main.locator("[data-result=difference]").count(),0);
-    assert.equal(await main.locator(".bt-faq-trigger").count(),33);
+    assert.equal(await main.locator(".bt-faq-trigger").count(),34);
+    assert.match(await main.locator(".nt-platforms").innerText(),/РТС-тендер/);
+    assert.match(await main.locator(".nt-excel-example").innerText(),/1\s037/);
+    const retention=main.getByRole("button",{name:"Как долго хранятся результаты поиска?",exact:true});
+    await retention.click();
+    assert.match(await main.locator(".bt-faq-answer").filter({hasText:"История отсева"}).innerText(),/60 дней.*90 дней/);
     const question=main.getByRole("button",{name:"Как часто выполняется поиск?",exact:true});
     await question.click();
     assert.equal(await question.getAttribute("aria-expanded"),"true");

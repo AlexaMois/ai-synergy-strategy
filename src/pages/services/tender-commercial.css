@@ -112,3 +112,6 @@
 @media (min-width: 768px) {
   .nt-page .nt-hero, .nt-outcomes { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
+
+.nt-platforms, .nt-report-detail, .nt-excel-example { margin-top: 18px; }
+.nt-excel-example figcaption { line-height: 1.55; }

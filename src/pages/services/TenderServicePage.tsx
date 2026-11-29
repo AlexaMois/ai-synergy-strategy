@@ -7,7 +7,7 @@ import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import PillButton from "@/components/PillButton";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { rubles, tenderCoverage, tenderEconomics, tenderFaq, tenderPlans, tenderResults, tenderStages, tenderTrial } from "@/data/tenderCommercial";
+import { rubles, tenderCoverage, tenderEconomics, tenderFaq, tenderPlans, tenderPlatforms, tenderReport, tenderResults, tenderSetupDeadline, tenderStages, tenderTrial } from "@/data/tenderCommercial";
 import TenderCalculator from "./TenderCalculator";
 import TenderTrialForm, { tenderTrialAction } from "./TenderTrialForm";
 import "./tender-commercial.css";
@@ -16,14 +16,14 @@ const proofPath = "/cases/neurotenderolog";
 const onboarding = [
   ["Оставьте заявку", "Укажите компанию, телефон и удобный мессенджер."],
   ["Заполните анкету и оплатите тест", "Расскажите о компании и закупках, которые хотите получать."],
-  ["Согласуйте профиль", "Уточним критерии, проверим настройки и согласуем дату запуска."],
+  ["Согласуйте профиль", "Проверим настройки и запустим поиск " + tenderSetupDeadline + "."],
   ["Оцените подборку за семь дней", "Проверяйте карточки, ежедневные итоги и спорные закупки."],
   ["Выберите подписку", "Если формат подходит, согласуйте один из трёх периодов."],
 ] as const;
 
 const quality = [
   ["Ежедневная статистика", "Сверяйте объём поиска и результаты отбора."],
-  ["Excel-сверка", "Уточните состав отчёта и доступные причины исключения перед запуском."],
+  ["Excel-сверка", "По пятницам проверяйте итоги недели, статусы актуальных закупок и причины отсева."],
   ["Оценка в мессенджере", "Отмечайте подходящие и спорные предложения."],
   ["Разбор исключений", "Передайте номер закупки для проверки причины отсева."],
   ["Настройка профиля", "Уточняйте критерии по результатам проверки."],
@@ -99,6 +99,7 @@ export default function TenderServicePage() {
             <article className="nt-card nt-blue"><h3>Государственные закупки</h3><p>Закупки по 44-ФЗ и 223-ФЗ.</p></article>
             <article className="nt-card"><h3>Коммерческие закупки</h3><p>Тендеры частных компаний и корпоративных заказчиков.</p></article>
           </div>
+          <p className="nt-platforms"><strong>Среди площадок</strong> {tenderPlatforms.join(", ")}.</p>
           <div className="nt-criteria">
             <h3>Индивидуальные критерии поиска</h3>
             <ul className="nt-list">
@@ -125,9 +126,20 @@ export default function TenderServicePage() {
               <div className="nt-card-preview">
                 <img src={proofPath + "/tender_card_public.webp"} alt="Фрагмент карточки закупки: предмет, дата приёма заявок, цена и обеспечение" width={566} height={590} loading="lazy" />
               </div>
-              <figcaption>Фрагмент карточки из опубликованного кейса.</figcaption>
+              <figcaption>
+                Фрагмент карточки из опубликованного кейса. <Link to={proofPath} className="bt-cta-text">Полная карточка с предварительным ИИ-разбором</Link>
+              </figcaption>
             </figure>
           </div>
+          <figure className="nt-card nt-blue nt-excel-example" aria-labelledby="nt-excel-title">
+            <h3 id="nt-excel-title">Фрагмент рабочего Excel-отчёта</h3>
+            <dl className="nt-metrics">
+              <div><dt className="bt-display-number">1 037</dt><dd>Проверено закупок</dd></div>
+              <div><dt className="bt-display-number">516</dt><dd>Исключено автоматически</dd></div>
+              <div><dt className="bt-display-number">227</dt><dd>Отправлено клиенту</dd></div>
+            </dl>
+            <figcaption>Обезличенные показатели со страницы «Сводка» за 1 октября – 29 ноября 2026 года. Причины исключения доступны на отдельном листе: 337 закупок отсеяно по ключевым словам, 169 по стоп-фразам, 10 по цене или сроку.</figcaption>
+          </figure>
         </section>
 
         <section className="nt-section" id="tender-economics">
@@ -164,6 +176,7 @@ export default function TenderServicePage() {
           <dl className="nt-quality">
             {quality.map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}
           </dl>
+          <p className="nt-report-detail">{tenderReport}</p>
           <p className="nt-card nt-blue">Нашли перспективную закупку среди исключённых? Сообщите её номер. Проверим причину отсева и уточним критерии, если они расходятся с согласованным профилем.</p>
         </section>
 
@@ -177,7 +190,7 @@ export default function TenderServicePage() {
               <TrialLink />
             </div>
             <ul className="nt-list">
-              {["Настройка одного профиля", "Семь дней работы после запуска", "Смысловой отбор закупок", "Разбор документации в согласованном объёме", "Корректировка критериев", "Итоговая сводка"].map(item => <li key={item}>{item}</li>)}
+              {["Настройка одного профиля", "Семь дней работы после запуска", "Смысловой отбор закупок", "Разбор доступных документов по подходящим закупкам", "Корректировка критериев", "Итоговая сводка"].map(item => <li key={item}>{item}</li>)}
             </ul>
           </div>
           <div className="nt-grid nt-plans">
@@ -194,10 +207,10 @@ export default function TenderServicePage() {
               );
             })}
           </div>
-          <p className="nt-note">Выгода рассчитана от ставки {rubles(tenderPlans[0].monthly)} в месяц. Согласованная стоимость фиксируется на оплаченный период. Минимальный период подписки по этой сетке составляет три месяца.</p>
+          <p className="nt-note">Выгода рассчитана от ставки {rubles(tenderPlans[0].monthly)} в месяц. Стоимость фиксируется на оплаченный период. Минимальный период подписки составляет три месяца.</p>
           <h3>Во все тарифы входит</h3>
           <ul className="nt-list">
-            {["Ежедневный поиск по 400+ площадкам", "Один индивидуальный профиль", "Смысловой отбор с ИИ", "Разбор документации в согласованном объёме", "Доставка результатов в MAX или Telegram", "Подключение сотрудников компании", "Ежедневная статистика и согласованный формат еженедельного отчёта", "Корректировка критериев и техническая поддержка"].map(item => <li key={item}>{item}</li>)}
+            {["Ежедневный поиск по 400+ площадкам", "Один индивидуальный профиль", "Смысловой отбор с ИИ", "Углублённый разбор доступных документов по подходящим уникальным закупкам", "Доставка результатов в MAX или Telegram", "Подключение сотрудников компании", "Ежедневная статистика и пятничный Excel в MAX", "Корректировка критериев и техническая поддержка"].map(item => <li key={item}>{item}</li>)}
           </ul>
         </section>
 
@@ -206,7 +219,7 @@ export default function TenderServicePage() {
           <ol className="nt-steps">
             {onboarding.map(([title, detail]) => <li key={title}><div><h3>{title}</h3><p>{detail}</p></div></li>)}
           </ol>
-          <p>Семь дней тестирования отсчитываются с запуска поиска.</p>
+          <p>Семь дней тестирования отсчитываются с запуска поиска. При своевременной оплате основная подписка начинается на следующий день после окончания теста.</p>
         </section>
 
         <section className="nt-section bt-faq bt-faq-embedded" id="tender-faq">
