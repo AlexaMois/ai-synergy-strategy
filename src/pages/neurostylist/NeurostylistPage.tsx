@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link } from "react-router-dom";
 import { Palette, Shirt, Sparkles, Scissors, Gem, Heart } from "lucide-react";
 import StylistQuiz from "./StylistQuiz";

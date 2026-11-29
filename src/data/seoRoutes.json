@@ -1,0 +1,479 @@
+{
+  "origin": "https://aleksamois.ru",
+  "defaultImage": "https://aleksamois.ru/og-aleksa-2026-v1.png",
+  "pages": {
+    "/": {
+      "title": "НейроРешения | Программные продукты, ИИ-агенты и автоматизация бизнеса",
+      "description": "Программные продукты, ИИ-агенты и автоматизация бизнеса. Выявляем потери, сокращаем ручную работу и проверяем результат на данных компании.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/start": {
+      "title": "С чего начать: бесплатная проверка и выездная консультация | НейроРешения",
+      "description": "Бесплатная проверка бизнес-процесса с PDF или выездная консультация за 8 000 ₽ в Красноярске.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/about": {
+      "title": "Александра Моисеева: инженер цифрового развития бизнеса",
+      "description": "Александра Моисеева, основатель компании «НейроРешения», Красноярск. Проектирование и внедрение цифровых систем, автоматизация бизнеса и ИИ-агенты.",
+      "ogType": "profile",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/faq": {
+      "title": "FAQ по цифровому развитию бизнеса — Александра Моисеева, НейроРешения",
+      "description": "Ответы на вопросы о продуктах, ИИ-агентах, лицензиях, автоматизации, консультациях, проверке бизнес-процесса и обучении.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/pricing": {
+      "title": "Цены и условия подключения | НейроРешения",
+      "description": "Стоимость ИИ-агентов, лицензий, Hermes, индивидуальных проектов и экспертных услуг.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services": {
+      "title": "Продукты и решения для бизнеса | НейроРешения",
+      "description": "Продукты, ИИ-агенты для бизнеса, комплексная автоматизация и экспертная работа.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/automation": {
+      "title": "Автоматизация бизнес-процессов и ручных операций в 1С/CRM | НейроРешения",
+      "description": "Убираем ручную передачу заявок и документов между почтой, мессенджерами, таблицами и 1С/CRM. Измеряем время, ошибки и стоимость операции. Проектирование, внедрение и контроль результата.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/digital-audit": {
+      "title": "Глубокий аудит процессов перед цифровизацией | НейроРешения",
+      "description": "Карта процессов, потери ручной работы, данные, риски, бюджетные ориентиры и дорожная карта. Аудит от 116 000 ₽.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/digital-tools-program": {
+      "title": "Обучение команды цифровым инструментам и ИИ | НейроРешения",
+      "description": "Практическая корпоративная программа: документы, таблицы, тексты, источники, правила использования ИИ. 68 000–152 000 ₽.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/digital-solution-design": {
+      "title": "Проектирование и разработка цифрового решения | НейроРешения",
+      "description": "Проектирование, интеграции, тестирование, запуск и передача решения. Разработка под процесс от 260 000 ₽.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/avtomatizaciya-biznes-processov": {
+      "title": "Автоматизация бизнес-процессов с ИИ | Александра Моисеева",
+      "description": "Автоматизация бизнес-процессов: выявляем ручные операции и потери, связываем системы и проверяем результат на согласованных показателях.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/cifrovizaciya-biznesa": {
+      "title": "Цифровизация бизнеса: процессы и управление | Александра Моисеева",
+      "description": "Цифровизация бизнеса: выявляем потери в процессах, определяем приоритеты, внедряем цифровые решения и проверяем результат.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/vnedrenie-ii-v-biznes": {
+      "title": "Внедрение ИИ в бизнес: ИИ-агенты и автоматизация | Александра Моисеева",
+      "description": "Внедрение ИИ в бизнес: готовые ИИ-агенты, Hermes, индивидуальная разработка и интеграция в рабочие процессы с проверкой результата.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/cases": {
+      "title": "Кейсы НейроРешений — реальные решения задач бизнеса",
+      "description": "Реальные проекты, рабочие инструменты и результаты. Выберите знакомую бизнес-задачу и посмотрите реализованное решение",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/cases/aktransservice": {
+      "title": "Кейс: АкТрансСервис — Александра Моисеева",
+      "description": "Как связали документы, знания и рабочие процессы в одну цифровую систему. Портал собирает документы и права доступа, Jarvis помогает сотрудникам работать с корпоративными знаниями, а автоматизации на локальном сервере сами проверяют данные и доставляют результат людям.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/cases/production-doc-search": {
+      "title": "Кейс: Поиск по технической документации производственной компании — Александра Моисеева",
+      "description": "QR-код на рабочем месте → ответ из документации за 3 секунды. Сотрудникам нужно было быстро находить ответы в технической документации, где встречались текст, изображения и смешанные языки. Поиск вручную занимал много времени и тормозил работу на участках.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/cases/kraypotrebsoyuz": {
+      "title": "Крайпотребсоюз: ИИ-архитектура вместо серверов за 1,5 млн ₽ | Александра Моисеева",
+      "description": "Кейс: как совместно выстроили ИИ-архитектуру и сэкономили 1,3 млн ₽ на серверном оборудовании. Внедрение Bpium, автоматизация договоров.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/cases/cargo-express": {
+      "title": "Кейс: Грузовой Экспресс — Приём заявок голосом в Telegram",
+      "description": "Как транспортно-логистическая компания получила прозрачный учёт заявок через Telegram и таблицы: Telegram-бот для голосового приёма заявок + Google Sheets. Экономия 9-12 часов/неделю, 0% потерь заявок.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/cases/neurotenderolog": {
+      "title": "Кейс: НейроТендеролог — Александра Моисеева",
+      "description": "Собственный программный сервис НейроРешений по подписке для отбора закупок. Уменьшить ручной просмотр закупок и повысить управляемость отбора. Это собственный сервис НейроРешений по подписке для компаний, работающих с закупками. Сервис развивается с 2025; текущая обновлённая версия в промышленной эксплуатации с июня 2026.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/cases/caregiver-matching": {
+      "title": "Кейс: Система подбора и сопровождения сиделок — Александра Моисеева",
+      "description": "Telegram-бот и контур учёта в Google Таблицах для заявок на уход. Организовать приём заявок на уход, подбор сиделок и сопровождение работы в едином контуре учёта. Заказчик: конфиденциально. Публичное описание основано на функциональности внедрённого решения.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/cases/business-travel": {
+      "title": "Кейс: Автоматизация командировок — Александра Моисеева",
+      "description": "Решение для задач организации командировок. Решение применяется для задач организации командировок. Публичное описание ограничено подтверждёнными фактами внедрения и использования. Заказчики: конфиденциально. Публичная информация отражает факт внедрения и применения решения.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials": {
+      "title": "Материалы о цифровизации, ИИ и автоматизации",
+      "description": "Практические материалы о цифровизации бизнеса, автоматизации процессов, внедрении ИИ, работе с данными и управлении изменениями.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog": {
+      "title": "Блог об автоматизации бизнеса и внедрении ИИ",
+      "description": "Экспертные статьи о цифровизации, автоматизации бизнес-процессов, ИИ-инструментах, аудите процессов, ROI и внедрении решений.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/checklist-30": {
+      "title": "Чек-лист: 30 вопросов для тестирования ИИ-ассистента | НейроРешения",
+      "description": "Бесплатный чек-лист из 30 вопросов для аудита корпоративного ИИ-ассистента по базе знаний. Проверьте точность, устойчивость к ловушкам и поведение при конфликтах.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/plaud-guide": {
+      "title": "PLAUD Note: инструкция и сценарии применения",
+      "description": "Практическая инструкция по PLAUD Note: запись встреч, расшифровки, выводы, задачи и применение устройства в рабочем процессе.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/neurostylist": {
+      "title": "Личный нейростилист — персональный стиль с ИИ | Александра Моисеева",
+      "description": "Личный нейростилист помогает собрать стиль, капсулы, список покупок и персональные рекомендации по образам, вещам, цветам и впечатлению.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/legal/cookies": {
+      "title": "Политика использования cookies | Александра Моисеева",
+      "description": "Политика использования файлов cookies на сайте aleksamois.ru. Информация о типах cookies, целях использования и управлении настройками.",
+      "ogType": "website",
+      "robots": "noindex,follow"
+    },
+    "/legal/privacy-policy": {
+      "title": "Политика обработки персональных данных | Александра Моисеева",
+      "description": "Политика обработки персональных данных на сайте aleksamois.ru. Цели, правовые основания, сроки хранения и права субъектов ПДн.",
+      "ogType": "website",
+      "robots": "noindex,follow"
+    },
+    "/legal/consent": {
+      "title": "Согласие на обработку персональных данных | Александра Моисеева",
+      "description": "Согласие на обработку персональных данных для посетителей сайта aleksamois.ru и клиентов, оставляющих заявки через формы.",
+      "ogType": "website",
+      "robots": "noindex,follow"
+    },
+    "/legal/terms": {
+      "title": "Договор-оферта на оказание услуг | Александра Моисеева",
+      "description": "Договор-оферта на оказание услуг ИП Моисеевой А.А.: предмет, порядок заключения, стоимость, приёмка и ответственность.",
+      "ogType": "website",
+      "robots": "noindex,follow"
+    },
+    "/materials/blog/golosovoy-bot-dlya-biznesa": {
+      "title": "Голосовой бот для бизнеса: как работает, сценарии и стоимость в 2026 | Александра Моисеева",
+      "description": "Голосовой бот для бизнеса в 2026: как устроен (ASR + LLM + TTS), какие сценарии окупаются, сколько стоит внедрение в колл-центр и как избежать роботизированного звучания.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/rag-dlya-biznesa": {
+      "title": "RAG для бизнеса: как устроен retrieval, типовые ошибки и чек-лист внедрения | Александра Моисеева",
+      "description": "RAG для бизнеса: как устроен retrieval, какие ошибки убивают точность и чек-лист внедрения RAG-системы по корпоративной базе знаний за 4–6 недель.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/chatbot-dlya-biznesa": {
+      "title": "Чат-бот для бизнеса: как выбрать и внедрить ИИ-ассистента в 2026 | Александра Моисеева",
+      "description": "Чат-бот для бизнеса в 2026: какие задачи решает ИИ-ассистент, сколько стоит, как выбрать платформу и внедрить за 4–6 недель. Разбор с примерами и ROI.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/testirovanie-ii-assistenta-baza-znanii": {
+      "title": "Как проверить корпоративный ИИ-ассистент: тестирование по базе знаний компании | Александра Моисеева",
+      "description": "Как проверить, что корпоративный ИИ-ассистент не галлюцинирует по внутренним документам. 6 типов тестов для RAG-системы с примерами и чек-листом.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/openclaw-dlya-biznesa-msp": {
+      "title": "OpenClaw для бизнеса (5–300 сотрудников): 3 сценария, риски, бюджет и чек‑лист руководителя | Александра Моисеева",
+      "description": "OpenClaw для малого и среднего бизнеса: 3 сценария внедрения, анализ рисков, бюджет пилота и чек-лист руководителя для компаний 5–300 сотрудников.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/why-ai-projects-fail": {
+      "title": "Почему 80% проектов по внедрению ИИ проваливаются | Александра Моисеева",
+      "description": "Почему большинство проектов по внедрению ИИ терпят неудачу? Разбираю 5 ключевых ошибок компаний и даю практические рекомендации по успешному внедрению искусственного интеллекта.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/ai-synergy-framework": {
+      "title": "AI Synergy Framework: методология для успешных проектов | Александра Моисеева",
+      "description": "AI Synergy Framework — авторская методология внедрения ИИ, объединяющая бизнес-задачи, процессы, людей и технологии в единую систему для достижения измеримых результатов.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/ai-roi-calculation": {
+      "title": "ROI от ИИ: как считать эффективность до внедрения | Александра Моисеева",
+      "description": "Как рассчитать ROI от внедрения ИИ до начала проекта? Пошаговая методика с формулами, примерами и рекомендациями для измерения эффективности AI-решений.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/automation-checklist": {
+      "title": "Автоматизация без хаоса: чек-лист для руководителя | Александра Моисеева",
+      "description": "Чек-лист из 10 ключевых вопросов перед внедрением ИИ и автоматизации процессов. Помогает руководителям избежать типичных ошибок и оценить готовность компании.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/russian-llm-comparison": {
+      "title": "Российские языковые модели для бизнеса | Александра Моисеева",
+      "description": "Обзор российских языковых моделей для бизнеса: безопасность данных, ограничения, сценарии применения и выбор решения под задачи компании.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/team-ai-training": {
+      "title": "Как обучить команду работе с ИИ за 2 недели | Александра Моисеева",
+      "description": "Практическая программа обучения сотрудников работе с ИИ за 2 недели. Снимаем страхи, формируем навыки, делаем команду союзником автоматизации.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/products": {
+      "title": "Программные продукты | НейроРешения",
+      "description": "НейроТендеролог и система управления корпоративными знаниями.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/products/knowledge-management": {
+      "title": "Корпоративный портал знаний | НейроРешения",
+      "description": "Документы, инструкции и регламенты в единой интеллектуальной системе. Ролевой доступ, поиск, контроль состояния базы.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents": {
+      "title": "ИИ-агенты | НейроРешения",
+      "description": "15 прикладных ИИ-агентов: отдельная цена внедрения и ежемесячная лицензия.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/ai-agents": {
+      "title": "ИИ-агенты для бизнеса | НейроРешения",
+      "description": "Поручите ИИ-агентам повторяющиеся рабочие задачи. Выберите готового агента, персонального помощника или индивидуальную разработку под процессы вашей компании.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/ai-agents/hermes": {
+      "title": "Hermes | НейроРешения",
+      "description": "Персональный ИИ-агент Hermes за 36 000 ₽. Настройка Hermes для бизнес-процессов от 126 000 ₽.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/ai-agents/custom": {
+      "title": "Индивидуальная разработка ИИ-агентов | НейроРешения",
+      "description": "Специализированные ИИ-агенты и мультиагентные системы с корпоративными знаниями, инструментами, интеграциями и полномочиями.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/expert": {
+      "title": "Экспертная работа | НейроРешения",
+      "description": "Бесплатная проверка бизнес-процесса, выездная консультация, комплексный аудит, корпоративное обучение и ДПО.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/max-files": {
+      "title": "Сбор файлов из MAX | НейроРешения",
+      "description": "Рабочие документы автоматически попадают в нужные папки Внедрение от 35 000 ₽. Один рабочий чат MAX, согласованные форматы файлов, правила отбора, одна структура сетевых папок и настройка уведомлений ответственным.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/max-accounting-reconciliation": {
+      "title": "Сверка данных из MAX с учётной системой | НейроРешения",
+      "description": "Сотрудники проверяют только выявленные расхождения Внедрение от 50 000 ₽. Один рабочий чат MAX, одна согласованная выгрузка учётной системы, настройка правил сопоставления, формирование списка расхождений и уведомления ответственным.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/excel-deadlines": {
+      "title": "Контроль сроков из Excel | НейроРешения",
+      "description": "Важные сроки под контролем, ответственные получают напоминания заранее Внедрение от 25 000 ₽. Одна согласованная Excel-таблица, настройка контрольных дат, правил напоминаний и уведомлений ответственным сотрудникам.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/employee-permits": {
+      "title": "Контроль допусков сотрудников из Excel | НейроРешения",
+      "description": "Руководитель видит, кому из сотрудников пора продлевать документы и допуски Внедрение от 45 000 ₽. Один согласованный Excel-реестр сотрудников, настройка обязательных полей, правил контроля документов, сроков и уведомлений.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/fleet-docs-maintenance": {
+      "title": "Контроль документов и ТО транспорта | НейроРешения",
+      "description": "Планируйте ТО, поверки и продление документов заранее Внедрение от 40 000 ₽. Один согласованный реестр автопарка, настройка контрольных дат, правил ТО по пробегу или времени и уведомлений ответственным.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/plaud-meetings": {
+      "title": "Протоколы и итоги встреч из PLAUD | НейроРешения",
+      "description": "Решения, поручения и итоги встреч в готовых протоколах Внедрение от 65 000 ₽. Настройка работы с PLAUD, одного корпоративного шаблона протокола и подготовки сводок за выбранный период.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/field-trip-reports": {
+      "title": "Отчёты о выездах и командировках с телефона | НейроРешения",
+      "description": "Сотрудник отправляет голос и фотографии, руководитель получает готовый отчёт Внедрение от 65 000 ₽. Один мессенджер на выбор, один утверждённый шаблон отчёта, сохранение данных в Excel и фотографий на Яндекс Диске.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/chat-tasks": {
+      "title": "Задачи из рабочих чатов | НейроРешения",
+      "description": "Все поручения, ответственные и сроки из рабочих чатов в едином журнале Внедрение от 75 000 ₽. Один согласованный источник переписки, настройка правил выделения задач, один формат журнала и регулярная подготовка сводки.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/employee-messages": {
+      "title": "Адресные сообщения сотрудникам | НейроРешения",
+      "description": "Отправляйте рабочие уведомления выбранным сотрудникам одним действием Внедрение от 45 000 ₽. Один согласованный список сотрудников, настройка правил выбора адресатов, одного канала доставки и отчёта об отправке.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/website-crm-leads": {
+      "title": "Заявки с сайта в CRM | НейроРешения",
+      "description": "Каждая поступившая заявка автоматически сохраняется в CRM Внедрение от 40 000 ₽. Одна форма сайта, создание карточки заявки в согласованной CRM и уведомление ответственному через один выбранный канал: MAX, Telegram или электронную почту.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/customer-voice-requests": {
+      "title": "Заявки клиентов из голосовых сообщений | НейроРешения",
+      "description": "Сказали голосом, получили готовую заявку в таблице Внедрение от 60 000 ₽. Один мессенджер на выбор, один утверждённый шаблон заявки и одна Excel-таблица или Google Таблица. Подтверждение заявки менеджером и проверка обязательных полей входят в согласованный сценарий внедрения.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/bank-cashflow": {
+      "title": "Автоматический ДДС со счетов разных банков | НейроРешения",
+      "description": "Движение денег по банковским счетам в едином отчёте Внедрение от 95 000 ₽. Подключение Т-Банка и Точки, обработка до 1 000 операций в месяц, настройка правил ДДС, формирование отчёта Excel и подготовка данных для загрузки в 1С.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/construction-purchase-calculator": {
+      "title": "Калькулятор закупки строительных материалов | НейроРешения",
+      "description": "Готовая закупочная ведомость с количеством материалов и стоимостью Внедрение от 145 000 ₽. Настройка готового калькулятора под один согласованный формат Excel-спецификации, справочники материалов и индивидуальные правила расчёта вашей компании.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/management-dashboards": {
+      "title": "Управленческие дашборды на ваших данных | НейроРешения",
+      "description": "Все важные цифры бизнеса на одном экране Внедрение от 45 000 ₽. Один дашборд, до двух подготовленных источников данных, восьми показателей и пяти визуализаций. Краткий ИИ-анализ основных показателей входит в функциональность дашборда и предоставляется в рамках выбранной лицензии ИИ-агента.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/mini-agents/market-price-analyst": {
+      "title": "Нейроаналитик рыночных цен | НейроРешения",
+      "description": "Сравнение цен поставщиков в готовом отчёте с источниками Внедрение от 95 000 ₽. До 50 позиций, еженедельный мониторинг и один тип источников на выбор: согласованные сайты поставщиков или загруженные прайс-листы.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/neurotenderolog": {
+      "title": "НейроТендеролог: поиск и первичный отбор закупок | НейроРешения",
+      "description": "НейроТендеролог находит и первично отбирает закупки по профилю компании. Настройка критериев, карточки в MAX, обратная связь специалиста и контроль релевантности.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/home-preview": {
+      "title": "Тестовая композиция главной | НейроРешения",
+      "description": "Экспериментальная композиция главной страницы.",
+      "ogType": "website",
+      "robots": "noindex,nofollow"
+    },
+    "/newyear-greeting": {
+      "title": "С Новым 2026 годом! | Александра Моисеева",
+      "description": "Новогоднее поздравление.",
+      "ogType": "website",
+      "robots": "noindex,nofollow"
+    },
+    "/portal": {
+      "title": "Клиентский портал | НейроРешения",
+      "description": "Клиентский портал.",
+      "ogType": "website",
+      "robots": "noindex,nofollow"
+    },
+    "/portal/admin": {
+      "title": "Административная панель | НейроРешения",
+      "description": "Административная панель.",
+      "ogType": "website",
+      "robots": "noindex,nofollow"
+    },
+    "/redirect": {
+      "title": "Переход | НейроРешения",
+      "description": "Служебный переход.",
+      "ogType": "website",
+      "robots": "noindex,nofollow"
+    },
+    "/.lovable/oauth/consent": {
+      "title": "Авторизация | НейроРешения",
+      "description": "Служебная страница авторизации.",
+      "ogType": "website",
+      "robots": "noindex,nofollow"
+    }
+  },
+  "redirects": {
+    "/ai": "/services/vnedrenie-ii-v-biznes/",
+    "/ai-smm": "/services/",
+    "/approach": "/about/",
+    "/approach/contacts": "/about/",
+    "/audit": "/start/",
+    "/automation": "/services/avtomatizaciya-biznes-processov/",
+    "/blog": "/materials/blog/",
+    "/blog/ai-roi-calculation": "/materials/blog/ai-roi-calculation/",
+    "/blog/ai-synergy-framework": "/materials/blog/ai-synergy-framework/",
+    "/blog/automation-checklist": "/materials/blog/automation-checklist/",
+    "/blog/chatbot-dlya-biznesa": "/materials/blog/chatbot-dlya-biznesa/",
+    "/blog/golosovoy-bot-dlya-biznesa": "/materials/blog/golosovoy-bot-dlya-biznesa/",
+    "/blog/openclaw-dlya-biznesa-msp": "/materials/blog/openclaw-dlya-biznesa-msp/",
+    "/blog/rag-dlya-biznesa": "/materials/blog/rag-dlya-biznesa/",
+    "/blog/russian-llm-comparison": "/materials/blog/russian-llm-comparison/",
+    "/blog/team-ai-training": "/materials/blog/team-ai-training/",
+    "/blog/testirovanie-ii-assistenta-baza-znanii": "/materials/blog/testirovanie-ii-assistenta-baza-znanii/",
+    "/blog/why-ai-projects-fail": "/materials/blog/why-ai-projects-fail/",
+    "/case-studies/cargo-express": "/cases/cargo-express/",
+    "/case-studies/doc-search": "/cases/production-doc-search/",
+    "/case-studies/kraypotrebsoyuz": "/cases/kraypotrebsoyuz/",
+    "/case_portfolio": "/cases/",
+    "/cases/doc-search": "/cases/production-doc-search/",
+    "/checklist": "/materials/checklist-30/",
+    "/consent": "/legal/consent/",
+    "/demo": "/services/",
+    "/demo/voice-bot": "/services/digital-solution-design/",
+    "/diagnostic": "/services/digital-audit/",
+    "/diagnostics": "/services/digital-audit/",
+    "/digitalization": "/services/cifrovizaciya-biznesa/",
+    "/golossok-pricing": "/pricing/",
+    "/legal": "/legal/privacy-policy/",
+    "/materials/instrukciya-plaud-ai": "/materials/plaud-guide/",
+    "/materials/resources": "/materials/",
+    "/newyear": "/",
+    "/old-home": "/",
+    "/privacy-policy": "/legal/privacy-policy/",
+    "/products/doc-search": "/cases/production-doc-search/",
+    "/products/neurotenderolog": "/services/neurotenderolog/",
+    "/products/voice-bot": "/mini-agents/customer-voice-requests/",
+    "/resources": "/materials/",
+    "/services/add-ons": "/services/",
+    "/services/architecture": "/services/digital-solution-design/",
+    "/services/diagnostics": "/services/digital-audit/",
+    "/services/digital-development-strategy": "/expert/",
+    "/services/digital-tools-support": "/faq/#technical-obligations",
+    "/services/implementation-support": "/services/automation/",
+    "/services/owner-digital-session": "/start/",
+    "/services/support": "/faq/#technical-obligations",
+    "/terms": "/legal/terms/",
+    "/training": "/services/digital-tools-program/"
+  }
+}

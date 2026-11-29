@@ -1,6 +1,6 @@
 import PillButton from "@/components/PillButton";
 import { Printer, Phone, CheckCircle2, AlertTriangle, XCircle, HelpCircle } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";

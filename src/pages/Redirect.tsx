@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 
 // Whitelist of allowed redirect domains
 const ALLOWED_DOMAINS = [

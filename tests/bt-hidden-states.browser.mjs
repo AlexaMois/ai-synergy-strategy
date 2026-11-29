@@ -11,9 +11,12 @@ const indexed = [...new Set(generated)];
 assert.equal(indexed.length,generated.length,"generated sitemap must have unique URLs");
 const normalize = route => route.replace(/\/+$/,"") || "/";
 const normalized = new Set(indexed.map(normalize));
-assert(indexed.length>=64,"all 63 audited URLs and the tender service must be covered");
+assert(indexed.length>=60,"all 60 public indexable content routes must be covered");
 for(const route of [...committed,"/services/neurotenderolog"]) assert(normalized.has(normalize(route)),"missing from generated sitemap: "+route);
-const routes = indexed;
+const legalRoutes = ["/legal/cookies","/legal/privacy-policy","/legal/consent","/legal/terms"];
+const routes = [...new Set([...indexed.map(normalize),...legalRoutes])];
+assert(routes.length>=64,"preserve all 64 public content and legal route checks");
+for(const route of legalRoutes) assert(!normalized.has(route),"legal noindex route in sitemap: "+route);
 const catalog=JSON.parse(await readFile(new URL("../src/data/commercialCatalog.json",import.meta.url),"utf8"));
 const folder="artifacts/site-pr/bt-hidden-states";
 await mkdir(folder,{recursive:true});
@@ -37,7 +40,20 @@ const assertCTA=async(locator,primary=true)=>{
  assert.equal(s.color,primary?"rgb(255, 255, 255)":"rgb(33, 33, 33)");
  assert(s.height>=47,JSON.stringify(s));
 };
-const closeInside=async(dialog,close)=>{const a=await dialog.boundingBox(),b=await close.boundingBox();assert(a&&b&&b.x>=a.x-1&&b.y>=a.y-1&&b.x+b.width<=a.x+a.width+1&&b.y+b.height<=a.y+a.height+1,"close button inside modal");};
+const closeInside=async(dialog,close)=>{
+ await close.waitFor({state:"visible"});
+ const target=await close.elementHandle();
+ const result=await dialog.evaluate(async(el,button)=>{
+  // Decode images and settle finite opening animations before measuring both boxes in the same frame.
+  await Promise.all([...el.querySelectorAll("img")].map(img=>img.decode().catch(()=>{})));
+  await Promise.all(el.getAnimations({subtree:true}).filter(a=>Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a=>a.finished.catch(()=>{})));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const rect=node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};};
+  return {dialog:rect(el),close:rect(button),scrollTop:el.scrollTop,viewport:{width:innerWidth,height:innerHeight},state:el.getAttribute("data-state"),className:el.className};
+ },target);
+ const a=result.dialog,b=result.close;
+ assert(a.width>0&&a.height>0&&b.width>0&&b.height>0&&b.x>=a.x-1&&b.y>=a.y-1&&b.x+b.width<=a.x+a.width+1&&b.y+b.height<=a.y+a.height+1,"close button inside modal: "+JSON.stringify(result));
+};
 const record=async(width,name,page,action)=>{try{await action();report.push({width,state:name,status:"pass"});}catch(error){failures.push({width,state:name,error:String(error)});await screenshot(page,name+"-failure",width).catch(()=>{});}};
 try{
  for(const viewport of sizes){
@@ -183,6 +199,7 @@ try{
     const opener=page.locator("[data-bt-gallery-trigger]").first();await opener.click();
     const photo=page.locator(".bt-photo-dialog");await assertDialog(photo,width);await closeInside(photo,photo.getByRole("button",{name:"Закрыть"}));
     await screenshot(page,"photo",width);await page.keyboard.press("Escape");await photo.waitFor({state:"hidden"});
+    await page.waitForFunction(el=>el===document.activeElement,await opener.elementHandle(),{timeout:3000});
     assert(await opener.evaluate(el=>el===document.activeElement),"gallery focus restored");
    });
    await record(width,"reviews",page,async()=>{

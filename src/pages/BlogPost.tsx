@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
@@ -61,7 +61,7 @@ const BlogPost = () => {
 
   const seoData = useMemo(() => {
     if (!post) return null;
-    const canonicalUrl = `https://aleksamois.ru/materials/blog/${slug}`;
+    const canonicalUrl = `https://aleksamois.ru/materials/blog/${slug}/`;
     const dateMatch = post.date.match(/(\d+)\s+(\S+)\s+(\d{4})/);
     const isoDate = dateMatch
       ? `${dateMatch[3]}-${russianMonths[dateMatch[2]] || '01'}-${dateMatch[1].padStart(2, '0')}`

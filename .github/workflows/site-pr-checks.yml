@@ -46,6 +46,9 @@ jobs:
       - name: Build production preview
         id: build
         run: npm run build
+      - name: SEO contract (static HTML and sitemap)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node tests/seo-contract.mjs
       - name: TypeScript application
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npx --no-install tsc --noEmit -p tsconfig.app.json
@@ -83,6 +86,9 @@ jobs:
           done
           cat artifacts/site-pr/preview.log
           exit 1
+      - name: SEO route metadata in browser
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        run: node tests/seo.browser.mjs
       - name: Commercial pages and mocked form submissions
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/product-architecture.browser.mjs

@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowRight, CheckCircle2, BookOpen, Briefcase, FileText } from "lucide-react";
 import Footer from "@/components/Footer";

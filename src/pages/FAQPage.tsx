@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { useNavigate } from "react-router-dom";
 import { Compass, Wallet, Map, GraduationCap, LifeBuoy, Search, X, Shield } from "lucide-react";
 import { Link } from "react-router-dom";

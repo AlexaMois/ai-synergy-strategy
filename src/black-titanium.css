@@ -395,7 +395,7 @@
     .bt-cookie-dialog {padding:18px!important}
     .bt-global-ui .bt-cta-primary,.bt-global-ui .bt-cta-secondary {font-size:15px!important;gap:8px}
   }
-  @media (prefers-reduced-motion:reduce) {.bt-global-ui *, .bt-global-ui *::before, .bt-global-ui *::after {animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  @media (prefers-reduced-motion:reduce) {.bt-global-ui, .bt-modal-overlay {animation:none!important;transition:none!important}.bt-global-ui *, .bt-global-ui *::before, .bt-global-ui *::after {animation-duration:.01ms!important;transition-duration:.01ms!important}}
 }
 
 @media screen {

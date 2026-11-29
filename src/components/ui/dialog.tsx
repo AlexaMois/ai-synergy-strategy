@@ -45,6 +45,17 @@ const DialogContent = React.forwardRef<
       onOpenAutoFocus={event => {
         if (branded) previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         onOpenAutoFocus?.(event);
+        if (!event.defaultPrevented && /\bbt-(?:photo|credential)-dialog\b/.test(className || "")) {
+          const content = event.currentTarget;
+          if (content instanceof HTMLElement) {
+            const close = content.querySelector<HTMLButtonElement>(".bt-dialog-close");
+            if (close) {
+              event.preventDefault();
+              content.scrollTop = 0;
+              close.focus({ preventScroll: true });
+            }
+          }
+        }
       }}
       onCloseAutoFocus={event => {
         onCloseAutoFocus?.(event);

@@ -2,10 +2,12 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import "./black-titanium.css";
 import { lazy, Suspense, useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
+import RouteSeo from "@/components/RouteSeo";
+import seoManifest from "@/data/seoRoutes.json";
 import ScrollToTop from "@/components/ScrollToTop";
 import BackToHome from "@/components/BackToHome";
 import Navigation from "@/components/Navigation";
@@ -25,11 +27,6 @@ const HermesPage = lazy(() => import("./pages/commercial/CommercialPages").then(
 const CustomAgentsPage = lazy(() => import("./pages/commercial/CommercialPages").then(m => ({default:m.CustomAgentsPage})));
 const ExpertPage = lazy(() => import("./pages/commercial/CommercialPages").then(m => ({default:m.ExpertPage})));
 const CommercialPricingPage = lazy(() => import("./pages/commercial/CommercialPages").then(m => ({default:m.CommercialPricingPage})));
-
-const BlogOldRedirect = () => {
-  const { slug } = useParams();
-  return <Navigate to={`/materials/blog/${slug}`} replace />;
-};
 
 // Lazy load pages
 const StartPage = lazy(() => import("./pages/start/StartPage"));
@@ -100,6 +97,7 @@ const blackTitaniumTemplate = (pathname: string) => {
 const AppContent = () => {
   usePrefetchRoutes();
   const pathname = useLocation().pathname;
+  const knownPath = Object.prototype.hasOwnProperty.call(seoManifest.pages, pathname.replace(/\/+$/, "") || "/");
   const template = blackTitaniumTemplate(pathname);
   const framed = Boolean(template) || pathname.replace(/\/+$/, "") === "/start" || pathname.replace(/\/+$/, "") === "/services/digital-tools-program";
   
@@ -108,12 +106,12 @@ const AppContent = () => {
       <Navigation />
       <Suspense fallback={<PageLoader />}>
         <div className={[template ? "bt-site bt-"+template : "", framed ? "site-route-frame" : ""].filter(Boolean).join(" ")} data-bt-template={template || undefined} style={framed ? undefined : {display:"contents"}}>
+        <RouteSeo />
         <Routes>
           {/* Main */}
           <Route path="/" element={<Index />} />
           <Route path="/home-preview" element={<HomePreview />} />
           <Route path="/faq" element={<FAQPage />} />
-          <Route path="/old-home" element={<Navigate to="/" replace />} />
           
           {/* Start */}
           <Route path="/start" element={<StartPage />} />
@@ -125,13 +123,7 @@ const AppContent = () => {
           <Route path="/services/neurotenderolog" element={<TenderServicePage />} />
           <Route path="/services/neurotenderolog/" element={<TenderServicePage />} />
           {/* Legacy slugs → 301-style redirects to current service pages */}
-          <Route path="/services/diagnostics" element={<Navigate to="/services/digital-audit" replace />} />
-          <Route path="/services/architecture" element={<Navigate to="/services/digital-solution-design" replace />} />
-          <Route path="/services/support" element={<Navigate to="/faq#technical-obligations" replace />} />
-          <Route path="/services/add-ons" element={<Navigate to="/services" replace />} />
           {/* Demo legacy slugs */}
-          <Route path="/demo" element={<Navigate to="/services" replace />} />
-          <Route path="/demo/voice-bot" element={<Navigate to="/services/digital-solution-design" replace />} />
           {/* Pillar SEO pages (поддержка URL с/без trailing slash) */}
           <Route path="/services/avtomatizaciya-biznes-processov" element={<PillarPage />} />
           <Route path="/services/avtomatizaciya-biznes-processov/" element={<PillarPage />} />
@@ -139,79 +131,45 @@ const AppContent = () => {
           <Route path="/services/cifrovizaciya-biznesa/" element={<PillarPage />} />
           <Route path="/services/vnedrenie-ii-v-biznes" element={<PillarPage />} />
           <Route path="/services/vnedrenie-ii-v-biznes/" element={<PillarPage />} />
-          <Route path="/services/owner-digital-session" element={<Navigate to="/start" replace />} />
-          <Route path="/services/digital-development-strategy" element={<Navigate to="/expert" replace />} />
-          <Route path="/services/implementation-support" element={<Navigate to="/services/automation" replace />} />
-          <Route path="/services/digital-tools-support" element={<Navigate to="/faq#technical-obligations" replace />} />
-          <Route path="/services/:slug" element={<ServiceDetailPage />} />
+          <Route path="/services/:slug" element={knownPath ? <ServiceDetailPage /> : <NotFound />} />
           
           {/* Products */}
           <Route path="/products" element={<ProductsPage />} />
-          <Route path="/products/neurotenderolog" element={<Navigate to="/services/neurotenderolog" replace />} />
           <Route path="/products/knowledge-management" element={<KnowledgePage />} />
           <Route path="/mini-agents" element={<MiniAgentsPage />} />
-          <Route path="/mini-agents/:slug" element={<MiniAgentDetailPage />} />
+          <Route path="/mini-agents/:slug" element={knownPath ? <MiniAgentDetailPage /> : <NotFound />} />
           <Route path="/ai-agents" element={<AgentsPage />} />
           <Route path="/ai-agents/hermes" element={<HermesPage />} />
           <Route path="/ai-agents/custom" element={<CustomAgentsPage />} />
           <Route path="/expert" element={<ExpertPage />} />
-          <Route path="/products/voice-bot" element={<Navigate to="/mini-agents/customer-voice-requests" replace />} />
-          <Route path="/products/doc-search" element={<Navigate to="/cases/production-doc-search" replace />} />
           
           {/* Cases */}
           <Route path="/cases" element={<CasesPage />} />
           <Route path="/cases/kraypotrebsoyuz" element={<CaseStudyKraypotrebsoyuz />} />
           <Route path="/cases/cargo-express" element={<CaseStudyCargoExpress />} />
-          <Route path="/cases/doc-search" element={<Navigate to="/cases/production-doc-search" replace />} />
-          <Route path="/cases/:slug" element={<CaseDetailPage />} />
+          <Route path="/cases/:slug" element={knownPath ? <CaseDetailPage /> : <NotFound />} />
           
           {/* Materials */}
           <Route path="/materials" element={<MaterialsPage />} />
-          <Route path="/materials/resources" element={<Navigate to="/materials" replace />} />
           <Route path="/materials/blog" element={<Blog />} />
-          <Route path="/materials/blog/:slug" element={<BlogPost />} />
+          <Route path="/materials/blog/:slug" element={knownPath ? <BlogPost /> : <NotFound />} />
           <Route path="/materials/checklist-30" element={<Checklist30Page />} />
           <Route path="/materials/plaud-guide" element={<PlaudGuidePage />} />
-          <Route path="/materials/instrukciya-plaud-ai" element={<Navigate to="/materials/plaud-guide/" replace />} />
           
           {/* About */}
           <Route path="/about" element={<About />} />
-          <Route path="/approach/contacts" element={<Navigate to="/about" replace />} />
           
           {/* Pricing */}
           <Route path="/pricing" element={<CommercialPricingPage />} />
           
           {/* Legal */}
-          <Route path="/legal" element={<Navigate to="/legal/privacy-policy/" replace />} />
           <Route path="/legal/consent" element={<Consent />} />
           <Route path="/legal/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/legal/cookies" element={<CookiesPolicy />} />
           <Route path="/legal/terms" element={<Terms />} />
           
           {/* Redirects for old URLs */}
-          <Route path="/training" element={<Navigate to="/services/digital-tools-program/" replace />} />
-          <Route path="/automation" element={<Navigate to="/services/avtomatizaciya-biznes-processov/" replace />} />
-          <Route path="/digitalization" element={<Navigate to="/services/cifrovizaciya-biznesa/" replace />} />
-          <Route path="/ai" element={<Navigate to="/services/vnedrenie-ii-v-biznes/" replace />} />
-          <Route path="/ai-smm" element={<Navigate to="/services/" replace />} />
-          <Route path="/audit" element={<Navigate to="/start/" replace />} />
           
-          <Route path="/diagnostics" element={<Navigate to="/services/digital-audit/" replace />} />
-          <Route path="/diagnostic" element={<Navigate to="/services/digital-audit/" replace />} />
-          <Route path="/approach" element={<Navigate to="/about" replace />} />
-          <Route path="/resources" element={<Navigate to="/materials/resources" replace />} />
-          <Route path="/blog" element={<Navigate to="/materials/blog" replace />} />
-          <Route path="/blog/:slug" element={<BlogOldRedirect />} />
-          <Route path="/consent" element={<Navigate to="/legal/consent" replace />} />
-          <Route path="/privacy-policy" element={<Navigate to="/legal/privacy-policy/" replace />} />
-          <Route path="/terms" element={<Navigate to="/legal/terms" replace />} />
-          <Route path="/case_portfolio" element={<Navigate to="/cases/" replace />} />
-          <Route path="/case-studies/kraypotrebsoyuz" element={<Navigate to="/cases/kraypotrebsoyuz" replace />} />
-          <Route path="/case-studies/cargo-express" element={<Navigate to="/cases/cargo-express" replace />} />
-          <Route path="/case-studies/doc-search" element={<Navigate to="/cases/production-doc-search" replace />} />
-          <Route path="/golossok-pricing" element={<Navigate to="/pricing/" replace />} />
-          <Route path="/checklist" element={<Navigate to="/materials/checklist-30" replace />} />
-          <Route path="/newyear" element={<Navigate to="/" replace />} />
           <Route path="/newyear-greeting" element={<NewYearGreeting />} />
           <Route path="/redirect" element={<Redirect />} />
           
@@ -226,6 +184,7 @@ const AppContent = () => {
           {/* OAuth consent (managed Supabase OAuth server) */}
           <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 
+          {Object.entries(seoManifest.redirects).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
           <Route path="*" element={<NotFound />} />
         </Routes>
         </div>
