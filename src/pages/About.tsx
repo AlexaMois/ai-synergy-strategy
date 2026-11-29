@@ -3,7 +3,7 @@ import Partners from "@/components/Partners";
 import PublicationsMarquee from "@/components/PublicationsMarquee";
 import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { getBreadcrumbs } from "@/utils/breadcrumbSchema";
 import PillButton from "@/components/PillButton";
 import { useState, useEffect } from "react";

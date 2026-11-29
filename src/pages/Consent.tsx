@@ -2,7 +2,7 @@
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 
 const Consent = () => {
   return (

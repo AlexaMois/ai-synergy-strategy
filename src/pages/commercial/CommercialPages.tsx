@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { ArrowRight, ArrowUpRight, Bot, CalendarClock, Check, Database, FileSearch, MessageSquareText, Network, Workflow, ChartNoAxesCombined, ClipboardCheck, Package } from "lucide-react";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";

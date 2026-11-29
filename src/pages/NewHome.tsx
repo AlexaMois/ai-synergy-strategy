@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Quote, Phone } from "lucide-react";
 import { scrollToContact } from "@/lib/scrollToContact";
