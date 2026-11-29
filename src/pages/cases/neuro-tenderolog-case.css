@@ -4,7 +4,7 @@
 .ntc-page h2 { max-width: 28ch; margin: 0 0 20px; }
 .ntc-page h3 { margin: 0 0 8px; }
 .ntc-page p { line-height: 1.6; }
-.ntc-page .ntc-kicker { font-size: 13px; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: #07536a; margin-bottom: 10px; }
+.ntc-page .ntc-kicker { font-size: 13px; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: #212121; margin-bottom: 10px; }
 .ntc-page .ntc-intro { max-width: 76ch; margin-bottom: 22px; color: #364446; }
 .ntc-hero {
   margin-top: 8px;
@@ -15,7 +15,7 @@
 }
 .ntc-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 30%); align-items: center; gap: clamp(16px, 4vw, 52px); }
 .ntc-hero h1 { max-width: 21ch; margin: 0 0 16px; text-wrap: balance; }
-.ntc-hero .ntc-lead { max-width: 59ch; margin: 0; color: #303638; }
+.ntc-hero .ntc-lead { max-width: 59ch; margin: 0; color: #212121; }
 .ntc-hero-art { width: 100%; height: clamp(180px, 25vw, 315px); object-fit: contain; }
 .ntc-headline-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #696f71; margin-top: clamp(20px, 4vw, 38px); padding-top: 16px; gap: 12px 20px; }
 .ntc-headline-metrics > div { display: flex; flex-direction: column; min-width: 0; gap: 4px; }
@@ -34,7 +34,7 @@
   border-radius: 18px;
   counter-increment: ntc-step;
 }
-.ntc-workflow li::before { content: counter(ntc-step, decimal-leading-zero); color: #07536a; font-family: "Golos Text", sans-serif; font-weight: 700; }
+.ntc-workflow li::before { content: counter(ntc-step, decimal-leading-zero); color: #212121; font-family: "Golos Text", sans-serif; font-weight: 700; }
 .ntc-workflow li:last-child { background: #d8f4f5; }
 .ntc-workflow li span { font-size: 14px; line-height: 1.45; color: #364446; }
 .ntc-responsibilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
@@ -57,7 +57,7 @@
 .ntc-profile-chart dt { font-weight: 700; }
 .ntc-profile-chart dd { font-size: 14px; }
 .ntc-volume { height: 10px; margin-block: 6px; overflow: hidden; border-radius: 6px; background: #d7e0e1; }
-.ntc-volume span { height: 100%; display: block; border-radius: inherit; background: #07536a; }
+.ntc-volume span { height: 100%; display: block; border-radius: inherit; background: #212121; }
 .ntc-examples { width: 100%; text-align: left; border-collapse: collapse; }
 .ntc-examples th, .ntc-examples td { padding: 12px clamp(6px, 2vw, 18px); border-bottom: 1px solid #d9dedf; vertical-align: top; overflow-wrap: anywhere; }
 .ntc-examples thead { background: #eff3f4; }
@@ -68,9 +68,9 @@
 .ntc-evidence { display: grid; gap: 14px; }
 .ntc-evidence-row { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 18px 34px; align-items: center; border: 1px solid #d9dedf; border-radius: 24px; padding: clamp(14px, 3vw, 28px); }
 .ntc-evidence-row figure { min-width: 0; }
-.ntc-evidence-row figcaption a { display: inline-block; margin-top: 8px; color: #07536a; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.ntc-evidence-row figcaption a { display: inline-block; margin-top: 8px; color: #212121; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .ntc-evidence-row button { display: grid; place-items: center; position: relative; width: 100%; border-radius: 14px; background: #f3f5f5; cursor: zoom-in; padding: 8px; }
-.ntc-evidence-row button:focus-visible, .ntc-inputs input:focus-visible { outline: 2px solid #07536a; outline-offset: 4px; }
+.ntc-evidence-row button:focus-visible, .ntc-inputs input:focus-visible { outline: 2px solid #212121; outline-offset: 4px; }
 .ntc-evidence-row img { display: block; width: auto; height: auto; max-width: 100%; max-height: clamp(220px, 28vw, 346px); object-fit: contain; }
 .ntc-zoom-icon { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; border-radius: 50%; width: 42px; height: 42px; background: #212121; color: #fff; }
 .ntc-economics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 14px; }
@@ -81,7 +81,7 @@
 .ntc-calculation dl { display: grid; gap: 14px; }
 .ntc-calculation dd { font-family: "Golos Text", sans-serif; font-size: clamp(23px, 3vw, 34px); font-weight: 700; }
 .ntc-day ol { margin: 0; padding-left: 1.35rem; display: grid; gap: 6px; }
-.ntc-day li::marker { font-weight: 700; color: #07536a; }
+.ntc-day li::marker { font-weight: 700; color: #212121; }
 .ntc-cta { border-radius: 28px; background: var(--bt-steel, #e4e8e9); padding: clamp(20px, 4vw, 46px); }
 .ntc-cta > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
 .ntc-page .ntc-cta .bt-cta-text { min-height: 42px; }
