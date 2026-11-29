@@ -8,9 +8,10 @@ interface PhotoLightboxProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigate: (index: number) => void;
+  returnFocusTo?: HTMLElement | null;
 }
 
-const PhotoLightbox = ({ images, currentIndex, isOpen, onClose, onNavigate }: PhotoLightboxProps) => {
+const PhotoLightbox = ({ images, currentIndex, isOpen, onClose, onNavigate, returnFocusTo }: PhotoLightboxProps) => {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,7 +52,12 @@ const PhotoLightbox = ({ images, currentIndex, isOpen, onClose, onNavigate }: Ph
 
   return (
     <Dialog open={isOpen} onOpenChange={open => { if (!open) onClose(); }}>
-      <DialogContent aria-describedby={undefined} className="bt-global-ui bt-dialog-surface bt-photo-dialog" onKeyDown={handleKeyDown}>
+      <DialogContent aria-describedby={undefined} className="bt-global-ui bt-dialog-surface bt-photo-dialog" onKeyDown={handleKeyDown} onCloseAutoFocus={event => {
+        if (returnFocusTo?.isConnected) {
+          event.preventDefault();
+          returnFocusTo.focus({ preventScroll: true });
+        }
+      }}>
         <DialogTitle className="sr-only">{currentImage.alt || "Просмотр фотографии"}</DialogTitle>
         <div className="relative flex min-w-0 items-center justify-center">
 

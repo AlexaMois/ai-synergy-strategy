@@ -6,7 +6,7 @@ import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { getBreadcrumbs } from "@/utils/breadcrumbSchema";
 import PillButton from "@/components/PillButton";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import alexandraAbout from "@/assets/alexandra-about.webp";
 import diplomaImage from "@/assets/credentials/diploma-ai-2025.jpg";
@@ -27,6 +27,7 @@ import lectureTools from "@/assets/about/lecture-tools.jpg";
 import PhotoLightbox from "@/components/PhotoLightbox";
 const About=()=>{
 const [lightboxOpen,setLightboxOpen]=useState(false);
+const galleryOpener=useRef<HTMLButtonElement|null>(null);
 const [lightboxIndex,setLightboxIndex]=useState(0);
 const [selectedCredential,setSelectedCredential]=useState<null|{image:string;title:string;subtitle:string;details:string;year:string}>(null);
 const diplomaCredentials = [
@@ -50,7 +51,7 @@ const allCredentials=[...diplomaCredentials,{image:awardDiploma,title:"Дипл�
 const galleryImages=[{src:speakingPodium,alt:"Выступление на форуме"},{src:presentingAudience,alt:"Выступление перед аудиторией"},{src:consultingMeeting,alt:"Консультация"},{src:exhibitionBooth,alt:"Выставка МЧС"},{src:businessAngels,alt:"Ангелы бизнеса"},{src:speakingCasual,alt:"Выступление на мероприятии"},{src:coPresenting2,alt:"Совместное выступление"},{src:lectureTools,alt:"Лекция об инструментах ИИ"},{src:coPresenting1,alt:"Совместное выступление"}];
 const location=useLocation();
 useEffect(()=>{if(location.hash){const t=window.setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"start"}),100);return ()=>window.clearTimeout(t);}},[location.hash]);
-const galleryButton=(image:{src:string;alt:string},index:number)=><button type="button" key={index} data-bt-gallery-trigger aria-label={image.alt} onClick={()=>{setLightboxIndex(index);setLightboxOpen(true);}}><img src={image.src} alt={image.alt} loading="lazy"/><span>{image.alt}</span></button>;
+const galleryButton=(image:{src:string;alt:string},index:number)=><button type="button" key={index} data-bt-gallery-trigger aria-label={image.alt} onClick={(event)=>{galleryOpener.current=event.currentTarget;setLightboxIndex(index);setLightboxOpen(true);}}><img src={image.src} alt={image.alt} loading="lazy"/><span>{image.alt}</span></button>;
 return <PageTransition><Helmet>
         <title>Александра Моисеева: инженер цифрового развития бизнеса</title>
         <meta name="description" content="Александра Моисеева, основатель компании «НейроРешения», Красноярск. Проектирование и внедрение цифровых систем, автоматизация бизнеса и ИИ-агенты." />
@@ -137,6 +138,6 @@ return <PageTransition><Helmet>
               </div>
             )}
           </DialogContent>
-        </Dialog>        <PhotoLightbox images={galleryImages} currentIndex={lightboxIndex} isOpen={lightboxOpen} onClose={() => setLightboxOpen(false)} onNavigate={setLightboxIndex} /><Partners/></main><Footer/></div></PageTransition>;
+        </Dialog>        <PhotoLightbox images={galleryImages} currentIndex={lightboxIndex} isOpen={lightboxOpen} onClose={() => setLightboxOpen(false)} onNavigate={setLightboxIndex} returnFocusTo={galleryOpener.current} /><Partners/></main><Footer/></div></PageTransition>;
 };
 export default About;

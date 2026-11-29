@@ -186,6 +186,7 @@ try{
     const opener=page.locator("[data-bt-gallery-trigger]").first();await opener.click();
     const photo=page.locator(".bt-photo-dialog");await assertDialog(photo,width);await closeInside(photo,photo.getByRole("button",{name:"Закрыть"}));
     await screenshot(page,"photo",width);await page.keyboard.press("Escape");await photo.waitFor({state:"hidden"});
+    await page.waitForFunction(el=>el===document.activeElement,await opener.elementHandle(),{timeout:3000});
     assert(await opener.evaluate(el=>el===document.activeElement),"gallery focus restored");
    });
    await record(width,"reviews",page,async()=>{
