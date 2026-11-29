@@ -63,7 +63,7 @@ const AutomationHubPage = () => (
                 </div>
               </div>
               <div className="min-w-0 rounded-[26px] bg-background p-5 shadow-card md:col-span-5 md:p-7">
-                <BrandSketch name="automation" tone="graphite" className="mx-auto mb-4 h-24 w-full object-contain"/>
+                <BrandSketch name="automationCables" className="mx-auto mb-4 h-24 w-full object-contain"/>
                 <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-primary-dark">Пример маршрута</p>
                 <div className="space-y-3">
                   {[

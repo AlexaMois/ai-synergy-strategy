@@ -72,7 +72,7 @@ const ServiceDetailPage = () => {
                   </div>
                 </div>
                 <div className="flex justify-center md:col-span-4 md:justify-end">
-                  {service.slug==="digital-audit"?<BrandSketch name="audit" className="bt-audit-sketch"/>:<BrandSketch name={service.slug === "digital-tools-program" ? "products" : "automation"} tone="graphite" className="bt-editorial-sketch"/>}
+                  {service.slug==="digital-audit"?<BrandSketch name="auditLeakingPipe" className="bt-audit-sketch"/>:<BrandSketch name={service.slug === "digital-tools-program" ? "products" : "automation"} tone="graphite" className="bt-editorial-sketch"/>}
                 </div>
               </div>
             </div>
