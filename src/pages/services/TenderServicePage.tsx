@@ -13,6 +13,12 @@ import TenderTrialForm, { tenderTrialAction } from "./TenderTrialForm";
 import "./tender-commercial.css";
 
 const proofPath = "/cases/neurotenderolog";
+const resultExamples = [
+  { file: "tender-card", title: "Карточка закупки", description: "Предмет, цена, срок, ссылки и предварительное объяснение ИИ, почему закупка подходит.", width: 1250, height: 1250 },
+  { file: "daily-summary", title: "Дневная сводка", description: "Результаты поиска по каждому профилю и закупки, которые ждут решения специалиста.", width: 1250, height: 1250 },
+  { file: "weekly-summary", title: "Excel: итоги недели", description: "Общий итог отбора и разбивка по направлениям поиска.", width: 1250, height: 938 },
+  { file: "selected-tenders", title: "Excel: подходящие закупки", description: "Сроки подачи заявок и пояснения, почему закупки вошли в подборку.", width: 1250, height: 938 },
+] as const;
 const onboarding = [
   ["Оставьте заявку", "Укажите компанию, телефон и удобный мессенджер."],
   ["Заполните анкету и оплатите тест", "Расскажите о компании и закупках, которые хотите получать."],
@@ -118,18 +124,23 @@ export default function TenderServicePage() {
 
         <section className="nt-section" id="tender-results">
           <h2>Что получает ваша компания</h2>
-          <div className="nt-outcomes">
-            <div className="nt-grid nt-two">
-              {tenderResults.map(([title, detail]) => <article className="nt-card" key={title}><h3>{title}</h3><p>{detail}</p></article>)}
-            </div>
-            <figure className="nt-proof">
-              <div className="nt-card-preview">
-                <img src={proofPath + "/tender_card_public.webp"} alt="Фрагмент карточки закупки: предмет, дата приёма заявок, цена и обеспечение" width={566} height={590} loading="lazy" />
-              </div>
-              <figcaption>
-                Фрагмент карточки из опубликованного кейса. <Link to={proofPath} className="bt-cta-text">Полная карточка с предварительным ИИ-разбором</Link>
-              </figcaption>
-            </figure>
+          <div className="nt-grid nt-two nt-outcomes">
+            {tenderResults.map(([title, detail]) => <article className="nt-card" key={title}><h3>{title}</h3><p>{detail}</p></article>)}
+          </div>
+          <h3 className="nt-examples-title">Как выглядят результаты</h3>
+          <div className="nt-grid nt-two nt-examples">
+            {resultExamples.map(({ file, title, description, width, height }) => {
+              const src = "/neurotenderolog/examples/" + file + ".webp";
+              return (
+                <figure className="nt-card nt-example" key={file}>
+                  <figcaption><strong>{title}</strong><p>{description}</p></figcaption>
+                  <a href={src} target="_blank" rel="noopener" aria-label={`Открыть изображение «${title}» в новой вкладке`}>
+                    <img src={src} alt={title} width={width} height={height} loading="lazy" />
+                    <span>Увеличить <ArrowUpRight size={16} aria-hidden="true" /></span>
+                  </a>
+                </figure>
+              );
+            })}
           </div>
           <figure className="nt-card nt-blue nt-excel-example" aria-labelledby="nt-excel-title">
             <h3 id="nt-excel-title">Фрагмент рабочего Excel-отчёта</h3>

@@ -223,6 +223,12 @@ try{
     assert.equal(await main.locator(".bt-faq-trigger").count(),34);
     assert.match(await main.locator(".nt-platforms").innerText(),/РТС-тендер/);
     assert.match(await main.locator(".nt-excel-example").innerText(),/1\s037/);
+    const examples=main.locator(".nt-example");
+    assert.equal(await examples.count(),4);
+    for(const image of await examples.locator("img").all()){
+      assert(await image.evaluate(async node=>{node.loading="eager";await node.decode();return node.naturalWidth>0;}));
+    }
+
     const retention=main.getByRole("button",{name:"Как долго хранятся результаты поиска?",exact:true});
     await retention.click();
     assert.match(await main.locator(".bt-faq-answer").filter({hasText:"История отсева"}).innerText(),/60 дней.*90 дней/);
