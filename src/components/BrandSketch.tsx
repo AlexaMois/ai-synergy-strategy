@@ -1,3 +1,9 @@
+import tenderSieve from "@/assets/sketches/black-titanium/tender-sieve.webp";
+import automationCables from "@/assets/sketches/black-titanium/automation-cables.webp";
+import knowledgeBookKey from "@/assets/sketches/black-titanium/knowledge-book-key.webp";
+import readyAgentsMultitool from "@/assets/sketches/black-titanium/ready-agents-multitool.webp";
+import auditLeakingPipe from "@/assets/sketches/black-titanium/audit-leaking-pipe.webp";
+import overloadCoffeeMachine from "@/assets/sketches/black-titanium/overload-coffee-machine.webp";
 import task from "@/assets/sketches/black-titanium/task.webp";
 import routing from "@/assets/sketches/black-titanium/routing.webp";
 import automation from "@/assets/sketches/black-titanium/automation-silver.webp";
@@ -6,6 +12,12 @@ import agents from "@/assets/sketches/black-titanium/agents.webp";
 import audit from "@/assets/sketches/black-titanium/audit.webp";
 
 const sketches = {
+  tenderSieve: {src: tenderSieve, width: 839, height: 790},
+  automationCables: {src: automationCables, width: 860, height: 372},
+  knowledgeBookKey: {src: knowledgeBookKey, width: 469, height: 425},
+  readyAgentsMultitool: {src: readyAgentsMultitool, width: 458, height: 365},
+  auditLeakingPipe: {src: auditLeakingPipe, width: 443, height: 457},
+  overloadCoffeeMachine: {src: overloadCoffeeMachine, width: 465, height: 448},
   automation: {src: automation, width: 660, height: 365},
   products: {src: products, width: 660, height: 403},
   agents: {src: agents, width: 620, height: 440},

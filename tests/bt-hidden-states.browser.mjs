@@ -169,6 +169,36 @@ try{
      await block.screenshot({path:folder+"/"+name+"-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
     }
    });
+   await record(width,"approved-unique-sketches",page,async()=>{
+    const approved = [
+     ["/services/neurotenderolog","tenderSieve"],
+     ["/services/automation","automationCables"],
+     ["/products/knowledge-management","knowledgeBookKey"],
+     ["/mini-agents","readyAgentsMultitool"],
+     ["/services/digital-audit","auditLeakingPipe"],
+     ["/","overloadCoffeeMachine"],
+    ];
+    for(const [path,sketch] of approved){
+     await visit(page,path);
+     const art=page.locator(`img[data-bt-sketch="${sketch}"]`);
+     assert.equal(await art.count(),1,path);
+     const metrics=await art.evaluate(async img=>{
+      await img.decode();
+      const rect=img.getBoundingClientRect(), style=getComputedStyle(img);
+      return {loaded:img.naturalWidth>0,width:rect.width,height:rect.height,left:rect.left,right:rect.right,screen:innerWidth,filter:style.filter,fit:style.objectFit};
+     });
+     assert(metrics.loaded&&metrics.width>0&&metrics.height>0&&metrics.left>=-1&&metrics.right<=metrics.screen+1,JSON.stringify(metrics));
+     assert.equal(metrics.filter,"none",path);
+     assert.equal(metrics.fit,"contain",path);
+     if(path==="/"){
+      const industry=page.locator("#industry-questions");
+      assert.equal(await industry.locator(".bt-industry-row").count(),6);
+      await industry.locator(".bt-industry-row").first().click();
+      await industry.locator("#industry-question-answer").waitFor({state:"visible"});
+      assert.equal(await industry.locator(".bt-industry-row").first().getAttribute("aria-expanded"),"true");
+     }
+    }
+   });
    await record(width,"catalog-filters",page,async()=>{
     await visit(page,"/mini-agents");const filters=page.locator(".nr-filters button");
     assert(await filters.count()>1);

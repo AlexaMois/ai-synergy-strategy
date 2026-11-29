@@ -170,7 +170,7 @@ const NewHome = () => {
 
         {/* УЗНАЁТЕ СВОЙ БИЗНЕС? — интерактивные отраслевые вопросы */}
         <CommercialHome />
-        <IndustryQuestions />
+        <IndustryQuestions showCoffeeSketch />
 
         {/* С ЧЕГО НАЧАТЬ — выездная консультация */}
         <section id="home-start" className="container mx-auto max-w-7xl px-4 py-8 md:py-12">

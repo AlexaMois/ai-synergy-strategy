@@ -95,7 +95,7 @@ export default function TenderServicePage() {
             <div className="nt-actions"><TrialLink /><a className="bt-cta-text" href="#tender-plans">Тарифы <ArrowUpRight size={16} aria-hidden="true" /></a></div>
             <p className="nt-note">Индивидуальная настройка одного профиля включена.</p>
           </div>
-          <BrandSketch name="audit" className="bt-editorial-sketch" />
+          <BrandSketch name="tenderSieve" className="bt-editorial-sketch" />
         </section>
 
         <section className="nt-section" id="tender-coverage">

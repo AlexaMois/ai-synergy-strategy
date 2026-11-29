@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { scrollToContact } from "@/lib/scrollToContact";
 import PillButton from "@/components/PillButton";
+import BrandSketch from "@/components/BrandSketch";
 import { Button } from "@/components/ui/button";
 import { requestDiagnosticAutostart } from "@/lib/diagnosticState";
 import { setContactIntent } from "@/lib/contactIntent";
@@ -11,7 +12,7 @@ import { setContactIntent } from "@/lib/contactIntent";
 const CONTACT_CONTEXT_STORAGE_KEY = "aleksamois.contactContext";
 const CONTACT_CONTEXT_EVENT = "aleksamois:contact-context";
 
-const IndustryQuestions = () => {
+const IndustryQuestions = ({ showCoffeeSketch = false }: { showCoffeeSketch?: boolean }) => {
   const [activeId, setActiveId] = useState(industries[0].id);
   const [openId, setOpenId] = useState<string | null>(null);
   const industry = industries.find((i) => i.id === activeId) ?? industries[0];
@@ -106,6 +107,9 @@ const IndustryQuestions = () => {
             <PillButton onClick={() => scrollToContact()} variant="turquoise">
               Обсудить задачу
             </PillButton>
+            {showCoffeeSketch && (
+              <BrandSketch name="overloadCoffeeMachine" className="mt-4 h-28 w-32 object-contain lg:h-32 lg:w-36" />
+            )}
             </div>
 
             <div className="relative">
