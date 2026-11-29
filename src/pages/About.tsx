@@ -6,8 +6,8 @@ import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { getBreadcrumbs } from "@/utils/breadcrumbSchema";
 import PillButton from "@/components/PillButton";
-import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import alexandraAbout from "@/assets/alexandra-about.webp";
 import diplomaImage from "@/assets/credentials/diploma-ai-2025.jpg";
 import kaeoImage from "@/assets/credentials/certificate-kaeo-level5.png";
@@ -49,8 +49,6 @@ const diplomaCredentials = [
 
 const allCredentials=[...diplomaCredentials,{image:awardDiploma,title:"Диплом победителя регионального этапа премии «Бизнес-Успех»",subtitle:"Премия «Бизнес-Успех»",details:"Региональный этап",year:"2025"}];
 const galleryImages=[{src:speakingPodium,alt:"Выступление на форуме"},{src:presentingAudience,alt:"Выступление перед аудиторией"},{src:consultingMeeting,alt:"Консультация"},{src:exhibitionBooth,alt:"Выставка МЧС"},{src:businessAngels,alt:"Ангелы бизнеса"},{src:speakingCasual,alt:"Выступление на мероприятии"},{src:coPresenting2,alt:"Совместное выступление"},{src:lectureTools,alt:"Лекция об инструментах ИИ"},{src:coPresenting1,alt:"Совместное выступление"}];
-const location=useLocation();
-useEffect(()=>{if(location.hash){const t=window.setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"start"}),100);return ()=>window.clearTimeout(t);}},[location.hash]);
 const galleryButton=(image:{src:string;alt:string},index:number)=><button type="button" key={index} data-bt-gallery-trigger aria-label={image.alt} onClick={(event)=>{galleryOpener.current=event.currentTarget;setLightboxIndex(index);setLightboxOpen(true);}}><img src={image.src} alt={image.alt} loading="lazy"/><span>{image.alt}</span></button>;
 return <PageTransition><Helmet>
         <title>Александра Моисеева: инженер цифрового развития бизнеса</title>

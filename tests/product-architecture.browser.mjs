@@ -259,7 +259,7 @@ try {
       assert.deepEqual(topLabels.map(x=>x.trim()),["С чего начать","Продукты и автоматизация","Экспертная работа","Кейсы","Об Александре"]);
       for(const [label,expected] of [
         ["Продукты и автоматизация",["/services/neurotenderolog","/products/knowledge-management","/ai-agents","/services/automation"]],
-        ["Экспертная работа",["/expert#onsite","/services/digital-audit","/services/digital-tools-program","/expert#dpo"]]
+        ["Экспертная работа",["/expert","/services/digital-audit","/services/digital-tools-program","/expert"]]
       ]){
         const trigger=nav.getByRole(desktop?"link":"button",{name:label,exact:true});
         if(desktop) await trigger.hover(); else await trigger.click();

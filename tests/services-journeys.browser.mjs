@@ -155,10 +155,10 @@ try {
       ["ИИ-агенты для бизнеса", "/ai-agents", "Продукты и автоматизация"],
       ["Комплексная автоматизация", "/services/automation", "Продукты и автоматизация"],
       ["Экспертная работа", "/expert"],
-      ["Выездная консультация", "/expert#onsite", "Экспертная работа"],
+      ["Выездная консультация", "/expert", "Экспертная работа"],
       ["Аудит бизнес-процессов", "/services/digital-audit", "Экспертная работа"],
       ["Корпоративное обучение", "/services/digital-tools-program", "Экспертная работа"],
-      ["ДПО", "/expert#dpo", "Экспертная работа"],
+      ["ДПО", "/expert", "Экспертная работа"],
       ["Кейсы", "/cases"],
       ["Об Александре", "/about"]
     ];
@@ -180,6 +180,9 @@ try {
       const expected=new URL(target,BASE);
       await page.waitForURL(url=>url.pathname.replace(/\/$/,"")===expected.pathname&&url.hash===expected.hash,{timeout:8000});
       await page.locator("main h1").first().waitFor({state:"visible"});
+      if (!expected.hash) {
+        await page.waitForFunction(() => scrollY === 0 && document.querySelector("main h1")?.getBoundingClientRect().top >= 0);
+      }
       if(expected.hash) {
         const anchor=page.locator(expected.hash);
         await anchor.waitFor({state:"visible"});

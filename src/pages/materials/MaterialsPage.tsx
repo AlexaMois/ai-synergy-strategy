@@ -1,3 +1,4 @@
+import BrandSketch from "@/components/BrandSketch";
 
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
@@ -34,20 +35,24 @@ const MaterialsPage = () => {
         <main>
           {/* Hero Section */}
           <section className="py-6 md:py-8">
-            <div className="container mx-auto px-4 max-w-7xl text-left">
-              <h1 className="text-[28px] sm:text-[32px] md:text-[40px] font-semibold text-foreground leading-tight mb-6">
-                Материалы
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-3xl">
-                Выберите материал по задаче: автоматизация процессов, ИИ-агенты, корпоративные знания, выбор технологий, экономика внедрения или обучение сотрудников.
-              </p>
+            <div className="container mx-auto px-4 max-w-7xl text-left bt-sketch-layout">
+              <div>
+                <h1 className="text-[28px] sm:text-[32px] md:text-[40px] font-semibold text-foreground leading-tight mb-6">
+                  Материалы
+                </h1>
+                <p className="text-lg text-muted-foreground max-w-3xl">
+                  Выберите материал по задаче: автоматизация процессов, ИИ-агенты, корпоративные знания, выбор технологий, экономика внедрения или обучение сотрудников.
+                </p>
+              </div>
+              <BrandSketch name="products" tone="graphite" className="bt-editorial-sketch"/>
+
             </div>
           </section>
 
           {/* Navigation Cards */}
           <section className="py-10 md:py-16 bg-muted">
             <div className="container mx-auto px-4 max-w-4xl">
-              <div className="grid md:grid-cols-2 gap-8">
+              <div className="bt-card-grid bt-materials-grid">
                 <Link
                   to="/materials/checklist-30"
                   className="bg-card rounded-2xl p-8 shadow-soft border border-border hover:shadow-card hover:border-primary/20 transition-all group"

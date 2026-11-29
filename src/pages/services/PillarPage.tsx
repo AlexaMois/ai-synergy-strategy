@@ -6,6 +6,7 @@ import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import FAQTeaser from "@/components/FAQTeaser";
 import RelatedBlogPosts from "@/components/RelatedBlogPosts";
+import BrandSketch from "@/components/BrandSketch";
 import PillButton from "@/components/PillButton";
 import { getPillarBySlug } from "@/data/pillarPages";
 import { serviceJourneyById } from "@/data/serviceJourneys";
@@ -67,7 +68,7 @@ const PillarPage = () => {
           {/* HERO — большая пастельная плашка в стиле главной */}
           <section className="pt-8 md:pt-12 px-4 md:px-6">
             <div className="container mx-auto max-w-7xl">
-              <div className="relative rounded-[32px] md:rounded-[40px] bg-surface-mint overflow-hidden shadow-plate-lg ring-1 ring-foreground/5">
+              <div className="relative rounded-[32px] md:rounded-[40px] bg-surface-mint overflow-hidden shadow-plate-lg ring-1 ring-foreground/5 bt-sketch-layout">
                 <div className="px-6 md:px-12 lg:px-16 py-12 md:py-20">
                   <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-6">
                     {route.eyebrow} · Подробный разбор
@@ -110,6 +111,7 @@ const PillarPage = () => {
                     </Link>
                   </div>
                 </div>
+                <BrandSketch name={slug === "vnedrenie-ii-v-biznes" ? "routing" : slug === "cifrovizaciya-biznesa" ? "audit" : "automation"} tone="graphite" className="bt-editorial-sketch"/>
               </div>
             </div>
           </section>

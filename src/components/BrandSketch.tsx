@@ -1,3 +1,5 @@
+import task from "@/assets/sketches/black-titanium/task.webp";
+import routing from "@/assets/sketches/black-titanium/routing.webp";
 import automation from "@/assets/sketches/black-titanium/automation-silver.webp";
 import products from "@/assets/sketches/black-titanium/products-silver.webp";
 import agents from "@/assets/sketches/black-titanium/agents.webp";
@@ -7,12 +9,14 @@ const sketches = {
   automation: {src: automation, width: 660, height: 365},
   products: {src: products, width: 660, height: 403},
   agents: {src: agents, width: 620, height: 440},
+  routing: {src: routing, width: 780, height: 520},
+  task: {src: task, width: 780, height: 363},
   audit: {src: audit, width: 660, height: 417},
 } as const;
 export type BrandSketchName = keyof typeof sketches;
 
 // Decorative artwork only. The actual content, icons and actions stay in HTML.
-export default function BrandSketch({name,className=""}:{name:BrandSketchName;className?:string}) {
+export default function BrandSketch({name,className="",tone}:{name:BrandSketchName;className?:string;tone?:"graphite"|"silver"}) {
   const {src,width,height}=sketches[name];
-  return <img data-bt-sketch={name} className={className} src={src} width={width} height={height} alt="" aria-hidden="true" decoding="async"/>;
+  return <img data-bt-sketch={name} data-sketch-tone={tone ?? (name === "automation" || name === "products" ? "silver-original" : "graphite-original")} className={className} src={src} width={width} height={height} alt="" aria-hidden="true" decoding="async"/>;
 }

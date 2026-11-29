@@ -75,7 +75,6 @@ const StartPage = () => {
     const fallbackSource=mini?"/mini-agents/"+mini.slug:catalog.hermes.some(x=>x.id===id)?"/ai-agents/hermes":({"product-neurotenderolog":"/services/neurotenderolog","product-knowledge-management":"/products/knowledge-management","custom-agent":"/ai-agents/custom","expert-onsite":"/expert","expert-audit":"/services/digital-audit","expert-training":"/services/digital-tools-program"} as Record<string,string>)[id]||"/services/automation";
     const sourcePath=previous?.offerId===id&&previous.sourcePath?previous.sourcePath:fallbackSource;
     setContactIntent({kind:id==="expert-onsite"?"onsite":"implementation",offerId:id,offerLabel:title,format,licensePlan,sourcePath,context:null,process:title});
-    const frame=window.requestAnimationFrame(()=>document.getElementById("contact")?.scrollIntoView({behavior:"instant" as ScrollBehavior,block:"start"}));return ()=>window.cancelAnimationFrame(frame);
   }, [location.search]);
 
 
