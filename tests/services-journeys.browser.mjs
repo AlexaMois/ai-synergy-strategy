@@ -123,7 +123,7 @@ try {
       const cta=root.querySelector(".bt-sol-cta");
       return {panels,hero:bg(root.querySelector(".bt-sol-hero-art")),cta:bg(cta),ctaContrast:ratio(getComputedStyle(cta).color,bg(cta))};
     });
-    assert.deepEqual(solutionsPalette.panels.map(p=>p.background),["rgb(255, 255, 255)","rgb(52, 57, 59)","rgb(33, 33, 33)","rgb(217, 217, 217)"],"Solutions approved colors");
+    assert.deepEqual(solutionsPalette.panels.map(p=>p.background),["rgb(198, 233, 237)","rgb(52, 57, 59)","rgb(33, 33, 33)","rgb(217, 217, 217)"],"Solutions approved colors");
     assert.equal(solutionsPalette.hero,"rgb(33, 33, 33)","Solutions gloss hero");
     assert(solutionsPalette.panels.slice(1).every(p=>p.image.includes("linear-gradient")) && solutionsPalette.panels[3].image.includes("repeating-linear-gradient"),"Solutions approved materials");
     assert(solutionsPalette.panels.every(p=>p.text.length>0 && p.text.every(r=>r>=7)),"Solutions primary text contrast "+JSON.stringify(solutionsPalette));
