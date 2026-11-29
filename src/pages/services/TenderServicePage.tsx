@@ -8,11 +8,11 @@ import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import PillButton from "@/components/PillButton";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { rubles, tenderCoverage, tenderEconomics, tenderFaq, tenderPlans, tenderPlatforms, tenderReport, tenderResults, tenderSetupDeadline, tenderStages, tenderTrial } from "@/data/tenderCommercial";
+import { tenderCaseCounts, tenderCasePath, tenderCasePeriod, tenderCaseResultText } from "@/data/tenderCase";
 import TenderCalculator from "./TenderCalculator";
 import TenderTrialForm, { tenderTrialAction } from "./TenderTrialForm";
 import "./tender-commercial.css";
 
-const proofPath = "/cases/neurotenderolog";
 const resultExamples = [
   { file: "tender-card", title: "Карточка закупки", description: "Предмет, цена, срок, ссылки и предварительное объяснение ИИ, почему закупка подходит.", width: 1250, height: 1250 },
   { file: "daily-summary", title: "Дневная сводка", description: "Результаты поиска по каждому профилю и закупки, которые ждут решения специалиста.", width: 1250, height: 1250 },
@@ -37,7 +37,7 @@ const quality = [
   ["Исключение дублей", "Закупки с тем же номером исключаются из повторной рассылки в пределах компании."],
 ] as const;
 
-const metrics = tenderEconomics(600, 193, 1, tenderPlans[0].monthly);
+const caseEstimate = tenderEconomics(600, tenderCaseCounts.excluded, 2, 0);
 const schema = [
   {
     "@context": "https://schema.org",
@@ -145,41 +145,33 @@ export default function TenderServicePage() {
           <figure className="nt-card nt-blue nt-excel-example" aria-labelledby="nt-excel-title">
             <h3 id="nt-excel-title">Фрагмент рабочего Excel-отчёта</h3>
             <dl className="nt-metrics">
-              <div><dt className="bt-display-number">1 037</dt><dd>Проверено закупок</dd></div>
-              <div><dt className="bt-display-number">516</dt><dd>Исключено автоматически</dd></div>
-              <div><dt className="bt-display-number">227</dt><dd>Отправлено клиенту</dd></div>
+              <div><dt className="bt-display-number">{tenderCaseCounts.checked}</dt><dd>Проверено закупок</dd></div>
+              <div><dt className="bt-display-number">{tenderCaseCounts.excluded}</dt><dd>Исключено по профилям</dd></div>
+              <div><dt className="bt-display-number">{tenderCaseCounts.selected}</dt><dd>Подходит</dd></div>
             </dl>
-            <figcaption>Обезличенные показатели со страницы «Сводка» за 1 октября – 29 ноября 2026 года. Причины исключения доступны на отдельном листе: 337 закупок отсеяно по ключевым словам, 169 по стоп-фразам, 10 по цене или сроку.</figcaption>
+            <figcaption>Отчёт «НейроРешений» за {tenderCasePeriod}. Ещё {tenderCaseCounts.pending} закупки требовали решения специалиста. В полном реестре указаны причины отбора и отсева.</figcaption>
           </figure>
         </section>
 
         <section className="nt-section" id="tender-economics">
           <h2>Сколько рабочего времени можно высвободить?</h2>
-          <p className="nt-lead">В реальной сводке исключены 193 закупки. При одной минуте на просмотр и стоимости часа 600 ₽ получаем расчётную оценку.</p>
+          <p className="nt-lead">За {tenderCasePeriod} сервис исключил {tenderCaseCounts.excluded} закупку. При двух минутах на просмотр и стоимости часа 600 ₽ получаем расчётную оценку по двум профилям.</p>
           <dl className="nt-metrics nt-cost-metrics">
-            <div><dt className="bt-display-number">193</dt><dd>Исключено закупок</dd></div>
-            <div><dt className="bt-display-number">3 ч 13 мин</dt><dd>Расчётное время</dd></div>
-            <div><dt className="bt-display-number">{rubles(metrics.value)}</dt><dd>Стоимость этого времени</dd></div>
-            <div><dt className="bt-display-number">≈ 6 ч</dt><dd>Порог окупаемости за месяц при ставке 600 ₽/ч и подписке {rubles(tenderPlans[0].monthly)}</dd></div>
+            <div><dt className="bt-display-number">{tenderCaseCounts.excluded}</dt><dd>Исключено закупок</dd></div>
+            <div><dt className="bt-display-number">{Math.floor(caseEstimate.minutes / 60)} ч {caseEstimate.minutes % 60} мин</dt><dd>Расчётное время</dd></div>
+            <div><dt className="bt-display-number">{rubles(caseEstimate.value)}</dt><dd>Стоимость этого времени</dd></div>
+            <div><dt className="bt-display-number">≈ 6 ч</dt><dd>Эквивалент месячной подписки {rubles(tenderPlans[0].monthly)} при ставке 600 ₽/ч</dd></div>
           </dl>
           <TenderCalculator />
         </section>
 
         <section className="nt-section" id="tender-evidence">
           <h2>Как НейроТендеролог работает на реальных закупках</h2>
-          <div className="nt-grid nt-two">
-            <figure className="nt-card nt-proof">
-              <h3>193 проверено · 193 исключено · 0 подошло</h3>
-              <img src={proofPath + "/tender_daily_zero_public.webp"} alt="Дневная сводка 18 октября: 193 новых закупки исключены при первичной проверке" width={517} height={555} loading="lazy" />
-              <figcaption>18 октября 2026. Полный отсев по двум активным направлениям.</figcaption>
-            </figure>
-            <figure className="nt-card nt-proof">
-              <h3>Одна подходящая закупка найдена</h3>
-              <img src={proofPath + "/tender_daily_match_public.webp"} alt="Сводка 7 октября: одна подходящая закупка и четыре для оценки специалистом" width={587} height={917} loading="lazy" />
-              <figcaption>7 октября 2026. Ещё четыре предложения поступили на оценку специалиста.</figcaption>
-            </figure>
+          <div className="nt-card nt-proof">
+            <h3>{tenderCaseResultText}</h3>
+            <p>Данные по двум профилям «НейроРешений» за {tenderCasePeriod}. В кейсе показаны причины отсева и примеры найденных предложений.</p>
           </div>
-          <Link className="bt-cta-text nt-inline" to={proofPath}>Открыть полный кейс <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link className="bt-cta-text nt-inline" to={tenderCasePath}>Открыть полный кейс <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </section>
 
         <section className="nt-section" id="tender-quality">

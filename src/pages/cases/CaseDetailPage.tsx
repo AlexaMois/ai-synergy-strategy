@@ -69,26 +69,6 @@ const casesData: Record<string, CaseData> = {
       "Снижена зависимость от ручного поиска по документации",
     ],
   },
-  "neurotenderolog": {
-    slug: "neurotenderolog",
-    title: "НейроТендеролог",
-    subtitle: "Собственный программный сервис НейроРешений по подписке для отбора закупок",
-    targetAudience: "компании, которые отбирают подходящие закупки",
-    industry: "Закупки · Отбор закупок",
-    price: "—",
-    status: "в промышленной эксплуатации",
-    task: "Уменьшить ручной просмотр закупок и повысить управляемость отбора. Это собственный сервис НейроРешений по подписке для компаний, работающих с закупками. Сервис развивается с 2025; текущая обновлённая версия в промышленной эксплуатации с июня 2026.",
-    actions: [
-      "Создали многоступенчатую фильтрацию закупок",
-      "Добавили ИИ-оценку соответствия и углублённый разбор документации",
-      "Настроили доставку карточек подходящих закупок в MAX",
-    ],
-    results: [
-      "3 постоянных клиента, один пользуется сервисом более года",
-      "Система просматривает до 750 закупок в день на одно направление. Это эксплуатационный показатель. Финансовый эффект оценивается отдельно",
-      "Сервис анализирует закупки и передаёт подходящие варианты для решения специалиста. Оценка экономического эффекта требует данных об использовании сервиса",
-    ],
-  },
   "caregiver-matching": {
     slug: "caregiver-matching",
     title: "Система подбора и сопровождения сиделок",
@@ -136,6 +116,19 @@ const CaseDetailPage = () => {
   const caseData = slug ? casesData[slug] : null;
   const project = slug ? caseForPath(`/cases/${slug}`) : undefined;
 
+  if (project?.id === "neurotenderolog") {
+    return (
+      <PageTransition>
+        <div className="min-h-screen">
+          <PageBreadcrumbs currentPage={project.client} parentPages={[{ label: "Кейсы", href: "/cases" }]} />
+          <NeuroTenderologContent />
+          <Partners />
+          <Footer />
+        </div>
+      </PageTransition>
+    );
+  }
+
   if (!caseData) {
     return (
       <PageTransition>
@@ -177,12 +170,6 @@ const CaseDetailPage = () => {
         {slug === "aktransservice" ? (
           <>
             <AkTransServiceContent />
-            <Partners />
-            <Footer />
-          </>
-        ) : slug === "neurotenderolog" ? (
-          <>
-            <NeuroTenderologContent />
             <Partners />
             <Footer />
           </>

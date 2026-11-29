@@ -111,10 +111,55 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/cases/neurotenderolog": {
-      "title": "НейроТендеролог: кейс первичного отбора закупок | НейроРешения",
-      "description": "Профиль закупок, первичный отбор и карточки для специалиста. Оригинальные скриншоты и результаты эксплуатации НейроТендеролога.",
+      "title": "Автоматизация поиска закупок с ИИ: кейс НейроТендеролога",
+      "description": "Кейс «НейроРешений» за 20–27 ноября 2026 года. Из 350 закупок 341 исключена по профилю, 6 подошли, 3 переданы на рассмотрение. Реестр и расчёт трудозатрат.",
       "ogType": "article",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Как «НейроРешения» автоматизировали поиск закупок для собственного бизнеса",
+            "mainEntityOfPage": "https://aleksamois.ru/cases/neurotenderolog/",
+            "temporalCoverage": "2026-11-20/2026-11-27",
+            "inLanguage": "ru-RU",
+            "author": {
+              "@type": "Organization",
+              "name": "НейроРешения",
+              "url": "https://aleksamois.ru/"
+            },
+            "about": {
+              "@type": "SoftwareApplication",
+              "name": "НейроТендеролог",
+              "url": "https://aleksamois.ru/services/neurotenderolog/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Главная",
+                "item": "https://aleksamois.ru/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Кейсы",
+                "item": "https://aleksamois.ru/cases/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "НейроТендеролог",
+                "item": "https://aleksamois.ru/cases/neurotenderolog/"
+              }
+            ]
+          }
+        ]
+      }
     },
     "/cases/caregiver-matching": {
       "title": "Подбор сиделок: кейс разработки под бизнес-процесс | НейроРешения",
