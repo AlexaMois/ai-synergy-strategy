@@ -12,7 +12,7 @@ import { getBreadcrumbs } from "@/utils/breadcrumbSchema";
 const CasesPage = () => {
   const [problem, setProblem] = useState<CaseProblem | "all">("all");
   const projects = publishedCases(problem);
-  const description = "Реальные проекты, рабочие инструменты и результаты. Выберите знакомую бизнес-задачу и посмотрите реализованное решение";
+  const description = "Выберите задачу, похожую на вашу. В проектах показано, как была устроена работа, что изменилось и чем подтверждён результат";
   return (
     <PageTransition>
       <Helmet>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 
 import Footer from "@/components/Footer";
@@ -25,8 +26,8 @@ const CaseStudyKraypotrebsoyuz = () => {
       {
         "@type": ["Article", "CaseStudy"],
         "@id": "https://aleksamois.ru/cases/kraypotrebsoyuz#article",
-        "headline": "Крайпотребсоюз: как совместно выстроили ИИ-архитектуру и отказались от серверов за 1,5 млн ₽",
-        "description": "Как региональное объединение кооперативов сэкономило 1,3 млн ₽ благодаря правильной архитектуре вместо покупки серверов",
+        "headline": "Крайпотребсоюз: аудит и экономия на ИТ-инфраструктуре",
+        "description": "Аудит процессов и выбор цифровой архитектуры. 1,3 млн ₽ предотвращённых капитальных расходов на серверное оборудование",
         "author": {
           "@type": "Person",
           "name": "Александра Моисеева",
@@ -46,11 +47,11 @@ const CaseStudyKraypotrebsoyuz = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Крайпотребсоюз: ИИ-архитектура вместо серверов за 1,5 млн ₽ | Александра Моисеева</title>
-        <meta name="description" content="Кейс: как совместно выстроили ИИ-архитектуру и сэкономили 1,3 млн ₽ на серверном оборудовании. Внедрение Bpium, автоматизация договоров." />
+        <title>Крайпотребсоюз: аудит и экономия на ИТ-инфраструктуре | НейроРешения</title>
+        <meta name="description" content="Аудит процессов и выбор цифровой архитектуры. 1,3 млн ₽ предотвращённых капитальных расходов на серверное оборудование" />
         <link rel="canonical" href="https://aleksamois.ru/cases/kraypotrebsoyuz/" />
-        <meta property="og:title" content="Крайпотребсоюз: ИИ-архитектура вместо серверов за 1,5 млн ₽" />
-        <meta property="og:description" content="Как региональное объединение кооперативов сэкономило 1,3 млн ₽ благодаря правильной архитектуре" />
+        <meta property="og:title" content="Крайпотребсоюз: аудит и экономия на ИТ-инфраструктуре" />
+        <meta property="og:description" content="Аудит процессов и выбор цифровой архитектуры. 1,3 млн ₽ предотвращённых капитальных расходов на серверное оборудование" />
         <meta property="og:url" content="https://aleksamois.ru/cases/kraypotrebsoyuz" />
         <meta property="og:type" content="article" />
         <script type="application/ld+json">
@@ -82,7 +83,7 @@ const CaseStudyKraypotrebsoyuz = () => {
                 </h1>
                 <dl className="mt-8 rounded-[24px] bg-card/90 p-5 shadow-card ring-1 ring-foreground/5 md:p-6">
                   <dd className="bt-display-number text-4xl md:text-5xl font-bold text-foreground mb-2">1,3 млн ₽</dd>
-                  <dt className="text-sm text-foreground/75 leading-relaxed">экономия капитальных затрат<br />(отказ от серверного оборудования)</dt>
+                  <dt className="text-sm text-foreground/75 leading-relaxed">предотвращённые капитальные расходы<br />(отказ от покупки серверного оборудования)</dt>
                 </dl>
               </div>
               
@@ -384,8 +385,8 @@ const CaseStudyKraypotrebsoyuz = () => {
                 <p className="text-4xl font-bold text-primary-dark mb-2">
                   ~<AnimatedNumber value={1.3} decimals={1} className="text-primary" /> млн ₽
                 </p>
-                <p className="text-sm text-foreground font-medium">экономия капитальных затрат</p>
-                <p className="text-xs text-foreground/75 mt-1">Обоснованный выбор архитектуры позволил сократить капитальные расходы на серверное оборудование.</p>
+                <p className="text-sm text-foreground font-medium">предотвращённые капитальные расходы на серверы</p>
+                <p className="text-xs text-foreground/75 mt-1">Сумма отражает предотвращённые расходы на покупку серверного оборудования. Вложения во внедрение и сопровождение относятся к историческому проекту.</p>
               </div>
             </div>
           </div>
@@ -560,6 +561,7 @@ const CaseStudyKraypotrebsoyuz = () => {
             <h2 className="text-2xl md:text-4xl font-bold text-background leading-tight mb-6">
               Хотите получить похожий результат для вашей компании?
             </h2>
+              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/digital-audit" className="text-sm font-semibold underline underline-offset-4 text-background">Комплексный аудит</Link> <Link to="/services/digital-solution-design" className="text-sm font-semibold underline underline-offset-4 text-background">Проектирование цифрового решения</Link></div>
             <PillButton variant="light" size="md" onClick={scrollToContact}>
               Обсудить похожую задачу
             </PillButton>

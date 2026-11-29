@@ -310,7 +310,7 @@ export const pillarPages: PillarPageData[] = [
     ],
     relatedCases: [
       { href: "/cases/cargo-express", label: "Cargo Express", description: "Автоматизация обработки заявок и документов." },
-      { href: "/cases/kraypotrebsoyuz", label: "КрайПотребСоюз", description: "Отказ от покупки серверов: 1,3 млн ₽ разовой экономии капитальных затрат." },
+      { href: "/cases/kraypotrebsoyuz", label: "КрайПотребСоюз", description: "1,3 млн ₽ предотвращённых капитальных расходов на серверное оборудование." },
       { href: "/cases/production-doc-search", label: "Производственный поиск документов", description: "3 секунды вместо 25 минут на поиск." },
     ],
     relatedBlogSlugs: [
@@ -461,7 +461,7 @@ export const pillarPages: PillarPageData[] = [
     metricCards: [
       { value: "68 документов", label: "переведены в управляемый цифровой контур" },
       { value: "4 раунда проверки", label: "качества ответов RAG по базе знаний" },
-      { value: "1,3 млн ₽", label: "разовой экономии капитальных затрат за счёт отказа от покупки серверного оборудования" },
+      { value: "1,3 млн ₽", label: "предотвращённых капитальных расходов на серверное оборудование" },
     ],
     faq: [
       { question: "Как выбрать первый приоритет цифровизации?", answer: "Сопоставьте потери, наличие данных и готовность владельца процесса. Начните с задачи, для которой можно зафиксировать исходное состояние и проверить результат." },
@@ -521,7 +521,7 @@ export const pillarPages: PillarPageData[] = [
       { href: "/services/digital-tools-program", label: "Корпоративное обучение", description: "Цифровые инструменты на рабочих задачах команды." },
     ],
     relatedCases: [
-      { href: "/cases/kraypotrebsoyuz", label: "КрайПотребСоюз", description: "Отказ от покупки серверов: 1,3 млн ₽ разовой экономии капитальных затрат." },
+      { href: "/cases/kraypotrebsoyuz", label: "КрайПотребСоюз", description: "1,3 млн ₽ предотвращённых капитальных расходов на серверное оборудование." },
       { href: "/cases/cargo-express", label: "Cargo Express", description: "От ручных заявок к управляемой системе." },
       { href: "/cases/aktransservice", label: "АкТрансСервис", description: "Порядок в процессах и данных." },
     ],
