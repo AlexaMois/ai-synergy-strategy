@@ -187,7 +187,7 @@ try {
           });
           assert(refinements.price.font.includes("Georgia")&&refinements.price.style==="italic"&&refinements.price.color==="rgb(33, 33, 33)","Graphite editorial consultation price");
           assert(refinements.title.font.includes("Georgia")&&refinements.title.style==="italic"&&refinements.title.color==="rgb(33, 33, 33)","Graphite editorial consultation title");
-          assert.equal(refinements.arrow.background,"rgb(255, 255, 255)","Neutral capsule arrow on steel");
+          assert.equal(refinements.arrow.background,"rgb(61, 220, 232)","Brand cyan capsule arrow on the consultation card");
           assert.deepEqual(refinements.steps,["Человек","Процессы","Бизнес","Технологии"],"Four method steps");
           assert(refinements.accent.font.includes("Georgia")&&refinements.accent.style==="italic"&&refinements.accent.color==="rgb(255, 255, 255)","White editorial process title");
           assert(refinements.form.includes("linear-gradient"),"Preserve dark contact surface");
