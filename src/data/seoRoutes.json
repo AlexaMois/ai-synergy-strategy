@@ -146,6 +146,12 @@
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/hermes-guide": {
+      "title": "Hermes Agent на русском: установка, настройка и работа | НейроРешения",
+      "description": "Практический гайд по Hermes Agent: установка, выбор модели, Telegram и MAX, память, Skills, безопасность и стоимость. Сравнение с OpenClaw.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/plaud-guide": {
       "title": "PLAUD Note: инструкция на русском языке | НейроРешения",
       "description": "Как выбрать модель, записать встречу, получить расшифровку и краткое содержание, проверить минуты и экспортировать результат.",

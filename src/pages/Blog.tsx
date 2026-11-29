@@ -87,6 +87,8 @@ const Blog = () => {
 
       <div className="container mx-auto max-w-7xl px-4 pb-3">
         <Link to="/materials/plaud-guide" className="text-primary-dark underline underline-offset-4">Практическая инструкция по PLAUD Note</Link>
+        <span aria-hidden="true"> · </span>
+        <Link to="/materials/hermes-guide" className="text-primary-dark underline underline-offset-4">Практический гайд по Hermes Agent</Link>
       </div>
       {/* Category Tabs */}
       <section className="py-8 bg-background">

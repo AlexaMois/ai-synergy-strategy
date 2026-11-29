@@ -43,6 +43,17 @@ for (const [route,meta] of Object.entries(pages)) {
     ...Object.entries({'twitter:card':'summary_large_image','twitter:title':meta.title,'twitter:description':meta.description,'twitter:url':url,'twitter:image':defaultImage}).map(([k,v])=>tag(k,v))
   ];
   html = html.replace('</head>',entries.join('\n')+'\n</head>');
+  if (route === '/materials/hermes-guide') {
+    const guideDir = path.join(root, 'src/pages/materials');
+    const content = fs.readFileSync(path.join(guideDir, 'hermes-guide-content.html'), 'utf8');
+    const css = fs.readFileSync(path.join(guideDir, 'hermes-guide.css'), 'utf8');
+    const schema = JSON.parse(fs.readFileSync(path.join(guideDir, 'hermes-guide-schema.json'), 'utf8'));
+    const mount = '<div id="root"></div>';
+    if (!html.includes(mount)) throw new Error('Hermes guide mount element is missing');
+    html = html.replace(mount, () => '<div id="root">' + content + '</div>');
+    const head = '<style>' + css + '</style><script type="application/ld+json" data-rh="true">' + JSON.stringify(schema) + '</script>';
+    html = html.replace('</head>', () => head + '</head>');
+  }
   output(route,html);
 }
 for (const [from,to] of Object.entries(redirects)) {

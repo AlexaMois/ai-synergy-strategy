@@ -38,6 +38,7 @@ const CasesPage = lazy(() => import("./pages/CasesPage"));
 const CaseDetailPage = lazy(() => import("./pages/cases/CaseDetailPage"));
 const MaterialsPage = lazy(() => import("./pages/materials/MaterialsPage"));
 const Checklist30Page = lazy(() => import("./pages/materials/Checklist30Page"));
+const HermesGuidePage = lazy(() => import("./pages/materials/HermesGuidePage"));
 const PlaudGuidePage = lazy(() => import("./pages/materials/PlaudGuidePage"));
 
 const LegalPage = lazy(() => import("./pages/legal/LegalPage"));
@@ -154,6 +155,7 @@ const AppContent = () => {
           <Route path="/materials/blog" element={<Blog />} />
           <Route path="/materials/blog/:slug" element={knownPath ? <BlogPost /> : <NotFound />} />
           <Route path="/materials/checklist-30" element={<Checklist30Page />} />
+          <Route path="/materials/hermes-guide" element={<HermesGuidePage />} />
           <Route path="/materials/plaud-guide" element={<PlaudGuidePage />} />
           
           {/* About */}
