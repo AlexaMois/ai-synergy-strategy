@@ -1,3 +1,4 @@
+import { trainingFormats, trainingTitle } from "@/data/expertOffers";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
@@ -12,11 +13,11 @@ import { setContactIntent } from "@/lib/contactIntent";
 const seo: Record<string,{title:string;h1:string;description:string}> = {
   "owner-digital-session": { title:"Стратегическая встреча для собственника за 17 000 ₽",h1:"Выберите первый приоритет за одну стратегическую встречу",description:"Личный разбор текущей ситуации с Александрой. Главное ограничение, первый шаг, ответственность и письменные выводы на одной странице. 17 000 ₽." },
   "digital-development-strategy": { title:"Стратегия цифрового развития бизнеса на 90 дней",h1:"План цифровых изменений на 90 дней",description:"Анализ нескольких процессов, интервью и порядок действий на 90 дней. Стратегия цифрового развития бизнеса за 78 000 ₽." },
-  "digital-audit": { title:"Глубокий аудит процессов перед цифровизацией",h1:"Аудит бизнес-процессов компании",description:"Карта процессов, потери ручной работы, данные, риски, бюджетные ориентиры и дорожная карта. Аудит от 116 000 ₽." },
+  "digital-audit": { title:"Комплексный аудит бизнес-процессов",h1:"Комплексный аудит бизнес-процессов",description:"Карта процессов и потерь, приоритеты, предварительная экономика и дорожная карта на 90 дней. Аудит от 116 000 ₽." },
   "digital-solution-design": { title:"Проектирование и разработка цифрового решения",h1:"Рабочее цифровое решение для одной задачи бизнеса",description:"Проектирование, интеграции, тестирование, запуск и передача решения. Разработка под процесс от 260 000 ₽." },
   "implementation-support": { title:"Управление и сопровождение цифрового внедрения",h1:"Доведём цифровое внедрение до рабочего результата",description:"Ответственные, этапы, подрядчики, сроки, приёмка и обучение сотрудников. Сопровождение внедрения 89 000–170 000 ₽ в месяц." },
   "digital-tools-support": { title:"Эксплуатация и сопровождение цифровых инструментов",h1:"Работающая система под контролем",description:"Мониторинг обращений, исправления, инструкции и развитие внедрённых решений. Сопровождение 35 000–89 000 ₽ в месяц." },
-  "digital-tools-program": { title:"Обучение команды цифровым инструментам и ИИ",h1:"Корпоративное обучение команды работе с ИИ",description:"Практическая корпоративная программа: документы, таблицы, тексты, источники, правила использования ИИ. 68 000–152 000 ₽." },
+  "digital-tools-program": { title:"Обучение команды цифровым инструментам и ИИ",h1:trainingTitle,description:"Корпоративная программа: компактная от 68 000 ₽, практическая 120 000 ₽, персонализированная 160 000 ₽ за группу." },
 };
 const fixed = (price:string)=> !/(от|–|-|\/мес)/.test(price);
 
@@ -97,6 +98,35 @@ const ServiceDetailPage = () => {
             </div>
           </section>
 
+          {service.slug === "digital-audit" && <section className="container mx-auto max-w-7xl px-4 pb-12" aria-labelledby="audit-roadmap">
+            <div className="rounded-[24px] border border-border p-6 md:p-8">
+              <h2 id="audit-roadmap">Дорожная карта на 90 дней</h2>
+              <p className="mt-3 max-w-3xl">По каждому этапу руководитель видит приоритет, действие, ответственного, контрольный срок и критерий результата. План помогает поручить работу и проверить исполнение.</p>
+              <h3 className="mt-6">Пример строки дорожной карты</h3>
+              <p className="mt-2">Учебный пример без данных клиента. Срок и критерий показаны для иллюстрации формата.</p>
+              <dl className="mt-4 grid gap-4 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div><dt className="font-semibold">Потеря</dt><dd>Сотрудники вручную сводят данные из нескольких таблиц.</dd></div>
+                <div><dt className="font-semibold">Первый этап • дни 1–30</dt><dd>Выбрать общий шаблон и проверить сведение данных на одном подразделении.</dd></div>
+                <div><dt className="font-semibold">Ответственный</dt><dd>Руководитель подразделения.</dd></div>
+                <div><dt className="font-semibold">Критерий результата</dt><dd>Итоги тестового отчёта совпадают с исходными таблицами. Время подготовки зафиксировано.</dd></div>
+              </dl>
+            </div>
+          </section>}
+
+          {service.slug === "digital-tools-program" && <section id="training-formats" className="container mx-auto max-w-7xl scroll-mt-28 px-4 pb-12">
+            <h2>Выберите формат для вашей команды</h2>
+            <div className="mt-5 grid gap-4 lg:grid-cols-3">
+              {trainingFormats.map(item => <article key={item.id} id={item.id} className="flex min-w-0 scroll-mt-28 flex-col items-start gap-3 rounded-[24px] border border-border bg-white p-5">
+                <h3>{item.title}</h3>
+                <p className="bt-display-number text-2xl">{item.price} <span className="sr-only">за группу</span></p>
+                <p>{item.schedule}</p>
+                <p>{item.result}</p>
+                <Link to={"/start?offer=" + item.id + "&format=training#contact"} className="bt-cta-text mt-auto inline-flex items-center gap-2">Обсудить формат <ArrowRight size={16} className="shrink-0" aria-hidden="true"/></Link>
+              </article>)}
+            </div>
+            <p className="mt-4 max-w-3xl">Цены указаны за группу. Подтверждаем программу, задачи команды, разрешённые материалы и график до начала. Платные сервисы, разработка и интеграции рассчитываются отдельно. Индивидуальные программы оцениваем по смете.</p>
+          </section>}
+
           {forWhom?.list && (
             <section className="container mx-auto max-w-7xl px-4 pb-14 md:pb-20">
               <div className="grid gap-8 md:grid-cols-12">
@@ -135,7 +165,7 @@ const ServiceDetailPage = () => {
                 <ShieldCheck className="mb-4 h-7 w-7 text-primary-dark" aria-hidden="true"/>
                 <h2 className="text-xl font-bold text-foreground">Люди и ответственность</h2>
                 <p className="mt-3 leading-relaxed text-foreground/75">{detail.people}</p>
-                {service.slug==="digital-audit"&&<p className="mt-3 text-foreground/75"><strong>Чем аудит отличается от бесплатной проверки?</strong> Бесплатная проверка даёт предварительный результат по одной операции. Аудит охватывает согласованные процессы и подразделения, включает интервью, анализ материалов и карту внедрения. <Link className="underline underline-offset-4" to="/start">Открыть бесплатную проверку</Link>.</p>}
+                {service.slug==="digital-audit"&&<p className="mt-3 text-foreground/75"><strong>Чем аудит отличается от бесплатной проверки?</strong> Бесплатная проверка даёт предварительный результат по одной операции. Аудит охватывает согласованные процессы и подразделения и даёт подробную дорожную карту на 90 дней. Итоговая цена зависит от числа отделов и процессов. <Link className="underline underline-offset-4" to="/start">Открыть бесплатную проверку</Link>.</p>}
               </div>
               <div className="rounded-[24px] border border-border p-6 md:p-8">
                 <ArrowRight className="mb-4 h-7 w-7 text-primary-dark" aria-hidden="true"/>

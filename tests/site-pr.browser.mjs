@@ -103,7 +103,7 @@ try {
         assert.equal(await question.getAttribute("aria-expanded"), "true", "Question expanded: " + label);
       }
       await checkLayout("expanded industry");
-      await main.getByRole("button", { name: "Пригласить специалиста", exact: true }).click();
+      await main.getByRole("button", { name: "Записаться на консультацию", exact: true }).click();
       await inView("#contact");
       await visible(contact.locator("#name"));
       await visible(contact.locator("#phone"));
@@ -120,13 +120,13 @@ try {
 
       await goto("/");
       // The paid offer and secondary journey are explicit current homepage contracts.
-      const offer = main.getByRole("heading", { name: "Выездная консультация" });
+      const offer = main.getByRole("heading", { name: "Экспертная консультация по цифровому развитию бизнеса" });
       await visible(offer);
       await offer.scrollIntoViewIfNeeded();
       const offerCard = main.locator("#home-start .bt-start-card");
       assert.equal(await offerCard.count(), 1, "Exactly one consultation card");
-      await visible(offerCard.getByRole("heading", { name: "Выездная консультация", exact: true }));
-      await visible(offerCard.getByText("Красноярск · До 1 часа", { exact: true }));
+      await visible(offerCard.getByRole("heading", { name: "Экспертная консультация по цифровому развитию бизнеса", exact: true }));
+      await visible(offerCard.getByText("Онлайн или выезд в Красноярске · До 1 часа", { exact: true }));
       await visible(offerCard.getByText(/Стоимость консультации полностью засчитывается/));
       await visible(offerCard.getByText(/8[\s\u00a0\u202f]*000\s*₽/));
       assert.match(await offerCard.locator(".bt-start-price").innerText(), /^8[\s\u00a0\u202f]*000\s*₽$/u, "Exact fixed consultation price");

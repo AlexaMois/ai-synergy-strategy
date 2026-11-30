@@ -116,8 +116,8 @@ const Navigation = () => {
   }, [isMobileMenuOpen]);
   const navLinks: NavLink[] = [
     {"href":"/start","label":"С чего начать","isScroll":false},
-    {"href":"/services","label":"Продукты и автоматизация","isScroll":false,"submenu":[{"href":"/services/neurotenderolog","label":"НейроТендеролог"},{"href":"/products/knowledge-management","label":"Корпоративный портал знаний"},{"href":"/ai-agents","label":"ИИ-агенты для бизнеса"},{"href":"/services/automation","label":"Комплексная автоматизация"}]},
-    {"href":"/expert","label":"Экспертная работа","isScroll":false,"submenu":[{"href":"/expert","label":"Выездная консультация"},{"href":"/services/digital-audit","label":"Аудит бизнес-процессов"},{"href":"/services/digital-tools-program","label":"Корпоративное обучение"},{"href":"/expert","label":"ДПО"}]},
+    {"href":"/services","label":"Продукты и автоматизация","isScroll":false,"submenu":[{"href":"/services/neurotenderolog","label":"НейроТендеролог"},{"href":"/products/knowledge-management","label":"Корпоративный портал знаний"},{"href":"/ai-agents","label":"ИИ-агенты для бизнеса"},{"href":"/services/automation","label":"Комплексная автоматизация"},{"href":"/services/automation#adaptation","label":"Адаптация действующих систем"}]},
+    {"href":"/expert","label":"Экспертная работа","isScroll":false,"submenu":[{"href":"/expert#onsite","label":"Экспертная консультация"},{"href":"/services/digital-audit","label":"Комплексный аудит"},{"href":"/services/digital-tools-program","label":"Корпоративное обучение"},{"href":"/expert#dpo","label":"ДПО"}]},
     {"href":"/cases","label":"Кейсы","isScroll":false},
     {"href":"/about","label":"Об Александре","isScroll":false}
   ];
