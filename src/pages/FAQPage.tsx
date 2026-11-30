@@ -1,6 +1,6 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Compass, Wallet, Map, GraduationCap, LifeBuoy, Search, X, Shield, FileSearch } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -230,10 +230,21 @@ const faqCategories: FAQCategory[] = [
 // Flatten all questions for Schema.org
 const allQuestions = faqCategories.flatMap(cat => cat.questions);
 
+const obligationsId = "technical-obligations";
+
 const FAQPage = () => {
-  const [activeCategory, setActiveCategory] = useState(window.location.hash === "#technical-obligations" ? "technical-obligations" : "start");
+  const { hash, key } = useLocation();
+  const opensObligations = hash === `#${obligationsId}`;
+  const [activeCategory, setActiveCategory] = useState(opensObligations ? obligationsId : "start");
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (opensObligations) {
+      setActiveCategory(obligationsId);
+      setSearchQuery("");
+    }
+  }, [opensObligations, key]);
 
   const scrollToContact = () => {
     trackCTAClick({ location: 'faq' });
@@ -426,10 +437,17 @@ const FAQPage = () => {
             ) : (
               // Category view
               activeData && (
-                <Accordion type="single" collapsible className="bt-faq-list">
+                <Accordion
+                  key={`${activeCategory}-${key}`}
+                  type="single"
+                  collapsible
+                  defaultValue={opensObligations && activeCategory === obligationsId ? "item-0" : undefined}
+                  className="bt-faq-list"
+                >
                   {activeData.questions.map((item, index) => (
                     <AccordionItem
                       key={`${activeCategory}-${index}`}
+                      id={activeCategory === obligationsId && index === 0 ? obligationsId : undefined}
                       value={`item-${index}`}
                       className="bt-faq-item"
                     >

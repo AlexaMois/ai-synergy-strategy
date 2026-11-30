@@ -157,6 +157,28 @@ try {
       await footerContact.click();
       await inView("#contact");
       await checkLayout("/cases");
+      await goto("/");
+      const footer = page.locator("footer");
+      assert.equal(await footer.getByRole("link", { name: "Готовые мини-агенты", exact: true }).getAttribute("href"), "/mini-agents");
+      assert.equal(await footer.getByRole("link", { name: "ИИ-агенты для бизнеса", exact: true }).getAttribute("href"), "/ai-agents");
+      await footer.getByRole("link", { name: /Дипломированный специалист по ИИ/ }).click();
+      await inView("#qualifications");
+      await page.locator("#qualifications").getByRole("button", { name: /Продуктовый подход в НИОКР/ }).click();
+      const certificate = page.getByRole("dialog").getByRole("img", { name: /Продуктовый подход в НИОКР/ });
+      await visible(certificate);
+      await page.waitForFunction(() => document.querySelector('[role="dialog"] img')?.naturalWidth > 0);
+      await page.screenshot({ path: "artifacts/site-pr/" + name + "-mik-certificate.png" });
+      await page.keyboard.press("Escape");
+
+      await goto("/services/automation/");
+      await page.getByRole("link", { name: "Договорные условия эксплуатации" }).click();
+      await inView("#technical-obligations");
+      const obligations = page.getByRole("button", { name: "Какие технические обязательства действуют после запуска?" });
+      assert.equal(await obligations.getAttribute("aria-expanded"), "true");
+      await goto("/faq/#technical-obligations");
+      await inView("#technical-obligations");
+      assert.equal(await obligations.getAttribute("aria-expanded"), "true");
+
       assert.deepEqual(errors, [], name + ": uncaught JavaScript errors");
       console.log("PASS", name, "homepage, metadata, industries, contact, self-check, services, cases");
     } catch (error) {
