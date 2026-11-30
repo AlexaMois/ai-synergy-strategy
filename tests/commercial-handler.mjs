@@ -21,7 +21,7 @@ globalThis.fetch=async (url,init)=>{
 };
 const {handleRequest}=await import("../forms-handler/index.mjs");
 const catalog=JSON.parse(await readFile(new URL("../src/data/commercialCatalog.json",import.meta.url),"utf8"));
-const cases=[...catalog.mini.map(m=>[m.id,"connect","5",m.license==="standard"?"plus":undefined]),...catalog.hermes.map(h=>[h.id,h.fixed?"setup":"adaptation","5",undefined]),["product-neurotenderolog","demo","6"],["product-knowledge-management","demo","6"],["custom-agent","project","5"],["automation-process","project","5"],["automation-corporate-system","project","5"],["automation-integration","project","5"],["automation-custom-software","project","5"],["expert-onsite","onsite","2"],["expert-audit","audit","2"],["expert-training","training","3"]];
+const cases=[...catalog.mini.map(m=>[m.id,"connect","5",m.license==="standard"?"plus":undefined]),...catalog.hermes.map(h=>[h.id,h.fixed?"setup":h.price===null?"project":"adaptation","5",undefined]),["product-neurotenderolog","demo","6"],["product-knowledge-management","demo","6"],["custom-agent","project","5"],["automation-process","project","5"],["automation-corporate-system","project","5"],["automation-integration","project","5"],["automation-custom-software","project","5"],["automation-adaptation","adaptation","5"],["expert-onsite","onsite","2"],["expert-onsite","online","2"],["expert-audit","audit","2"],["expert-training","training","3"],["expert-training-compact","training","3"],["expert-training-practical","training","3"],["expert-training-personalized","training","3"],["expert-dpo","training","3"]];
 for(const [i,[offerId,format,category,licensePlan]] of cases.entries()){
  const sourcePath="/start";
  const body={name:"CI Mock",phone:"+7 (999) 000-00-00",task:"Synthetic test only",consent:true,offerId,format,licensePlan,sourcePath,formName:offerId,pageUrl:"https://aleksamois.ru/start"};
@@ -30,7 +30,9 @@ for(const [i,[offerId,format,category,licensePlan]] of cases.entries()){
  const v=captured.at(-1);
  assert.equal(v["45"],category,offerId);
  assert.deepEqual(v["51"],["1"]);assert.equal(v["41"],"1");assert.deepEqual(v["42"],["1"]);assert.equal(v["44"],"2");
- assert(v["14"].includes("ID предложения: "+offerId));assert(v["14"].includes("Формат: "+format));assert(v["14"].includes("Источник: "+sourcePath));
+ assert(v["14"].includes("ID предложения: "+offerId));const label = { online: "Онлайн", onsite: "Выезд в Красноярске" }[format];
+ assert(v["14"].includes("Формат: "+(label || format)));
+ if (label) assert(v["47"].includes(label));assert(v["14"].includes("Источник: "+sourcePath));
  assert.equal(v["14"].includes("Лицензия: "),Boolean(licensePlan));assert(v["47"].length>10);assert.equal(v.intake_next_action,v["47"]);
  assert.deepEqual(Object.keys(notified.at(-1)).sort(),["createdAt","formName","pageUrl","recordId"]);
 }

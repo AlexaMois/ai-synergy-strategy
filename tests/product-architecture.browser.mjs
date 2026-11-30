@@ -6,7 +6,7 @@ assert(["localhost","127.0.0.1"].includes(BASE.hostname));
 const catalog=JSON.parse(await readFile(new URL("../src/data/commercialCatalog.json",import.meta.url),"utf8"));
 assert.deepEqual(catalog.mini.map(x=>x.price),[35000,50000,25000,45000,40000,65000,65000,75000,45000,40000,60000,95000,145000,45000,95000]);
 assert.deepEqual(catalog.licenses.map(x=>x.price),[990,1490,3990]);
-assert.deepEqual(catalog.hermes.map(x=>x.price),[36000,126000]);
+assert.deepEqual(catalog.hermes.map(x=>x.price),[36000,126000,null]);
 const folder="artifacts/site-pr/product-architecture";
 await mkdir(folder,{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -226,7 +226,7 @@ try {
           assert(visual.steel.includes("repeating-linear-gradient"),"Solutions steel");assert(visual.font.includes("Georgia")&&visual.accent==="rgb(33, 33, 33)","Solutions editorial typography "+JSON.stringify(visual));
           assert.deepEqual(await page.locator(".bt-sol-card").evaluateAll(ns=>ns.map(n=>n.getAttribute("href"))),["/products","/ai-agents","/services/automation","/expert"]);
         }
-        if(path==="/expert"){assert.equal(await page.locator("#onsite h2").innerText(),"Выездная консультация");assert.match(await page.locator("#onsite").innerText(),/8\s*000\s*₽/);assert.equal(await page.locator("#dpo").count(),1);}
+        if(path==="/expert"){assert.equal(await page.locator("#onsite h2").innerText(),"Экспертная консультация по цифровому развитию бизнеса");assert.match(await page.locator("#onsite").innerText(),/8\s*000\s*₽/);assert.equal(await page.locator("#dpo").count(),1);}
         if(path==="/about"){const block=page.locator("#company-directions");assert.equal(await block.locator("ul a").count(),4);assert(!/сопровождение цифрового внедрения|стратегия цифрового развития/i.test(await block.innerText()));const contrast=await block.evaluate(el=>{const lum=c=>c.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);const bg=lum(getComputedStyle(el).backgroundColor);return [...el.querySelectorAll("p, h2, ul a")].map(n=>{const fg=lum(getComputedStyle(n).color);return {text:n.textContent.slice(0,70),ratio:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};});});assert(contrast.every(x=>x.ratio>=7),"About commercial block contrast "+JSON.stringify(contrast));await block.screenshot({path:folder+"/"+viewport.width+"-block-about-directions.png",style:blockStyle});}
         if(path==="/mini-agents"){
           assert.equal(await page.locator("#catalog .nr-mini-card").count(),15);
@@ -259,8 +259,8 @@ try {
       const topLabels=await nav.locator(":scope > div > a, :scope > div > button, :scope > a").allTextContents();
       assert.deepEqual(topLabels.map(x=>x.trim()),["С чего начать","Продукты и автоматизация","Экспертная работа","Кейсы","Об Александре"]);
       for(const [label,expected] of [
-        ["Продукты и автоматизация",["/services/neurotenderolog","/products/knowledge-management","/ai-agents","/services/automation"]],
-        ["Экспертная работа",["/expert","/services/digital-audit","/services/digital-tools-program","/expert"]]
+        ["Продукты и автоматизация",["/services/neurotenderolog","/products/knowledge-management","/ai-agents","/services/automation","/services/automation#adaptation"]],
+        ["Экспертная работа",["/expert#onsite","/services/digital-audit","/services/digital-tools-program","/expert#dpo"]]
       ]){
         const trigger=nav.getByRole(desktop?"link":"button",{name:label,exact:true});
         if(desktop) await trigger.hover(); else await trigger.click();

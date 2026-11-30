@@ -92,7 +92,7 @@ export const buildContactSubmission = (data: ContactFormData, currentContext: Co
   selectedIndustry: contactContext?.industry || '',
   selectedQuestion: contactContext?.question || '',
   selectedQuestionTopic: contactContext?.topic || '',
-  formName: intent?.offerLabel || (intent?.kind === 'onsite' ? 'Выездная консультация — 8 000 ₽' : 'Форма обратной связи'),
+  formName: intent?.offerLabel || (intent?.kind === 'onsite' ? 'Экспертная консультация по цифровому развитию бизнеса · 8 000 ₽' : 'Форма обратной связи'),
   ...(intent?.offerId ? {offerId:intent.offerId,format:intent.format||'connect',licensePlan:intent.licensePlan,sourcePath:intent.sourcePath} : {}),
   consent: true,
   website: honeypot,
@@ -271,9 +271,17 @@ const Contact = ({ defaultComment = "", sectionId = "contact" }: ContactProps) =
             >
             {currentCase && <p className="mb-6 border-b border-border pb-4 text-sm text-muted-foreground">Похожая задача · {currentCase.client}</p>}
             {(isStartPage || isHomePage) && intent && <div data-commercial-intent={intent.offerId||"legacy"} className="mb-6 border-b border-border pb-4">
-              <p className="font-semibold text-foreground">{intent.offerLabel || (intent.kind === "onsite" ? "Выездная консультация — 8 000 ₽" : "Обсуждение внедрения")}</p>
+              <p className="font-semibold text-foreground">{intent.offerLabel || (intent.kind === "onsite" ? "Экспертная консультация по цифровому развитию бизнеса · 8 000 ₽" : "Обсуждение внедрения")}</p>
               {intent.assessment && <p className="mt-2 text-sm text-muted-foreground">К обращению приложен результат вашей проверки.</p>}
               <PillButton size="sm" variant="outline-dark" onClick={() => {setContactIntent(null); if(isStartPage && new URLSearchParams(location.search).has("offer")) navigate("/start#contact",{replace:true});}} className="mt-3">Обычное обращение</PillButton>
+            </div>}
+            {intent?.kind === "onsite" && <div className="mb-6">
+              <Label htmlFor="contact-consultation-format">Формат консультации <span aria-hidden="true">*</span></Label>
+              <select id="contact-consultation-format" required value={intent.format === "onsite" || intent.format === "online" ? intent.format : ""} onChange={event => setContactIntent({ ...intent, format: event.target.value || "consultation" })} className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 text-foreground">
+                <option value="">Выберите формат</option>
+                <option value="online">Онлайн</option>
+                <option value="onsite">Выезд в Красноярске</option>
+              </select>
             </div>}
             {isStartPage && intent && <div className="grid sm:grid-cols-2 gap-4 mb-6">
               <div><Label htmlFor="contact-budget">Бюджет (необязательно)</Label><select id="contact-budget" {...register("budget")} className="w-full mt-2 rounded-md border border-input bg-background px-3 py-2 text-foreground"><option value="">Не указывать</option>{budgetOptions.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}</select></div>

@@ -103,15 +103,31 @@ try {
         assert.equal(await question.getAttribute("aria-expanded"), "true", "Question expanded: " + label);
       }
       await checkLayout("expanded industry");
-      await main.getByRole("button", { name: "Пригласить специалиста", exact: true }).click();
+      await main.getByRole("button", { name: "Записаться на консультацию", exact: true }).click();
       await inView("#contact");
       await visible(contact.locator("#name"));
       await visible(contact.locator("#phone"));
       await visible(contact.locator("#comment"));
       await visible(contact.locator("#consent"));
 
-      // Free self-check must navigate and automatically open the diagnostic.
-      await main.getByRole("link", { name: "Проверить свой процесс бесплатно", exact: true }).click();
+      // At the scroll position where the floating callback used to cover the link,
+      // an ordinary tap must reach the link without forcing Playwright past an overlay.
+      const freeCheck = main.getByRole("link", { name: "Проверить свой процесс бесплатно", exact: true });
+      const floatingCallback = page.getByRole("button", { name: "Заказать звонок", exact: true });
+      if (name === "mobile") {
+        await freeCheck.evaluate(link => {
+          const targetTop = window.innerHeight - 64;
+          window.scrollTo({ top: window.scrollY + link.getBoundingClientRect().top - targetTop, behavior: "instant" });
+        });
+        await floatingCallback.waitFor({ state: "hidden" });
+        await freeCheck.click({ trial: true });
+        await page.evaluate(() => {
+          const startSection = document.getElementById("home-start");
+          window.scrollTo({ top: window.scrollY + startSection.getBoundingClientRect().bottom + 80, behavior: "instant" });
+        });
+        await visible(floatingCallback);
+      }
+      await freeCheck.click();
       await page.waitForURL(url => url.pathname.replace(/\/$/, "") === "/start");
       await visible(page.locator("#self-check"));
       await visible(page.locator("#self-check").locator("input, textarea, select, button").first());
@@ -120,13 +136,13 @@ try {
 
       await goto("/");
       // The paid offer and secondary journey are explicit current homepage contracts.
-      const offer = main.getByRole("heading", { name: "Выездная консультация" });
+      const offer = main.getByRole("heading", { name: "Экспертная консультация по цифровому развитию бизнеса" });
       await visible(offer);
       await offer.scrollIntoViewIfNeeded();
       const offerCard = main.locator("#home-start .bt-start-card");
       assert.equal(await offerCard.count(), 1, "Exactly one consultation card");
-      await visible(offerCard.getByRole("heading", { name: "Выездная консультация", exact: true }));
-      await visible(offerCard.getByText("Красноярск · До 1 часа", { exact: true }));
+      await visible(offerCard.getByRole("heading", { name: "Экспертная консультация по цифровому развитию бизнеса", exact: true }));
+      await visible(offerCard.getByText("Онлайн или выезд в Красноярске · До 1 часа", { exact: true }));
       await visible(offerCard.getByText(/Стоимость консультации полностью засчитывается/));
       await visible(offerCard.getByText(/8[\s\u00a0\u202f]*000\s*₽/));
       assert.match(await offerCard.locator(".bt-start-price").innerText(), /^8[\s\u00a0\u202f]*000\s*₽$/u, "Exact fixed consultation price");

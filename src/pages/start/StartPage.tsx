@@ -1,3 +1,4 @@
+import { adaptation, audit, consultation, trainingFormats, trainingTitle } from "@/data/expertOffers";
 import { useState, useRef, useEffect } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import catalog from "@/data/commercialCatalog.json";
@@ -6,7 +7,7 @@ import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { getBreadcrumbs } from "@/utils/breadcrumbSchema";
 import DiagnosticForm, { hasDiagnosticDraft } from "@/components/diagnostic/DiagnosticForm";
 import FAQTeaser from "@/components/FAQTeaser";
@@ -59,24 +60,53 @@ const StartPage = () => {
   }, [scenarioId]);
 
   const bookMeeting = () => {
-    setContactIntent({ kind: "onsite", offerId:"expert-onsite", offerLabel:"Выездная консультация — 8 000 ₽",format:"onsite",sourcePath:"/start",context:null });
-    scrollToContact();
+    setContactIntent({ kind: "onsite", offerId: consultation.id, offerLabel: consultation.title, format: "consultation", sourcePath: "/start", context: null });
+    if (requestedOffer && requestedOffer !== consultation.id) {
+      navigate("/start?offer=expert-onsite&format=consultation#contact");
+    } else {
+      scrollToContact();
+    }
   };
-  useEffect(() => {
-    const q=new URLSearchParams(location.search); const id=q.get("offer");
-    if(!id) { if(readContactIntent()?.offerId) setContactIntent(null); return; }
-    const offerNames:Record<string,string> = {"product-neurotenderolog":"НейроТендеролог","product-knowledge-management":"Корпоративный портал знаний","custom-agent":"Индивидуальная разработка ИИ-агентов","expert-onsite":"Выездная консультация — 8 000 ₽","expert-audit":"Комплексный аудит","expert-training":"Авторская программа «Цифровые инструменты для бизнеса»","automation-process":"Автоматизация бизнеса","automation-corporate-system":"Корпоративная информационная система","automation-integration":"Интеграция бизнес-систем","automation-custom-software":"Индивидуальное программное решение"};
-    const title=catalog.mini.find(x=>x.id===id)?.name||catalog.hermes.find(x=>x.id===id)?.name||offerNames[id];
-    if(!title)return;
-    const previous=readContactIntent(); const fmt=q.get("format")||"connect"; const license=q.get("license");
-    const format=["demo","connect","setup","adaptation","project","onsite","audit","training"].includes(fmt)?fmt:"connect";
-    const licensePlan=catalog.mini.some(m=>m.id===id&&m.license==="standard")&&catalog.licenses.some(l=>l.id===license)?license||undefined:undefined;
-    const mini=catalog.mini.find(x=>x.id===id);
-    const fallbackSource=mini?"/mini-agents/"+mini.slug:catalog.hermes.some(x=>x.id===id)?"/ai-agents/hermes":({"product-neurotenderolog":"/services/neurotenderolog","product-knowledge-management":"/products/knowledge-management","custom-agent":"/ai-agents/custom","expert-onsite":"/expert","expert-audit":"/services/digital-audit","expert-training":"/services/digital-tools-program"} as Record<string,string>)[id]||"/services/automation";
-    const sourcePath=previous?.offerId===id&&previous.sourcePath?previous.sourcePath:fallbackSource;
-    setContactIntent({kind:id==="expert-onsite"?"onsite":"implementation",offerId:id,offerLabel:title,format,licensePlan,sourcePath,context:null,process:title});
-  }, [location.search]);
 
+  useEffect(() => {
+    const query = new URLSearchParams(location.search);
+    const id = query.get("offer");
+    if (!id) {
+      if (readContactIntent()?.offerId) setContactIntent(null);
+      return;
+    }
+    const offers: Record<string, [title: string, source: string]> = {
+      "product-neurotenderolog": ["НейроТендеролог", "/services/neurotenderolog"],
+      "product-knowledge-management": ["Корпоративный портал знаний", "/products/knowledge-management"],
+      "custom-agent": ["Индивидуальная разработка ИИ-агентов", "/ai-agents/custom"],
+      [consultation.id]: [consultation.title, "/expert"],
+      "expert-audit": [audit.title, "/services/digital-audit"],
+      "expert-training": [trainingTitle, "/services/digital-tools-program"],
+      "expert-dpo": ["Дополнительное профессиональное образование", "/expert"],
+      [adaptation.id]: [adaptation.title, "/services/automation"],
+      "automation-process": ["Автоматизация бизнеса", "/services/automation"],
+      "automation-corporate-system": ["Корпоративная информационная система", "/services/automation"],
+      "automation-integration": ["Интеграция бизнес-систем", "/services/automation"],
+      "automation-custom-software": ["Индивидуальное программное решение", "/services/automation"],
+    };
+    for (const item of trainingFormats) {
+      offers[item.id] = [trainingTitle + " · " + item.title, "/services/digital-tools-program"];
+    }
+    const mini = catalog.mini.find(item => item.id === id);
+    const hermes = catalog.hermes.find(item => item.id === id);
+    const offer = mini ? [mini.name, "/mini-agents/" + mini.slug] : hermes ? [hermes.name, "/ai-agents/hermes"] : offers[id];
+    if (!offer) return;
+    const [title, fallbackSource] = offer;
+    const previous = readContactIntent();
+    const isConsultation = id === consultation.id;
+    const requestedFormat = query.get("format") || "";
+    const formats = isConsultation ? ["onsite", "online"] : ["demo", "connect", "setup", "adaptation", "project", "audit", "training"];
+    const format = formats.includes(requestedFormat) ? requestedFormat : isConsultation ? "consultation" : "connect";
+    const license = query.get("license");
+    const licensePlan = mini?.license === "standard" && catalog.licenses.some(item => item.id === license) ? license || undefined : undefined;
+    const sourcePath = previous?.offerId === id && previous.sourcePath ? previous.sourcePath : fallbackSource;
+    setContactIntent({ kind: isConsultation ? "onsite" : "implementation", offerId: id, offerLabel: title, format, licensePlan, sourcePath, context: null, process: title });
+  }, [location.search]);
 
   const flow = [
     { title: "Задача бизнеса", text: "Какого результата Вы хотите добиться и что сегодня этому мешает." },
@@ -98,20 +128,20 @@ const StartPage = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>С чего начать: бесплатная проверка и выездная консультация | НейроРешения</title>
+        <title>С чего начать: проверка бизнес-процесса, консультация и аудит | НейроРешения</title>
         <meta
           name="description"
-          content="Бесплатная проверка бизнес-процесса с PDF или выездная консультация за 8 000 ₽ в Красноярске."
+          content="Бесплатная проверка бизнес-процесса с PDF, экспертная консультация за 8 000 ₽ или комплексный аудит с дорожной картой на 90 дней."
         />
         <meta
           name="keywords"
           content="разбор цифровых задач, автоматизация процессов, с чего начать автоматизацию, стратегия цифрового развития, аудит процессов"
         />
         <link rel="canonical" href="https://aleksamois.ru/start/" />
-        <meta property="og:title" content="С чего начать: бесплатная проверка и выездная консультация | НейроРешения" />
+        <meta property="og:title" content="С чего начать: проверка бизнес-процесса, консультация и аудит | НейроРешения" />
         <meta
           property="og:description"
-          content="Бесплатная проверка бизнес-процесса с PDF или выездная консультация за 8 000 ₽ в Красноярске."
+          content="Бесплатная проверка бизнес-процесса с PDF, экспертная консультация за 8 000 ₽ или комплексный аудит с дорожной картой на 90 дней."
         />
         <meta property="og:url" content="https://aleksamois.ru/start/" />
         <meta property="og:type" content="website" />
@@ -177,11 +207,12 @@ const StartPage = () => {
           #start-brand-page .bt-start-hero h1{font-size:clamp(30px,3.35vw,48px)!important;line-height:1.04!important;letter-spacing:-.045em}
           #start-brand-page .bt-start-hero p{font-size:20px;max-width:720px;line-height:1.5;color:#3d3d3d;margin:0}
           #start-brand-page .bt-start-line{display:block;width:60px;height:4px;background:var(--bt-cyan);margin-bottom:24px}
-          #start-brand-page .bt-start-choices{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px}
+          #start-brand-page .bt-start-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
           #start-brand-page .bt-start-tile{border-radius:30px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;box-shadow:var(--bt-shadow)}
           #start-brand-page .bt-start-free{background:#212121 var(--bt-gloss);color:#fff}
           #start-brand-page .bt-start-paid{background-color:#d9d9d9;background-image:var(--bt-steel);color:#212121}
-          #start-brand-page .bt-start-tile h2{font-size:clamp(25px,2.5vw,34px)!important;margin-bottom:16px;max-width:540px}
+          #start-brand-page .bt-start-audit{background:#fff;border:1px solid #dedede;color:#212121}
+          #start-brand-page .bt-start-tile h2{font-size:22px!important;margin-bottom:16px;max-width:540px}
           #start-brand-page .bt-start-tile p{color:inherit!important;margin:0;max-width:540px}
           #start-brand-page .bt-start-tile .bt-start-eyebrow{font-family:"Golos Text",Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.17em;font-size:12px;margin-bottom:20px}
           #start-brand-page .bt-start-free .bt-start-eyebrow{color:var(--bt-cyan)!important}
@@ -227,6 +258,7 @@ const StartPage = () => {
             #start-brand-page .bt-start-consult{padding:50px 0}#start-brand-page .bt-start-steps{padding:23px}#start-brand-page .bt-start-steps .bt-start-step{grid-template-columns:35px minmax(0,1fr);gap:9px}#start-brand-page .bt-start-results{padding:0}
             #start-brand-page #contact{padding:40px 0}#start-brand-page #contact>.container>div{padding:23px;border-radius:24px}#start-brand-page #contact .grid:has(>form){grid-template-columns:minmax(0,1fr);gap:22px}#start-brand-page #contact form{padding:17px}
           }
+          @media(min-width:768px) and (max-width:1023px){#start-brand-page .bt-start-choices{grid-template-columns:repeat(2,minmax(0,1fr))}#start-brand-page .bt-start-audit{grid-column:1/-1}}
           @media(max-width:359px){#start-brand-page .bt-start-wrap{width:calc(100% - 28px)}#start-brand-page .bt-start-tile{padding:20px}#start-brand-page .bt-start-tile .bt-start-price{font-size:35px!important}#start-brand-page #contact>.container>div{padding:16px}}
         `}</style>
         <PageBreadcrumbs currentPage="С чего начать" />
@@ -234,27 +266,34 @@ const StartPage = () => {
         <main>
           <div className="bt-start-wrap">
             <section className="bt-start-hero">
-              <div><span className="bt-start-line" aria-hidden="true"/><h1>Бесплатная диагностика <em>бизнес-процесса</em></h1></div>
-              <p>Определите, с чего начать цифровизацию вашего бизнеса. Проверьте рабочий процесс самостоятельно или обсудите задачу с экспертом.</p>
+              <div><span className="bt-start-line" aria-hidden="true"/><h1>С чего начать <em>цифровизацию бизнеса</em></h1></div>
+              <p>Выберите формат по ситуации. Для каждого указан результат, который Вы получите на руки.</p>
             </section>
             <section className="bt-start-choices" aria-label="Форматы начала работы">
               <article className="bt-start-tile bt-start-free">
-                <p className="bt-start-eyebrow">Самостоятельно</p>
-                <h2>Узнайте, где компания <em>теряет деньги</em></h2>
+                <p className="bt-start-eyebrow">Нужно найти точку потерь</p>
+                <h2>Бесплатная проверка бизнес-процесса</h2>
                 <p>Ответьте на вопросы об одном рабочем процессе: где сотрудники повторяют действия, ждут или исправляют ошибки. Получите предварительную оценку и первый шаг в PDF.</p>
                 <p className="bt-start-price">Бесплатно</p>
                 <p className="bt-start-terms">Без регистрации и обязательного звонка.</p>
                 <PillButton onClick={startDiagnostic} variant="light" size="md" className="start-tile-action">Проверить свой процесс</PillButton>
               </article>
               <article className="bt-start-tile bt-start-paid">
-                <p className="bt-start-eyebrow">С Александрой</p>
-                <h2>Выездная <em>консультация</em></h2>
-                <p>На месте изучим один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.</p>
-                <div className="bt-start-tags"><span>Красноярск</span><span>До 1 часа</span></div>
+                <p className="bt-start-eyebrow">Задача понятна, нужно решение</p>
+                <h2>{consultation.title}</h2>
+                <p>{consultation.summary}</p>
                 <p className="bt-start-summary">Результат: краткое письменное заключение с рекомендациями, возможным решением, ориентиром бюджета и следующим шагом.</p>
                 <p className="bt-start-price">8 000 ₽</p>
-                <p className="bt-start-terms">Стоимость полностью засчитывается в оплату последующего проекта автоматизации. Место и время согласуем заранее.</p>
-                <PillButton onClick={bookMeeting} variant="dark" size="md" className="start-tile-action">Пригласить специалиста</PillButton>
+                <p className="bt-start-terms">Стоимость полностью засчитывается в оплату последующего проекта автоматизации. Формат и время согласуем заранее.</p>
+                <PillButton onClick={bookMeeting} variant="dark" size="md" className="start-tile-action">Записаться на консультацию</PillButton>
+              </article>
+              <article className="bt-start-tile bt-start-audit">
+                <p className="bt-start-eyebrow">Затронуто несколько отделов</p>
+                <h2>{audit.title}</h2>
+                <p>{audit.result}</p>
+                <p className="bt-start-price">{audit.price}</p>
+                <p className="bt-start-terms">Итоговая цена зависит от числа отделов и процессов.</p>
+                <Link className="bt-cta-text start-tile-action inline-flex items-center gap-2" to="/services/digital-audit">Посмотреть состав аудита <ArrowRight size={18} className="shrink-0" aria-hidden="true"/></Link>
               </article>
             </section>
             <div className="bt-start-other">
@@ -268,7 +307,7 @@ const StartPage = () => {
           )}
             <section id="result" className="bt-start-consult scroll-mt-24">
               <article className="bt-start-steps">
-                <h2>Что происходит на выездной <em>консультации</em></h2>
+                <h2>Что происходит на <em>консультации</em></h2>
                 {flow.map((step,i)=><div className="bt-start-step" key={step.title}><span className="bt-start-number">{String(i+1).padStart(2,"0")}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></div>)}
                 <p className="bt-start-note">Не каждую проблему нужно решать автоматизацией. Иногда достаточно изменить порядок работы, распределить ответственность или устранить лишние действия.</p>
               </article>
@@ -276,7 +315,7 @@ const StartPage = () => {
                 <h2>Что Вы получите после <em>консультации</em></h2>
                 {results.map(r=><div className="bt-start-result" key={r.title}><Check aria-hidden="true"/><div><h3>{r.title}</h3><p>{r.text}</p></div></div>)}
                 <p className="bt-start-document">Вы получите краткое письменное заключение с рекомендациями, возможным решением, ориентиром бюджета и следующим шагом. Гипотезы и предполагаемые результаты выделяются отдельно. Дальнейшие действия Вы выбираете самостоятельно.</p>
-                <PillButton onClick={bookMeeting} variant="dark" size="md" className="start-tile-action">Пригласить специалиста</PillButton>
+                <PillButton onClick={bookMeeting} variant="dark" size="md" className="start-tile-action">Записаться на консультацию</PillButton>
               </article>
             </section>
           </div>
@@ -285,12 +324,12 @@ const StartPage = () => {
         <FAQTeaser
           items={[
             { question: "Что я получу после бесплатной проверки?", answer: "Предварительные выводы по одному процессу и первый шаг для проверки. Результат доступен в PDF." },
-            { question: "Что входит в выездную консультацию за 8 000 ₽?", answer: "Один рабочий процесс на территории клиента в Красноярске, до одного часа. Краткое письменное заключение с рекомендациями, возможным решением, ориентиром бюджета и следующим шагом." },
+            { question: "Что входит в экспертную консультацию за 8 000 ₽?", answer: "Один рабочий процесс, до одного часа. Онлайн для других городов или выезд в Красноярске. Краткое письменное заключение с рекомендациями, возможным решением, ориентиром бюджета и следующим шагом." },
             { question: "Как засчитывается стоимость консультации?", answer: "Оплаченные 8 000 ₽ полностью засчитываются в оплату последующего проекта автоматизации." },
             { question: "Нужно ли после встречи заказывать внедрение?", answer: "Нет. Вы получаете самостоятельный результат, который можете использовать внутри своей компании. Если потребуется дальнейшая помощь, возможные работы и их стоимость обсуждаются отдельно." },
             { question: "Что подготовить к встрече?", answer: "Достаточно описать одну конкретную проблему: как работа устроена сейчас, где возникают задержки или ошибки, что уже пробовали и какого результата хотите добиться.\n\nЕсли известны затраты времени, количество операций или стоимость ошибок, эти данные помогут оценить масштаб проблемы. Если цифр нет, определим, что нужно измерить." },
             { question: "Нужно ли заранее отправлять документы компании?", answer: "Нет, для первого обсуждения это необязательно. Не передавайте через открытую форму пароли, персональные данные третьих лиц и конфиденциальные документы. Если для дальнейшей работы потребуются материалы, отдельно согласуем состав и условия их передачи." },
-            { question: "Как начать работу из другого региона?", answer: "Выберите бесплатную проверку, готовое решение или обсудите задачу дистанционно. Выездная консультация проводится в Красноярске." },
+            { question: "Как начать работу из другого региона?", answer: "Выберите бесплатную проверку, готовое решение или обсудите задачу дистанционно. Экспертная консультация доступна онлайн для других городов." },
           ]}
         />
         <Footer />

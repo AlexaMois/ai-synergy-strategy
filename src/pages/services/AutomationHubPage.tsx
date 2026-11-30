@@ -1,3 +1,4 @@
+import { adaptation } from "@/data/expertOffers";
 import BrandSketch from "@/components/BrandSketch";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link } from "react-router-dom";
@@ -25,7 +26,7 @@ const faq = [
   { question: "Как принимается результат проекта?", answer: "До разработки согласуем контрольные примеры и ожидаемый результат. На приёмке проверяем эти примеры и сравниваем показатели с исходными." },
   { question:"Можно ли сохранить существующие 1С и CRM?", answer:"Да. Сначала оцениваем текущие инструменты и доступные способы обмена данными. Проект строится вокруг согласованного рабочего процесса." },
   { question:"Где применяется ИИ?", answer:"В задачах понимания писем, документов, сообщений и контекста. Стандартные правила, статусы и передачи можно автоматизировать обычными интеграциями." },
-  { question:"Как оценивается стоимость?", answer:"Сначала фиксируем объём операции, исходные данные, системы, интеграции и критерии приёмки. Действующие цены опубликованы в разделе стоимости. Итог проекта согласуем по границам работ." },
+  { question:"Как оценивается стоимость?", answer:"Комплексная автоматизация бизнеса стоит от 260 000 ₽. Итоговая смета зависит от объёма, данных, интеграций и критериев приёмки. Разовую адаптацию действующей системы оцениваем по согласованному объёму." },
   { question:"Кто проверяет спорные случаи?", answer:"Заказчик назначает владельца процесса. Сотрудник получает исключения на проверку, а система сохраняет журнал действий." },
 ];
 
@@ -57,6 +58,7 @@ const AutomationHubPage = () => (
                 <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-primary-dark">Основной маршрут · Сквозные операции</p>
                 <h1 className="text-3xl font-bold leading-[1.07] tracking-tight text-foreground md:text-5xl">Комплексная автоматизация <span className="font-iriska font-normal italic text-accent">бизнеса</span></h1>
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/75 md:text-lg">Связываем процессы, данные, сотрудников и действующие системы. Измеряем исходные показатели и проверяем результат на реальных данных. Полноценные индивидуальные проекты от 260 000 ₽.</p>
+                <p className="mt-4 text-lg font-semibold">Проекты от 260 000 ₽</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Inquiry label="Обсудить проект" />
                   <Link className="bt-cta-text inline-flex min-h-12 items-center gap-2 px-3 font-semibold text-foreground hover:text-primary-dark" to="/cases">Реальные кейсы <ArrowUpRight className="h-4 w-4" /></Link>
@@ -136,13 +138,19 @@ const AutomationHubPage = () => (
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3 text-sm">
-            <Link to="/services/digital-audit" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Глубокий аудит · от 116 000 ₽</Link>
-            <Link to="/services/digital-solution-design" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Разработка · от 260 000 ₽</Link>
+            <Link to="/services/digital-audit" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Комплексный аудит · от 116 000 ₽</Link>
+            <Link to="/services/digital-solution-design" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Индивидуальное программное решение</Link>
             <Link to="/faq#technical-obligations" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Договорные условия эксплуатации</Link>
           </div>
         </section>
 
         <section className="container mx-auto max-w-7xl px-4 pb-16">
+          <div id="adaptation" className="mb-12 scroll-mt-28 rounded-[24px] border border-border bg-white p-6 md:p-8">
+            <h2>{adaptation.title}</h2>
+            <p className="mt-3 max-w-3xl">Подходит, когда действующая система уже работает и нужно изменить конкретный сценарий, навыки, интеграции, источники данных или правила.</p>
+            <p className="mt-3 max-w-3xl">Согласуем объём и разовую стоимость. На приёмке проверим изменённый сценарий и передадим актуальные инструкции. Обслуживание собственных решений согласуется отдельно по договору.</p>
+            <PillButton to={"/start?offer=" + adaptation.id + "&format=adaptation#contact"} className="mt-5">Обсудить доработку</PillButton>
+          </div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary-dark">Реальные проекты</p>
           <h2 className="mb-6 text-3xl font-bold text-foreground md:text-4xl">Посмотрите, как это работает</h2>
           <div className="grid gap-4 md:grid-cols-3">

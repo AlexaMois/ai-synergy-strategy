@@ -168,7 +168,7 @@ const NewHome = () => {
         <CommercialHome />
         <IndustryQuestions />
 
-        {/* С ЧЕГО НАЧАТЬ — выездная консультация */}
+        {/* С ЧЕГО НАЧАТЬ — экспертная консультация */}
         <section id="home-start" className="container mx-auto max-w-7xl px-4 py-8 md:py-12">
           <div className="max-w-3xl mb-6">
             <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-[1.05] mb-5">
@@ -182,13 +182,13 @@ const NewHome = () => {
           <div className="bt-start-card relative rounded-[28px] bg-[#F2F2F2] p-7 md:p-9 overflow-hidden shadow-card ring-1 ring-foreground/5">
             <div className="bt-start-copy">
             <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3 leading-tight">
-              Выездная консультация
+              Экспертная консультация по цифровому развитию бизнеса
             </h3>
             <p className="text-sm md:text-base text-foreground/85 leading-relaxed mb-4">
-              На месте изучим один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.
+              Разберём один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.
             </p>
             <p className="text-sm md:text-base font-medium text-foreground mb-4">
-              Красноярск · До 1 часа
+              Онлайн или выезд в Красноярске · До 1 часа
             </p>
             <p className="flex items-start gap-2 text-sm md:text-base text-foreground/85 mb-6">
               <BadgeCheck className="h-4 w-4 shrink-0 text-accent mt-0.5" />
@@ -202,9 +202,9 @@ const NewHome = () => {
               <p className="text-sm md:text-base text-foreground/85">
                 Стоимость консультации полностью засчитывается в оплату последующего проекта автоматизации.
               </p>
-              <p className="text-sm text-foreground/85">Место и время выезда согласуем заранее.</p>
-              <PillButton onClick={() => { setContactIntent({kind:"onsite",offerId:"expert-onsite",offerLabel:"Выездная консультация — 8 000 ₽",format:"onsite",sourcePath:"/",context:null}); scrollToContact(); }} variant="dark" className="text-sm">
-                Пригласить специалиста
+              <p className="text-sm text-foreground/85">Формат и время согласуем заранее.</p>
+              <PillButton onClick={() => { setContactIntent({kind:"onsite",offerId:"expert-onsite",offerLabel:"Экспертная консультация по цифровому развитию бизнеса · 8 000 ₽",format:"consultation",sourcePath:"/",context:null}); scrollToContact(); }} variant="dark" className="text-sm">
+                Записаться на консультацию
               </PillButton>
             </div>
           </div>

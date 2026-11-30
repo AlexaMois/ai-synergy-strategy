@@ -550,3 +550,22 @@
   .nr-commercial .nr-agent-formats { grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 3.5fr)); }
   .nr-commercial .nr-agent-formats > a:first-child { grid-column: auto; }
 }
+
+.nr-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.nr-commercial .nr-offer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+  min-width: 0;
+}
+.nr-commercial .nr-offer-card .nr-cta { margin-top: auto; }
+.nr-offer-card h4 { font-weight: 700; }
+@media (max-width: 1023px) {
+  .nr-offer-grid { grid-template-columns: minmax(0, 1fr); }
+}

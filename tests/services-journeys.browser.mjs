@@ -155,10 +155,10 @@ try {
       ["ИИ-агенты для бизнеса", "/ai-agents", "Продукты и автоматизация"],
       ["Комплексная автоматизация", "/services/automation", "Продукты и автоматизация"],
       ["Экспертная работа", "/expert"],
-      ["Выездная консультация", "/expert", "Экспертная работа"],
-      ["Аудит бизнес-процессов", "/services/digital-audit", "Экспертная работа"],
+      ["Экспертная консультация", "/expert#onsite", "Экспертная работа"],
+      ["Комплексный аудит", "/services/digital-audit", "Экспертная работа"],
       ["Корпоративное обучение", "/services/digital-tools-program", "Экспертная работа"],
-      ["ДПО", "/expert", "Экспертная работа"],
+      ["ДПО", "/expert#dpo", "Экспертная работа"],
       ["Кейсы", "/cases"],
       ["Об Александре", "/about"]
     ];
@@ -191,7 +191,7 @@ try {
       if (desktop && label === "ДПО") {
         await page.evaluate(() => scrollTo({ top: document.body.scrollHeight / 3, behavior: "instant" }));
         await nav.getByRole("link", { name: parent, exact: true }).hover();
-        await nav.getByRole("link", { name: "Выездная консультация", exact: true }).click();
+        await nav.getByRole("link", { name: "Экспертная работа", exact: true }).click();
         await page.waitForFunction(() => location.pathname === "/expert" && !location.hash && scrollY === 0);
       }
       console.log("PASS menu",viewport.width,label,target);
