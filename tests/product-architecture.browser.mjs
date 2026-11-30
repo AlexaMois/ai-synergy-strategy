@@ -189,12 +189,13 @@ try {
             const arrow=document.querySelector("#home-start .bt-start-card button>span:last-child");
             const accent=document.querySelector("#home-process .bt-process-accent");
             const sample=n=>{const s=getComputedStyle(n);return {font:s.fontFamily,style:s.fontStyle,color:s.color,background:s.backgroundColor}};
-            return {price:sample(price),title:sample(title),arrow:sample(arrow),accent:sample(accent),steps:steps.map(n=>n.querySelector(".bt-process-label").textContent),form:getComputedStyle(document.querySelector("#contact")).backgroundImage};
+            return {price:sample(price),title:sample(title),arrow:sample(arrow),accent:sample(accent),processTitle:sample(accent.closest("h2")),steps:steps.map(n=>n.querySelector(".bt-process-label").textContent),form:getComputedStyle(document.querySelector("#contact")).backgroundImage};
           });
           assert(refinements.price.font.includes("Georgia")&&refinements.price.style==="italic"&&refinements.price.color==="rgb(33, 33, 33)","Graphite editorial consultation price");
           assert(refinements.title.font.includes("Georgia")&&refinements.title.style==="italic"&&refinements.title.color==="rgb(33, 33, 33)","Graphite editorial consultation title");
           assert.equal(refinements.arrow.background,"rgb(61, 220, 232)","Brand cyan capsule arrow on the consultation card");
           assert.deepEqual(refinements.steps,["Смотрим, как устроена работа","Находим, где теряется время","Считаем, что даст изменение","Внедряем и проверяем результат"],"Four actions in order");
+          assert.equal(refinements.processTitle.color,"rgb(255, 255, 255)","White process heading");
           assert(refinements.accent.font.includes("Georgia")&&refinements.accent.style==="italic"&&refinements.accent.color==="rgb(255, 255, 255)","White editorial process title");
           assert(refinements.form.includes("linear-gradient"),"Preserve dark contact surface");
           for(const id of ["home-metrics","home-start","home-process","contact"]){await page.locator("#"+id).screenshot({path:folder+"/"+viewport.width+"-block-"+id+".png",style:blockStyle});}

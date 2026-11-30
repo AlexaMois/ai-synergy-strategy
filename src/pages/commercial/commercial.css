@@ -340,7 +340,7 @@
   background-image: linear-gradient(152deg, #343434, #212121 40%, #171717);
 }
 #home-black-titanium #home-process .bt-process-eyebrow { margin: 0 0 12px; color: #e0e0e0; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
-#home-black-titanium #home-process h2 { margin: 0; max-width: 26ch; line-height: 1.1; color: #fff; }
+#home-black-titanium #home-process h2 { margin: 0; max-width: 26ch; line-height: 1.1; color: #fff!important; }
 #home-black-titanium #home-process .bt-process-accent { font-family: Georgia,"Times New Roman",serif!important; font-style: italic; font-weight: 400!important; color: #fff!important; }
 #home-black-titanium #home-process .bt-process-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; margin: clamp(30px,4vw,46px) 0 0; padding: 0; }
 #home-black-titanium #home-process .bt-process-step { position: relative; min-width: 0; padding: 24px clamp(14px,2vw,30px) 0 0; border-top: 1px solid #777; }
