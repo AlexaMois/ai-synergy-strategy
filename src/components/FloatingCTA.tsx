@@ -5,15 +5,24 @@ import { openCallbackModal } from "@/components/CallbackModal";
 
 const FloatingCTA = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isStartSectionVisible, setIsStartSectionVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Show button after scrolling down 300px
-      setIsVisible(window.scrollY > 300);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsVisible(window.scrollY > 300);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const startSection = document.getElementById("home-start");
+    if (!startSection) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsStartSectionVisible(entry.isIntersecting);
+    });
+    observer.observe(startSection);
+    return () => observer.disconnect();
   }, []);
 
   const handleClick = () => {
@@ -24,7 +33,7 @@ const FloatingCTA = () => {
 
   return (
     <div
-      className={`bt-global-ui fixed bottom-6 right-6 z-40 transition-all duration-300 ${
+      className={`bt-global-ui fixed bottom-6 right-6 z-40 transition-all duration-300 ${isStartSectionVisible ? "hidden md:block" : ""} ${
         isVisible ? "opacity-100 translate-y-0" : "invisible opacity-0 translate-y-16 pointer-events-none"
       }`}
     >

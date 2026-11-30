@@ -110,8 +110,24 @@ try {
       await visible(contact.locator("#comment"));
       await visible(contact.locator("#consent"));
 
-      // Free self-check must navigate and automatically open the diagnostic.
-      await main.getByRole("link", { name: "Проверить свой процесс бесплатно", exact: true }).click();
+      // At the scroll position where the floating callback used to cover the link,
+      // an ordinary tap must reach the link without forcing Playwright past an overlay.
+      const freeCheck = main.getByRole("link", { name: "Проверить свой процесс бесплатно", exact: true });
+      const floatingCallback = page.getByRole("button", { name: "Заказать звонок", exact: true });
+      if (name === "mobile") {
+        await freeCheck.evaluate(link => {
+          const targetTop = window.innerHeight - 64;
+          window.scrollTo({ top: window.scrollY + link.getBoundingClientRect().top - targetTop, behavior: "instant" });
+        });
+        await floatingCallback.waitFor({ state: "hidden" });
+        await freeCheck.click({ trial: true });
+        await page.evaluate(() => {
+          const startSection = document.getElementById("home-start");
+          window.scrollTo({ top: window.scrollY + startSection.getBoundingClientRect().bottom + 80, behavior: "instant" });
+        });
+        await visible(floatingCallback);
+      }
+      await freeCheck.click();
       await page.waitForURL(url => url.pathname.replace(/\/$/, "") === "/start");
       await visible(page.locator("#self-check"));
       await visible(page.locator("#self-check").locator("input, textarea, select, button").first());
