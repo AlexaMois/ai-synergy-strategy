@@ -261,7 +261,7 @@ try{
       assert(await image.evaluate(async node=>{node.loading="eager";await node.decode();return node.naturalWidth>0;}));
     }
 
-    const usage=main.locator(".nt-faq-group").filter({has:main.getByRole("heading",{name:"Использование сервиса",exact:true})});
+    const usage=main.locator(".nt-faq-group").filter({has:page.getByRole("heading",{name:"Использование сервиса",exact:true})});
     await usage.getByRole("button",{name:/Показать ещё/}).click();
     const retention=main.getByRole("button",{name:"Как долго хранятся результаты поиска?",exact:true});
     await retention.click();

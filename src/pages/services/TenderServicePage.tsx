@@ -203,7 +203,7 @@ export default function TenderServicePage() {
           <div className="nt-flow">
             <div className="nt-flow-start">
               {tenderStages.map(([title, detail]) => <div key={title}><h3>{title}</h3><p>{detail}</p></div>)}
-              <BrandSketch name="tenderSieve" className="nt-flow-art" />
+              <BrandSketch name="routing" className="nt-flow-art" />
             </div>
             <ArrowDown className="nt-flow-arrow" aria-hidden="true" />
             <div className="nt-flow-branches">
