@@ -1,57 +1,43 @@
-import { useState } from "react";
-import { rubles, tenderEconomics, tenderPlans } from "@/data/tenderCommercial";
+import { useState, type ReactNode } from "react";
+import { tenderCaseCounts } from "@/data/tenderCase";
+import { tenderDuration, tenderReviewMinutes, tenderWorkdays } from "@/data/tenderCommercial";
 
 const fields = [
-  { key: "hourly", label: "Стоимость рабочего часа сотрудника, ₽", max: 1_000_000, step: "any" },
-  { key: "exclusions", label: "Исключённых закупок за месяц", max: 1_000_000, step: 1 },
-  { key: "minutes", label: "Время просмотра одной закупки, мин", max: 1440, step: "any" },
+  { key: "count", label: "Количество закупок для проверки", max: 1_000_000, step: 1 },
+  { key: "minutes", label: "Время первичной проверки одной закупки, мин", max: 1440, step: "any" },
 ] as const;
 
-function duration(minutes: number) {
-  return `${Math.floor(minutes / 60).toLocaleString("ru-RU")} ч ${minutes % 60} мин`;
-}
-
-export default function TenderCalculator() {
-  const [values, setValues] = useState({ hourly: "600", exclusions: "500", minutes: "2" });
-  const [months, setMonths] = useState<number>(tenderPlans[0].months);
-  const plan = tenderPlans.find(item => item.months === months) ?? tenderPlans[0];
+export default function TenderCalculator({ action }: { action: ReactNode }) {
+  const [values, setValues] = useState({ count: String(tenderCaseCounts.checked), minutes: "3" });
   const valid = fields.every(({ key, max, step }) => {
     const input = Number(values[key]);
     return values[key] !== "" && Number.isFinite(input) && input >= 0 && input <= max
       && (step !== 1 || Number.isInteger(input));
   });
-  const result = valid ? tenderEconomics(Number(values.hourly), Number(values.exclusions), Number(values.minutes), plan.monthly) : null;
+  const minutes = valid ? tenderReviewMinutes(Number(values.count), Number(values.minutes)) : null;
 
   return (
     <div className="nt-calculator" aria-labelledby="nt-calc-title">
       <div className="nt-calc-inputs">
-        <h3 id="nt-calc-title">Рассчитайте потенциальную экономию</h3>
+        <h3 id="nt-calc-title">Рассчитайте время на свой объём закупок</h3>
         {fields.map(({ key, label, max, step }) => (
           <label key={key}>{label}
             <input type="number" name={key} min={0} max={max} step={step} value={values[key]}
               onChange={event => setValues(previous => ({ ...previous, [key]: event.target.value }))} />
           </label>
         ))}
-        <label>Период подписки
-          <select value={months} onChange={event => setMonths(Number(event.target.value))}>
-            {tenderPlans.map(item => (
-              <option key={item.months} value={item.months}>
-                {item.months} {item.months === 3 ? "месяца" : "месяцев"} · {rubles(item.monthly)}/мес.
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
-      <div className="nt-calc-result" aria-live="polite">
-        {result ? (
-          <dl>
-            <div><dt>Высвобожденное время</dt><dd data-result="minutes">{duration(result.minutes)}</dd></div>
-            <div><dt>Стоимость этого времени</dt><dd data-result="value">{rubles(result.value)}</dd></div>
-            <div><dt>Стоимость подписки за месяц</dt><dd data-result="monthly">{rubles(plan.monthly)}</dd></div>
-            <div><dt>Разница</dt><dd data-result="difference" className="bt-display-number">{rubles(result.difference)}/мес.</dd></div>
-          </dl>
-        ) : <p>Введите значения в пределах полей. Количество закупок укажите целым числом.</p>}
-        <p className="nt-note">Расчётная оценка. Фактический финансовый эффект зависит от объёма закупок и дальнейшего использования рабочего времени.</p>
+      <div className="nt-calc-result">
+        <div aria-live="polite" aria-atomic="true">
+          {minutes === null ? <p>Укажите целое количество закупок от 0 до 1 000 000 и время от 0 до 1 440 минут.</p> : (
+            <dl>
+              <div><dt>Ручная работа</dt><dd data-result="minutes" className="bt-display-number">{tenderDuration(minutes)}</dd></div>
+              <div><dt>Рабочий день по 8 часов</dt><dd data-result="days" className="bt-display-number">{tenderWorkdays(minutes)}</dd></div>
+            </dl>
+          )}
+        </div>
+        <p className="nt-note">Расчёт показывает потенциальные затраты времени на первичный просмотр закупок.</p>
+        <div className="nt-actions">{action}</div>
       </div>
     </div>
   );

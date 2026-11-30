@@ -40,7 +40,7 @@
 .ntc-responsibilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
 .ntc-responsibilities > div { padding: 18px 0 0; border-top: 1px solid #c7d2d3; }
 .ntc-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.ntc-chart { min-width: 0; border-radius: 24px; padding: clamp(16px, 3vw, 30px); background: #eff3f4; }
+.ntc-chart { min-width: 0; border-radius: 24px; padding: clamp(16px, 3vw, 30px); background: #f2f2f2; }
 .ntc-status-chart { background: #34393b; color: #fff; }
 .ntc-page .ntc-status-chart h3 { color: #fff !important; }
 .ntc-stack { display: flex; height: 14px; border-radius: 9px; overflow: hidden; margin-block: 20px; }
@@ -60,7 +60,7 @@
 .ntc-volume span { height: 100%; display: block; border-radius: inherit; background: #212121; }
 .ntc-examples { width: 100%; text-align: left; border-collapse: collapse; }
 .ntc-examples th, .ntc-examples td { padding: 12px clamp(6px, 2vw, 18px); border-bottom: 1px solid #d9dedf; vertical-align: top; overflow-wrap: anywhere; }
-.ntc-examples thead { background: #eff3f4; }
+.ntc-examples thead { background: #f2f2f2; }
 .ntc-examples tbody th { font-weight: 500; }
 .ntc-examples th:last-child, .ntc-examples td { width: min(36%, 18rem); }
 .ntc-opportunity { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px; align-items: center; margin-top: 20px; padding: clamp(14px, 3vw, 25px); border-radius: 22px; background: #d8f4f5; }
@@ -70,16 +70,12 @@
 .ntc-evidence-row figure { min-width: 0; }
 .ntc-evidence-row figcaption a { display: inline-block; margin-top: 8px; color: #212121; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .ntc-evidence-row button { display: grid; place-items: center; position: relative; width: 100%; border-radius: 14px; background: #f3f5f5; cursor: zoom-in; padding: 8px; }
-.ntc-evidence-row button:focus-visible, .ntc-inputs input:focus-visible { outline: 2px solid #212121; outline-offset: 4px; }
+.ntc-evidence-row button:focus-visible { outline: 2px solid #212121; outline-offset: 4px; }
 .ntc-evidence-row img { display: block; width: auto; height: auto; max-width: 100%; max-height: clamp(220px, 28vw, 346px); object-fit: contain; }
 .ntc-zoom-icon { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; border-radius: 50%; width: 42px; height: 42px; background: #212121; color: #fff; }
-.ntc-economics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 14px; }
-.ntc-inputs, .ntc-calculation { display: grid; gap: 12px; border-radius: 24px; padding: clamp(16px, 3vw, 28px); background: #eff3f4; }
-.ntc-inputs label { display: grid; gap: 5px; font-weight: 600; }
-.ntc-inputs input { min-width: 0; width: 100%; min-height: 44px; padding-inline: 10px; border: 1px solid #70797b; border-radius: 9px; background: #fff; }
-.ntc-calculation { background: #d8f4f5; align-content: center; }
-.ntc-calculation dl { display: grid; gap: 14px; }
-.ntc-calculation dd { font-family: "Golos Text", sans-serif; font-size: clamp(23px, 3vw, 34px); font-weight: 700; }
+.ntc-calculation { display: grid; gap: 12px; border-radius: 24px; padding: clamp(16px, 3vw, 28px); background: #f2f2f2; }
+.ntc-calculation { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.ntc-calculation dd { font: italic 400 clamp(23px, 3vw, 34px) Georgia, serif; }
 .ntc-day ol { margin: 0; padding-left: 1.35rem; display: grid; gap: 6px; }
 .ntc-day li::marker { font-weight: 700; color: #212121; }
 .ntc-cta { border-radius: 28px; background: var(--bt-steel, #e4e8e9); padding: clamp(20px, 4vw, 46px); }
@@ -89,7 +85,7 @@
   .ntc-workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .ntc-hero-layout, .ntc-task, .ntc-day, .ntc-charts, .ntc-evidence-row, .ntc-economics, .ntc-opportunity { grid-template-columns: minmax(0, 1fr); }
+  .ntc-hero-layout, .ntc-task, .ntc-day, .ntc-charts, .ntc-evidence-row, .ntc-opportunity { grid-template-columns: minmax(0, 1fr); }
   .ntc-hero-art { height: 138px; }
   .ntc-headline-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ntc-task h2, .ntc-day h2 { margin-bottom: 0; }
@@ -100,3 +96,11 @@
   .ntc-workflow, .ntc-responsibilities { grid-template-columns: minmax(0, 1fr); }
   .ntc-chart-legend dd { gap: 5px; }
 }
+
+.ntc-status-details { display: grid; gap: 10px; margin-top: 18px; }
+.ntc-status-details > div { border-bottom: 1px solid #d9d9d9; padding-bottom: 10px; }
+.ntc-status-details dt { font-weight: 700; }
+.ntc-status-details dd { margin: 4px 0 0; }
+.ntc-followup { margin-top: 24px; }
+.ntc-followup :is(h3, p) { margin-top: 12px; }
+.ntc-day ol + p { margin-top: 14px; }
