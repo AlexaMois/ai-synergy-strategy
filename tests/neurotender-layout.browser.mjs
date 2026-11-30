@@ -23,6 +23,19 @@ try {
     assert.match(await main.locator(".ntc-opportunity").innerText(),/10\s123\s866,58/);
     const rows=section.locator("article");
     assert.equal(await rows.count(),8);
+    assert.equal(await section.locator(".ntc-evidence-group").count(),3);
+    const firstGroup=section.locator(".ntc-evidence-group").first().locator("article");
+    const [first, second]=await Promise.all([firstGroup.nth(0).boundingBox(),firstGroup.nth(1).boundingBox()]);
+    assert(viewport.width>=768 ? second.x>first.x && second.y===first.y : second.x===first.x && second.y>first.y);
+    const flow=main.locator(".process-flow");
+    await flow.locator(".process-flow-chart > svg > path").first().waitFor({state:"attached"});
+    assert.equal(await flow.locator("[data-flow-node]").count(),9);
+    assert.equal(await flow.locator(".process-flow-chart > svg > path").count(),10);
+    for(const count of [350,341,6,3]) assert.match(await flow.innerText(),new RegExp("\\b"+count+"\\b"));
+    assert.equal(await page.locator("#contact").getAttribute("open"),null);
+    await page.locator("#contact summary").click();
+    assert(await page.locator("#contact").getAttribute("open")!==null);
+    await page.locator("#contact summary").click();
     const images=section.getByRole("button",{name:/Увеличить изображение/});
     assert.equal(await images.count(),8);
     for(let i=0;i<8;i++){
@@ -31,10 +44,6 @@ try {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate(el => el.decode());
       assert(await img.evaluate(el=>el.complete&&el.naturalWidth>0),"image loaded");
-      if(viewport.width>=1024){
-        const t=await row.locator("h3").boundingBox(), p=await figure.boundingBox();
-        assert(t&&p&&t.width>0&&p.x>t.x,"copy left of image");
-      }
       const file=await figure.getByRole("link",{name:"Открыть файл в полном размере"}).getAttribute("href");
       assert.equal(file,await img.getAttribute("src"));
       const href=page.url();
@@ -65,6 +74,28 @@ try {
     await start.click();
     await page.waitForURL(url=>url.pathname==="/services/neurotenderolog/"&&url.hash==="#contact");
     await page.locator("#contact form").waitFor({state:"visible"});
+    assert.equal(await page.locator("#tender-audience img").count(),0);
+    assert.equal(await page.locator(".nt-journey ol > li").count(),5);
+    assert.equal(await page.locator("#tender-evidence .process-flow .process-flow-chart > svg > path").count(),6);
+    assert.equal(await page.locator("#tender-economics input").count(),2);
+    const faq=page.locator("#tender-faq");
+    assert.equal(await faq.locator(".bt-faq-trigger:visible").count(),10);
+    assert.equal(await faq.locator(".nt-faq-answer:visible").count(),0);
+    const group=faq.locator(".nt-faq-group").first();
+    const more=group.getByRole("button",{name:/Показать ещё/});
+    await more.click();
+    assert(await group.locator(".bt-faq-trigger:visible").count()>2);
+    await group.locator(".bt-faq-trigger:visible").last().click();
+    await group.locator(".nt-faq-answer:visible").waitFor();
+    await group.getByRole("button",{name:/Свернуть дополнительные/}).click();
+    assert.equal(await group.locator(".nt-faq-answer:visible").count(),0);
+    const geometry=await page.evaluate(()=>{
+      window.scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"});
+      const header=document.querySelector("[data-site-header]").getBoundingClientRect();
+      const footer=document.querySelector("footer").getBoundingClientRect();
+      return {header:header.top,tail:innerHeight-footer.bottom,overflow:document.documentElement.scrollWidth-innerWidth};
+    });
+    assert(Math.abs(geometry.header)<=1&&Math.abs(geometry.tail)<=2&&geometry.overflow<=2,JSON.stringify(geometry));
     await page.getByRole("link",{name:"Открыть полный кейс"}).click();
     await page.waitForURL(url=>url.pathname==="/cases/neurotenderolog");
     console.log("PASS tender layout "+viewport.width+"x"+viewport.height);

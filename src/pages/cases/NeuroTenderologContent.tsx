@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, X, ZoomIn, ZoomOut } from "lucide-react";
+import ProcessFlowDiagram from "@/components/ProcessFlowDiagram";
+import { tenderCaseFlowStart, tenderFlowOutcomes, tenderWeekBranches } from "@/data/tenderFlow";
 import BrandSketch from "@/components/BrandSketch";
 import PillButton from "@/components/PillButton";
 import {
@@ -8,21 +10,17 @@ import {
   tenderCasePercent, tenderCasePeriod, tenderCasePrice, tenderCaseProfiles, tenderCaseStatuses,
   tenderCaseTitle, tenderEvidenceUrl, tenderExclusionExamples, tenderInterfaceEvidence, tenderProductPath,
 } from "@/data/tenderCase";
-import { rubles, tenderCoverage, tenderDuration, tenderPending, tenderReviewMinutes, tenderStatusDetails, tenderTrial, tenderWorkflow } from "@/data/tenderCommercial";
+import { rubles, tenderDuration, tenderPending, tenderReviewMinutes, tenderTrial, tenderWorkflow } from "@/data/tenderCommercial";
 import "./neuro-tenderolog-case.css";
 
 const screenshots = [...tenderInterfaceEvidence, ...tenderCaseEvidence] as const;
 type Screenshot = (typeof screenshots)[number];
 
-const workflow = [
-  [tenderCoverage + " закупочных площадок", "Источники государственных и коммерческих закупок."],
-  ["НейроТендеролог", "Собирает закупки для проверки."],
-  ["Индивидуальные профили поиска", "Критерии ИИ-консалтинга и ИИ-разработки."],
-  ["Смысловой отбор", "Оценка содержания закупки и применимости к профилю."],
-  ["Распределение по статусам", "Подходит, исключено, требуется решение."],
-  ["Карточки, статистика и Excel", "Подборки для работы и отчётность для проверки отбора."],
-  ["Решение специалиста", "Команда сверяет условия и решает, подавать ли заявку."],
-] as const;
+const evidenceGroups = [
+  { title: "Работа в мессенджере", images: screenshots.slice(0, 4) },
+  { title: "Еженедельная отчётность", images: screenshots.slice(4, 6) },
+  { title: "Контроль решений ИИ", images: screenshots.slice(6) },
+];
 
 const NeuroTenderologContent = () => {
   const [activeScreenshot, setActiveScreenshot] = useState<Screenshot | null>(null);
@@ -69,7 +67,7 @@ const NeuroTenderologContent = () => {
           </div>
           <dl className="ntc-headline-metrics">
             <div><dt>Закупок проверено по реестру</dt><dd>{tenderCaseCount(checked)}</dd></div>
-            <div><dt>Исключено по профилю</dt><dd>{tenderCasePercent(excluded)}</dd></div>
+            <div><dt>Вне заданных критериев</dt><dd>{tenderCasePercent(excluded)}</dd></div>
             <div><dt>Подходящих закупок</dt><dd>{selected}</dd></div>
             <div><dt>Закупок на рассмотрении</dt><dd>{pending}</dd></div>
           </dl>
@@ -85,11 +83,8 @@ const NeuroTenderologContent = () => {
 
         <section className="ntc-wrap ntc-section" aria-labelledby="ntc-flow">
           <h2 id="ntc-flow">Как устроен отбор закупок</h2>
-          <ol className="ntc-workflow">
-            {workflow.map(([name, detail]) => (
-              <li key={name}><strong>{name}</strong><span>{detail}</span></li>
-            ))}
-          </ol>
+          <ProcessFlowDiagram label="Как отобрали 350 закупок по двум направлениям" stages={tenderCaseFlowStart}
+            branches={tenderWeekBranches} outcomes={tenderFlowOutcomes} />
           <div className="ntc-responsibilities">
             <div><h3>НейроТендеролог</h3><p>Собирает закупки, сопоставляет их с профилем, фиксирует статус и причину отбора или отсева.</p></div>
             <div><h3>Предприниматель или специалист</h3><p>Открывает доступные документы на Яндекс.Диске, запрашивает разбор кнопкой «Подходит», сверяет требования с оригиналом и принимает решение об участии.</p></div>
@@ -130,11 +125,7 @@ const NeuroTenderologContent = () => {
               </dl>
             </figure>
           </div>
-          <dl className="ntc-status-details">
-            {[tenderCaseStatuses[1], tenderCaseStatuses[2], tenderCaseStatuses[0]].map(({ name, value, tone }) => (
-              <div key={tone}><dt>{value} · {name}</dt><dd>{tenderStatusDetails[tone]}</dd></div>
-            ))}
-          </dl>
+          <p className="ntc-results-note">341 закупка вышла за рамки поиска по ИИ-консалтингу и ИИ-разработке. Например, «цифровая турбина» относится к медицинскому оборудованию. Конкретная причина по каждой позиции указана в Excel-реестре.</p>
         </section>
 
         <section className="ntc-wrap ntc-section" aria-labelledby="ntc-examples">
@@ -167,26 +158,31 @@ const NeuroTenderologContent = () => {
         <section className="ntc-wrap ntc-section" aria-labelledby="tender-evidence">
           <h2 id="tender-evidence">Что видит специалист</h2>
           <p className="ntc-intro">Октябрьские скриншоты показывают интерфейс продукта. Реконструкции и фрагменты реестра подписаны отдельно. Нажмите на изображение, чтобы рассмотреть детали.</p>
-          <div className="ntc-evidence">
-            {screenshots.map(image => (
-              <article className="ntc-evidence-row" key={image.file}>
-                <div>
-                  <p className="ntc-kicker">{image.kind}</p>
-                  <h3>{image.title}</h3>
-                  <p>{image.detail}</p>
-                </div>
-                <figure>
-                  <button type="button" onClick={() => openScreenshot(image)} aria-label={"Увеличить изображение: " + image.title}>
-                    <img src={tenderEvidenceUrl(image.file)} width={image.width} height={image.height} alt={image.title} loading="lazy" />
-                    <span className="ntc-zoom-icon" aria-hidden="true"><ZoomIn size={20} /></span>
-                  </button>
-                  <figcaption>
-                    <a href={tenderEvidenceUrl(image.file)} target="_blank" rel="noopener noreferrer">Открыть файл в полном размере</a>
-                  </figcaption>
-                </figure>
-              </article>
-            ))}
-          </div>
+          {evidenceGroups.map(group => (
+            <div className="ntc-evidence-group" key={group.title}>
+              <h3>{group.title}</h3>
+              <div className="ntc-evidence">
+                {group.images.map(image => (
+                  <article className="ntc-evidence-row" key={image.file}>
+                    <div>
+                      <p className="ntc-kicker">{image.kind}</p>
+                      <h4>{image.title}</h4>
+                      <p>{image.detail}</p>
+                    </div>
+                    <figure>
+                      <button type="button" onClick={() => openScreenshot(image)} aria-label={"Увеличить изображение: " + image.title}>
+                        <img src={tenderEvidenceUrl(image.file)} width={image.width} height={image.height} alt={image.title} decoding="async" />
+                        <span className="ntc-zoom-icon" aria-hidden="true"><ZoomIn size={20} /></span>
+                      </button>
+                      <figcaption>
+                        <a href={tenderEvidenceUrl(image.file)} target="_blank" rel="noopener noreferrer">Открыть файл в полном размере</a>
+                      </figcaption>
+                    </figure>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
 
         <section className="ntc-wrap ntc-section" aria-labelledby="ntc-efficiency">

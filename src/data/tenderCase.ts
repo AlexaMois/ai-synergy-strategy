@@ -21,7 +21,7 @@ export const tenderCasePercent = (value: number) => percentNumber.format(value /
 export const tenderCasePrice = (kopecks: number) => priceNumber.format(kopecks / 100).replace(/,00(?=\s)/, "");
 
 export const tenderCaseStatuses = [
-  { name: "Исключено по профилю", value: tenderCaseCounts.excluded, tone: "excluded" },
+  { name: "Вне заданных критериев", value: tenderCaseCounts.excluded, tone: "excluded" },
   { name: "Подходит", value: tenderCaseCounts.selected, tone: "selected" },
   { name: "Требует решения", value: tenderCaseCounts.pending, tone: "pending" },
 ] as const;

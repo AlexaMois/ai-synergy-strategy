@@ -100,10 +100,11 @@ export const buildContactSubmission = (data: ContactFormData, currentContext: Co
 };
 
 interface ContactProps {
+  sectionId?: string;
   defaultComment?: string;
 }
 
-const Contact = ({ defaultComment = "" }: ContactProps) => {
+const Contact = ({ defaultComment = "", sectionId = "contact" }: ContactProps) => {
   const location = useLocation();
   const navigate=useNavigate();
   const isStartPage = location.pathname.replace(/\/$/, "") === "/start";
@@ -228,7 +229,7 @@ const Contact = ({ defaultComment = "" }: ContactProps) => {
 
   if (isSubmitted) {
     return (
-      <section id="contact" ref={ref} className="relative py-10 md:py-16 lg:py-20 overflow-hidden">
+      <section id={sectionId} ref={ref} className="relative py-10 md:py-16 lg:py-20 overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto text-center">
             <div className={`p-8 sm:p-12 rounded-3xl bg-card shadow-elevated ${getStaggeredClass(1, 'animate-scale-in')}`}>
@@ -246,7 +247,7 @@ const Contact = ({ defaultComment = "" }: ContactProps) => {
   }
 
   return (
-    <section id="contact" data-compact-contact ref={ref} className="relative py-10 md:py-16 lg:py-20 overflow-hidden">
+    <section id={sectionId} data-compact-contact ref={ref} className="relative py-10 md:py-16 lg:py-20 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Двухколоночный макет */}
