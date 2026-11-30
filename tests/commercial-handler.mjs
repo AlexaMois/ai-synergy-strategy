@@ -13,9 +13,10 @@ process.env.NEUROSECRETARY_NOTIFY_SECRET="mock";
 process.env.STATE_DIR=mkdtempSync(join(tmpdir(),"forms-commercial-ci-"));
 process.on("exit",()=>rmSync(process.env.STATE_DIR,{recursive:true,force:true}));
 const captured=[],notified=[];
+let rejectWrite = false;
 globalThis.fetch=async (url,init)=>{
   const u=new URL(url);
-  if(u.origin==="https://bpium.ci.invalid"&&u.pathname==="/api/v1/catalogs/81/records"){captured.push(JSON.parse(init.body).values);return new Response(JSON.stringify({id:"mock-"+captured.length}),{status:200,headers:{"content-type":"application/json"}});}
+  if(u.origin==="https://bpium.ci.invalid"&&u.pathname==="/api/v1/catalogs/81/records"){captured.push(JSON.parse(init.body).values);if (rejectWrite) return new Response("Simulated unavailable", { status: 503 });return new Response(JSON.stringify({id:"mock-"+captured.length}),{status:200,headers:{"content-type":"application/json"}});}
   if(u.origin==="https://notify.ci.invalid"){notified.push(JSON.parse(init.body));return new Response(JSON.stringify({ok:true}),{status:200,headers:{"content-type":"application/json"}});}
   throw Error("Unexpected outbound request: "+u.origin);
 };
@@ -41,3 +42,30 @@ assert.equal(old.statusCode,200);assert.equal(captured.at(-1)["45"],"6");assert.
 const invalid=await handleRequest({path:"/short-lead",rawBody:JSON.stringify({name:"CI Mock",phone:"+79990000000",task:"Invalid",consent:true,offerId:"unknown"}),headers:{"x-forwarded-for":"192.0.2.101"}});
 assert.equal(invalid.statusCode,400);assert.equal(captured.length,cases.length+1);assert.equal(notified.length,captured.length);
 console.log("PASS",cases.length,"commercial Bpium mock routes, legacy compatibility, invalid offer rejection, notification field contract; zero live requests");
+
+const submission = {
+  name: "CI Mock", phone: "+79990000000", task: "Заявки теряются при переносе из чата",
+  consent: true, offerId: "mini-10", format: "connect", licensePlan: "managed",
+  sourcePath: "/mini-agents/website-crm-leads", pageUrl: "https://aleksamois.ru/start",
+};
+const send = (payload, ip) => handleRequest({
+  path: "/short-lead", rawBody: JSON.stringify(payload), headers: { "x-forwarded-for": ip },
+});
+const before = captured.length;
+const [created, duplicate] = await Promise.all([send(submission, "192.0.2.102"), send(submission, "192.0.2.102")]);
+assert.equal(created.statusCode, 200);
+assert.equal(duplicate.statusCode, 200);
+assert.equal(JSON.parse(duplicate.body).duplicate, true);
+assert.equal(JSON.parse(duplicate.body).recordId, JSON.parse(created.body).recordId);
+assert.equal(captured.length, before + 1);
+for (const part of [submission.task, submission.offerId, submission.licensePlan, submission.sourcePath]) {
+  assert(captured.at(-1)["14"].includes(part), part);
+}
+
+rejectWrite = true;
+const failing = { ...submission, task: "Simulated uncertain Bpium write" };
+assert.equal((await send(failing, "192.0.2.103")).statusCode, 502);
+assert.equal((await send(failing, "192.0.2.103")).statusCode, 503);
+assert.equal(captured.length, before + 2);
+assert.equal(notified.length, before + 1);
+console.log("PASS duplicate in-flight, context, Bpium 503, ambiguous retry protection; zero live requests");

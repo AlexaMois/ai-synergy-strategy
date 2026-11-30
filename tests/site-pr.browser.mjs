@@ -112,7 +112,7 @@ try {
 
       // At the scroll position where the floating callback used to cover the link,
       // an ordinary tap must reach the link without forcing Playwright past an overlay.
-      const freeCheck = main.getByRole("link", { name: "Проверить свой процесс бесплатно", exact: true });
+      const freeCheck = main.getByRole("link", { name: "Бесплатная проверка бизнес-процесса", exact: true });
       const floatingCallback = page.getByRole("button", { name: "Заказать звонок", exact: true });
       if (name === "mobile") {
         await freeCheck.evaluate(link => {
@@ -159,7 +159,7 @@ try {
       await checkLayout("/cases");
       await goto("/");
       const footer = page.locator("footer");
-      assert.equal(await footer.getByRole("link", { name: "Готовые мини-агенты", exact: true }).getAttribute("href"), "/mini-agents");
+      assert.equal(await footer.getByRole("link", { name: "Готовые ИИ-агенты", exact: true }).getAttribute("href"), "/mini-agents");
       assert.equal(await footer.getByRole("link", { name: "ИИ-агенты для бизнеса", exact: true }).getAttribute("href"), "/ai-agents");
       await footer.getByRole("link", { name: /Дипломированный специалист по ИИ/ }).click();
       await inView("#qualifications");
