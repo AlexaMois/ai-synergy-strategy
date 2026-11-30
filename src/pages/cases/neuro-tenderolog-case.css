@@ -66,7 +66,8 @@
 .ntc-day li::marker { font-weight: 700; color: #212121; }
 .ntc-cta { border-radius: 28px; background: var(--bt-steel, #e4e8e9); padding: clamp(20px, 4vw, 46px); }
 .ntc-cta > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
-.ntc-page .ntc-cta .bt-cta-text { min-height: 42px; }
+.ntc-page .ntc-cta .bt-cta-text { min-height: 42px; align-content: center; }
+.ntc-cta-link-end { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; vertical-align: middle; }
 
 @media (max-width: 640px) {
   .ntc-hero-layout, .ntc-task, .ntc-day, .ntc-charts, .ntc-evidence, .ntc-opportunity { grid-template-columns: minmax(0, 1fr); }

@@ -32,10 +32,10 @@ export const tenderCaseFlowStart = [
 export const tenderReportNode = {
   id: "register", title: "Полный пятничный Excel-реестр",
   detail: "Все три статуса и причины отбора доступны для проверки. Файл приходит в MAX.",
-  icon: ClipboardList, tone: "steel",
+  icon: ClipboardList, tone: "steel", sources: ["selected", "pending", "excluded"],
 } as const;
 export const tenderFlowOutcomes = [
-  tenderReportNode,
-  { id: "decision", title: "Решение принимает человек", detail: "По карточке или дневной сводке предприниматель или специалист сверяет условия и решает, подавать ли заявку. Для уточнения критериев передайте команде номер закупки.", icon: UserRoundCheck },
-] as const satisfies readonly ProcessFlowNode[];
+  { id: "decision", title: "Оперативное решение об участии", detail: "По карточке или дневной сводке предприниматель или специалист сверяет условия и решает, подавать ли заявку.", icon: UserRoundCheck, sources: ["selected", "pending"] },
+  { ...tenderReportNode, title: "Пятничный контроль качества", detail: "Сверьте все три статуса и причины отбора по Excel-реестру в MAX. Для уточнения критериев передайте команде номер закупки." },
+] as const;
 export const tenderWeekOutcomes = [tenderReportNode];

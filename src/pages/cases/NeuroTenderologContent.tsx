@@ -212,7 +212,7 @@ const NeuroTenderologContent = () => {
             <p>Индивидуальная настройка одного профиля и семь дней работы сервиса за {rubles(tenderTrial.price)}.</p>
             <div>
               <PillButton to={tenderProductPath + "#contact"}>Попробовать за {rubles(tenderTrial.price)}</PillButton>
-              <Link to={tenderProductPath} className="bt-cta-text">Подробнее о продукте и тарифах <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link to={tenderProductPath} className="bt-cta-text">Подробнее о продукте и <span className="ntc-cta-link-end">тарифах <ArrowRight size={17} aria-hidden="true" /></span></Link>
             </div>
           </div>
         </section>

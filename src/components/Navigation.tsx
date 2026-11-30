@@ -178,6 +178,17 @@ const Navigation = () => {
   const toggleMobileSubmenu = (label: string) => {
     setMobileOpenSubmenu(mobileOpenSubmenu === label ? null : label);
   };
+  const tenderHeader = /^\/(services|cases)\/neurotenderolog\/?$/.test(location.pathname);
+  const mobileMenuButton = (
+    <button className={`lg:hidden ${tenderHeader ? "shrink-0" : "fixed top-3 right-4 z-[70]"} text-foreground
+                   pointer-events-auto touch-manipulation
+                   w-10 h-10 flex items-center justify-center
+                   bg-card rounded-full shadow-soft border border-border
+                   transition-colors duration-200`} onClick={() => { if (isMobileMenuOpen || !document.querySelector("[role='dialog'][data-state='open'], [role='alertdialog'][data-state='open'], dialog[open]")) setIsMobileMenuOpen(!isMobileMenuOpen); }} aria-label="Toggle menu" aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation">
+      {isMobileMenuOpen ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
+    </button>
+  );
+
   return <>
     {isNeurostylist && (
       <style>{`
@@ -201,7 +212,7 @@ const Navigation = () => {
     {/* Desktop Header */}
     <header
       data-site-header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
+      className={`fixed top-0 left-0 right-0 ${tenderHeader && isMobileMenuOpen ? "z-[65]" : "z-50"} transition-all duration-300 border-b ${
         isNeurostylist
           ? "ns-dark-nav bg-[#1a0a16]/90 backdrop-blur-md border-white/10 text-[#F7EDE3]"
           : "bg-card border-border"
@@ -262,20 +273,13 @@ const Navigation = () => {
             <Link to="/" className="flex items-center">
               <img src={logoHorizontal} alt="Нейрорешения" className="h-32 w-auto" width={256} height={128} />
             </Link>
-
+            {tenderHeader && mobileMenuButton}
           </div>
         </div>
       </div>
     </header>
 
-    {/* Mobile Menu Button */}
-    <button className="lg:hidden fixed top-3 right-4 z-[70] text-foreground
-                 pointer-events-auto touch-manipulation
-                 w-10 h-10 flex items-center justify-center
-                 bg-card rounded-full shadow-soft border border-border
-                 transition-colors duration-200" onClick={() => { if (isMobileMenuOpen || !document.querySelector("[role='dialog'][data-state='open'], [role='alertdialog'][data-state='open'], dialog[open]")) setIsMobileMenuOpen(!isMobileMenuOpen); }} aria-label="Toggle menu" aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation">
-      {isMobileMenuOpen ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
-    </button>
+    {!tenderHeader && mobileMenuButton}
 
     {/* Mobile Menu Backdrop */}
     {isMobileMenuOpen && <div className="fixed inset-0 bg-foreground/20 z-[55] lg:hidden animate-fade-in" onClick={() => setIsMobileMenuOpen(false)} />}

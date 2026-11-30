@@ -24,3 +24,12 @@
   .process-flow-stages:has(> :nth-child(4)) { width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; }
   .process-flow-stages:has(> :nth-child(4)) > :last-child { grid-column: 1 / -1; width: min(100%,590px); justify-self: center; }
 }
+
+.process-flow-outcomes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px, 3vw, 36px); width: min(100%,920px); justify-self: center; margin: 0; padding: 0; list-style: none; }
+.process-flow-outcomes:has(> :only-child) { grid-template-columns: minmax(0,1fr); width: min(100%,590px); }
+@media (max-width: 680px) {
+  .process-flow-outcomes, .process-flow-outcomes:has(> :only-child) { grid-template-columns: minmax(0,1fr); width: calc(100% - 40px); }
+}
+
+.process-flow-chart:has(.process-flow-outcomes > :nth-child(2)) > svg > [data-flow-to="register"] { stroke-dasharray: 4 3; }
+.process-flow figcaption { margin-top: 8px; color: #505050; font-size: .875rem; }
