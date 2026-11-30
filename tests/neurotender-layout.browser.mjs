@@ -2,6 +2,30 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const BASE = process.env.TEST_BASE_URL || "http://127.0.0.1:8080";
 const browser = await chromium.launch({headless:true});
+async function checkMenu(page, width) {
+  const header = page.locator("[data-site-header]");
+  const toggle = page.getByRole("button", {name:"Toggle menu"});
+  if (width >= 1024) {
+    assert.equal(await toggle.isVisible(), false);
+    return;
+  }
+  assert.equal(await header.getByRole("button", {name:"Toggle menu"}).count(), 1);
+  await page.evaluate(() => window.scrollTo({top:innerHeight,behavior:"instant"}));
+  const [button, bar] = await Promise.all([toggle.boundingBox(), header.boundingBox()]);
+  assert(button.y >= bar.y && button.y + button.height <= bar.y + bar.height);
+  await toggle.click();
+  await page.locator("#mobile-navigation[data-bt-menu-open='true']").waitFor({state:"visible"});
+  await page.keyboard.press("Escape");
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+}
+
+async function checkParallelFlow(flow) {
+  await flow.locator("[data-flow-to='register']").first().waitFor({state:"attached"});
+  for (const [output, expected] of [["decision", ["selected","pending"]],["register", ["selected","pending","excluded"]]]) {
+    assert.deepEqual(await flow.locator(`[data-flow-to="${output}"]`).evaluateAll(edges=>edges.map(edge=>edge.dataset.flowFrom)),expected);
+  }
+}
+
 try {
   for (const viewport of [{width:1440,height:900},{width:1024,height:768},{width:768,height:1024},{width:390,height:844},{width:320,height:568}]) {
     const context=await browser.newContext({viewport,reducedMotion:"reduce"});
@@ -23,6 +47,29 @@ try {
     assert.match(await main.locator(".ntc-opportunity").innerText(),/10\s123\s866,58/);
     const rows=section.locator("article");
     assert.equal(await rows.count(),8);
+    assert.equal(await section.locator(".ntc-evidence-group").count(),3);
+    const firstGroup=section.locator(".ntc-evidence-group").first().locator("article");
+    const [first, second]=await Promise.all([firstGroup.nth(0).boundingBox(),firstGroup.nth(1).boundingBox()]);
+    assert(viewport.width>=768 ? second.x>first.x && second.y===first.y : second.x===first.x && second.y>first.y);
+    const flow=main.locator(".process-flow");
+    await flow.locator(".process-flow-chart > svg > path").first().waitFor({state:"attached"});
+    assert.equal(await flow.locator("[data-flow-node]").count(),9);
+    assert.equal(await flow.locator(".process-flow-chart > svg > path").count(),11);
+    await checkParallelFlow(flow);
+    await checkMenu(page, viewport.width);
+    const secondaryLink=main.getByRole("link",{name:"Подробнее о продукте и тарифах",exact:true});
+    assert(await secondaryLink.locator(".ntc-cta-link-end").evaluate(el=>{
+      const icon=el.querySelector("svg").getBoundingClientRect();
+      const range=document.createRange();
+      range.selectNodeContents(el.firstChild);
+      const word=range.getBoundingClientRect();
+      return icon.left>=word.right-1 && Math.abs((icon.top+icon.bottom-word.top-word.bottom)/2)<5;
+    }));
+    for(const count of [350,341,6,3]) assert.match(await flow.innerText(),new RegExp("\\b"+count+"\\b"));
+    assert.equal(await page.locator("#contact").getAttribute("open"),null);
+    await page.locator("#contact summary").click();
+    assert(await page.locator("#contact").getAttribute("open")!==null);
+    await page.locator("#contact summary").click();
     const images=section.getByRole("button",{name:/Увеличить изображение/});
     assert.equal(await images.count(),8);
     for(let i=0;i<8;i++){
@@ -31,10 +78,6 @@ try {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate(el => el.decode());
       assert(await img.evaluate(el=>el.complete&&el.naturalWidth>0),"image loaded");
-      if(viewport.width>=1024){
-        const t=await row.locator("h3").boundingBox(), p=await figure.boundingBox();
-        assert(t&&p&&t.width>0&&p.x>t.x,"copy left of image");
-      }
       const file=await figure.getByRole("link",{name:"Открыть файл в полном размере"}).getAttribute("href");
       assert.equal(file,await img.getAttribute("src"));
       const href=page.url();
@@ -65,6 +108,37 @@ try {
     await start.click();
     await page.waitForURL(url=>url.pathname==="/services/neurotenderolog/"&&url.hash==="#contact");
     await page.locator("#contact form").waitFor({state:"visible"});
+    await checkMenu(page, viewport.width);
+    await checkParallelFlow(page.locator("#tender-process .process-flow"));
+    const plans=page.locator(".nt-plans article");
+    assert.equal(await plans.count(),3);
+    for(const [i,price] of ["3 590","3 190","2 990"].entries()) {
+      assert((await plans.nth(i).innerText()).replace(/\s/g," ").includes(price));
+    }
+    assert(await plans.last().evaluate(el=>getComputedStyle(el).backgroundImage.includes("repeating-linear-gradient")));
+    assert.equal(await page.locator("#contact select option").allTextContents().then(options=>options.filter(x=>x==="MAX"||x==="Telegram").length),2);
+    assert.equal(await page.locator("#tender-audience img").count(),0);
+    assert.equal(await page.locator(".nt-journey ol > li").count(),5);
+    assert.equal(await page.locator("#tender-evidence .process-flow .process-flow-chart > svg > path").count(),6);
+    assert.equal(await page.locator("#tender-economics input").count(),2);
+    const faq=page.locator("#tender-faq");
+    assert.equal(await faq.locator(".bt-faq-trigger:visible").count(),10);
+    assert.equal(await faq.locator(".nt-faq-answer:visible").count(),0);
+    const group=faq.locator(".nt-faq-group").first();
+    const more=group.getByRole("button",{name:/Показать ещё/});
+    await more.click();
+    assert(await group.locator(".bt-faq-trigger:visible").count()>2);
+    await group.locator(".bt-faq-trigger:visible").last().click();
+    await group.locator(".nt-faq-answer:visible").waitFor();
+    await group.getByRole("button",{name:/Свернуть дополнительные/}).click();
+    assert.equal(await group.locator(".nt-faq-answer:visible").count(),0);
+    const geometry=await page.evaluate(()=>{
+      window.scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"});
+      const header=document.querySelector("[data-site-header]").getBoundingClientRect();
+      const footer=document.querySelector("footer").getBoundingClientRect();
+      return {header:header.top,tail:innerHeight-footer.bottom,overflow:document.documentElement.scrollWidth-innerWidth};
+    });
+    assert(Math.abs(geometry.header)<=1&&Math.abs(geometry.tail)<=2&&geometry.overflow<=2,JSON.stringify(geometry));
     await page.getByRole("link",{name:"Открыть полный кейс"}).click();
     await page.waitForURL(url=>url.pathname==="/cases/neurotenderolog");
     console.log("PASS tender layout "+viewport.width+"x"+viewport.height);

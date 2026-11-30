@@ -1,6 +1,8 @@
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, CalendarDays, FileSearch, ListChecks, MessageSquare, Settings2, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FileSearch, ListChecks, MessageSquare, Settings2, Users } from "lucide-react";
+import ProcessFlowDiagram from "@/components/ProcessFlowDiagram";
+import { tenderFlowBranches, tenderFlowOutcomes, tenderFlowStart, tenderWeekBranches, tenderWeekOutcomes, tenderWeekStart } from "@/data/tenderFlow";
 import BrandSketch from "@/components/BrandSketch";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import Footer from "@/components/Footer";
@@ -10,12 +12,12 @@ import PillButton from "@/components/PillButton";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   rubles, tenderAudience, tenderComparison, tenderCoverage, tenderDuration, tenderFaq, tenderOffer, tenderPlans, tenderPlatforms,
-  tenderReport, tenderResults, tenderReviewMinutes, tenderSetupDeadline, tenderStages, tenderStatusDetails,
+  tenderReport, tenderResults, tenderReviewMinutes, tenderSetupDeadline,
   tenderTestEnd, tenderTestIncludes, tenderTrial, tenderWorkdays, tenderWorkflow,
 } from "@/data/tenderCommercial";
 import {
   tenderCaseCounts, tenderCaseOpportunityValue, tenderCasePath, tenderCasePeriod, tenderCasePrice,
-  tenderCaseStatuses, tenderEvidenceUrl, tenderExclusionExamples, tenderInterfaceEvidence, tenderRegistryEvidence,
+  tenderEvidenceUrl, tenderExclusionExamples, tenderInterfaceEvidence, tenderRegistryEvidence,
 } from "@/data/tenderCase";
 import TenderCalculator from "./TenderCalculator";
 import TenderTrialForm, { tenderTrialAction } from "./TenderTrialForm";
@@ -85,7 +87,7 @@ function TenderFaqGroup({ title, items }: (typeof tenderFaq)[number]) {
   const renderItem = ({ question, answer }: (typeof items)[number]) => (
     <AccordionItem key={question} value={question} className="bt-faq-item">
       <AccordionTrigger className="bt-faq-trigger">{question}</AccordionTrigger>
-      <AccordionContent forceMount className="bt-faq-answer nt-faq-answer">{answer}</AccordionContent>
+      <AccordionContent className="bt-faq-answer nt-faq-answer">{answer}</AccordionContent>
     </AccordionItem>
   );
 
@@ -132,8 +134,8 @@ export default function TenderServicePage() {
         <section className="nt-section nt-hero">
           <div className="nt-hero-copy">
             <p className="nt-kicker">Ваш персональный помощник по закупкам.</p>
-            <h1>НейроТендеролог</h1>
-            <h2>{tenderOffer}</h2>
+            <p className="nt-product-name">НейроТендеролог</p>
+            <h1 aria-label={`НейроТендеролог. ${tenderOffer}`}>{tenderOffer}</h1>
             <p className="nt-lead">Получайте подходящие вашему бизнесу закупки, документацию и подробный ИИ-анализ прямо в MAX или Telegram. Сосредоточьтесь на перспективных контрактах и принятии решений.</p>
             <ul className="nt-list nt-hero-benefits">
               <li>Ежедневный поиск по {tenderCoverage} площадкам.</li>
@@ -155,12 +157,9 @@ export default function TenderServicePage() {
 
         <section className="nt-section" id="tender-audience">
           <h2>Кому подходит НейроТендеролог</h2>
-          <div className="nt-audience">
-            <dl className="nt-quality">
-              {tenderAudience.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}
-            </dl>
-            <BrandSketch name="products" className="nt-audience-art" />
-          </div>
+          <dl className="nt-quality">
+            {tenderAudience.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}
+          </dl>
         </section>
 
         <section className="nt-section" id="tender-coverage">
@@ -200,23 +199,8 @@ export default function TenderServicePage() {
 
         <section className="nt-section" id="tender-process">
           <h2>Как работает НейроТендеролог</h2>
-          <div className="nt-flow">
-            <div className="nt-flow-start">
-              {tenderStages.map(([title, detail]) => <div key={title}><h3>{title}</h3><p>{detail}</p></div>)}
-              <BrandSketch name="routing" className="nt-flow-art" />
-            </div>
-            <ArrowDown className="nt-flow-arrow" aria-hidden="true" />
-            <div className="nt-flow-branches">
-              {[tenderCaseStatuses[1], tenderCaseStatuses[2], tenderCaseStatuses[0]].map(({ name, tone }) => (
-                <div className="nt-card" key={tone}><h3>{name}</h3><p>{tenderStatusDetails[tone]}</p></div>
-              ))}
-            </div>
-            <ArrowDown className="nt-flow-arrow" aria-hidden="true" />
-            <div className="nt-flow-end nt-steel">
-              <h3>Ежедневная статистика и пятничный Excel</h3>
-              <p>Вы проверяете результаты и сообщаете номера закупок, по которым стоит уточнить критерии.</p>
-            </div>
-          </div>
+          <ProcessFlowDiagram label="От источников закупок до решения об участии" stages={tenderFlowStart}
+            branches={tenderFlowBranches} outcomes={tenderFlowOutcomes} />
         </section>
 
         <section className="nt-section" id="tender-results">
@@ -230,30 +214,37 @@ export default function TenderServicePage() {
             })}
           </div>
           <h3 className="nt-examples-title">От карточки до решения об участии</h3>
-          <ol className="nt-steps nt-journey">
-            {tenderWorkflow.map(([title, detail], index) => (
-              <li key={title}>
-                <div><h4>{title}</h4><p>{detail}</p></div>
-                {index === 0 && <EvidenceCards examples={[tenderInterfaceEvidence[0]]} />}
-              </li>
-            ))}
-          </ol>
+          <div className="nt-journey">
+            <figure className="nt-journey-evidence">
+              <a className="nt-journey-image" href={tenderEvidenceUrl(tenderInterfaceEvidence[0].file)} target="_blank" rel="noopener"
+                aria-label="Открыть карточку закупки в полном размере">
+                <img src={tenderEvidenceUrl(tenderInterfaceEvidence[0].file)} alt={tenderInterfaceEvidence[0].title}
+                  width={tenderInterfaceEvidence[0].width} height={tenderInterfaceEvidence[0].height} loading="lazy" />
+                <span className="nt-callout nt-callout-files" aria-hidden="true">Файлы</span>
+                <span className="nt-callout nt-callout-match" aria-hidden="true">Подходит</span>
+              </a>
+              <figcaption>{tenderInterfaceEvidence[0].kind}. Нажмите на карточку, чтобы увеличить.</figcaption>
+            </figure>
+            <ol className="nt-steps">
+              {tenderWorkflow.map(([title, detail]) => <li key={title}><div><h4>{title}</h4><p>{detail}</p></div></li>)}
+            </ol>
+          </div>
         </section>
 
         <section className="nt-section" id="tender-evidence">
           <h2>Из {tenderCaseCounts.checked} закупок система выделила {tenderCaseCounts.selected + tenderCaseCounts.pending} для проверки человеком</h2>
           <p className="nt-lead">Два профиля «НейроРешений», ИИ-консалтинг и ИИ-разработка. Реестр за {tenderCasePeriod}.</p>
-          <div className="nt-grid nt-flow-branches">
-            {[tenderCaseStatuses[1], tenderCaseStatuses[2], tenderCaseStatuses[0]].map(({ name, value, tone }) => (
-              <article className={`nt-card ${tone === "selected" ? "nt-graphite" : tone === "pending" ? "nt-steel" : ""}`} key={tone}>
-                <p className="bt-display-number nt-status-number">{value}</p><h3>{name}</h3><p>{tenderStatusDetails[tone]}</p>
-              </article>
-            ))}
-          </div>
-          <p className="nt-lead">Все решения системы доступны для проверки. Каждую пятницу получатели в MAX получают Excel-реестр с результатами отбора и причинами исключения.</p>
-          <div className="nt-card nt-proof nt-steel">
-            <p className="bt-display-number nt-status-number">{tenderCasePrice(tenderCaseOpportunityValue)}</p>
-            <p>Совокупная заявленная стоимость четырёх подходящих закупок с известной ценой. Это объём обнаруженных коммерческих возможностей.</p>
+          <ProcessFlowDiagram label="Итоги проверки 350 закупок за неделю" stages={tenderWeekStart}
+            branches={tenderWeekBranches} outcomes={tenderWeekOutcomes} />
+          <div className="nt-grid nt-two nt-week-metrics">
+            <div className="nt-card nt-graphite">
+              <p className="bt-display-number nt-status-number">17–29 часов</p>
+              <p>Расчётное время ручного просмотра 350 закупок при 3–5 минутах на одну.</p>
+            </div>
+            <div className="nt-card nt-steel">
+              <p className="bt-display-number nt-status-number">{tenderCasePrice(tenderCaseOpportunityValue)}</p>
+              <p>Совокупная заявленная стоимость четырёх подходящих закупок с известной ценой.</p>
+            </div>
           </div>
           <Link className="bt-cta-text nt-inline" to={tenderCasePath}>Открыть полный кейс <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </section>

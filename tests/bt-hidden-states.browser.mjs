@@ -242,7 +242,7 @@ try{
     await visit(page,"/services/neurotenderolog");
     const main=page.locator("main.nt-page");
     assert.equal(await main.locator(":scope > section").count(),13);
-    assert.equal(await main.getByRole("heading",{name:"НейроТендеролог",level:1,exact:true}).count(),1);
+    assert.equal(await main.getByRole("heading",{name:/Вы занимаетесь бизнесом/,level:1}).count(),1);
     assert.equal(await page.locator("#contact").count(),1);
     assert.equal(await main.locator("#nt-contact-title").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)");
     assert.equal(await main.locator("#tender-economics input").count(),2);
@@ -256,7 +256,7 @@ try{
     assert.match(await main.locator(".nt-platforms").innerText(),/РТС-тендер/);
     assert.match(await main.locator("#tender-evidence").innerText(),/350[\s\S]*20–27 ноября 2026[\s\S]*341/);
     const examples=main.locator(".nt-example");
-    assert.equal(await examples.count(),6);
+    assert.equal(await examples.count(),5);
     for(const image of await examples.locator("img").all()){
       assert(await image.evaluate(async node=>{node.loading="eager";await node.decode();return node.naturalWidth>0;}));
     }

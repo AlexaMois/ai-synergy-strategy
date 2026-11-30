@@ -74,7 +74,7 @@ export const caseStudies: CaseStudy[] = [
     period: tenderCasePeriod,
     images: [], results: [
       { value: tenderCaseCount(tenderCaseCounts.checked), label: "Проверено", confirmation: "Рабочий реестр за " + tenderCasePeriod },
-      { value: tenderCasePercent(tenderCaseCounts.excluded), label: "Исключено", confirmation: "Исключено по профилям за " + tenderCasePeriod },
+      { value: tenderCasePercent(tenderCaseCounts.excluded), label: "Вне заданных критериев", confirmation: "Критерии ИИ-консалтинга и ИИ-разработки за " + tenderCasePeriod },
       { value: tenderCaseCount(tenderCaseCounts.selected), label: "Подходящих", confirmation: "Статус «подходит» в рабочем реестре за " + tenderCasePeriod },
     ],
     problems: ["procurement", "manual"], visibility: "public", link: tenderCasePath,

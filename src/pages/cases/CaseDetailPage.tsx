@@ -1,3 +1,4 @@
+import Contact from "@/components/Contact";
 
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
@@ -122,8 +123,12 @@ const CaseDetailPage = () => {
         <div className="min-h-screen">
           <PageBreadcrumbs currentPage={project.client} parentPages={[{ label: "Кейсы", href: "/cases" }]} />
           <NeuroTenderologContent />
+          <details id="contact" className="ntc-secondary-contact">
+            <summary>Обсудить другую задачу</summary>
+            <Contact sectionId="tender-case-contact-form" />
+          </details>
           <Partners />
-          <Footer />
+          <Footer showContact={false} />
         </div>
       </PageTransition>
     );

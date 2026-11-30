@@ -1,6 +1,6 @@
 .ntc-page { color: #212121; background: #fff; }
 .ntc-page .ntc-wrap { width: min(1200px, calc(100% - 36px)); margin-inline: auto; }
-.ntc-page .ntc-section { padding-block: clamp(28px, 5vw, 64px); }
+.ntc-page .ntc-section { padding-block: clamp(22px, 3.75vw, 46px); }
 .ntc-page h2 { max-width: 28ch; margin: 0 0 20px; }
 .ntc-page h3 { margin: 0 0 8px; }
 .ntc-page p { line-height: 1.6; }
@@ -14,29 +14,15 @@
   box-shadow: var(--bt-shadow, 0 12px 24px #21212114);
 }
 .ntc-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 30%); align-items: center; gap: clamp(16px, 4vw, 52px); }
-.ntc-hero h1 { max-width: 21ch; margin: 0 0 16px; text-wrap: balance; }
+.ntc-hero h1 { max-width: 27ch; margin: 0 0 16px; text-wrap: balance; }
 .ntc-hero .ntc-lead { max-width: 59ch; margin: 0; color: #212121; }
 .ntc-hero-art { width: 100%; height: clamp(180px, 25vw, 315px); object-fit: contain; }
 .ntc-headline-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #696f71; margin-top: clamp(20px, 4vw, 38px); padding-top: 16px; gap: 12px 20px; }
 .ntc-headline-metrics > div { display: flex; flex-direction: column; min-width: 0; gap: 4px; }
 .ntc-headline-metrics dt { font-size: 14px; line-height: 1.4; }
-.ntc-headline-metrics dd { order: -1; font-family: "Golos Text", sans-serif; font-size: clamp(25px, 4vw, 46px); font-weight: 700; line-height: 1.05; }
+.ntc-headline-metrics dd { order: -1; font-family: Georgia, serif; font-style: italic; font-size: clamp(25px, 4vw, 46px); font-weight: 400; line-height: 1.05; }
 .ntc-task, .ntc-day { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 16px 36px; }
 .ntc-task p + p { margin-top: 12px; }
-.ntc-workflow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; counter-reset: ntc-step; gap: 12px; }
-.ntc-workflow li {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-  padding: 16px;
-  border: 1px solid #d9dedf;
-  border-radius: 18px;
-  counter-increment: ntc-step;
-}
-.ntc-workflow li::before { content: counter(ntc-step, decimal-leading-zero); color: #212121; font-family: "Golos Text", sans-serif; font-weight: 700; }
-.ntc-workflow li:last-child { background: #d8f4f5; }
-.ntc-workflow li span { font-size: 14px; line-height: 1.45; color: #364446; }
 .ntc-responsibilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
 .ntc-responsibilities > div { padding: 18px 0 0; border-top: 1px solid #c7d2d3; }
 .ntc-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -63,15 +49,15 @@
 .ntc-examples thead { background: #f2f2f2; }
 .ntc-examples tbody th { font-weight: 500; }
 .ntc-examples th:last-child, .ntc-examples td { width: min(36%, 18rem); }
-.ntc-opportunity { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px; align-items: center; margin-top: 20px; padding: clamp(14px, 3vw, 25px); border-radius: 22px; background: #d8f4f5; }
-.ntc-opportunity strong { font-family: "Golos Text", sans-serif; font-size: clamp(23px, 3vw, 37px); }
-.ntc-evidence { display: grid; gap: 14px; }
-.ntc-evidence-row { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 18px 34px; align-items: center; border: 1px solid #d9dedf; border-radius: 24px; padding: clamp(14px, 3vw, 28px); }
-.ntc-evidence-row figure { min-width: 0; }
+.ntc-opportunity { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px; align-items: center; margin-top: 20px; padding: clamp(14px, 3vw, 25px); border-radius: 22px; background-color: #d9d9d9; background-image: var(--bt-steel); }
+.ntc-opportunity strong { font: italic 400 clamp(23px, 3vw, 37px) Georgia, serif; }
+.ntc-evidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.ntc-evidence-row { display: flex; flex-direction: column; gap: 14px; min-width: 0; border: 1px solid #d9dedf; border-radius: 24px; padding: clamp(14px, 3vw, 28px); }
+.ntc-evidence-row figure { min-width: 0; margin-top: auto; }
 .ntc-evidence-row figcaption a { display: inline-block; margin-top: 8px; color: #212121; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
-.ntc-evidence-row button { display: grid; place-items: center; position: relative; width: 100%; border-radius: 14px; background: #f3f5f5; cursor: zoom-in; padding: 8px; }
+.ntc-evidence-row button { display: grid; place-items: center; position: relative; width: 100%; border-radius: 14px; background: #f2f2f2; cursor: zoom-in; padding: 4px; }
 .ntc-evidence-row button:focus-visible { outline: 2px solid #212121; outline-offset: 4px; }
-.ntc-evidence-row img { display: block; width: auto; height: auto; max-width: 100%; max-height: clamp(220px, 28vw, 346px); object-fit: contain; }
+.ntc-evidence-row img { display: block; width: auto; height: auto; max-width: 100%; max-height: 415px; object-fit: contain; }
 .ntc-zoom-icon { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; border-radius: 50%; width: 42px; height: 42px; background: #212121; color: #fff; }
 .ntc-calculation { display: grid; gap: 12px; border-radius: 24px; padding: clamp(16px, 3vw, 28px); background: #f2f2f2; }
 .ntc-calculation { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
@@ -80,12 +66,11 @@
 .ntc-day li::marker { font-weight: 700; color: #212121; }
 .ntc-cta { border-radius: 28px; background: var(--bt-steel, #e4e8e9); padding: clamp(20px, 4vw, 46px); }
 .ntc-cta > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
-.ntc-page .ntc-cta .bt-cta-text { min-height: 42px; }
-@media (max-width: 780px) {
-  .ntc-workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.ntc-page .ntc-cta .bt-cta-text { min-height: 42px; align-content: center; }
+.ntc-cta-link-end { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; vertical-align: middle; }
+
 @media (max-width: 640px) {
-  .ntc-hero-layout, .ntc-task, .ntc-day, .ntc-charts, .ntc-evidence-row, .ntc-opportunity { grid-template-columns: minmax(0, 1fr); }
+  .ntc-hero-layout, .ntc-task, .ntc-day, .ntc-charts, .ntc-evidence, .ntc-opportunity { grid-template-columns: minmax(0, 1fr); }
   .ntc-hero-art { height: 138px; }
   .ntc-headline-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ntc-task h2, .ntc-day h2 { margin-bottom: 0; }
@@ -93,7 +78,6 @@
 }
 @media (max-width: 380px) {
   .ntc-page .ntc-wrap { width: calc(100% - 24px); }
-  .ntc-workflow, .ntc-responsibilities { grid-template-columns: minmax(0, 1fr); }
   .ntc-chart-legend dd { gap: 5px; }
 }
 
@@ -104,3 +88,14 @@
 .ntc-followup { margin-top: 24px; }
 .ntc-followup :is(h3, p) { margin-top: 12px; }
 .ntc-day ol + p { margin-top: 14px; }
+
+.ntc-evidence-group + .ntc-evidence-group { margin-top: 24px; }
+.ntc-evidence-group > h3 { margin-bottom: 12px; }
+.ntc-evidence-row h4 { margin-bottom: 4px; font-weight: 700; }
+.ntc-evidence-row .ntc-kicker { margin-bottom: 5px; }
+.ntc-results-note { margin-top: 16px; max-width: 80ch; }
+.ntc-secondary-contact { width: min(1200px, calc(100% - 36px)); margin: 0 auto 20px; scroll-margin-top: calc(var(--site-header-height, 80px) + 12px); }
+.ntc-secondary-contact summary { cursor: pointer; width: fit-content; min-height: 44px; padding-block: 8px; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 380px) {
+  .ntc-responsibilities { grid-template-columns: minmax(0,1fr); }
+}
