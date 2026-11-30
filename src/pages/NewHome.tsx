@@ -14,17 +14,13 @@ import Partners from "@/components/Partners";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import IndustryQuestions from "@/components/home/IndustryQuestions";
 import heroCharacter from "@/assets/alexandra-hero.webp";
-import iconPeople from "@/assets/sketches/black-titanium/method-listen.webp";
-import iconProcess from "@/assets/sketches/black-titanium/method-workflow.webp";
-import iconBusiness from "@/assets/sketches/black-titanium/method-measure.webp";
-import iconTech from "@/assets/sketches/black-titanium/method-fit.webp";
 import { requestDiagnosticAutostart } from "@/lib/diagnosticState";
 
 const workSteps = [
-  { icon: iconPeople, name: "Человек", desc: "Анализируем опыт и задачи людей" },
-  { icon: iconProcess, name: "Процессы", desc: "Выстраиваем понятные и эффективные процессы" },
-  { icon: iconBusiness, name: "Бизнес", desc: "Смотрим на цели и точки роста" },
-  { icon: iconTech, name: "Технологии", desc: "Подбираем и внедряем цифровые инструменты" },
+  { title: "Смотрим, как устроена работа", detail: "Разбираем задачу на реальном примере вместе с командой." },
+  { title: "Находим, где теряется время", detail: "Замеряем ручные операции, дублирование и ожидание." },
+  { title: "Считаем, что даст изменение", detail: "Сопоставляем потери со стоимостью внедрения и согласуем критерий результата." },
+  { title: "Внедряем и проверяем результат", detail: "Сверяем результат с критерием, передаём доступы и инструкции." },
 ];
 
 const stats: Array<{
@@ -224,31 +220,20 @@ const NewHome = () => {
 
         <MarqueeText />
 
-        {/* КАК МЫ РАБОТАЕМ — тёмная плашка в тот же тон, что «Узнаёте свой бизнес»: заголовок сверху, картинка на всю ширину, пояснение снизу */}
-        <section id="home-process" className="px-4 md:px-6 py-10 md:py-14">
+        <section id="home-process" className="px-4 md:px-6 py-10 md:py-14" aria-labelledby="home-process-title">
           <div className="container mx-auto max-w-7xl">
-            <div className="relative rounded-[32px] md:rounded-[40px] bg-[#3D3D3D] overflow-hidden shadow-plate-lg ring-1 ring-foreground/5">
-              <div className="relative px-6 md:px-12 pt-10 md:pt-12 pb-7 md:pb-9 text-center">
-                <p className="text-xs md:text-sm uppercase tracking-[0.25em] text-background font-semibold mb-4">
-                  Как мы работаем
-                </p>
-                <h2 className="text-3xl md:text-[34px] font-bold text-background leading-[1.15]">
-                  От процессов <span className="block md:inline">к <span className="bt-process-accent">технологии</span></span>
-                </h2>
-              </div>
-              <ol className="bt-process-steps" aria-label="Четыре составляющие подхода">
+            <div className="bt-process-panel rounded-[32px] md:rounded-[40px]">
+              <p className="bt-process-eyebrow">Как мы работаем</p>
+              <h2 id="home-process-title">От процессов <em className="bt-process-accent">к технологии</em></h2>
+              <ol className="bt-process-steps" role="list">
                 {workSteps.map(step => (
-                  <li className="bt-process-step" key={step.name}>
-                    <img className="bt-process-sketch" src={step.icon} alt="" width={100} height={54} loading="lazy" decoding="async" />
-                    <span className="bt-process-label">{step.name}</span>
+                  <li className="bt-process-step" key={step.title}>
+                    <h3 className="bt-process-label">{step.title}</h3>
+                    <p>{step.detail}</p>
                   </li>
                 ))}
               </ol>
-              <p className="bt-process-description relative px-6 md:px-12 pt-5 md:pt-6 pb-9 md:pb-11 text-sm md:text-base text-background/80 leading-relaxed text-center">
-                Сначала разбираем процессы и считаем потери. До запуска согласуем правила работы с
-                данными, стоимость внедрения и договорные условия эксплуатации, критерии результата. После запуска
-                передаём доступы и инструкции в рамках согласованного проекта.
-              </p>
+              <p className="bt-process-description">До запуска согласуем правила работы с данными и договорные условия эксплуатации.</p>
             </div>
           </div>
         </section>
