@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { useNavigate } from "react-router-dom";
-import { Compass, Wallet, Map, GraduationCap, LifeBuoy, Search, X, Shield } from "lucide-react";
+import { Compass, Wallet, Map, GraduationCap, LifeBuoy, Search, X, Shield, FileSearch } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
@@ -14,6 +14,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { tenderFaq } from "@/data/tenderCommercial";
+import { tenderProductPath } from "@/data/tenderCase";
 import { cn } from "@/lib/utils";
 import { getBreadcrumbs } from "@/utils/breadcrumbSchema";
 import { trackCTAClick } from "@/utils/analytics";
@@ -69,7 +71,7 @@ const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "Сколько стоит работа?",
-        answer: "ИИ-агенты: внедрение от 25 000 ₽, ежемесячная лицензия 990, 1 490 или 3 990 ₽ по выбранному формату. Для Нейроаналитика условия эксплуатации индивидуальны. Hermes — 36 000 ₽, продвинутая настройка от 126 000 ₽; модели, инфраструктура и внешние сервисы отдельно. Полноценные индивидуальные проекты от 260 000 ₽. Выездная консультация 8 000 ₽, аудит от 116 000 ₽, корпоративная программа 68 000–152 000 ₽. Условия двух программных продуктов согласуем по задаче.",
+        answer: "ИИ-агенты: внедрение от 25 000 ₽, ежемесячная лицензия 990, 1 490 или 3 990 ₽ по выбранному формату. Для Нейроаналитика условия эксплуатации индивидуальны. Hermes — 36 000 ₽, продвинутая настройка от 126 000 ₽; модели, инфраструктура и внешние сервисы отдельно. Полноценные индивидуальные проекты от 260 000 ₽. Выездная консультация 8 000 ₽, аудит от 116 000 ₽, корпоративная программа 68 000–152 000 ₽. У НейроТендеролога тест на семь дней стоит 1 590 ₽. Стоимость корпоративного портала знаний согласуем по задаче.",
         links: [{"label": "Цены и лицензии", "href": "/pricing"}],
       },
       {
@@ -87,6 +89,21 @@ const faqCategories: FAQCategory[] = [
         answer: "По договору-оферте базовый порядок оплаты 80/20. Этапы индивидуального проекта согласуются в договоре или счёте."
       }
     ]
+  },
+  {
+    id: "neurotenderolog",
+    title: "НейроТендеролог",
+    icon: FileSearch,
+    questions: tenderFaq.flatMap(({ items }) => items.filter(({ question }) => [
+      "Кому подходит НейроТендеролог?",
+      "Где находятся документы закупки?",
+      "Как получить углублённый анализ закупки?",
+      "Можно ли получать пятничный Excel в Telegram?",
+      "Что происходит после семи дней тестирования?",
+    ].includes(question))).map(item => ({
+      ...item,
+      links: [{ label: "НейроТендеролог: все вопросы", href: tenderProductPath + "#tender-faq" }],
+    })),
   },
   {
     id: "strategy",

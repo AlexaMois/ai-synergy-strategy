@@ -22,10 +22,10 @@ try {
     assert.equal(await main.getByRole("heading",{level:1}).count(),1);
     assert.match(await main.locator(".ntc-opportunity").innerText(),/10\s123\s866,58/);
     const rows=section.locator("article");
-    assert.equal(await rows.count(),6);
+    assert.equal(await rows.count(),8);
     const images=section.getByRole("button",{name:/Увеличить изображение/});
-    assert.equal(await images.count(),6);
-    for(let i=0;i<6;i++){
+    assert.equal(await images.count(),8);
+    for(let i=0;i<8;i++){
       const row=rows.nth(i), figure=row.locator("figure");
       const img=figure.locator("img");
       await img.scrollIntoViewIfNeeded();
@@ -33,7 +33,7 @@ try {
       assert(await img.evaluate(el=>el.complete&&el.naturalWidth>0),"image loaded");
       if(viewport.width>=1024){
         const t=await row.locator("h3").boundingBox(), p=await figure.boundingBox();
-        assert(t&&p&&t.x<t.x+t.width&&p.x>t.x,"copy left of image");
+        assert(t&&p&&t.width>0&&p.x>t.x,"copy left of image");
       }
       const file=await figure.getByRole("link",{name:"Открыть файл в полном размере"}).getAttribute("href");
       assert.equal(file,await img.getAttribute("src"));
@@ -48,14 +48,8 @@ try {
       assert.equal(page.url(),href);
     }
     const estimate=key=>main.locator(`[data-case-result="${key}"]`).innerText();
-    assert.equal(await estimate("time"),"11 ч 22 мин");
-    assert.match(await estimate("value"),/6\s820/);
-    await main.locator("input[name=minutes]").fill("1");
-    await main.locator("input[name=hourly]").fill("1200");
-    assert.equal(await estimate("time"),"5 ч 41 мин");
-    assert.match(await estimate("value"),/6\s820/);
-    await main.locator("input[name=minutes]").fill("-1");
-    assert.equal(await main.locator("[data-case-result]").count(),0);
+    assert.equal(await estimate("3"),"17 ч 3 мин");
+    assert.equal(await estimate("5"),"28 ч 25 мин");
     const schema=await page.locator('script[type="application/ld+json"]').allTextContents();
     assert.equal(schema.filter(x=>x.includes("temporalCoverage")&&x.includes("2026-11-20/2026-11-27")).length,1);
     assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"),"https://aleksamois.ru/cases/neurotenderolog/");
@@ -63,7 +57,6 @@ try {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     assert.equal(errors.length,0,"console errors");
     const evidenceOverflow=await section.evaluate(el => {
-      const width=el.clientWidth;
       return [...el.querySelectorAll("article, figure, img")].some(child => child.getBoundingClientRect().width > window.innerWidth + 2);
     });
     assert.equal(evidenceOverflow,false,"evidence area fits viewport");

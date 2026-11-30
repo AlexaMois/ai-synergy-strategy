@@ -241,29 +241,34 @@ try{
    await record(width,"tender-commercial",page,async()=>{
     await visit(page,"/services/neurotenderolog");
     const main=page.locator("main.nt-page");
-    assert.equal(await main.locator(":scope > section").count(),11);
+    assert.equal(await main.locator(":scope > section").count(),13);
     assert.equal(await main.getByRole("heading",{name:"НейроТендеролог",level:1,exact:true}).count(),1);
     assert.equal(await page.locator("#contact").count(),1);
     assert.equal(await main.locator("#nt-contact-title").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)");
-    assert.equal(await main.locator("[data-result=minutes]").innerText(),"16 ч 40 мин");
-    assert.match(await main.locator("[data-result=difference]").innerText(),/6\s410/);
-    await main.getByLabel("Период подписки").selectOption("12");
-    assert.match(await main.locator("[data-result=difference]").innerText(),/7\s010/);
-    await main.locator("[name=exclusions]").fill("-1");
-    assert.equal(await main.locator("[data-result=difference]").count(),0);
-    assert.equal(await main.locator(".bt-faq-trigger").count(),34);
+    assert.equal(await main.locator("#tender-economics input").count(),2);
+    assert.equal(await main.locator("[data-result=minutes]").innerText(),"17 ч 30 мин");
+    assert.equal(await main.locator("[data-result=days]").innerText(),"2,2");
+    await main.locator("[name=minutes]").fill("5");
+    assert.equal(await main.locator("[data-result=minutes]").innerText(),"29 ч 10 мин");
+    await main.locator("[name=count]").fill("-1");
+    assert.equal(await main.locator("[data-result=minutes]").count(),0);
+    assert.equal(await main.locator(".bt-faq-trigger:visible").count(),10);
     assert.match(await main.locator(".nt-platforms").innerText(),/РТС-тендер/);
-    assert.match(await main.locator(".nt-excel-example").innerText(),/350[\s\S]*341[\s\S]*20–27 ноября 2026/);
+    assert.match(await main.locator("#tender-evidence").innerText(),/350[\s\S]*20–27 ноября 2026[\s\S]*341/);
     const examples=main.locator(".nt-example");
-    assert.equal(await examples.count(),4);
+    assert.equal(await examples.count(),6);
     for(const image of await examples.locator("img").all()){
       assert(await image.evaluate(async node=>{node.loading="eager";await node.decode();return node.naturalWidth>0;}));
     }
 
+    const usage=main.locator(".nt-faq-group").filter({has:main.getByRole("heading",{name:"Использование сервиса",exact:true})});
+    await usage.getByRole("button",{name:/Показать ещё/}).click();
     const retention=main.getByRole("button",{name:"Как долго хранятся результаты поиска?",exact:true});
     await retention.click();
     assert.match(await main.locator(".bt-faq-answer").filter({hasText:"История отсева"}).innerText(),/60 дней.*90 дней/);
-    const question=main.getByRole("button",{name:"Как часто выполняется поиск?",exact:true});
+    await usage.getByRole("button",{name:"Свернуть дополнительные вопросы"}).click();
+    assert.equal(await retention.count(),0);
+    const question=main.getByRole("button",{name:"Что такое НейроТендеролог?",exact:true});
     await question.click();
     assert.equal(await question.getAttribute("aria-expanded"),"true");
     const heroCta=main.locator(".nt-hero a.bt-cta-primary");

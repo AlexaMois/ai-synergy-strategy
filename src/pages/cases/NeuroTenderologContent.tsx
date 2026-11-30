@@ -6,12 +6,13 @@ import PillButton from "@/components/PillButton";
 import {
   tenderCaseCount, tenderCaseCounts, tenderCaseEvidence, tenderCaseExamples, tenderCaseOpportunityValue,
   tenderCasePercent, tenderCasePeriod, tenderCasePrice, tenderCaseProfiles, tenderCaseStatuses,
-  tenderCaseTitle, tenderEvidenceUrl, tenderProductPath,
+  tenderCaseTitle, tenderEvidenceUrl, tenderExclusionExamples, tenderInterfaceEvidence, tenderProductPath,
 } from "@/data/tenderCase";
-import { rubles, tenderCoverage, tenderEconomics, tenderTrial } from "@/data/tenderCommercial";
+import { rubles, tenderCoverage, tenderDuration, tenderPending, tenderReviewMinutes, tenderStatusDetails, tenderTrial, tenderWorkflow } from "@/data/tenderCommercial";
 import "./neuro-tenderolog-case.css";
 
-type Screenshot = (typeof tenderCaseEvidence)[number];
+const screenshots = [...tenderInterfaceEvidence, ...tenderCaseEvidence] as const;
+type Screenshot = (typeof screenshots)[number];
 
 const workflow = [
   [tenderCoverage + " закупочных площадок", "Источники государственных и коммерческих закупок."],
@@ -22,49 +23,6 @@ const workflow = [
   ["Карточки, статистика и Excel", "Подборки для работы и отчётность для проверки отбора."],
   ["Решение специалиста", "Команда сверяет условия и решает, подавать ли заявку."],
 ] as const;
-
-const day = [
-  "Получить подборку закупок в MAX или Telegram.",
-  "Оценить подходящие и спорные предложения.",
-  "При необходимости запросить дополнительный анализ документации.",
-  "Получить ежедневную статистику по каждому профилю.",
-  "Проверить пятничный Excel-реестр в MAX.",
-];
-
-function CaseEconomics() {
-  const [minutes, setMinutes] = useState("2");
-  const [hourly, setHourly] = useState("600");
-  const valid = minutes.trim() !== "" && hourly.trim() !== ""
-    && Number.isFinite(Number(minutes)) && Number.isFinite(Number(hourly))
-    && Number(minutes) >= 0 && Number(minutes) <= 1440
-    && Number(hourly) >= 0 && Number(hourly) <= 1_000_000;
-  const result = valid ? tenderEconomics(Number(hourly), tenderCaseCounts.excluded, Number(minutes), 0) : null;
-
-  return (
-    <div className="ntc-economics">
-      <div className="ntc-inputs">
-        <label>Время ручного просмотра одной закупки, мин
-          <input type="number" name="minutes" min="0" max="1440" step="any" value={minutes}
-            onChange={event => setMinutes(event.target.value)} />
-        </label>
-        <label>Стоимость рабочего часа сотрудника, ₽
-          <input type="number" name="hourly" min="0" max="1000000" step="any" value={hourly}
-            onChange={event => setHourly(event.target.value)} />
-        </label>
-      </div>
-      <div className="ntc-calculation" aria-live="polite" aria-atomic="true">
-        {result ? (
-          <dl>
-            <div><dt>Потенциально высвобождаемое время</dt>
-              <dd data-case-result="time">{tenderCaseCount(Math.floor(result.minutes / 60))} ч {result.minutes % 60} мин</dd></div>
-            <div><dt>Расчётная стоимость рабочего времени</dt>
-              <dd data-case-result="value">{rubles(result.value)}</dd></div>
-          </dl>
-        ) : <p>Укажите время от 0 до 1 440 мин и стоимость часа от 0 до 1 000 000 ₽.</p>}
-      </div>
-    </div>
-  );
-}
 
 const NeuroTenderologContent = () => {
   const [activeScreenshot, setActiveScreenshot] = useState<Screenshot | null>(null);
@@ -120,7 +78,7 @@ const NeuroTenderologContent = () => {
         <section className="ntc-wrap ntc-section ntc-task" aria-labelledby="ntc-task">
           <h2 id="ntc-task">Что нужно было изменить</h2>
           <div>
-            <p>Команда «НейроРешений» искала закупки для собственного бизнеса по двум профилям. Специалисту требовалось находить предложения по ИИ-консалтингу и ИИ-разработке среди закупок с похожими формулировками.</p>
+            <p>Команда «НейроРешений» искала закупки для собственного бизнеса по двум профилям. Нужно было находить закупки по ИИ-консалтингу и ИИ-разработке среди предложений с похожими формулировками. Такой поиск может вести сам предприниматель или тендерная команда.</p>
             <p>Цель автоматизации состояла в том, чтобы сократить ручной просмотр, выделять перспективные предложения и сохранить возможность проверить причину каждого решения.</p>
           </div>
         </section>
@@ -134,7 +92,7 @@ const NeuroTenderologContent = () => {
           </ol>
           <div className="ntc-responsibilities">
             <div><h3>НейроТендеролог</h3><p>Собирает закупки, сопоставляет их с профилем, фиксирует статус и причину отбора или отсева.</p></div>
-            <div><h3>Специалист</h3><p>Проверяет спорные предложения, сверяет требования с документацией и принимает решение об участии.</p></div>
+            <div><h3>Предприниматель или специалист</h3><p>Открывает доступные документы на Яндекс.Диске, запрашивает разбор кнопкой «Подходит», сверяет требования с оригиналом и принимает решение об участии.</p></div>
           </div>
         </section>
 
@@ -172,6 +130,11 @@ const NeuroTenderologContent = () => {
               </dl>
             </figure>
           </div>
+          <dl className="ntc-status-details">
+            {[tenderCaseStatuses[1], tenderCaseStatuses[2], tenderCaseStatuses[0]].map(({ name, value, tone }) => (
+              <div key={tone}><dt>{value} · {name}</dt><dd>{tenderStatusDetails[tone]}</dd></div>
+            ))}
+          </dl>
         </section>
 
         <section className="ntc-wrap ntc-section" aria-labelledby="ntc-examples">
@@ -191,13 +154,21 @@ const NeuroTenderologContent = () => {
             <strong>{tenderCasePrice(tenderCaseOpportunityValue)}</strong>
             <p>Объём обнаруженных коммерческих возможностей по четырём закупкам с указанной ценой. Выручку и выигранные контракты учитывают отдельно по подтверждённым результатам участия.</p>
           </div>
+          <div className="ntc-followup">
+            <h3>Почему система исключила закупки</h3>
+            <dl className="ntc-status-details">
+              {tenderExclusionExamples.map(([subject, reason]) => <div key={subject}><dt>{subject}</dt><dd>{reason}</dd></div>)}
+            </dl>
+            <h3>Что произошло со спорными предложениями</h3>
+            <p>{tenderPending}</p>
+          </div>
         </section>
 
         <section className="ntc-wrap ntc-section" aria-labelledby="tender-evidence">
           <h2 id="tender-evidence">Что видит специалист</h2>
-          <p className="ntc-intro">Карточки, сводка и фрагменты рабочего реестра. Нажмите на изображение, чтобы рассмотреть детали.</p>
+          <p className="ntc-intro">Октябрьские скриншоты показывают интерфейс продукта. Реконструкции и фрагменты реестра подписаны отдельно. Нажмите на изображение, чтобы рассмотреть детали.</p>
           <div className="ntc-evidence">
-            {tenderCaseEvidence.map(image => (
+            {screenshots.map(image => (
               <article className="ntc-evidence-row" key={image.file}>
                 <div>
                   <p className="ntc-kicker">{image.kind}</p>
@@ -221,12 +192,22 @@ const NeuroTenderologContent = () => {
         <section className="ntc-wrap ntc-section" aria-labelledby="ntc-efficiency">
           <h2 id="ntc-efficiency">Сколько времени может высвободиться</h2>
           <p className="ntc-intro">Расчёт по {excluded} исключённой закупке для двух профилей за {tenderCasePeriod}. Для оценки фактического финансового эффекта нужны замеры времени работы.</p>
-          <CaseEconomics />
+          <dl className="ntc-calculation">
+            {[3, 5].map(minutes => (
+              <div key={minutes}>
+                <dt>При {minutes} минутах на первичный просмотр</dt>
+                <dd data-case-result={minutes}>{tenderDuration(tenderReviewMinutes(excluded, minutes))}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="ntc-wrap ntc-section ntc-day" aria-labelledby="ntc-day">
-          <h2 id="ntc-day">Как выглядит работа сотрудника</h2>
-          <ol>{day.map(step => <li key={step}>{step}</li>)}</ol>
+          <h2 id="ntc-day">От карточки до решения об участии</h2>
+          <div>
+            <ol>{tenderWorkflow.map(([title, detail]) => <li key={title}><strong>{title}.</strong> {detail}</li>)}</ol>
+            <p>Каждую пятницу получатели в MAX могут проверить результаты отбора и причины исключения по Excel-реестру.</p>
+          </div>
         </section>
 
         <section className="ntc-wrap ntc-section" aria-labelledby="ntc-try">

@@ -8,7 +8,7 @@ export const tenderCasePath = "/cases/neurotenderolog";
 export const tenderProductPath = "/services/neurotenderolog/";
 export const tenderCasePeriod = "20–27 ноября 2026 года";
 export const tenderCaseTitle = "Как «НейроРешения» автоматизировали поиск закупок для собственного бизнеса";
-export const tenderCaseSummary = "Автоматизация поиска и смыслового отбора закупок на примере компании «НейроРешения».";
+export const tenderCaseSummary = "Как «НейроРешения» передали ИИ первичный поиск и отбор закупок и проверяют решения по пятничному Excel-реестру.";
 
 export const tenderCaseCounts = { checked: 350, excluded: 341, selected: 6, pending: 3 } as const;
 export const tenderCaseProfiles = [
@@ -24,6 +24,12 @@ export const tenderCaseStatuses = [
   { name: "Исключено по профилю", value: tenderCaseCounts.excluded, tone: "excluded" },
   { name: "Подходит", value: tenderCaseCounts.selected, tone: "selected" },
   { name: "Требует решения", value: tenderCaseCounts.pending, tone: "pending" },
+] as const;
+
+export const tenderExclusionExamples = [
+  ["Поставка оборудования для работы с ИИ", "Профиль охватывает консалтинг, а закупка предусматривает поставку оборудования."],
+  ["Цифровая турбина для спирометрии", "Предмет относится к медицинскому оборудованию."],
+  ["Модернизация цифрового модуля управления государственными программами", "Предмет относится к технической разработке, а профиль охватывает консалтинг."],
 ] as const;
 
 export const tenderCaseExamples = [
@@ -73,5 +79,22 @@ export const tenderCaseEvidence = [
   },
 ] as const;
 
-export const tenderEvidenceUrl = (file: (typeof tenderCaseEvidence)[number]["file"]) =>
-  `${file.startsWith("registry-") ? "/cases/neurotenderolog" : "/neurotenderolog/examples"}/${file}.webp`;
+export const tenderInterfaceEvidence = [
+  {
+    title: "Карточка закупки в Telegram",
+    file: "tender_card_public.webp", kind: "Скриншот от 13 октября 2026 года", width: 566, height: 590,
+    detail: "Карточка показывает предварительный анализ, ссылку «Файлы» и кнопку «Подходит».",
+  },
+  {
+    title: "Дневная сводка в Telegram",
+    file: "tender_daily_match_public.webp", kind: "Скриншот от 7 октября 2026 года", width: 587, height: 917,
+    detail: "В октябрьской сводке видны статистика поиска и ссылки на закупки, которые требовали решения.",
+  },
+] as const;
+
+export const tenderRegistryEvidence = tenderCaseEvidence.slice(2);
+
+export const tenderEvidenceUrl = (file: string) => {
+  if (file.includes(".")) return "/cases/neurotenderolog/" + file;
+  return `${file.startsWith("registry-") ? "/cases/neurotenderolog" : "/neurotenderolog/examples"}/${file}.webp`;
+};
