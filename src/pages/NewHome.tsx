@@ -14,10 +14,10 @@ import Partners from "@/components/Partners";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import IndustryQuestions from "@/components/home/IndustryQuestions";
 import heroCharacter from "@/assets/alexandra-hero.webp";
-import iconPeople from "@/assets/how-we-work/icon-people.png";
-import iconProcess from "@/assets/how-we-work/icon-process.png";
-import iconBusiness from "@/assets/how-we-work/icon-business.png";
-import iconTech from "@/assets/how-we-work/icon-tech.png";
+import iconPeople from "@/assets/sketches/black-titanium/method-listen.webp";
+import iconProcess from "@/assets/sketches/black-titanium/method-workflow.webp";
+import iconBusiness from "@/assets/sketches/black-titanium/method-measure.webp";
+import iconTech from "@/assets/sketches/black-titanium/method-fit.webp";
 import { requestDiagnosticAutostart } from "@/lib/diagnosticState";
 
 const workSteps = [
@@ -237,9 +237,9 @@ const NewHome = () => {
                 </h2>
               </div>
               <ol className="bt-process-steps" aria-label="Четыре составляющие подхода">
-                {workSteps.map((step, index) => (
+                {workSteps.map(step => (
                   <li className="bt-process-step" key={step.name}>
-                    <span className="bt-process-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <img className="bt-process-sketch" src={step.icon} alt="" width={100} height={54} loading="lazy" decoding="async" />
                     <span className="bt-process-label">{step.name}</span>
                   </li>
                 ))}
