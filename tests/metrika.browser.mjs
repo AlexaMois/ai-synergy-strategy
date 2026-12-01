@@ -8,7 +8,7 @@ const localDist = process.env.TEST_LOCAL_DIST === "1";
 const base = localDist ? "https://preview.invalid" : process.env.TEST_BASE_URL || "http://127.0.0.1:4173";
 const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css" };
 try {
-  for (const width of [390, 1440]) {
+  for (const width of [320, 390, 768, 1024, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     let requests = 0;
     await page.route("**/*", async route => {
