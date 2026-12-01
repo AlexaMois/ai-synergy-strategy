@@ -786,7 +786,7 @@ const NeurostylistPage = () => {
                   title="Силуэты"
                   description="Линии, которые подчёркивают тебя."
                   image={cardSilhouette}
-                  imageAlt="Силуэт: топ на одно плечо и wide-leg брюки"
+                  imageAlt="Силуэт с топом на одно плечо и широкими брюками"
                   focal="50% 40%"
                 />
                 <BentoCard
@@ -795,7 +795,7 @@ const NeurostylistPage = () => {
                   title="Макияж"
                   description="Акценты, которые работают на образ."
                   image={cardMakeup}
-                  imageAlt="Чистый дорогой макияж в taupe и rose nude"
+                  imageAlt="Сдержанный макияж в серо-коричневых и естественных розовых тонах"
                   focal="55% 35%"
                 />
                 <BentoCard

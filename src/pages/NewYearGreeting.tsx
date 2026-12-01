@@ -101,7 +101,7 @@ const NewYearGreeting: React.FC = () => {
               </div>
               
               <p className="text-muted-foreground text-xs text-center">
-                Агенты работают в ChatGPT. Включите VPN.
+                Агенты работают в ChatGPT. Подключитесь через виртуальную частную сеть.
               </p>
             </div>
             
