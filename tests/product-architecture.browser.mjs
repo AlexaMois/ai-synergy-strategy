@@ -25,8 +25,8 @@ try {
       try {
         const response=await page.goto(new URL(path,BASE).href,{waitUntil:"domcontentloaded"});
         assert(response?.ok(),"HTTP "+path);
-        await page.locator("main h1").first().waitFor({state:"visible",timeout:20000});
         await page.locator("[data-static-content]").waitFor({state:"detached",timeout:20000});
+        await page.locator("main h1").first().waitFor({state:"visible",timeout:20000});
         await page.evaluate(()=>document.fonts.ready);
         if(["/start","/services/automation","/faq"].includes(path)){
           const faq=page.locator(".bt-faq").first();
@@ -46,6 +46,7 @@ try {
           for(const h of type)assert.equal(h.size,h.contact?(desktop?26:22):expected[h.tag],"Unified heading "+path+" "+JSON.stringify(h));
         }
         if(path!=="/"){
+          await page.locator(".breadcrumb-nav").first().waitFor({state:"visible",timeout:20000});
           const nav=await page.evaluate(()=>{const h=document.querySelector("[data-site-header]"),b=document.querySelector(".breadcrumb-nav");return {count:document.querySelectorAll(".breadcrumb-nav").length,headerBottom:h?.getBoundingClientRect().bottom,breadcrumbTop:b?.getBoundingClientRect().top,current:b?.querySelectorAll("[aria-current=page]").length};});
           assert.equal(nav.count,1,"One shared breadcrumb "+path);
           assert.equal(nav.current,1,"One current page "+path);
