@@ -1964,7 +1964,7 @@ try {
       await form.locator('input[type="text"]').fill("Время поиска");
       await form.getByRole("button",{name:"Показать результат",exact:true}).click();
       const contradicted=form.locator("[data-assessment-result]"); await visible(contradicted);
-      assert((await contradicted.innerText()).includes("Причина пока не установлена"));
+      assert((await contradicted.innerText()).includes("Причина требует уточнения"));
       assert(!(await contradicted.innerText()).includes(cases[0].solution));
       assert.equal(posts.length,1);
       // Singular explicit absence is also a contradiction; it must not yield the scenario solution.
@@ -1978,7 +1978,7 @@ try {
       await next(5);
       await form.getByRole("button",{name:"Показать результат",exact:true}).click();
       await visible(contradicted);
-      assert((await contradicted.innerText()).includes("Причина пока не установлена"));
+      assert((await contradicted.innerText()).includes("Причина требует уточнения"));
       assert(!(await contradicted.innerText()).includes(cases[0].solution));
       assert.equal(posts.length,1);
       console.log("PASS",width,"explicit absence of downtime");
