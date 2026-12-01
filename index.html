@@ -33,9 +33,9 @@
           try { options.referer = new URL(document.referrer).origin; } catch (_) {}
         }
         lastPage = page;
-        window.ym(99058653, "hit", page, options);
+        window.ym(106050098, "hit", page, options);
         if (/^\/(?:pricing(?:\/|$)|expert(?:\/|$)|products(?:\/|$)|ai-agents(?:\/|$)|mini-agents(?:\/|$)|services\/)/.test(location.pathname)) {
-          window.ym(99058653, "reachGoal", "offer_view");
+          window.ym(106050098, "reachGoal", "offer_view");
         }
       }
       window.trackMetrikaPage = trackMetrikaPage;
@@ -43,7 +43,7 @@
       function loadAnalytics() {
         if (!hasAnalyticsConsent()) return;
         if (!counterActive) {
-          window.disableYaCounter99058653 = false;
+          window.disableYaCounter106050098 = false;
           window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
           window.ym.l = window.ym.l || Date.now();
           if (!document.querySelector('script[src="' + metrikaTag + '"]')) {
@@ -53,7 +53,7 @@
             script.onerror = function () { script.remove(); };
             document.head.appendChild(script);
           }
-          window.ym(99058653, "init", {
+          window.ym(106050098, "init", {
             defer: true,
             clickmap: true,
             trackLinks: true,
@@ -67,10 +67,10 @@
       window.loadAnalytics = loadAnalytics;
 
       function disableAnalytics() {
-        if (counterActive) window.ym(99058653, "destruct");
+        if (counterActive) window.ym(106050098, "destruct");
         counterActive = false;
         lastPage = "";
-        window.disableYaCounter99058653 = true;
+        window.disableYaCounter106050098 = true;
         try {
           document.cookie.split(';').forEach(function (c) {
             var name = c.split('=')[0].trim();

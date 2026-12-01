@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-const YANDEX_COUNTER_ID = 99058653;
+const YANDEX_COUNTER_ID = 106050098;
 
 // ─── Yandex.Metrika goals ───────────────────────────────────────────────────
 

@@ -61,6 +61,11 @@ try {
     await page.getByRole("button", { name: "Разрешить аналитику" }).click();
     await page.waitForFunction(() => window.metrikaCalls?.some(call => call[1] === "hit" && call[2].endsWith("/start")));
     assert.equal(requests, 2);
+    const telephone = page.locator('footer a[href^="tel:"]').first();
+    await telephone.evaluate(link => link.addEventListener("click", event => event.preventDefault(), { once: true }));
+    await telephone.click();
+    await page.waitForFunction(() => window.metrikaCalls.some(call => call[1] === "reachGoal" && call[2] === "click_phone"));
+    assert.deepEqual(await page.evaluate(() => [...new Set(window.metrikaCalls.map(call => call[0]))]), [106050098]);
     console.log("Metrika consent, first hit, SPA navigation, repeat visit and revival:", width);
     await page.close();
   }
