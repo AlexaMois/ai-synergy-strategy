@@ -109,6 +109,23 @@ const AutomationHubPage = () => (
           </div>
         </section>
 
+        <section id="order-exchange" className="container mx-auto max-w-7xl scroll-mt-28 px-4 pb-14 md:pb-20" aria-labelledby="order-exchange-heading">
+          <div className="rounded-[24px] border border-border bg-white p-6 text-foreground md:p-8">
+            <h2 id="order-exchange-heading" className="max-w-3xl text-3xl font-bold leading-tight md:text-4xl">Как проверить обмен заказами между сайтом, Excel и 1С</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed">Сопоставим заказы сайта, строки Excel и записи в 1С за один период. Найдём пропуски, дубли и задержки и покажем, на каком шаге заказ требует внимания.</p>
+            <ol className="mt-4 max-w-3xl list-decimal space-y-2 pl-5">
+              <li>Определим роль Excel и поле, по которому одна и та же заявка узнаётся во всех системах.</li>
+              <li>Сопоставим поля заказа, время передачи и подтверждение приёма в 1С. Посчитаем пропуски и время ручной проверки.</li>
+              <li>На контрольной партии проверим повторную передачу, отсутствие дублей и журнал заказов, которые требуют внимания сотрудника.</li>
+            </ol>
+            <p className="mt-4 max-w-3xl leading-relaxed">В кейсе «Грузовой Экспресс» единый реестр заявок из Telegram в Google Таблицах высвободил 9–12 часов в неделю у команды из трёх человек. Результат обмена с 1С проверяется отдельно на данных заказчика.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <PillButton to="/start?offer=automation-integration&format=project#contact">Проверить маршрут одного заказа</PillButton>
+              <Link className="font-semibold underline underline-offset-4" to="/cases/cargo-express">Кейс «Грузовой Экспресс»</Link>
+            </div>
+          </div>
+        </section>
+
         <section className="bg-white py-14 text-foreground md:py-20">
           <div className="container mx-auto max-w-7xl px-4">
             <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-foreground">Приёмка по фактам</p>

@@ -176,7 +176,8 @@ const PillarPage = () => {
                 return (
                   <article
                     key={i}
-                    className={`rounded-[28px] md:rounded-[32px] ${bg} ring-1 ring-foreground/5 shadow-card px-6 md:px-10 lg:px-14 py-8 md:py-12`}
+                    id={s.id}
+                    className={`scroll-mt-28 rounded-[28px] md:rounded-[32px] ${bg} ring-1 ring-foreground/5 shadow-card px-6 md:px-10 lg:px-14 py-8 md:py-12`}
                   >
                     <div className="grid md:grid-cols-12 gap-6 md:gap-10 items-start">
                       <div className="md:col-span-5">
@@ -194,7 +195,7 @@ const PillarPage = () => {
                           </p>
                         )}
                         {s.list && (
-                          <ul className="space-y-3">
+                          <ul className={s.body ? "mt-4 space-y-3" : "space-y-3"}>
                             {s.list.map((item, j) => (
                               <li
                                 key={j}
@@ -202,6 +203,15 @@ const PillarPage = () => {
                               >
                                 <CheckCircle2 className="w-5 h-5 text-accent mt-1 flex-shrink-0" />
                                 <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {s.links && (
+                          <ul className="mt-4 space-y-2">
+                            {s.links.map(({ href, label }) => (
+                              <li key={href}>
+                                <Link className="font-semibold underline underline-offset-4" to={href}>{label}</Link>
                               </li>
                             ))}
                           </ul>
