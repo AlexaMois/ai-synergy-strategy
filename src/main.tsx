@@ -7,6 +7,8 @@ import { preloadCriticalImages } from "./utils/imagePreloader";
 // Preload critical images for faster LCP
 if (window.location.pathname === "/") preloadCriticalImages();
 
-document.querySelectorAll("[data-static-schema], [data-static-content]").forEach(node => node.remove());
+document.querySelectorAll("[data-static-schema]").forEach(node => node.remove());
+// createRoot replaces the homepage snapshot during the initial commit.
+if (window.location.pathname !== "/") document.querySelector("[data-static-content]")?.remove();
 captureEntryPage();
 createRoot(document.getElementById("root")!).render(<App />);
