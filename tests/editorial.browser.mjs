@@ -83,7 +83,11 @@ try {
     const pathname = route.endsWith('/') ? route : route + '/';
     const url = new URL(pathname, base);
     if (route === '/max/') {
-      await staticPage.goto(url.href, { waitUntil: 'commit' });
+      const html = await readFile('dist/max/index.html', 'utf8');
+      // Preserve the fallback text while preventing this particular static document from leaving the site during inspection.
+      const fallback = html.replace(/<meta[^>]*http-equiv="refresh"[^>]*>/i, '');
+      await staticPage.route(url.href, request => request.fulfill({ contentType: 'text/html', body: fallback }));
+      await staticPage.goto(url.href, { waitUntil: 'domcontentloaded' });
       await collect(route, 'страница перехода', staticPage);
       visited.push(route);
       continue;
