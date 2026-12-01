@@ -3,8 +3,8 @@
 
 declare global {
   interface Window {
-    loadAnalytics?: () => void;
-    disableAnalytics?: () => void;
+    isMetrikaEnabled?: () => boolean;
+    setMetrikaEnabled?: (enabled: boolean) => boolean;
     trackMetrikaPage?: () => void;
     ym?: (counterId: number, action: string, goalName?: string, params?: object) => void;
   }
@@ -15,14 +15,14 @@ const YANDEX_COUNTER_ID = 106050098;
 // ─── Yandex.Metrika goals ───────────────────────────────────────────────────
 
 const ymGoal = (counterId: number, goal: string) => {
-  if (hasAnalyticsConsent() && typeof window.ym === 'function') {
+  if (typeof window !== 'undefined' && window.isMetrikaEnabled?.() && typeof window.ym === 'function') {
     window.ym(counterId, 'reachGoal', goal);
   }
 };
 
 // Аналитические события отправляются только при согласии на аналитику.
 export const hasAnalyticsConsent = (): boolean => {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined' || !window.isMetrikaEnabled?.()) return false;
   try {
     const stored = localStorage.getItem('cookie_consent');
     if (!stored) return false;
@@ -155,27 +155,16 @@ export type ExitPopupGoal =
   | "exit_popup_meeting_click";
 
 export const trackExitPopupEvent = (goal: ExitPopupGoal, source: "exit_popup" | "direct" = "exit_popup") => {
-  if (!hasAnalyticsConsent()) return;
-  if (typeof window !== "undefined" && window.ym) {
-    window.ym(YANDEX_COUNTER_ID, "reachGoal", goal, {
-      source,
-      page: window.location.pathname,
-    });
+  if (typeof window !== "undefined" && window.isMetrikaEnabled?.() && window.ym) {
+    window.ym(YANDEX_COUNTER_ID, "reachGoal", goal, { source });
   }
 };
 
 export type FormType = 'contact' | 'diagnostic' | 'checklist' | 'callback' | 'task';
 
 export const trackFormSubmission = (formType: FormType) => {
-  if (!hasAnalyticsConsent()) return;
-  const utmData = getUTMData();
-
-  // Yandex.Metrika goal
-  if (typeof window !== 'undefined' && window.ym) {
-    window.ym(YANDEX_COUNTER_ID, 'reachGoal', 'form_submit', {
-      form_type: formType,
-      ...utmData,
-    });
+  if (typeof window !== "undefined" && window.isMetrikaEnabled?.() && window.ym) {
+    window.ym(YANDEX_COUNTER_ID, "reachGoal", "form_submit", { form_type: formType });
   }
 };
 

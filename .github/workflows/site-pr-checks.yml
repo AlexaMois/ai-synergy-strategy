@@ -111,7 +111,7 @@ jobs:
           name: lighthouse-lab
           path: artifacts/site-pr/lighthouse/
           if-no-files-found: warn
-      - name: Metrika consent and SPA page views
+      - name: Metrika automatic page views, SPA and opt-out
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/metrika.browser.mjs
       - name: SEO route metadata in browser

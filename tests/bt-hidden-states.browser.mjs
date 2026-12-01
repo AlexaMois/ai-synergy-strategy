@@ -75,7 +75,7 @@ try{
     await cookies.waitFor();
     assert.equal(await page.locator(".bt-cookie-dialog").count(),0);
     await cookies.locator("summary").click();
-    await cookies.getByRole("button",{name:"Разрешить аналитику"}).waitFor();
+    await cookies.getByText("Яндекс Метрика измеряет посещаемость сайта.").waitFor();
     await screenshot(page,"cookies",width);
    });
    // Isolate the following scenarios even if the cookie test found a defect.

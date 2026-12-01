@@ -120,7 +120,7 @@ const Footer = ({ showContact = true }: { showContact?: boolean }) => {
                   Договор-оферта
                 </Link>
               </div>
-              <p className="mt-2">Статистика посещений и скорости сайта собирается без cookies.</p>
+              <p className="mt-2">Для статистики посещений используем Яндекс Метрику.</p>
               <CookieConsent />
               <p className="mt-3 text-background/50 text-xs">
                 ИП Моисеева А.А. / ИНН 245906802500 / ОГРНИП 323246800027635

@@ -18,13 +18,13 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Deferred Analytics Loading — только Яндекс.Метрика, запуск строго после согласия на аналитические cookies -->
+    <!-- Яндекс Метрика: автоматический запуск с возможностью отключения -->
     <script>
       var counterActive = false;
       var lastPage = "";
       var metrikaTag = "https://mc.yandex.ru/metrika/tag.js";
       function trackMetrikaPage() {
-        if (!counterActive || !hasAnalyticsConsent()) return;
+        if (!counterActive || !isMetrikaEnabled()) return;
         var page = location.origin + location.pathname;
         if (page === lastPage) return;
         var options = { title: document.title };
@@ -41,7 +41,7 @@
       window.trackMetrikaPage = trackMetrikaPage;
 
       function loadAnalytics() {
-        if (!hasAnalyticsConsent()) return;
+        if (!isMetrikaEnabled()) return;
         if (!counterActive) {
           window.disableYaCounter106050098 = false;
           window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
@@ -55,8 +55,8 @@
           }
           window.ym(106050098, "init", {
             defer: true,
-            clickmap: true,
-            trackLinks: true,
+            clickmap: false,
+            trackLinks: false,
             accurateTrackBounce: true,
             webvisor: false
           });
@@ -83,27 +83,34 @@
       }
       window.disableAnalytics = disableAnalytics;
 
-      // Аналитика запускается только при наличии сохранённого согласия
-      function hasAnalyticsConsent() {
+      var metrikaPreferenceKey = "metrika_opt_out";
+      function isMetrikaEnabled() {
+        if (location.hostname !== "aleksamois.ru") return false;
         try {
-          var raw = localStorage.getItem('cookie_consent');
-          if (!raw) { return false; }
-          var parsed = JSON.parse(raw);
-          if (!parsed || parsed.version !== 'v3') { return false; }
-          if (!parsed.consent || parsed.consent.analytics !== true) { return false; }
-          // Согласие действует 12 месяцев; без валидного срока — не запускаем
-          var TTL = 365 * 24 * 60 * 60 * 1000;
-          var savedAt = parsed.savedAt ? new Date(parsed.savedAt).getTime() : NaN;
-          var expiresAt = parsed.expiresAt ? new Date(parsed.expiresAt).getTime() : NaN;
-          var now = Date.now();
-          var savedOk = isFinite(savedAt) && now - savedAt >= 0 && now - savedAt <= TTL;
-          var expiresOk = isFinite(expiresAt) && expiresAt > now;
-          if (!savedOk && !expiresOk) { return false; }
-          return true;
-        } catch (e) { return false; }
+          var preference = localStorage.getItem(metrikaPreferenceKey);
+          if (preference !== null) return preference === "0";
+          var legacy = JSON.parse(localStorage.getItem("cookie_consent") || "null");
+          return !(legacy && legacy.version === "v3" && legacy.consent && legacy.consent.analytics === false);
+        } catch (_) {
+          return false;
+        }
       }
+      window.isMetrikaEnabled = isMetrikaEnabled;
+      window.setMetrikaEnabled = function (enabled) {
+        if (location.hostname !== "aleksamois.ru") return false;
+        try { localStorage.setItem(metrikaPreferenceKey, enabled ? "0" : "1"); }
+        catch (_) { return false; }
+        if (enabled) loadAnalytics();
+        else disableAnalytics();
+        return true;
+      };
+      window.addEventListener("storage", function (event) {
+        if (event.key !== metrikaPreferenceKey && event.key !== null) return;
+        if (isMetrikaEnabled()) loadAnalytics();
+        else disableAnalytics();
+      });
 
-      if (hasAnalyticsConsent()) {
+      if (isMetrikaEnabled()) {
         if (window.requestIdleCallback) {
           requestIdleCallback(loadAnalytics, { timeout: 3000 });
         } else {

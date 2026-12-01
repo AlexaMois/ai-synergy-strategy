@@ -23,18 +23,13 @@ const BLOCKED_PREFIXES = [
 const isEligibleRoute = (pathname: string) =>
   !BLOCKED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix + "/"));
 
-/* Popup waits until cookie preferences are recorded and other dialogs/forms are idle. */
+/* Popup waits until other dialogs and forms are idle. */
 const isInterfaceIdle = () => {
-  try {
-    if (!localStorage.getItem("cookie_consent")) return false;
-  } catch {
-    return false;
-  }
   const active = document.activeElement;
   if (active?.matches("input, textarea, select, [contenteditable='true']")) return false;
   if (document.querySelector("form:focus-within")) return false;
   if (document.querySelector("[role='dialog'][data-state='open'], [role='alertdialog'][data-state='open'], dialog[open], [data-bt-menu-open='true']")) return false;
-  if (document.getElementById("cookie-consent-title") || document.title.startsWith("404")) return false;
+  if (document.title.startsWith("404")) return false;
   return true;
 };
 
