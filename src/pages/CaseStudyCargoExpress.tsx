@@ -567,7 +567,7 @@ const CaseStudyCargoExpress = () => {
               <PillButton variant="light" size="md" onClick={scrollToContact}>
                 Обсудить похожую задачу
               </PillButton>
-              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/automation" className="text-sm font-semibold underline underline-offset-4 text-background">Комплексная автоматизация</Link> <Link to="/mini-agents/customer-voice-requests" className="text-sm font-semibold underline underline-offset-4 text-background">Голосовые заявки</Link> <Link to="/mini-agents/fleet-docs-maintenance" className="text-sm font-semibold underline underline-offset-4 text-background">Контроль транспорта</Link></div>
+              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/automation#order-exchange" className="text-sm font-semibold underline underline-offset-4 text-background">Другой сценарий: обмен заказами сайта с 1С</Link> <Link to="/mini-agents/customer-voice-requests" className="text-sm font-semibold underline underline-offset-4 text-background">Голосовые заявки</Link> <Link to="/mini-agents/fleet-docs-maintenance" className="text-sm font-semibold underline underline-offset-4 text-background">Контроль транспорта</Link></div>
             </div>
           </div>
         </section>
