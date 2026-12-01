@@ -1861,7 +1861,7 @@ try {
         await form.locator('input[type="number"]').first().fill("3");
         await radio(s.prompts.frequency.label).getByRole("radio",{name:"Каждый день",exact:true}).click();
         assert((await form.innerText()).includes(s.prompts.hours.label));
-        if(i===1)await form.getByRole("button",{name:"Не знаю",exact:true}).click();
+        if(i===1)await form.getByRole("button",{name:"Часы предстоит оценить",exact:true}).click();
         else await form.locator('input[type="number"]').last().fill("12");
         await next(3);
         await check(group(s.prompts.losses.label),"Время сотрудников").click();
@@ -1952,7 +1952,7 @@ try {
       await next(2);
       await form.locator('input[type="number"]').first().fill("2");
       await radio(cases[0].prompts.frequency.label).getByRole("radio",{name:"Каждый день",exact:true}).click();
-      await form.getByRole("button",{name:"Не знаю",exact:true}).click();
+      await form.getByRole("button",{name:"Часы предстоит оценить",exact:true}).click();
       await next(3);
       await check(group(cases[0].prompts.losses.label),"Время сотрудников").click();
       await form.locator("textarea").fill("Задержек нет.");

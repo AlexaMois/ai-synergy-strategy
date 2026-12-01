@@ -389,7 +389,7 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
             duration: 8000,
           });
         } else {
-          toast.error(result.error || "Не удалось отправить, попробуй ещё раз");
+          toast.error(result.error || "Ошибка отправки. Повторите попытку.");
         }
         console.error("stylist-lead submit failed");
         setSubmitting(false);
@@ -400,7 +400,7 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
       clearDraft();
     } catch (e) {
       console.error(e);
-      toast.error("Не удалось отправить, попробуйте ещё раз");
+      toast.error("Ошибка отправки. Повторите попытку.");
     } finally {
       setSubmitting(false);
     }
@@ -1157,7 +1157,7 @@ const TypedPhotoUploadView = ({
           style={{ borderColor: "hsl(0 0% 100% / 0.12)" }}
         >
           <Upload className="w-6 h-6 mx-auto mb-2 opacity-50" />
-          <div className="text-sm opacity-60">Файлы пока не выбраны</div>
+          <div className="text-sm opacity-60">Выберите файлы</div>
         </div>
       ) : (
         <div className="grid gap-3">
@@ -1183,7 +1183,7 @@ const TypedPhotoUploadView = ({
                   onChange={(e) => updateType(p.path, e.target.value)}
                   className="w-full"
                 >
-                  <option value="">— выберите тип фото —</option>
+                  <option value="">Выберите тип фото</option>
                   {types.map((t: PhotoTypeOption) => (
                     <option key={t.value} value={t.value}>
                       {t.label}
