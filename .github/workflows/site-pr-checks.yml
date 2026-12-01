@@ -168,6 +168,7 @@ jobs:
           command -v pdftotext >/dev/null || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           node --check tests/industry-diagnostic.browser.mjs
           node tests/industry-diagnostic.browser.mjs
+          node tests/editorial-pdf.mjs
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4

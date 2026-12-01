@@ -13,6 +13,7 @@ const languageRules = [
   ['длинное тире', /—/u],
   ['название «Грузовой Экспресс»', /\bCargo\s+Express\b/iu],
   ['латиница', /[A-Za-z]/u],
+  ['заимствования', /(?<![\p{L}\p{N}])(?:лендинг|онбординг|фидб[эе]к|дедлайн|кастомизаци|бенчмарк|дашборд|оффер|прайс)[а-яё]*(?![\p{L}\p{N}])/iu],
 ];
 
 function check(page, state, field, value) {
@@ -99,12 +100,29 @@ try {
     });
     await collect(route, 'при открытии');
     visited.push(route);
+    if (route === '/') {
+      const industry = page.locator('#industry-questions');
+      for (const tab of await industry.locator('button[aria-pressed]').all()) {
+        await tab.click();
+        await collect(route, 'вопросы отрасли');
+        for (const question of await industry.locator('button[aria-controls="industry-question-answer"]').all()) {
+          await question.click();
+          await collect(route, 'ответ на вопрос отрасли');
+        }
+      }
+      const contact = page.locator('header').getByRole('button', { name: /Обсудить задачу/ }).first();
+      if (await contact.isVisible()) {
+        await contact.click();
+        await collect(route, 'форма в окне');
+        await page.keyboard.press('Escape');
+      }
+    }
     const toggles = page.locator('button[aria-expanded="false"][aria-controls]:visible');
     for (const summary of await page.locator('details > summary:visible').all()) {
       if (await summary.evaluate(element => element.parentElement.open)) continue;
-      await summary.click();
+      await summary.evaluate(element => { element.parentElement.open = true; });
       await collect(route, 'раскрытое содержимое');
-      await summary.click();
+      await summary.evaluate(element => { element.parentElement.open = false; });
     }
     const ids = await toggles.evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-controls')));
     for (const id of new Set(ids)) {
