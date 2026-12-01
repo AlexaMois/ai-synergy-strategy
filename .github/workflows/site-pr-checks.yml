@@ -117,8 +117,20 @@ jobs:
       - name: Mobile WebKit analytics and commercial journey
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: |
-          npx --no-install playwright install --with-deps webkit
-          TEST_WEBKIT=1 node tests/metrika.browser.mjs
+          set -o pipefail
+          mkdir -p artifacts/site-pr
+          (
+            npx --no-install playwright install --with-deps webkit &&
+            TEST_WEBKIT=1 node tests/metrika.browser.mjs
+          ) 2>&1 | tee artifacts/site-pr/webkit.log
+      - name: Upload Mobile WebKit evidence
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-webkit-evidence
+          path: artifacts/site-pr/webkit.log
+          if-no-files-found: warn
+          retention-days: 14
       - name: SEO route metadata in browser
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/seo.browser.mjs

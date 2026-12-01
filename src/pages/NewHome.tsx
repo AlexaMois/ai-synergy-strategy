@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Quote, Phone } from "lucide-react";
 import { scrollToContact } from "@/lib/scrollToContact";
 import { setContactIntent } from "@/lib/contactIntent";
-import { CommercialHome } from "@/pages/commercial/CommercialPages";
+import { CommercialHome } from "@/pages/commercial/CommercialCards";
 import PillButton from "@/components/PillButton";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
