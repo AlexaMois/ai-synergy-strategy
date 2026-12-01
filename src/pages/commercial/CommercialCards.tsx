@@ -78,7 +78,7 @@ export function CommercialHome() {
         <div className="nr-section-head">
           <div>
             <p className="nr-eyebrow">ИИ-агенты</p>
-            <h2>Одна задача — <em>один ИИ-агент</em></h2>
+            <h2>Для одной задачи <em>один ИИ-агент</em></h2>
             <p>Выберите повторяющуюся рабочую задачу и узнайте стоимость внедрения.</p>
           </div>
           <Link className="nr-text-link" to="/mini-agents">Все 15 решений <ArrowRight size={18} /></Link>

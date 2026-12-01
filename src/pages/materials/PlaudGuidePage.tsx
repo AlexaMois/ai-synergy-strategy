@@ -696,7 +696,7 @@ const PlaudGuidePage = () => {
                 <span className="font-iriska font-normal italic text-accent">словарь кнопок</span>
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground">
-                Большинство сложностей возникает из-за английских названий в приложении. Ниже — перевод основных кнопок простым языком.
+                Ниже приведён перевод основных кнопок приложения и описание их действий.
               </p>
             </div>
             <div className="rounded-[32px] bg-background p-6 md:p-10 shadow-plate-lg ring-1 ring-foreground/5">

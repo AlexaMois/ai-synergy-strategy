@@ -512,11 +512,11 @@ const AkTransServiceContent = () => {
               В бизнесе уже есть 1С, Excel, документы, MAX, сотрудники со своими привычками и процессы, которые работают каждый день. Мы строим цифровую систему вокруг этой реальной работы и поэтапно превращаем разрозненные процессы в управляемую систему, сохраняя всё ценное.
             </p>
             <p>
-              Бизнес-задача определяет выбор технологии. Главный критерий — результат для бизнеса, скорость внедрения и реальная применимость для сотрудников.
+              Выбирайте технологию по задаче бизнеса. Сравните ожидаемый результат, срок внедрения и пригодность для ежедневной работы сотрудников.
             </p>
           </div>
           <div className="border-l-2 border-accent pl-6 space-y-3 text-base md:text-lg text-foreground/75 leading-relaxed">
-            <p>АкТрансСервис — действующий проект цифрового развития.</p>
+            <p>Проект цифрового развития «АкТрансСервиса» продолжается.</p>
             <p>
               Созданные решения становятся фундаментом для следующих этапов: развития базы знаний, новых сценариев Jarvis, дальнейшей автоматизации и цифровых ознакомлений сотрудников.
             </p>
@@ -533,7 +533,7 @@ const AkTransServiceContent = () => {
               <span className="font-iriska font-normal italic text-accent">в одну систему?</span>
             </h2>
             <p className="text-base md:text-lg text-foreground/80 leading-relaxed max-w-3xl mb-6">
-              Если документы, Excel, 1С, мессенджеры и рабочие процессы существуют в разных контурах, первый шаг — увидеть всю систему целиком.
+              Если документы, Excel, 1С и рабочая переписка разрознены, начните с карты систем и точек обмена данными.
             </p>
               <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/automation" className="text-sm font-semibold underline underline-offset-4 text-foreground">Комплексная автоматизация</Link> <Link to="/products/knowledge-management" className="text-sm font-semibold underline underline-offset-4 text-foreground">Корпоративный портал знаний</Link></div>
             <ul className="space-y-2 mb-9 border-l-2 border-accent pl-6">
