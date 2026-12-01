@@ -66,7 +66,7 @@ const NewHome = () => {
           <div className="container mx-auto max-w-7xl">
             <div data-brand-panel className="relative rounded-[28px] md:rounded-[40px] bg-accent overflow-hidden shadow-plate-lg ring-1 ring-foreground/5">
               <div className="relative grid md:grid-cols-12 gap-4 md:gap-6 items-center xl:min-h-[518px] px-5 sm:px-6 md:px-10 lg:px-12 pt-6 sm:pt-8 md:pt-8 pb-0">
-                <div className="min-w-0 md:col-span-7 pb-6 sm:pb-8 md:pb-8">
+                <div className="min-w-0 md:col-span-7 pb-6 sm:pb-8 md:pb-8 xl:mt-6 xl:self-start">
                   <div className="mb-4 md:mb-6">
                     <p data-brand-name className="font-golos font-bold text-[30px] max-[359px]:text-[26px] sm:text-[38px] lg:text-[48px] leading-[1.12] tracking-tight !text-white">
                       Александра <span data-brand-signature className="inline-block font-iriska font-normal italic !text-white">Моисеева</span>
