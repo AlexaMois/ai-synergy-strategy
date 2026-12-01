@@ -258,6 +258,7 @@ try {
         await nav.waitFor({state:"visible"});
         await nav.getByRole("link",{name:"С чего начать",exact:true}).waitFor({state:"visible"});
       }
+      await nav.getByRole("link",{name:"С чего начать",exact:true}).waitFor({state:"visible"});
       const topLabels=await nav.locator(":scope > div > a, :scope > div > button, :scope > a").allTextContents();
       assert.deepEqual(topLabels.map(x=>x.trim()),["С чего начать","Продукты и автоматизация","Экспертная работа","Кейсы","Об Александре"]);
       for(const [label,expected] of [
