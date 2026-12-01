@@ -54,6 +54,9 @@ try {
     const slot = '<div id="root"></div>';
     if (!html.includes(slot)) throw new Error("Missing root slot: " + route);
     html = html.replace(slot, () => '<div id="root"><div data-static-content>' + data.markup + '</div></div>');
+    // JavaScript browsers render the interactive layout. Hide the simplified
+    // snapshot before the first paint to avoid a shift when React takes over.
+    html = html.replace("</head>", '<style>@media (scripting:enabled){[data-static-content]{display:none}}</style>\n</head>');
     // Only the React renderer owns JSON-LD after boot. Remove this static copy before
     // React runs to keep route changes from inheriting another page's schema.
     const allSchema = [...new Map(data.schema.map(value => [JSON.stringify(value), value])).values()];
