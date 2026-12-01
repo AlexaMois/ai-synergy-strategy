@@ -200,6 +200,33 @@ try{
     await industry.locator("#industry-question-answer").waitFor({state:"visible"});
     assert.equal(await industry.locator(".bt-industry-row").first().getAttribute("aria-expanded"),"true");
    });
+   await record(width,"faq-and-training-materials",page,async()=>{
+    await visit(page,"/faq/#technical-obligations");
+    const categories=page.locator(".bt-faq-categories");
+    const active=categories.getByRole("button",{pressed:true});
+    assert.match(await active.innerText(),/Эксплуатация и результат/);
+    const colors=await active.evaluate(button=>{
+      const style=getComputedStyle(button);
+      return [style.color,style.backgroundColor];
+    });
+    assert.deepEqual(colors,["rgb(33, 33, 33)","rgb(61, 220, 232)"]);
+    assert(await categories.evaluate(el=>el.scrollWidth<=el.clientWidth+1),"FAQ categories fit without clipping");
+    await categories.screenshot({path:folder+"/faq-categories-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+    await visit(page,"/services/digital-tools-program/");
+    const artwork=page.locator('img[src*="training-workshop"]');
+    await artwork.evaluate(img=>img.decode());
+    assert.equal(await artwork.evaluate(img=>getComputedStyle(img).filter),"none");
+    const cards=page.locator("#training-formats [data-training-format]");
+    const surfaces=await cards.evaluateAll(items=>items.map(card=>{
+      const style=getComputedStyle(card);
+      return {color:style.color,background:style.backgroundColor,image:style.backgroundImage};
+    }));
+    assert.deepEqual(surfaces.map(x=>x.background),["rgb(255, 255, 255)","rgb(198, 233, 237)","rgb(217, 217, 217)"]);
+    assert(surfaces.every(x=>x.color==="rgb(33, 33, 33)"));
+    assert(surfaces.slice(1).every(x=>x.image!=="none"));
+    await artwork.locator("xpath=../..").screenshot({path:folder+"/training-hero-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+    await page.locator("#training-formats").screenshot({path:folder+"/training-formats-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+   });
    await record(width,"catalog-filters",page,async()=>{
     await visit(page,"/mini-agents");const filters=page.locator(".nr-filters button");
     assert(await filters.count()>1);
@@ -229,6 +256,12 @@ try{
     await screenshot(page,"diploma",width);await page.keyboard.press("Escape");await diploma.waitFor({state:"hidden"});
     const opener=page.locator("[data-bt-gallery-trigger]").first();await opener.click();
     const photo=page.locator(".bt-photo-dialog");await assertDialog(photo,width);await closeInside(photo,photo.getByRole("button",{name:"Закрыть"}));
+    assert.equal(await photo.locator("img.ae-original-photo-inset").count(),1,"original forum photograph cropped in viewer");
+    const trim=await photo.locator("img").evaluate(img=>{
+      const style=getComputedStyle(img);
+      return style.objectViewBox || style.clipPath;
+    });
+    assert.match(trim,/8%/);
     await screenshot(page,"photo",width);await page.keyboard.press("Escape");await photo.waitFor({state:"hidden"});
     await page.waitForFunction(el=>el===document.activeElement,await opener.elementHandle(),{timeout:3000});
     assert(await opener.evaluate(el=>el===document.activeElement),"gallery focus restored");

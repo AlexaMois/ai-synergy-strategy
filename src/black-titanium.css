@@ -6,6 +6,7 @@
   --bt-gloss:linear-gradient(154deg,#434343 0%,#292929 19%,#1D1D1D 39%,#151515 55%,#252525 56%,#191919 75%,#101010 100%);
   --bt-titan:linear-gradient(135deg,#505659,#34393B 44%,#272B2D);
   --bt-steel:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0px,rgba(255,255,255,.07) 1px,rgba(0,0,0,.018) 1px,rgba(0,0,0,.018) 2px),linear-gradient(110deg,#B4B4B4,#D9D9D9 18%,#F2F2F2 37%,#C2C2C2 57%,#E5E5E5 82%,#BCBCBC);
+  --bt-blue-titan:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 2px),linear-gradient(115deg,#9CCBD1,#E0F8FA 30%,#A5D4DA 58%,#C6E9ED 80%,#9CCBD1);
   --bt-shadow:0 12px 26px rgba(33,33,33,.09),0 3px 7px rgba(33,33,33,.035);
   --bt-dark-shadow:0 15px 30px rgba(0,0,0,.17),inset 0 1px 2px rgba(255,255,255,.16);
   --background:0 0% 100%;--foreground:0 0% 12.941176%;--card:0 0% 100%;--card-foreground:0 0% 12.941176%;
@@ -328,7 +329,6 @@
  .bt-credential-dialog {width:min(94vw,900px)!important;max-width:94vw!important;max-height:94dvh!important;overflow:auto!important;padding:16px!important;box-sizing:border-box;}
  .bt-credential-dialog .bt-credential-full {display:block;width:100%;height:auto;max-height:70dvh;object-fit:contain;object-position:center;}
  .bt-credential-dialog .bt-credential-caption {position:static;background:white;padding:12px 4px 0;}
- .bt-site #catalog .nr-mini-grid {--bt-blue-titan:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 2px),linear-gradient(115deg,#9CCBD1,#E0F8FA 30%,#A5D4DA 58%,#C6E9ED 80%,#9CCBD1);}
  .bt-site main.nr-commercial:not(.bt-solutions) #catalog .nr-mini-card:nth-child(6n+2) {background-color:#C6E9ED;background-image:var(--bt-blue-titan);}
  .bt-site main.nr-commercial:not(.bt-solutions) #catalog .nr-mini-card:nth-child(6n+4) {background-color:#D9D9D9;background-image:var(--bt-steel);}
  .bt-site main.nr-commercial:not(.bt-solutions) #catalog .nr-mini-card:nth-child(6n+6) {background-color:#34393B;background-image:var(--bt-titan);color:#fff;}
@@ -526,4 +526,33 @@
   .bt-blog-grid > a:nth-child(6n+3), .bt-blog-grid > a:nth-child(6n+4) { grid-column: span 3; }
   .bt-blog-grid > a:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
   .bt-blog-grid > a:nth-last-child(2):nth-child(3n+1), .bt-blog-grid > a:last-child:nth-child(3n+2) { grid-column: span 6; }
+}
+
+/* FAQ selection and the three materials of the training comparison. */
+.bt-site main .bt-faq-categories button[aria-pressed="true"] {
+  color: #212121;
+  background-color: #3DDCE8;
+  border-color: #212121;
+}
+#training-formats [data-training-format] {
+  color: #212121;
+  background-color: #fff;
+}
+#training-formats [data-training-format="expert-training-practical"] {
+  background-color: #C6E9ED;
+  background-image: var(--bt-blue-titan);
+}
+#training-formats [data-training-format="expert-training-personalized"] {
+  background-color: #D9D9D9;
+  background-image: var(--bt-steel);
+}
+
+/* Trim the stamped edge in both gallery thumbnails and dialogs. */
+.ae-original-photo-inset {
+  object-view-box: inset(0 0 0 8%);
+}
+@supports not (object-view-box: inset(0)) {
+  .ae-original-photo-inset {
+    clip-path: inset(0 0 0 8%);
+  }
 }

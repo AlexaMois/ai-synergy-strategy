@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface PhotoLightboxProps {
-  images: { src: string; alt: string }[];
+  images: { src: string; alt: string; className?: string }[];
   currentIndex: number;
   isOpen: boolean;
   onClose: () => void;
@@ -87,7 +87,7 @@ const PhotoLightbox = ({ images, currentIndex, isOpen, onClose, onNavigate, retu
         <img
           src={currentImage.src}
           alt={currentImage.alt}
-          className="max-w-full max-h-[80dvh] object-contain rounded-lg shadow-2xl"
+          className={`max-w-full max-h-[80dvh] object-contain rounded-lg shadow-2xl ${currentImage.className ?? ""}`}
         />
       </div>
 

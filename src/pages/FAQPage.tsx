@@ -365,23 +365,25 @@ const FAQPage = () => {
           {/* Category Tabs - hidden when searching */}
           {!isSearching && (
             <section className="mb-8">
-              <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-hide justify-center">
+              <div className="bt-faq-categories flex flex-wrap justify-start gap-2 pb-4">
                 {faqCategories.map((category) => {
                   const Icon = category.icon;
                   return (
                     <button
                       key={category.id}
+                      type="button"
+                      aria-pressed={activeCategory === category.id}
                       onClick={() => setActiveCategory(category.id)}
                       className={cn(
-                        "flex items-center gap-2 px-4 py-3 rounded-lg whitespace-nowrap transition-all duration-200 font-medium text-sm",
+                        "flex min-h-11 max-w-full items-center gap-2 rounded-full border border-transparent px-4 py-2 text-left text-sm font-medium transition-colors",
                         activeCategory === category.id
-                          ? "bg-primary !text-[#212121] shadow-md"
+                          ? "shadow-sm"
                           : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
                       )}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{category.title}</span>
-                      <span className="text-xs opacity-70">({category.questions.length})</span>
+                      <span className="shrink-0 text-xs">({category.questions.length})</span>
                     </button>
                   );
                 })}
