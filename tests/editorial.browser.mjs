@@ -42,7 +42,10 @@ const page = await context.newPage();
 const visited = [];
 
 async function collect(route, state, surface = page) {
-  const entries = await surface.evaluate(() => {
+  const entries = await surface.evaluate(async () => {
+    // Let the browser apply the current expanded state. Text in a fade-in is
+    // part of that state even before its opacity reaches the final value.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const entries = [];
     function visibleTextNodes(root) {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -50,14 +53,14 @@ async function collect(route, state, surface = page) {
         const node = walker.currentNode;
         const parent = node.parentElement;
         if (parent && !parent.closest('script,style,noscript,template,svg,[aria-hidden="true"]') &&
-            parent.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
+            parent.checkVisibility({ checkVisibilityCSS: true })) {
           entries.push(['текст', node.nodeValue]);
         }
       }
     }
     visibleTextNodes(document.body);
     for (const element of document.querySelectorAll('[alt],[aria-label],[placeholder],[title]')) {
-      if (!element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+      if (!element.checkVisibility({ checkVisibilityCSS: true })) continue;
       for (const name of ['alt', 'aria-label', 'placeholder', 'title']) {
         const value = element.getAttribute(name);
         if (value) entries.push([name, value]);
