@@ -70,19 +70,6 @@ const PageLoader = () => (
   </div>
 );
 
-// Prefetch popular pages after initial load
-const usePrefetchRoutes = () => {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      import("./pages/start/StartPage");
-      import("./pages/ServicesPage");
-      import("./pages/CasesPage");
-      import("./pages/About");
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, []);
-};
-
 const blackTitaniumTemplate = (pathname: string) => {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/services/digital-tools-program") return "commercial";
@@ -96,10 +83,10 @@ const blackTitaniumTemplate = (pathname: string) => {
   return "";
 };
 const AppContent = () => {
-  usePrefetchRoutes();
   const pathname = useLocation().pathname;
   const knownPath = Object.prototype.hasOwnProperty.call(seoManifest.pages, pathname.replace(/\/+$/, "") || "/");
   useEffect(() => {
+    window.trackMetrikaPage?.();
     if (/^\/(?:pricing|expert|products\/|ai-agents\/|mini-agents\/|services\/)/.test(pathname)) {
       trackCommercialGoal("offer_view");
     }

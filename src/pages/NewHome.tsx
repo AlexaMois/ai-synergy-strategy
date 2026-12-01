@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Quote, Phone } from "lucide-react";
@@ -41,6 +42,10 @@ const stats: Array<{
 ];
 
 const NewHome = () => {
+  useLayoutEffect(() => {
+    document.querySelector("[data-static-home]")?.remove();
+  }, []);
+
   return (
     <div id="home-black-titanium" className="min-h-screen bg-background">
       <Helmet>
@@ -101,8 +106,8 @@ const NewHome = () => {
                   <img
                     src={heroCharacter}
                     alt="Александра Моисеева"
-                    width={900}
-                    height={900}
+                    width={922}
+                    height={1152}
                     fetchPriority="high"
                     decoding="async"
                     className="relative w-[85%] max-w-[295px] sm:max-w-[368px] md:max-w-[380px] lg:max-w-[420px] h-auto object-contain [filter:drop-shadow(0_25px_25px_rgba(0,0,0,0.25))_drop-shadow(0_10px_10px_rgba(0,0,0,0.15))]"

@@ -3,6 +3,7 @@
 
 declare global {
   interface Window {
+    trackMetrikaPage?: () => void;
     ym?: (counterId: number, action: string, goalName?: string, params?: object) => void;
   }
 }
@@ -24,7 +25,11 @@ export const hasAnalyticsConsent = (): boolean => {
     const stored = localStorage.getItem('cookie_consent');
     if (!stored) return false;
     const parsed = JSON.parse(stored);
-    return parsed?.consent?.analytics === true;
+    const savedAt = Date.parse(parsed?.savedAt);
+    const expiresAt = Date.parse(parsed?.expiresAt);
+    const now = Date.now();
+    const withinTtl = Number.isFinite(savedAt) && now >= savedAt && now - savedAt <= 365 * 86400000;
+    return parsed?.version === "v3" && parsed?.consent?.analytics === true && (withinTtl || expiresAt > now);
   } catch {
     return false;
   }

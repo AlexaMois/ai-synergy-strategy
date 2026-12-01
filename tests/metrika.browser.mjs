@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { extname } from "node:path";
+import { chromium } from "playwright";
+
+const browser = await chromium.launch({ executablePath: process.env.TEST_CHROMIUM || undefined });
+const localDist = process.env.TEST_LOCAL_DIST === "1";
+const base = localDist ? "https://preview.invalid" : process.env.TEST_BASE_URL || "http://127.0.0.1:4173";
+const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css" };
+try {
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    let requests = 0;
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.hostname === "mc.yandex.ru" && url.pathname === "/metrika/tag.js") {
+        requests++;
+        return route.fulfill({ contentType: "application/javascript", body: `
+          window.metrikaCalls = (ym.a || []).map(x => Array.from(x));
+          window.ym = (...args) => window.metrikaCalls.push(args);
+        ` });
+      }
+      if (url.origin !== new URL(base).origin) return route.abort();
+      if (!localDist) return route.continue();
+      const path = extname(url.pathname) ? url.pathname : url.pathname.replace(/\/$/, "") + "/index.html";
+      const file = new URL("../dist" + path, import.meta.url);
+      try {
+        return route.fulfill({ contentType: types[extname(path)], body: await readFile(file) });
+      } catch {
+        return route.fulfill({ status: 404 });
+      }
+    });
+    const commands = () => page.evaluate(() => (window.metrikaCalls || []).map(call => call[1]));
+    await page.goto(base + "/?utm_source=synthetic");
+    await page.getByRole("button", { name: "Разрешить аналитику" }).waitFor();
+    assert.equal(requests, 0);
+    await page.getByRole("button", { name: "Разрешить аналитику" }).click();
+    await page.waitForFunction(() => window.metrikaCalls?.some(call => call[1] === "hit"));
+    assert.equal(requests, 1);
+    assert.deepEqual((await commands()).filter(x => ["init", "hit"].includes(x)), ["init", "hit"]);
+    assert.equal(await page.evaluate(() => window.metrikaCalls.find(call => call[1] === "hit")[2]), base + "/");
+    await page.locator("footer").getByRole("link", { name: "Цены", exact: true }).click();
+    await page.waitForFunction(() => window.metrikaCalls?.some(call => call[1] === "hit" && call[2].endsWith("/pricing")));
+    assert.equal(requests, 1);
+    await page.reload();
+    await page.waitForFunction(() => window.metrikaCalls?.some(call => call[1] === "hit"));
+    assert.equal(requests, 2);
+    await page.getByRole("button", { name: "Настройки cookies" }).click();
+    await page.getByRole("button", { name: "Продолжить без аналитики" }).click();
+    assert((await commands()).includes("destruct"));
+    await page.locator("footer").getByRole("link", { name: "С чего начать", exact: true }).click();
+    await page.waitForURL(/\/start$/);
+    assert.equal((await commands()).filter(x => x === "hit").length, 1);
+    await page.getByRole("button", { name: "Настройки cookies" }).click();
+    await page.getByRole("button", { name: "Разрешить аналитику" }).click();
+    await page.waitForFunction(() => window.metrikaCalls?.some(call => call[1] === "hit" && call[2].endsWith("/start")));
+    assert.equal(requests, 2);
+    console.log("Metrika consent, first hit, SPA navigation, repeat visit and revival:", width);
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}
