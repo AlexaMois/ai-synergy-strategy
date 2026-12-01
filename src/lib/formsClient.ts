@@ -48,7 +48,9 @@ export async function submitForm(
     if (!res.ok || !payload?.ok) {
       return { ok: false, error: payload?.error || GENERIC_ERROR, fields: payload?.fields };
     }
-    if (payload.recordId && !payload.duplicate) trackCommercialGoal("lead_recorded");
+    if (payload.recordId && !payload.duplicate) {
+      trackCommercialGoal(body.test_mode === true ? "lead_recorded_test" : "lead_recorded");
+    }
     return payload;
   } catch {
     return { ok: false, error: "Сервис временно недоступен. Попробуйте позже." };
