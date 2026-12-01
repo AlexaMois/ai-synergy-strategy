@@ -131,7 +131,7 @@ var submit_idea_default = defineTool4({
 });
 
 // src/lib/mcp/index.ts
-var projectRef = "nzjqcbuceizpcavrmgnv";
+var projectRef = "ci-preview";
 var mcp_default = defineMcp({
   name: "aleksamois-mcp",
   title: "\u0410\u043B\u0435\u043A\u0441\u0430\u043D\u0434\u0440\u0430 \u041C\u043E\u0438\u0441\u0435\u0435\u0432\u0430 \u2014 MCP",
