@@ -42,10 +42,8 @@ const page = await context.newPage();
 const visited = [];
 
 async function collect(route, state, surface = page) {
-  const entries = await surface.evaluate(async () => {
-    // Let the browser apply the current expanded state. Text in a fade-in is
-    // part of that state even before its opacity reaches the final value.
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const entries = await surface.evaluate(() => {
+    // Expanded text can start with zero opacity during a transition.
     const entries = [];
     function visibleTextNodes(root) {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
