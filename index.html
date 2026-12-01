@@ -20,32 +20,59 @@
     
     <!-- Deferred Analytics Loading — только Яндекс.Метрика, запуск строго после согласия на аналитические cookies -->
     <script>
+      var publicAnalytics = location.hostname === "aleksamois.ru" && !navigator.webdriver;
+      var counterActive = false;
+      var lastPage = "";
+      var metrikaTag = "https://mc.yandex.ru/metrika/tag.js";
+      function trackMetrikaPage() {
+        if (!counterActive || !hasAnalyticsConsent()) return;
+        var page = location.origin + location.pathname;
+        if (page === lastPage) return;
+        var options = { title: document.title };
+        if (lastPage) options.referer = lastPage;
+        else if (document.referrer) {
+          try { options.referer = new URL(document.referrer).origin; } catch (_) {}
+        }
+        lastPage = page;
+        window.ym(106050098, "hit", page, options);
+        if (/^\/(?:pricing(?:\/|$)|expert(?:\/|$)|products(?:\/|$)|ai-agents(?:\/|$)|mini-agents(?:\/|$)|services\/)/.test(location.pathname)) {
+          window.ym(106050098, "reachGoal", "offer_view");
+        }
+      }
+      window.trackMetrikaPage = trackMetrikaPage;
+
       function loadAnalytics() {
-        // Согласие получено — счётчик снова активен
-        window['disableYaCounter99058653'] = false;
-        if (window.__analyticsLoaded) { return; }
-        window.__analyticsLoaded = true;
-        // Yandex.Metrika counter 99058653 (единственный действующий счётчик)
-        // Вебвизор отключён: запись форм и полей не ведётся.
-        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-        ym(99058653, "init", {
-          clickmap:true,
-          trackLinks:true,
-          accurateTrackBounce:true,
-          webvisor:false,
-          trackHash:true
-        });
+        if (!publicAnalytics || !hasAnalyticsConsent()) return;
+        if (!counterActive) {
+          window.disableYaCounter106050098 = false;
+          window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+          window.ym.l = window.ym.l || Date.now();
+          if (!document.querySelector('script[src="' + metrikaTag + '"]')) {
+            var script = document.createElement("script");
+            script.src = metrikaTag;
+            script.async = true;
+            script.onerror = function () { script.remove(); };
+            document.head.appendChild(script);
+          }
+          window.ym(106050098, "init", {
+            defer: true,
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: false
+          });
+          counterActive = true;
+        }
+        trackMetrikaPage();
       }
       window.loadAnalytics = loadAnalytics;
 
-      // Немедленный отзыв согласия: Метрика прекращает работу в текущей сессии
       function disableAnalytics() {
+        if (counterActive) window.ym(106050098, "destruct");
+        counterActive = false;
+        lastPage = "";
+        window.disableYaCounter106050098 = true;
         try {
-          window['disableYaCounter99058653'] = true;
           document.cookie.split(';').forEach(function (c) {
             var name = c.split('=')[0].trim();
             if (name.indexOf('_ym') === 0 || name.indexOf('yandex') === 0) {
@@ -53,7 +80,7 @@
               document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname;
             }
           });
-        } catch (e) {}
+        } catch (_) {}
       }
       window.disableAnalytics = disableAnalytics;
 
@@ -77,7 +104,13 @@
         } catch (e) { return false; }
       }
 
-      if (hasAnalyticsConsent()) {
+      window.addEventListener("storage", function (event) {
+        if (event.key !== "cookie_consent" && event.key !== null) return;
+        if (hasAnalyticsConsent()) loadAnalytics();
+        else disableAnalytics();
+      });
+
+      if (publicAnalytics && hasAnalyticsConsent()) {
         if (window.requestIdleCallback) {
           requestIdleCallback(loadAnalytics, { timeout: 3000 });
         } else {
@@ -139,9 +172,16 @@
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&subset=cyrillic&display=swap">
     </noscript>
     
-    <!-- Cloudflare Web Analytics -->
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7706299c301141ffa1f00e6da8caee15"}'></script>
-    <!-- End Cloudflare Web Analytics -->
+    <!-- Cloudflare Web Analytics for the public site -->
+    <script>
+      if (publicAnalytics) {
+        var cloudflareBeacon = document.createElement("script");
+        cloudflareBeacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        cloudflareBeacon.setAttribute("data-cf-beacon", '{"token":"7706299c301141ffa1f00e6da8caee15"}');
+        cloudflareBeacon.fetchPriority = "low";
+        document.head.appendChild(cloudflareBeacon);
+      }
+    </script>
     
     <!-- DNS Prefetch for external resources -->
     

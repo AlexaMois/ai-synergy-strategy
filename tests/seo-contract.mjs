@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
+import { gzipSync } from 'node:zlib';
 const m=JSON.parse(fs.readFileSync('src/data/seoRoutes.json','utf8'));
 const canonical=r=>m.origin+(r==='/'?'/':r+'/');
 const escaped=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -41,3 +42,41 @@ for(const [r,to] of Object.entries(m.redirects)){
 }
 assert.ok(fs.readFileSync('dist/404.html','utf8').includes('noindex,nofollow'));
 console.log('SEO static contract passed: '+expected.length+' indexable; '+Object.keys(m.pages).length+' content/service routes; '+Object.keys(m.redirects).length+' redirects.');
+
+if (process.argv.includes("--prerendered")) {
+  const incoming = new Set();
+  for (const [route, meta] of Object.entries(m.pages)) {
+    const html = read(route);
+    if (meta.robots.includes("noindex")) {
+      assert(!html.includes("data-static-content"), route);
+      continue;
+    }
+    assert(html.includes("data-static-content"), route);
+    assert.equal((html.match(/<h1(?:\s[^>]*)?>/gi) || []).length, 1, route + " single static H1");
+    assert(/<a\s[^>]*href="/i.test(html), route + " static links");
+    for (const [, href] of html.matchAll(/<a\s[^>]*href="([^"]+)"/gi)) {
+      if (!href.startsWith("/") && !href.startsWith(m.origin + "/")) continue;
+      const link = new URL(href.replace(/&amp;/g, "&"), m.origin);
+      if (link.origin !== m.origin) continue;
+      const destination = link.pathname.replace(/\/+$/, "") || "/";
+      assert(m.pages[destination] || m.redirects[destination] || fs.existsSync(path.join("dist", destination.slice(1))), route + " broken link " + href);
+      if (route !== destination) incoming.add(destination);
+    }
+    for (const schema of html.matchAll(/<script type="application\/ld\+json" data-static-schema>([\s\S]*?)<\/script>/g)) {
+      const parsed = JSON.parse(schema[1]);
+      assert((Array.isArray(parsed) ? parsed : [parsed]).every(entry => entry["@context"] || entry["@type"]), route + " structured data");
+    }
+  }
+  for (const url of expected) {
+    const route = new URL(url).pathname.replace(/\/+$/, "") || "/";
+    assert(incoming.has(route), route + " missing inbound content link");
+  }
+  for (const route of ["/", "/start", "/pricing", "/services/automation", "/ai-agents/hermes"]) {
+    const html = read(route);
+    const entry = html.match(/<script type="module"[^>]+src="([^"]+)"/)[1];
+    const asset = fs.readFileSync(path.join("dist", entry.slice(1)));
+    assert(gzipSync(asset).length <= 235 * 1024, route + " entry JS exceeds 235 KiB gzip");
+    assert(gzipSync(html).length <= 48 * 1024, route + " HTML exceeds 48 KiB gzip");
+  }
+  console.log("Verified accessible static content on every indexable route");
+}

@@ -71,15 +71,15 @@ try{
   try{
    await record(width,"cookies",page,async()=>{
     await visit(page,"/");
-    const cookies=page.locator(".bt-cookie-dialog");
-    await assertDialog(cookies,width);
-    await assertCTA(cookies.getByRole("button",{name:"Разрешить аналитику"}));
-    await assertCTA(cookies.getByRole("button",{name:"Продолжить без аналитики"}),false);
-    for(let i=0;i<6;i++){await page.keyboard.press("Tab");assert(await cookies.evaluate(el=>el.contains(document.activeElement)),"cookie focus contained");}
+    const cookies=page.locator("footer details").filter({hasText:"Настройки cookies"});
+    await cookies.waitFor();
+    const notice=page.getByRole("complementary",{name:"Аналитика сайта"});
+    await notice.waitFor();
+    assert.equal(await notice.getByRole("button").count(),1);
+    assert.equal(await page.getByRole("dialog").count(),0);
+    await cookies.locator("summary").click();
+    await cookies.getByRole("button",{name:"Разрешить аналитику"}).waitFor();
     await screenshot(page,"cookies",width);
-    await cookies.getByRole("button",{name:"Продолжить без аналитики"}).click();
-    await cookies.waitFor({state:"hidden"});
-    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("cookie_consent")).consent.analytics),false);
    });
    // Isolate the following scenarios even if the cookie test found a defect.
    await page.evaluate(()=>{localStorage.setItem("cookie_consent",JSON.stringify({version:"v3",savedAt:new Date().toISOString(),consent:{necessary:true,analytics:false}}));localStorage.setItem("self-start-popup-suppressed-until-v1",String(Date.now()+86400000));});

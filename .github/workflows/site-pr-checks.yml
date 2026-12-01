@@ -74,6 +74,11 @@ jobs:
         id: chromium
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: npx --no-install playwright install chromium
+      - name: Pre-render and verify indexable routes
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: |
+          node scripts/prerender-indexable.mjs
+          node tests/seo-contract.mjs --prerendered
       - name: Start production preview
         id: preview
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
@@ -86,6 +91,46 @@ jobs:
           done
           cat artifacts/site-pr/preview.log
           exit 1
+      - name: Lighthouse mobile and desktop baseline
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        run: |
+          CHROME_PATH="$(node --input-type=module -e 'import { chromium } from "playwright"; console.log(chromium.executablePath())')"
+          mkdir -p artifacts/site-pr/lighthouse
+          for variant in mobile desktop; do
+            flags=()
+            if [ "$variant" = desktop ]; then flags+=(--preset=desktop); fi
+            npx --yes lighthouse@12.8.2 "$TEST_BASE_URL/" "${flags[@]}" \
+              --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" \
+              --only-categories=performance --output=json \
+              --output-path="artifacts/site-pr/lighthouse/$variant.json" --quiet
+          done
+      - name: Upload Lighthouse evidence
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-lab
+          path: artifacts/site-pr/lighthouse/
+          if-no-files-found: warn
+      - name: Metrika consent and SPA page views
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        run: node tests/metrika.browser.mjs
+      - name: Mobile WebKit analytics and commercial journey
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/site-pr
+          (
+            npx --no-install playwright install --with-deps webkit &&
+            TEST_WEBKIT=1 node tests/metrika.browser.mjs
+          ) 2>&1 | tee artifacts/site-pr/webkit.log
+      - name: Upload Mobile WebKit evidence
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-webkit-evidence
+          path: artifacts/site-pr/webkit.log
+          if-no-files-found: warn
+          retention-days: 14
       - name: SEO route metadata in browser
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/seo.browser.mjs

@@ -1,7 +1,8 @@
+import CookieConsent from "@/components/CookieConsent";
+import { trackCommercialGoal } from "@/utils/analytics";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import "./black-titanium.css";
 import { lazy, Suspense, useEffect } from "react";
@@ -12,7 +13,6 @@ import ScrollToTop from "@/components/ScrollToTop";
 import BackToHome from "@/components/BackToHome";
 import Navigation from "@/components/Navigation";
 import CallbackModal from "@/components/CallbackModal";
-import CookieConsent from "@/components/CookieConsent";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 
 import Index from "./pages/NewHome";
@@ -60,7 +60,7 @@ const PortalAdminPage = lazy(() => import("./pages/portal/PortalAdminPage"));
 const NeurostylistPage = lazy(() => import("./pages/neurostylist/NeurostylistPage"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 
-const queryClient = new QueryClient();
+const PortalQueryScope = lazy(() => import("./pages/portal/PortalQueryScope"));
 
 // Minimal spinner loader
 const PageLoader = () => (
@@ -68,19 +68,6 @@ const PageLoader = () => (
     <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
   </div>
 );
-
-// Prefetch popular pages after initial load
-const usePrefetchRoutes = () => {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      import("./pages/start/StartPage");
-      import("./pages/ServicesPage");
-      import("./pages/CasesPage");
-      import("./pages/About");
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, []);
-};
 
 const blackTitaniumTemplate = (pathname: string) => {
   const path = pathname.replace(/\/+$/, "") || "/";
@@ -95,9 +82,24 @@ const blackTitaniumTemplate = (pathname: string) => {
   return "";
 };
 const AppContent = () => {
-  usePrefetchRoutes();
   const pathname = useLocation().pathname;
   const knownPath = Object.prototype.hasOwnProperty.call(seoManifest.pages, pathname.replace(/\/+$/, "") || "/");
+  useEffect(() => {
+    window.trackMetrikaPage?.();
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const url = new URL(link.href);
+      if (url.protocol === "tel:") trackCommercialGoal("click_phone");
+      else if (url.hostname === "t.me" || url.hostname === "telegram.me") trackCommercialGoal("click_telegram");
+      else if (url.hostname === "max.ru" || (url.origin === location.origin && /^\/max\/?$/.test(url.pathname))) trackCommercialGoal("click_max");
+    };
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
+  }, []);
   const template = blackTitaniumTemplate(pathname);
   const framed = Boolean(template) || pathname.replace(/\/+$/, "") === "/start" || pathname.replace(/\/+$/, "") === "/services/digital-tools-program";
   
@@ -174,8 +176,10 @@ const AppContent = () => {
           <Route path="/redirect" element={<Redirect />} />
           
           {/* Portal */}
-          <Route path="/portal" element={<PortalPage />} />
-          <Route path="/portal/admin" element={<PortalAdminPage />} />
+          <Route element={<PortalQueryScope />}>
+            <Route path="/portal" element={<PortalPage />} />
+            <Route path="/portal/admin" element={<PortalAdminPage />} />
+          </Route>
 
           {/* Neurostylist — продуктовая страница */}
           <Route path="/neurostylist" element={<NeurostylistPage />} />
@@ -196,24 +200,22 @@ const AppContent = () => {
 
 const App = () => (
   <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter
-          future={{
-            v7_startTransition: true,
-            v7_relativeSplatPath: true,
-          }}
-        >
-          <ScrollToTop />
-          <BackToHome />
-          <AppContent />
-          <CallbackModal />
-          <CookieConsent />
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true,
+        }}
+      >
+        <ScrollToTop />
+        <BackToHome />
+        <AppContent />
+        <CallbackModal />
+        <CookieConsent banner />
+      </BrowserRouter>
+    </TooltipProvider>
   </HelmetProvider>
 );
 

@@ -10,3 +10,5 @@
 - Assessment PDFs embed the existing local Cyrillic font and paginate text so exports work offline after the font loads without sending answers to another service.
 - Process time is parsed and validated by the pure assessment module; unknown values remain nonnumeric so the UI and PDF never invent workload estimates.
 - Process recommendations use conservative local work-type rules over the described current process, not storage or category precedence; ambiguous descriptions request clarification, and each recognized type supplies a measurable experiment without claiming an established cause.
+
+- Technical SEO: route metadata, canonicals, sitemap and legacy targets come from src/data/seoRoutes.json. Verify actual HTTP status separately from HTML redirects. The GitHub Pages build pre-renders only indexable routes from the public React render, with no external requests or forms in the snapshot. Run the pre-rendered SEO contract before publication. Keep browser performance measurements separate from real-user CWV and registration of analytics goals separate from client event implementation.

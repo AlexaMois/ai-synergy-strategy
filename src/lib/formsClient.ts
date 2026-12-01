@@ -1,3 +1,5 @@
+import { getLeadAttribution, trackCommercialGoal } from "@/utils/analytics";
+
 // Единая точка отправки всех форм сайта.
 //
 // Этап 2 (постоянная схема): все формы уходят только на обработчик в Yandex Cloud
@@ -14,6 +16,7 @@ export const isRuFormsRouteEnabled = () => BASE.length > 0;
 export interface FormsResult<T = Record<string, unknown>> {
   ok: boolean;
   recordId?: string;
+  duplicate?: boolean;
   error?: string;
   fields?: Record<string, string[]>;
   data?: T;
@@ -39,12 +42,13 @@ export async function submitForm(
     const res = await fetch(`${BASE}/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pageUrl, ...body }),
+      body: JSON.stringify({ pageUrl, ...body, ...(endpoint === "short-lead" ? getLeadAttribution() : {}) }),
     });
     const payload = (await res.json().catch(() => null)) as FormsResult | null;
     if (!res.ok || !payload?.ok) {
       return { ok: false, error: payload?.error || GENERIC_ERROR, fields: payload?.fields };
     }
+    if (payload.recordId && !payload.duplicate) trackCommercialGoal("lead_recorded");
     return payload;
   } catch {
     return { ok: false, error: "Сервис временно недоступен. Попробуйте позже." };

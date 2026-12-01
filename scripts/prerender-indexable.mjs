@@ -1,0 +1,74 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const dist = path.resolve("dist");
+const manifest = JSON.parse(await fs.readFile("src/data/seoRoutes.json", "utf8"));
+const paths = Object.keys(manifest.pages).filter(route => !manifest.pages[route].robots.includes("noindex"));
+const origin = new URL(manifest.origin).origin;
+const browser = await chromium.launch({ executablePath: process.env.TEST_CHROMIUM || undefined });
+const mime = { ".html":"text/html", ".js":"text/javascript", ".css":"text/css", ".json":"application/json", ".svg":"image/svg+xml", ".png":"image/png", ".jpg":"image/jpeg", ".webp":"image/webp", ".woff2":"font/woff2" };
+try {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    localStorage.setItem("cookie_consent", JSON.stringify({
+      version: "v3", savedAt: new Date().toISOString(), consent: { necessary: true, analytics: false },
+    }));
+  });
+  await page.route("**/*", async request => {
+    const url = new URL(request.request().url());
+    const file = path.resolve(dist, "." + url.pathname + (url.pathname.endsWith("/") ? "index.html" : ""));
+    if (url.origin !== origin || request.request().method() !== "GET" || !file.startsWith(dist + path.sep)) return request.abort();
+    const type = mime[path.extname(file)];
+    if (!type) return request.abort();
+    await request.fulfill({ path: file, contentType: type }).catch(() => request.abort());
+  });
+
+  // Capture before writing: an already generated page cannot contaminate a later capture.
+  const snapshots = new Map();
+  for (const route of paths) {
+    const pathname = route === "/" ? "/" : route + "/";
+    await page.goto(origin + pathname, { waitUntil: "domcontentloaded" });
+    await page.locator("#root h1").first().waitFor({ state: "visible", timeout: 15000 });
+    const data = await page.evaluate(() => {
+      const area = document.querySelector("#root main") ?? document.querySelector("#root");
+      const clone = area.cloneNode(true);
+      clone.querySelectorAll("script, iframe, form, [role=dialog], [data-site-header], footer, header nav").forEach(node => node.remove());
+      for (const el of clone.querySelectorAll("*")) {
+        if (el.style.opacity === "0") el.style.removeProperty("opacity");
+        if (el.matches("button")) el.setAttribute("type", "button");
+      }
+      const text = clone.textContent.trim();
+      const heading = clone.querySelector("h1")?.textContent.trim();
+      const markup = clone.tagName === "MAIN" ? clone.outerHTML : "<main>" + clone.innerHTML + "</main>";
+      const schema = [...document.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent));
+      return { markup, textLength: text.length, heading, schema };
+    });
+    if (!data.heading || data.textLength < 100) throw new Error("Missing rendered content: " + route);
+    snapshots.set(route, data);
+  }
+
+  for (const [route, data] of snapshots) {
+    const target = path.join(dist, route.slice(1), "index.html");
+    let html = await fs.readFile(target, "utf8");
+    const slot = '<div id="root"></div>';
+    if (!html.includes(slot)) throw new Error("Missing root slot: " + route);
+    html = html.replace(slot, () => '<div id="root"><div data-static-content>' + data.markup + '</div></div>');
+    // JavaScript browsers render the interactive layout. Hide the simplified
+    // snapshot before the first paint to avoid a shift when React takes over.
+    html = html.replace("</head>", '<style>@media (scripting:enabled){[data-static-content]{display:none}}</style>\n</head>');
+    // Only the React renderer owns JSON-LD after boot. Remove this static copy before
+    // React runs to keep route changes from inheriting another page's schema.
+    const allSchema = [...new Map(data.schema.map(value => [JSON.stringify(value), value])).values()];
+    if (allSchema.length) {
+      html = html.replace(/<script type="application\/ld\+json" data-rh="true">[\s\S]*?<\/script>/g, "");
+      html = html.replace("</head>", () => allSchema.map(value =>
+        '<script type="application/ld+json" data-static-schema>' + JSON.stringify(value).replace(/</g,"\\u003c") + "</script>"
+      ).join("\n") + "\n</head>");
+    }
+    await fs.writeFile(target, html);
+  }
+  console.log("Pre-rendered", snapshots.size, "indexable routes with the same React content");
+} finally {
+  await browser.close();
+}

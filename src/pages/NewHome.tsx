@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Quote, Phone } from "lucide-react";
 import { scrollToContact } from "@/lib/scrollToContact";
 import { setContactIntent } from "@/lib/contactIntent";
-import { CommercialHome } from "@/pages/commercial/CommercialPages";
+import { CommercialHome } from "@/pages/commercial/CommercialCards";
 import PillButton from "@/components/PillButton";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
@@ -14,6 +14,7 @@ import Partners from "@/components/Partners";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import IndustryQuestions from "@/components/home/IndustryQuestions";
 import heroCharacter from "@/assets/alexandra-hero.webp";
+import heroCharacterMobile from "@/assets/alexandra-hero-mobile.webp";
 import { requestDiagnosticAutostart } from "@/lib/diagnosticState";
 
 const workSteps = [
@@ -65,8 +66,8 @@ const NewHome = () => {
         <section id="brand-hero" className="pt-20 md:pt-24 px-3 sm:px-4 md:px-6">
           <div className="container mx-auto max-w-7xl">
             <div data-brand-panel className="relative rounded-[28px] md:rounded-[40px] bg-accent overflow-hidden shadow-plate-lg ring-1 ring-foreground/5">
-              <div className="relative grid md:grid-cols-12 gap-4 md:gap-6 items-center px-5 sm:px-6 md:px-10 lg:px-12 pt-6 sm:pt-8 md:pt-8 pb-0">
-                <div className="min-w-0 md:col-span-7 pb-6 sm:pb-8 md:pb-8">
+              <div className="relative grid md:grid-cols-12 gap-4 md:gap-6 items-center xl:min-h-[518px] px-5 sm:px-6 md:px-10 lg:px-12 pt-6 sm:pt-8 md:pt-8 pb-0">
+                <div className="min-w-0 md:col-span-7 pb-6 sm:pb-8 md:pb-8 xl:mt-6 xl:self-start">
                   <div className="mb-4 md:mb-6">
                     <p data-brand-name className="font-golos font-bold text-[30px] max-[359px]:text-[26px] sm:text-[38px] lg:text-[48px] leading-[1.12] tracking-tight !text-white">
                       Александра <span data-brand-signature className="inline-block font-iriska font-normal italic !text-white">Моисеева</span>
@@ -98,15 +99,18 @@ const NewHome = () => {
                 </div>
                 <div className="md:col-span-5 relative flex justify-center md:justify-end items-end self-end pointer-events-none">
                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-6 rounded-[50%] bg-black/30 blur-xl" aria-hidden="true" />
-                  <img
-                    src={heroCharacter}
-                    alt="Александра Моисеева"
-                    width={900}
-                    height={900}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="relative w-[85%] max-w-[295px] sm:max-w-[368px] md:max-w-[380px] lg:max-w-[420px] h-auto object-contain [filter:drop-shadow(0_25px_25px_rgba(0,0,0,0.25))_drop-shadow(0_10px_10px_rgba(0,0,0,0.15))]"
-                  />
+                  <picture className="contents">
+                    <source media="(max-width: 767px)" srcSet={heroCharacterMobile} />
+                    <img
+                      src={heroCharacter}
+                      alt="Александра Моисеева"
+                      width={922}
+                      height={1152}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="relative w-[85%] max-w-[295px] sm:max-w-[368px] md:max-w-[380px] lg:max-w-[420px] h-auto object-contain md:[filter:drop-shadow(0_25px_25px_rgba(0,0,0,0.25))_drop-shadow(0_10px_10px_rgba(0,0,0,0.15))]"
+                    />
+                  </picture>
                 </div>
               </div>
             </div>

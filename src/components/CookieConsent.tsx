@@ -1,157 +1,104 @@
-import { useState, useEffect } from "react";
-import PillButton from "@/components/PillButton";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { getAnalyticsChoice } from "@/utils/analytics";
 
-type ConsentState = {
-  necessary: boolean;
-  analytics: boolean;
-};
+const CONSENT_TTL_MS = 365 * 86400000;
 
-const CONSENT_STORAGE_KEY = "cookie_consent";
-const CONSENT_VERSION = "v3";
-const CONSENT_TTL_MS = 365 * 24 * 60 * 60 * 1000; // 12 месяцев
-export const COOKIE_SETTINGS_EVENT = "open-cookie-settings";
+const CONSENT_CHANGE_EVENT = "website-cookie-choice";
 
-// Яндекс.Метрика загружается только после согласия на аналитические cookies
-const updateYandexConsent = (consent: ConsentState) => {
-  if (typeof window === "undefined") return;
-  const w = window as Window & { loadAnalytics?: () => void; disableAnalytics?: () => void };
-  if (consent.analytics) {
-    if (typeof w.loadAnalytics === "function") w.loadAnalytics();
-    return;
-  }
-  // Согласие отозвано — Метрика останавливается сразу, в текущей сессии
-  if (typeof w.disableAnalytics === "function") w.disableAnalytics();
-};
-
-const CookieConsent = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isReopened, setIsReopened] = useState(false);
-  const [consent, setConsent] = useState<ConsentState>({
-    necessary: true,
-    analytics: false,
-  });
+const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
+  const [choice, setChoice] = useState(getAnalyticsChoice);
+  const [dismissed, setDismissed] = useState(false);
+  const [storageError, setStorageError] = useState(false);
+  const analytics = choice === true;
 
   useEffect(() => {
-    const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        const savedAt = parsed.savedAt ? new Date(parsed.savedAt).getTime() : NaN;
-        const isFresh = Number.isFinite(savedAt) && Date.now() - savedAt <= CONSENT_TTL_MS;
-        if (parsed.version === CONSENT_VERSION && isFresh) {
-          const analytics = parsed.consent?.analytics === true;
-          setConsent({ necessary: true, analytics });
-          updateYandexConsent({ necessary: true, analytics });
-          return;
-        }
-      } catch (e) {
-        // Invalid stored consent, show banner
-      }
-    }
-    // Первый показ — без задержки, выбор обязателен
-    setIsVisible(true);
-  }, []);
-
-  // Allow reopening settings from anywhere (e.g. Footer link)
-  useEffect(() => {
-    const open = () => {
-      if (document.querySelector("[role='dialog'][data-state='open'], [role='alertdialog'][data-state='open'], dialog[open], [data-bt-menu-open='true']")) return;
-      const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
-      if (stored) {
-        try {
-          const parsed = JSON.parse(stored);
-          setConsent({ necessary: true, analytics: !!parsed.consent?.analytics });
-        } catch (e) {
-          // ignore
-        }
-      }
-      setIsReopened(true);
-      setIsVisible(true);
+    const sync = () => setChoice(getAnalyticsChoice());
+    window.addEventListener(CONSENT_CHANGE_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(CONSENT_CHANGE_EVENT, sync);
+      window.removeEventListener("storage", sync);
     };
-    window.addEventListener(COOKIE_SETTINGS_EVENT, open);
-    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);
   }, []);
 
-  const saveConsent = (newConsent: ConsentState) => {
-    localStorage.setItem(
-      CONSENT_STORAGE_KEY,
-      JSON.stringify({
-        version: CONSENT_VERSION,
-        consent: newConsent,
-        savedAt: new Date().toISOString(),
-        expiresAt: new Date(Date.now() + CONSENT_TTL_MS).toISOString(),
-      })
+  useEffect(() => {
+    if (!banner || choice !== null) return;
+    try {
+      if (sessionStorage.getItem("metrika_notice_seen")) {
+        setDismissed(true);
+        return;
+      }
+    } catch { /* The notice can still close for this page. */ }
+    const timer = window.setTimeout(() => {
+      setDismissed(true);
+      try { sessionStorage.setItem("metrika_notice_seen", "1"); }
+      catch { /* Continue without session storage. */ }
+    }, 12000);
+    return () => window.clearTimeout(timer);
+  }, [banner, choice]);
+
+  const saveConsent = (allowed: boolean) => {
+    const now = Date.now();
+    try {
+      localStorage.setItem("cookie_consent", JSON.stringify({
+        version: "v3",
+        policyVersion: "2026-12-01",
+        consent: { necessary: true, analytics: allowed },
+        savedAt: new Date(now).toISOString(),
+        expiresAt: new Date(now + CONSENT_TTL_MS).toISOString(),
+      }));
+    } catch {
+      setStorageError(true);
+      return;
+    }
+    setStorageError(false);
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
+    if (allowed) window.loadAnalytics?.();
+    else window.disableAnalytics?.();
+  };
+
+  if (banner) {
+    if (choice !== null || dismissed) return null;
+    return (
+      <aside
+        aria-label="Аналитика сайта"
+        className="fixed inset-x-3 bottom-28 z-40 rounded-2xl border border-[#d9d9d9] bg-white p-4 text-[#212121] shadow-plate-lg sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-96"
+      >
+        <p className="text-sm leading-5">
+          Яндекс Метрика помогает оценить, какие страницы полезны посетителям.{" "}
+          <Link to="/legal/cookies#metrika" className="underline underline-offset-2">Условия аналитики</Link>
+        </p>
+        <button
+          type="button"
+          className="mt-3 min-h-11 rounded-full bg-[#212121] px-4 text-sm font-semibold text-white hover:bg-[#363636] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
+          onClick={() => saveConsent(true)}
+        >
+          Разрешить аналитику Яндекса
+        </button>
+        {storageError && <p role="status" className="mt-2 text-sm">Браузер заблокировал сохранение выбора.</p>}
+      </aside>
     );
-    updateYandexConsent(newConsent);
-    setIsVisible(false);
-    setIsReopened(false);
-  };
-
-  const allowAnalytics = () => {
-    const allConsent = { necessary: true, analytics: true };
-    setConsent(allConsent);
-    saveConsent(allConsent);
-  };
-
-  const declineAnalytics = () => {
-    const minConsent = { necessary: true, analytics: false };
-    setConsent(minConsent);
-    saveConsent(minConsent);
-  };
-
-  if (!isVisible) return null;
+  }
 
   return (
-    <Dialog open={isVisible}>
-      <DialogContent className="bt-global-ui bt-dialog-surface bt-cookie-dialog [&>button]:hidden" onEscapeKeyDown={e => e.preventDefault()} onPointerDownOutside={e => e.preventDefault()} onInteractOutside={e => e.preventDefault()}>
-        <DialogTitle
-          className="!text-2xl sm:!text-3xl !leading-snug font-bold text-foreground !mb-4"
-        >
-          <span id="cookie-consent-title">Помогите сделать сайт полезнее</span>
-        </DialogTitle>
-
-        <DialogDescription className="text-base text-muted-foreground leading-relaxed mb-7">
-          Яндекс.Метрика помогает понять, какие страницы и материалы действительно полезны.
-          Рекламные и маркетинговые cookies на сайте не используются.
-        </DialogDescription>
-
-        <div className="flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-3">
-          <PillButton
-            onClick={allowAnalytics}
-            variant="dark"
-            size="lg"
-            className="w-full sm:w-auto sm:flex-none justify-between font-bold whitespace-nowrap"
-          >
-            Разрешить аналитику
-          </PillButton>
-          <PillButton
-            onClick={declineAnalytics}
-            variant="outline-dark"
-            size="lg"
-            className="w-full sm:w-auto sm:flex-none justify-between sm:justify-center font-medium whitespace-nowrap"
-          >
-            Продолжить без аналитики
-          </PillButton>
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <a
-            href="/legal/cookies"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-primary hover:underline"
-          >
-            Подробнее о cookies
-          </a>
-          {isReopened && (
-            <span className="text-sm text-muted-foreground">
-              Текущий выбор: {consent.analytics ? "аналитика разрешена" : "без аналитики"}
-            </span>
-          )}
-        </div>
-      </DialogContent>
-    </Dialog>
+    <details className="mt-2">
+      <summary className="cursor-pointer hover:text-primary transition-colors">
+        Настройки cookies
+      </summary>
+      <p className="mt-2">Яндекс Метрика включается после вашего выбора. <Link to="/legal/cookies#metrika" className="underline">Условия аналитики</Link></p>
+      <p role="status" className="mt-1">
+        Аналитика: {analytics ? "включена" : "выключена"}
+      </p>
+      <button
+        type="button"
+        className="mt-1 underline underline-offset-4 hover:text-primary"
+        onClick={() => saveConsent(!analytics)}
+      >
+        {analytics ? "Отключить аналитику" : "Разрешить аналитику"}
+      </button>
+      {storageError && <p role="status">Браузер заблокировал сохранение выбора.</p>}
+    </details>
   );
 };
 

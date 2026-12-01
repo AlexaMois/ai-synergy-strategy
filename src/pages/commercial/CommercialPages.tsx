@@ -1,12 +1,9 @@
 import { hermesPrice, hermesPriceSummary, licenseBoundaries, licenseCadence, licenseException, operatingTerms } from "@/data/commercialTerms";
 import { adaptation, audit, consultation, trainingFormats, trainingTitle } from "@/data/expertOffers";
-import maxFilesSketch from "@/assets/sketches/black-titanium/mini-file-intake.webp";
-import maxReconcileSketch from "@/assets/sketches/black-titanium/mini-reconcile.webp";
-import excelDeadlineSketch from "@/assets/sketches/black-titanium/mini-deadline.webp";
 import { useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
-import { ArrowRight, ArrowUpRight, Bot, CalendarClock, Check, Database, FileSearch, MessageSquareText, Network, Workflow, ChartNoAxesCombined, ClipboardCheck, Package } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Database, FileSearch } from "lucide-react";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
@@ -17,16 +14,9 @@ import portal from "@/assets/cases/aktrans/portal.webp";
 import dashboard from "@/assets/cases/aktrans/dashboard.webp";
 import jarvis from "@/assets/cases/aktrans/jarvis-menu.webp";
 import { setContactIntent } from "@/lib/contactIntent";
-import "./commercial.css";
+import { commercialDirections, MiniCard, money } from "./CommercialCards";
 
-const money=(n:number)=>n.toLocaleString("ru-RU")+" ₽";
 const mini=catalog.mini;
-const routes=[
- {id:"products",title:"Продукты",body:"НейроТендеролог и корпоративный портал знаний.",href:"/products",meta:"Подключение по задаче",Icon:Package,tone:"mint"},
- {id:"ai",title:"ИИ-агенты для бизнеса",body:"15 ИИ-агентов, Hermes и индивидуальная разработка ИИ-агентов.",href:"/ai-agents",meta:"ИИ-агенты от 25 000 ₽ · Hermes от 36 000 ₽",Icon:Bot,tone:"turquoise"},
- {id:"automation",title:"Комплексная автоматизация",body:"Связываем процессы, данные, сотрудников и системы.",href:"/services/automation",meta:"Проекты от 260 000 ₽",Icon:Network,tone:"white"},
- {id:"expert",title:"Экспертная работа",body:"Бесплатная проверка бизнес-процесса, экспертная консультация, аудит, корпоративное обучение и ДПО.",href:"/expert",meta:"Консультация 8 000 ₽",Icon:ClipboardCheck,tone:"mint"}
-];
 const heroSketches: Record<string, BrandSketchName> = {
   "knowledge-book-key": "knowledgeBookKey",
   "ready-agents-multitool": "readyAgentsMultitool",
@@ -59,32 +49,6 @@ function BrandHeroTitle({title}:{title:string}) { const parts=approvedHeroAccent
 function Hero({eyebrow,title,description,subtitle,features,price,tone="mint",art="workflow",children}:{eyebrow:string;title:string;description:string;subtitle?:string;features?:string[];price?:string;tone?:string;art?:string;children?:ReactNode}){
  return <section className="nr-wrap nr-hero"><div className={"nr-hero-panel nr-"+tone}><div>{eyebrow.startsWith("ИИ-агент · ")&&<p className="nr-eyebrow">{eyebrow.slice("ИИ-агент · ".length)}</p>}<h1><BrandHeroTitle title={title}/></h1>{subtitle&&<h2 className="mt-4">{subtitle}</h2>}<p className="nr-lead">{description}</p>{features&&<ul className="nr-checklist mt-4">{features.map(feature=><li key={feature}><Check size={19} aria-hidden="true"/><span>{feature}</span></li>)}</ul>}{price&&<p className="nr-price">{price}</p>}{children&&<div className="nr-actions">{children}</div>}</div>{art==="audit-sketch"?<BrandSketch name="audit" className="nr-art bt-expert-sketch"/>:<BrandSketch name={heroSketches[art] ?? "automation"} className="nr-art bt-commercial-sketch" tone="graphite"/>}</div></section>;
 }
-function DirectionGrid({home=false}:{home?:boolean}){const order=home?[2,0,1,3]:routes.map((_,i)=>i);return <div className="nr-directions">{order.map(i=>{const {id,title,body,href,meta,Icon,tone}=routes[i];return <Link key={id} to={href} className={"nr-dir nr-"+tone+" nr-dir-"+i}><Icon size={38} strokeWidth={1.6} aria-hidden="true"/><div><h3>{title}</h3><p>{body}</p><strong>{meta}</strong></div><ArrowUpRight className="nr-dir-arrow" size={24} aria-hidden="true"/>{home?<BrandSketch name={(["products","routing","automation","audit"] as const satisfies readonly BrandSketchName[])[i]} className="nr-art bt-direction-sketch"/>:<>{i===0&&<BrandSketch name="products" className="nr-art" tone="graphite"/>}{i===1&&<BrandSketch name="routing" className="nr-art"/>}</>}</Link>})}</div>}
-const miniCatalogSketches: Partial<Record<string, string>> = {
-  "max-files": maxFilesSketch,
-  "max-accounting-reconciliation": maxReconcileSketch,
-  "excel-deadlines": excelDeadlineSketch,
-};
-
-function MiniCard({ item, inCatalog = false }: { item: typeof mini[number]; inCatalog?: boolean }) {
-  const sketch = inCatalog ? miniCatalogSketches[item.slug] : undefined;
-  const Icon = item.group === "Финансы и аналитика" ? ChartNoAxesCombined
-    : item.group === "Заявки" ? MessageSquareText
-    : item.group === "Документы и контроль" ? CalendarClock : Workflow;
-
-  return (
-    <Link to={"/mini-agents/" + item.slug} className="nr-mini-card">
-      {sketch ? <img className="nr-mini-sketch" src={sketch} alt="" width={96} height={58} loading="lazy" decoding="async" />
-        : <div className="nr-card-icon"><Icon size={27} /></div>}
-      <p className="nr-eyebrow">{item.group}</p>
-      <h3>{item.name}</h3>
-      <p>{item.headline}</p>
-      <div className="nr-card-bottom"><strong>от {money(item.price)}</strong><ArrowUpRight aria-hidden="true" /></div>
-      <small>Разовое внедрение</small>
-    </Link>
-  );
-}
-export function CommercialHome(){return <div className="nr-commercial nr-home-commerce"><section className="nr-wrap nr-section" id="commercial-directions"><div className="nr-section-head"><h2>Решения для <em>вашего бизнеса</em></h2><Link className="nr-text-link" to="/services">Все направления <ArrowRight size={18}/></Link></div><DirectionGrid home/></section><section className="nr-wrap nr-section"><div className="nr-section-head"><div><p className="nr-eyebrow">ИИ-агенты</p><h2>Одна задача — <em>один ИИ-агент</em></h2><p>Выберите повторяющуюся рабочую задачу и узнайте стоимость внедрения.</p></div><Link className="nr-text-link" to="/mini-agents">Все 15 решений <ArrowRight size={18}/></Link></div><div className="nr-mini-grid">{[2,7,11,13].map(i=><MiniCard item={mini[i]} key={mini[i].id}/>)}</div></section></div>}
 function SolutionsArt({kind}:{kind:string}){
  const names: Record<string, BrandSketchName> = {hero:"automation", products:"products", ai:"routing", expert:"audit"};
  const sketch = names[kind] ?? "automation";
@@ -132,7 +96,7 @@ div:has(>main.bt-solutions) #contact .grid:has(>form)>div:first-child,div:has(>m
 @media(max-width:800px){.bt-solutions .bt-sol-wrap{width:calc(100% - 36px)}.bt-solutions .bt-sol-hero,.bt-solutions .bt-sol-grid,.bt-solutions .bt-sol-method-inner{grid-template-columns:minmax(0,1fr);gap:22px}.bt-solutions .bt-sol-hero{padding:14px 0 36px}.bt-solutions .bt-sol-lead{font-size:17px;margin:18px 0}.bt-solutions .bt-sol-hero-art{min-height:0;padding:20px;border-radius:24px}.bt-solutions .bt-sol-hero-art img{max-height:225px}.bt-solutions .bt-sol-card{min-height:0;padding:24px;gap:16px;border-radius:24px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.bt-solutions .bt-sol-art,.bt-solutions .bt-sol-automation .bt-sol-art{height:105px;max-width:260px}.bt-solutions .bt-sol-expert .bt-sol-meta{border-left:0;border-top:1px solid #21212144;padding:15px 0 0}.bt-solutions .bt-sol-catalog{padding:12px 0 44px}.bt-solutions .bt-sol-method{padding-bottom:40px}.bt-solutions .bt-sol-method-inner{padding-top:30px}.bt-solutions .bt-sol-method p{font-size:17px}div:has(>main.bt-solutions) #contact>.container>div{padding:23px;border-radius:24px}div:has(>main.bt-solutions) #contact .grid.lg\\:grid-cols-\\[40\\%_60\\%\\]{grid-template-columns:minmax(0,1fr);gap:22px}}
 @media(max-width:359px){.bt-solutions .bt-sol-wrap{width:calc(100% - 28px)}.bt-solutions .bt-sol-card{padding:20px}.bt-solutions h1{font-size:30px!important}.bt-solutions h3{font-size:25px!important}}
 @media(prefers-reduced-motion:reduce){.bt-solutions .bt-sol-card{transition:none}.bt-solutions .bt-sol-card:hover{transform:none}}
-`}</style><div className="bt-sol-wrap"><section className="bt-sol-hero"><div><span className="bt-sol-line"/><h1>Решения для рабочих задач <em>вашего бизнеса</em></h1><p className="bt-sol-lead">От одной повторяющейся операции до корпоративной цифровой системы. Выберите решение по рабочей задаче, масштабу и ожидаемому результату</p><Link className="bt-sol-cta" to="/start"><span>С чего начать</span><span><ArrowRight size={18}/></span></Link></div><div className="bt-sol-hero-art"><SolutionsArt kind="hero"/></div></section><section className="bt-sol-catalog" aria-label="Направления"><h2>Выберите <em>решение</em></h2><div className="bt-sol-grid">{routes.map((item,i)=><Link key={item.id} to={item.href} className={"bt-sol-card bt-sol-"+item.id}><div className="bt-sol-top"><span className="bt-sol-index">{String(i+1).padStart(2,"0")} / {["ПРОДУКТЫ","ИИ-АГЕНТЫ","АВТОМАТИЗАЦИЯ","ЭКСПЕРТНАЯ РАБОТА"][i]}</span><span className="bt-sol-arrow"><ArrowUpRight size={24} aria-hidden="true"/></span></div><div><h3>{item.title}</h3><p>{item.body}</p>{item.id!=="expert"&&<p className="bt-sol-meta">{item.meta}</p>}</div>{item.id==="expert"?<p className="bt-sol-meta">Бесплатная проверка<br/><em>Выезд 8 000 ₽</em></p>:<SolutionsArt kind={item.id}/>}</Link>)}</div></section><section className="bt-sol-method"><div className="bt-sol-method-inner"><div><span className="bt-sol-line"/><h2>От процессов <em>к технологии</em></h2></div><div><p>Изучаем работу, определяем потери, проектируем решение и подтверждаем результат на согласованных данных.</p><Link className="bt-sol-cta" to="/cases"><span>Результаты клиентов</span><span><ArrowRight size={18}/></span></Link></div></div></section></div></Page>}
+`}</style><div className="bt-sol-wrap"><section className="bt-sol-hero"><div><span className="bt-sol-line"/><h1>Решения для рабочих задач <em>вашего бизнеса</em></h1><p className="bt-sol-lead">От одной повторяющейся операции до корпоративной цифровой системы. Выберите решение по рабочей задаче, масштабу и ожидаемому результату</p><Link className="bt-sol-cta" to="/start"><span>С чего начать</span><span><ArrowRight size={18}/></span></Link></div><div className="bt-sol-hero-art"><SolutionsArt kind="hero"/></div></section><section className="bt-sol-catalog" aria-label="Направления"><h2>Выберите <em>решение</em></h2><div className="bt-sol-grid">{commercialDirections.map((item,i)=><Link key={item.id} to={item.href} className={"bt-sol-card bt-sol-"+item.id}><div className="bt-sol-top"><span className="bt-sol-index">{String(i+1).padStart(2,"0")} / {["ПРОДУКТЫ","ИИ-АГЕНТЫ","АВТОМАТИЗАЦИЯ","ЭКСПЕРТНАЯ РАБОТА"][i]}</span><span className="bt-sol-arrow"><ArrowUpRight size={24} aria-hidden="true"/></span></div><div><h3>{item.title}</h3><p>{item.body}</p>{item.id!=="expert"&&<p className="bt-sol-meta">{item.meta}</p>}</div>{item.id==="expert"?<p className="bt-sol-meta">Бесплатная проверка<br/><em>Выезд 8 000 ₽</em></p>:<SolutionsArt kind={item.id}/>}</Link>)}</div></section><section className="bt-sol-method"><div className="bt-sol-method-inner"><div><span className="bt-sol-line"/><h2>От процессов <em>к технологии</em></h2></div><div><p>Изучаем работу, определяем потери, проектируем решение и подтверждаем результат на согласованных данных.</p><Link className="bt-sol-cta" to="/cases"><span>Результаты клиентов</span><span><ArrowRight size={18}/></span></Link></div></div></section></div></Page>}
 export function ProductsPage(){return <Page title="Программные продукты" description="НейроТендеролог и система управления корпоративными знаниями." pageClass="bt-products-cards"><Hero eyebrow="Программные продукты" title="Готовые решения для регулярной работы" description="НейроТендеролог ищет и анализирует закупки для предпринимателей и тендерных команд. Корпоративный портал знаний открывает сотрудникам поиск по рабочим документам с учётом прав доступа. Выберите продукт по задаче и обсудите подключение." art="product"/><section className="nr-wrap nr-section nr-two"><Link className="nr-flat nr-mint" to="/services/neurotenderolog"><FileSearch size={40}/><h2>НейроТендеролог</h2><p>Ищет закупки по 400+ площадкам и присылает подходящие в MAX или Telegram. Документы доступны по ссылке на Яндекс.Диск, подробный разбор запускается кнопкой «Подходит».</p><BrandSketch name="products" className="nr-art" tone="graphite"/><span className="nr-text-link">Посмотреть продукт <ArrowRight size={18}/></span></Link><Link className="nr-flat nr-lavender" to="/products/knowledge-management"><Database size={40}/><h2>Корпоративный портал знаний</h2><p>Документы, инструкции и регламенты в единой системе.</p><img src={portal} alt="Портал знаний из проекта АкТрансСервис"/><span className="nr-text-link">Посмотреть продукт <ArrowRight size={18}/></span></Link></section></Page>}
 function Licenses({value,onChange}:{value?:string;onChange?:(x:string)=>void}){
  return <div className="nr-license-grid">{catalog.licenses.map(t=><div key={t.id} data-license={t.id} className={"nr-license "+(value===t.id?"nr-selected":"")}>{onChange?<label><input type="radio" name="license" value={t.id} checked={value===t.id} onChange={()=>onChange(t.id)}/><strong>{t.name}</strong></label>:<strong>{t.name}</strong>}<p className="nr-price">{money(t.price)} <small>/ мес.</small></p><p>{t.includes}</p><p>За 12 месяцев {money(t.price * 12)}</p></div>)}</div>;
