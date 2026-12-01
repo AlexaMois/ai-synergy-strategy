@@ -12,7 +12,7 @@ const YANDEX_COUNTER_ID = 99058653;
 // ─── Yandex.Metrika goals ───────────────────────────────────────────────────
 
 const ymGoal = (counterId: number, goal: string) => {
-  if (typeof window !== 'undefined' && typeof window.ym === 'function') {
+  if (hasAnalyticsConsent() && typeof window.ym === 'function') {
     window.ym(counterId, 'reachGoal', goal);
   }
 };
@@ -142,6 +142,7 @@ export type ExitPopupGoal =
   | "exit_popup_show"
   | "exit_popup_cta"
   | "exit_popup_dismiss"
+  | "diagnostic_start"
   | "diagnostic_complete"
   | "diagnostic_pdf_download"
   | "exit_popup_meeting_click";
@@ -159,6 +160,7 @@ export const trackExitPopupEvent = (goal: ExitPopupGoal, source: "exit_popup" | 
 export type FormType = 'contact' | 'diagnostic' | 'checklist' | 'callback' | 'task';
 
 export const trackFormSubmission = (formType: FormType) => {
+  if (!hasAnalyticsConsent()) return;
   const utmData = getUTMData();
 
   // Yandex.Metrika goal
@@ -171,6 +173,7 @@ export const trackFormSubmission = (formType: FormType) => {
 };
 
 export const trackDownload = (documentName: string) => {
+  if (!hasAnalyticsConsent()) return;
   const utmData = getUTMData();
 
   // Yandex.Metrika goal
@@ -187,7 +190,7 @@ export const trackDownload = (documentName: string) => {
 const scrollDepthsTracked = new Set<number>();
 
 const trackScrollDepth = (depth: number) => {
-  if (scrollDepthsTracked.has(depth)) return;
+  if (!hasAnalyticsConsent() || scrollDepthsTracked.has(depth)) return;
   
   scrollDepthsTracked.add(depth);
   const utmData = getUTMData();
@@ -237,6 +240,7 @@ export const initEngagementTracking = () => {
   if (typeof window === 'undefined') return;
   
   const engagementTimer = setTimeout(() => {
+    if (!hasAnalyticsConsent()) return;
     const utmData = getUTMData();
 
     if (window.ym) {
@@ -251,3 +255,39 @@ export const initEngagementTracking = () => {
     clearTimeout(engagementTimer);
   };
 };
+
+export const trackCommercialGoal = (goal: "offer_view" | "click_max" | "click_telegram" | "click_phone" | "lead_recorded") => {
+  ymGoal(YANDEX_COUNTER_ID, goal);
+};
+
+let initialEntry: {entryPath: string; trafficSource: string} | undefined;
+
+export function captureEntryPage() {
+  try {
+    if (initialEntry) return;
+    const host = document.referrer ? new URL(document.referrer).hostname : "";
+    const source = /(^|\.)yandex\.(ru|com|by|kz)$|^ya\.ru$/.test(host)
+      ? "yandex" : /(^|\.)google\.(com|ru|lv|de|co\.uk)$/.test(host) ? "google"
+        : host && host !== location.hostname ? "referral" : "direct";
+    initialEntry = { entryPath: location.pathname, trafficSource: source };
+    if (!hasAnalyticsConsent() || sessionStorage.getItem("lead_entry_path")) return;
+    sessionStorage.setItem("lead_entry_path", initialEntry.entryPath);
+    sessionStorage.setItem("lead_traffic_source", initialEntry.trafficSource);
+  } catch {
+    // Storage can be disabled. Submission still works.
+  }
+}
+
+export function getLeadAttribution() {
+  if (!hasAnalyticsConsent()) return {};
+  try {
+    const path = sessionStorage.getItem("lead_entry_path") || initialEntry?.entryPath;
+    const source = sessionStorage.getItem("lead_traffic_source") || initialEntry?.trafficSource;
+    return {
+      entryPath: path && /^\/[a-z0-9/._-]{0,299}$/.test(path) ? path : undefined,
+      trafficSource: source || undefined,
+    };
+  } catch {
+    return {};
+  }
+}

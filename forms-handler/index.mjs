@@ -226,6 +226,8 @@ const ShortLeadSchema = z.object({
   format: z.enum(['demo', 'connect', 'setup', 'adaptation', 'project', 'onsite', 'online', 'consultation', 'audit', 'training']).optional(),
   licensePlan: z.enum(['license', 'plus', 'managed']).optional(),
   sourcePath: z.string().trim().max(300).optional(),
+  entryPath: z.string().regex(/^\/[a-z0-9/._-]{0,299}$/).optional().catch(undefined),
+  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct']).optional().catch(undefined),
   name: str(150),
   phone: z.string().trim().min(6).max(30),
   email: z.string().trim().email().max(200).optional().or(z.literal('')),
@@ -333,6 +335,9 @@ function shortLeadValues(d) {
       license ? `Лицензия: ${license}` : '',
       d.sourcePath ? `Источник: ${d.sourcePath}` : '',
     ].filter(Boolean).join('\n\n')
+  }
+  if (d.entryPath || d.trafficSource) {
+    values['14'] = [values['14'], d.entryPath && `Страница входа: ${d.entryPath}`, d.trafficSource && `Канал привлечения: ${d.trafficSource}`].filter(Boolean).join('\n\n')
   }
   values['intake_next_action'] = values['47']
   if (d.test_mode) values['52'] = true

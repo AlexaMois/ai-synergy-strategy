@@ -41,6 +41,13 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_SUPABASE_PROJECT_ID: ${{ vars.VITE_SUPABASE_PROJECT_ID }}
 
+      - name: Pre-render and verify indexable routes
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx --no-install playwright install --with-deps chromium
+          node scripts/prerender-indexable.mjs
+          node tests/seo-contract.mjs --prerendered
+
       - name: Inspect dist (debug)
         run: |
           echo "=== dist root ==="

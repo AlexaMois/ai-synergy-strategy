@@ -1,7 +1,7 @@
 import { hermesPriceSummary, licenseBoundaries, licenseCadence, licenseException, licensePriceSummary, operatingTerms } from "@/data/commercialTerms";
 import { useEffect, useState, useMemo } from "react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Compass, Wallet, Map, GraduationCap, LifeBuoy, Search, X, Shield, FileSearch } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -238,7 +238,6 @@ const FAQPage = () => {
   const opensObligations = hash === `#${obligationsId}`;
   const [activeCategory, setActiveCategory] = useState(opensObligations ? obligationsId : "start");
   const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (opensObligations) {
@@ -492,14 +491,14 @@ const FAQPage = () => {
               <PillButton
                 size="lg"
                 variant="dark"
-                onClick={() => navigate("/start")}
+                to="/start"
               >
                 Подобрать формат работы
               </PillButton>
               <PillButton
                 size="lg"
                 variant="outline-dark"
-                onClick={() => navigate("/services")}
+                to="/services"
               >
                 Посмотреть услуги
               </PillButton>

@@ -1,3 +1,4 @@
+import { trackExitPopupEvent } from "@/utils/analytics";
 import { adaptation, audit, consultation, trainingFormats, trainingTitle } from "@/data/expertOffers";
 import { useState, useRef, useEffect } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
@@ -17,6 +18,7 @@ import { readContactIntent, setContactIntent, setIndustryContext } from "@/lib/c
 import {
   consumeDiagnosticAutostart,
   isDiagnosticStarted,
+  getDiagnosticSource,
   markDiagnosticStarted,
 } from "@/lib/diagnosticState";
 
@@ -33,6 +35,7 @@ const StartPage = () => {
   const diagnosticRef = useRef<HTMLDivElement>(null);
 
   const startDiagnostic = () => {
+    if (!diagnosticStarted) trackExitPopupEvent("diagnostic_start", getDiagnosticSource() || "direct");
     setContactIntent(null);
     if (requestedOffer) navigate("/start", {replace:true});
     setDiagnosticStarted(true);

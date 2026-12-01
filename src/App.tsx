@@ -1,3 +1,4 @@
+import { trackCommercialGoal } from "@/utils/analytics";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -98,6 +99,24 @@ const AppContent = () => {
   usePrefetchRoutes();
   const pathname = useLocation().pathname;
   const knownPath = Object.prototype.hasOwnProperty.call(seoManifest.pages, pathname.replace(/\/+$/, "") || "/");
+  useEffect(() => {
+    if (/^\/(?:pricing|expert|products\/|ai-agents\/|mini-agents\/|services\/)/.test(pathname)) {
+      trackCommercialGoal("offer_view");
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const url = new URL(link.href);
+      if (url.protocol === "tel:") trackCommercialGoal("click_phone");
+      else if (url.hostname === "t.me" || url.hostname === "telegram.me") trackCommercialGoal("click_telegram");
+      else if (url.hostname === "max.ru" || (url.origin === location.origin && /^\/max\/?$/.test(url.pathname))) trackCommercialGoal("click_max");
+    };
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
+  }, []);
   const template = blackTitaniumTemplate(pathname);
   const framed = Boolean(template) || pathname.replace(/\/+$/, "") === "/start" || pathname.replace(/\/+$/, "") === "/services/digital-tools-program";
   

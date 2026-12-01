@@ -74,6 +74,11 @@ jobs:
         id: chromium
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: npx --no-install playwright install chromium
+      - name: Pre-render and verify indexable routes
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: |
+          node scripts/prerender-indexable.mjs
+          node tests/seo-contract.mjs --prerendered
       - name: Start production preview
         id: preview
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
@@ -86,6 +91,26 @@ jobs:
           done
           cat artifacts/site-pr/preview.log
           exit 1
+      - name: Lighthouse mobile and desktop baseline
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        run: |
+          CHROME_PATH="$(node --input-type=module -e 'import { chromium } from "playwright"; console.log(chromium.executablePath())')"
+          mkdir -p artifacts/site-pr/lighthouse
+          for variant in mobile desktop; do
+            flags=()
+            if [ "$variant" = desktop ]; then flags+=(--preset=desktop); fi
+            npx --yes lighthouse@12.8.2 "$TEST_BASE_URL/" "${flags[@]}" \
+              --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" \
+              --only-categories=performance --output=json \
+              --output-path="artifacts/site-pr/lighthouse/$variant.json" --quiet
+          done
+      - name: Upload Lighthouse evidence
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-lab
+          path: artifacts/site-pr/lighthouse/
+          if-no-files-found: warn
       - name: SEO route metadata in browser
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/seo.browser.mjs
