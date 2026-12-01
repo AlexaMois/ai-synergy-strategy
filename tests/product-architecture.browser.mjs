@@ -26,6 +26,7 @@ try {
         const response=await page.goto(new URL(path,BASE).href,{waitUntil:"domcontentloaded"});
         assert(response?.ok(),"HTTP "+path);
         await page.locator("main h1").first().waitFor({state:"visible",timeout:20000});
+        await page.locator("[data-static-content]").waitFor({state:"detached",timeout:20000});
         await page.evaluate(()=>document.fonts.ready);
         if(["/start","/services/automation","/faq"].includes(path)){
           const faq=page.locator(".bt-faq").first();
