@@ -24,6 +24,12 @@
       var counterActive = false;
       var lastPage = "";
       var metrikaTag = "https://mc.yandex.ru/metrika/tag.js";
+      var firstCampaign = new URLSearchParams();
+      var entrySearch = new URLSearchParams(location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "yclid"].forEach(function(key) {
+        var value = entrySearch.get(key);
+        if (value && /^[\p{L}\p{N}_ .+~%-]{1,160}$/u.test(value)) firstCampaign.set(key, value);
+      });
       function trackMetrikaPage() {
         if (!counterActive || !hasAnalyticsConsent()) return;
         var page = location.origin + location.pathname;
@@ -33,8 +39,10 @@
         else if (document.referrer) {
           try { options.referer = new URL(document.referrer).origin; } catch (_) {}
         }
+        var campaign = !lastPage && firstCampaign.toString();
         lastPage = page;
-        window.ym(106050098, "hit", page, options);
+        window.ym(106050098, "hit", campaign ? page + "?" + campaign : page, options);
+        firstCampaign = new URLSearchParams();
         if (/^\/(?:pricing(?:\/|$)|expert(?:\/|$)|products(?:\/|$)|ai-agents(?:\/|$)|mini-agents(?:\/|$)|services\/)/.test(location.pathname)) {
           window.ym(106050098, "reachGoal", "offer_view");
         }

@@ -54,7 +54,7 @@ try {
       await page.evaluate(() => localStorage.removeItem("cookie_consent"));
     }
     await page.clock.install();
-    await page.goto(base + "/?utm_source=synthetic");
+    await page.goto(base + "/?utm_source=synthetic&utm_medium=qa&utm_content=qa%40example.invalid&offer=private&yclid=123456");
     await page.waitForFunction(() => document.querySelector("script[data-cf-beacon]") !== null);
     assert.equal(cloudflareRequests, 1);
     const portrait = page.locator("#brand-hero picture img");
@@ -81,13 +81,13 @@ try {
     assert.equal(requests, 0);
 
     await page.evaluate(() => sessionStorage.removeItem("metrika_notice_seen"));
-    await page.goto(base + "/?utm_source=synthetic");
+    await page.goto(base + "/?utm_source=synthetic&utm_medium=qa&utm_content=qa%40example.invalid&offer=private&yclid=123456");
     await notice.getByRole("button", { name: "Разрешить аналитику Яндекса" }).click();
     await page.waitForFunction(() => window.metrikaCalls?.some(call => call[1] === "hit"));
     assert.equal(requests, 1);
     await notice.waitFor({ state: "hidden" });
     assert.deepEqual((await commands()).filter(x => ["init", "hit"].includes(x)), ["init", "hit"]);
-    assert.equal(await page.evaluate(() => window.metrikaCalls.find(call => call[1] === "hit")[2]), base + "/");
+    assert.equal(await page.evaluate(() => window.metrikaCalls.find(call => call[1] === "hit")[2]), base + "/?utm_source=synthetic&utm_medium=qa&yclid=123456");
     await page.locator("footer").getByRole("link", { name: "Цены", exact: true }).click();
     await page.waitForFunction(() => window.metrikaCalls?.some(call => call[1] === "hit" && call[2].endsWith("/pricing")));
     assert.equal(requests, 1);

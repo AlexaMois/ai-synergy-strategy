@@ -70,6 +70,7 @@ try {
       const main = page.locator("main");
       const industries = page.locator("#industry-questions");
       const contact = page.locator("#contact form");
+      await visible(contact);
       assert.equal(await contact.count(), 1, "Exactly one contact form");
       // Compare generated root metadata with the rendered page.
       const html = await (await context.request.get(BASE.href)).text();
