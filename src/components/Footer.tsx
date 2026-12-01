@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, GraduationCap } from "lucide-react";
 const MaxIcon = ({ className }: { className?: string }) => (
   <img src="/max-icon.svg" alt="" aria-hidden="true" width={16} height={16} className={className} loading="lazy" />
 );
+import CookieConsent from "@/components/CookieConsent";
 import DisabledLink from "@/components/DisabledLink";
 import Contact from "@/components/Contact";
 import Partners from "@/components/Partners";
@@ -118,14 +119,9 @@ const Footer = ({ showContact = true }: { showContact?: boolean }) => {
                 <Link to="/legal/terms" className="hover:text-primary transition-colors">
                   Договор-оферта
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
-                  className="text-left hover:text-primary transition-colors"
-                >
-                  Настройки cookies
-                </button>
               </div>
+              <p className="mt-2">Статистика посещений и скорости сайта собирается без cookies.</p>
+              <CookieConsent />
               <p className="mt-3 text-background/50 text-xs">
                 ИП Моисеева А.А. / ИНН 245906802500 / ОГРНИП 323246800027635
               </p>

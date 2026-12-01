@@ -7,6 +7,6 @@ import { preloadCriticalImages } from "./utils/imagePreloader";
 // Preload critical images for faster LCP
 if (window.location.pathname === "/") preloadCriticalImages();
 
-document.querySelectorAll("[data-static-schema], [data-static-content]:not([data-static-home])").forEach(node => node.remove());
+document.querySelectorAll("[data-static-schema], [data-static-content]").forEach(node => node.remove());
 captureEntryPage();
 createRoot(document.getElementById("root")!).render(<App />);

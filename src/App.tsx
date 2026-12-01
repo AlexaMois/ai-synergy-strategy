@@ -13,7 +13,6 @@ import ScrollToTop from "@/components/ScrollToTop";
 import BackToHome from "@/components/BackToHome";
 import Navigation from "@/components/Navigation";
 import CallbackModal from "@/components/CallbackModal";
-import CookieConsent from "@/components/CookieConsent";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 
 import Index from "./pages/NewHome";
@@ -87,9 +86,6 @@ const AppContent = () => {
   const knownPath = Object.prototype.hasOwnProperty.call(seoManifest.pages, pathname.replace(/\/+$/, "") || "/");
   useEffect(() => {
     window.trackMetrikaPage?.();
-    if (/^\/(?:pricing|expert|products\/|ai-agents\/|mini-agents\/|services\/)/.test(pathname)) {
-      trackCommercialGoal("offer_view");
-    }
   }, [pathname]);
 
   useEffect(() => {
@@ -216,7 +212,6 @@ const App = () => (
           <BackToHome />
           <AppContent />
           <CallbackModal />
-          <CookieConsent />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

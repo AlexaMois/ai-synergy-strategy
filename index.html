@@ -34,6 +34,9 @@
         }
         lastPage = page;
         window.ym(99058653, "hit", page, options);
+        if (/^\/(?:pricing(?:\/|$)|expert(?:\/|$)|products(?:\/|$)|ai-agents(?:\/|$)|mini-agents(?:\/|$)|services\/)/.test(location.pathname)) {
+          window.ym(99058653, "reachGoal", "offer_view");
+        }
       }
       window.trackMetrikaPage = trackMetrikaPage;
 

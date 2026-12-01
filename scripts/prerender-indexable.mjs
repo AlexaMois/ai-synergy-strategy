@@ -53,13 +53,10 @@ try {
     let html = await fs.readFile(target, "utf8");
     const slot = '<div id="root"></div>';
     if (!html.includes(slot)) throw new Error("Missing root slot: " + route);
-    if (route === "/") {
-      // The first screen can paint before the interactive app is ready.
-      html = html.replace(slot, () => '<div id="home-black-titanium" class="min-h-screen bg-background" data-static-home data-static-content>' + data.markup + '</div>' + slot);
-    } else {
-      html = html.replace(slot, () => '<div id="root"><div data-static-content>' + data.markup + '</div></div>');
-      html = html.replace("</head>", '<style>@media (scripting:enabled){[data-static-content]{display:none}}</style>\n</head>');
-    }
+    html = html.replace(slot, () => '<div id="root"><div data-static-content>' + data.markup + '</div></div>');
+    // JavaScript browsers render the interactive layout. Hide the simplified
+    // snapshot before the first paint to avoid a shift when React takes over.
+    html = html.replace("</head>", '<style>@media (scripting:enabled){[data-static-content]{display:none}}</style>\n</head>');
     // Only the React renderer owns JSON-LD after boot. Remove this static copy before
     // React runs to keep route changes from inheriting another page's schema.
     const allSchema = [...new Map(data.schema.map(value => [JSON.stringify(value), value])).values()];

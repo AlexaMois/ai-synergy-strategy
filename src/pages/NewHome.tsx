@@ -1,4 +1,3 @@
-import { useLayoutEffect } from "react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Quote, Phone } from "lucide-react";
@@ -42,10 +41,6 @@ const stats: Array<{
 ];
 
 const NewHome = () => {
-  useLayoutEffect(() => {
-    document.querySelector("[data-static-home]")?.remove();
-  }, []);
-
   return (
     <div id="home-black-titanium" className="min-h-screen bg-background">
       <Helmet>

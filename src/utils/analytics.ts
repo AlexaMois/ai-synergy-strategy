@@ -3,6 +3,8 @@
 
 declare global {
   interface Window {
+    loadAnalytics?: () => void;
+    disableAnalytics?: () => void;
     trackMetrikaPage?: () => void;
     ym?: (counterId: number, action: string, goalName?: string, params?: object) => void;
   }
