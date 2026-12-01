@@ -440,7 +440,7 @@
 
 /* Preserve the compact asymmetric directions block on narrower desktops. */
 @media screen and (min-width:1024px) and (max-width:1199px){
- #home-black-titanium .nr-home-commerce #commercial-directions .nr-dir{padding-block:12px}
+ #home-black-titanium .nr-home-commerce #commercial-directions .nr-dir{padding-block:10px}
 }
 
 .nr-commercial .nr-expert-grid { align-items: stretch; }
