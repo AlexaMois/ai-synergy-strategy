@@ -227,6 +227,29 @@ try{
     await artwork.locator("xpath=../..").screenshot({path:folder+"/training-hero-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
     await page.locator("#training-formats").screenshot({path:folder+"/training-formats-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
    });
+   await record(width,"commercial-add01",page,async()=>{
+    await visit(page,"/ai-agents/hermes/");
+    const advanced=page.locator("#hermes-advanced");
+    const corporate=page.locator("#hermes-corporate");
+    assert.equal(await advanced.locator("dd ul li").count(),9);
+    assert.match(await advanced.innerText(),/До двух согласованных источников/);
+    assert.match(await advanced.innerText(),/До трёх индивидуальных навыков/);
+    assert.equal(await corporate.locator("dd ul li").count(),7);
+    assert.match(await corporate.innerText(),/Индивидуальный расчёт по модульной смете/);
+    assert.match(await advanced.locator("a.nr-cta").getAttribute("href"),/offer=hermes-advanced&format=adaptation/);
+    assert.match(await corporate.locator("a.nr-cta").getAttribute("href"),/offer=hermes-corporate&format=project/);
+    await page.locator("#hermes-formats").screenshot({path:folder+"/add01-hermes-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+    for(const path of ["/mini-agents/","/mini-agents/max-files/","/pricing/"]){
+     await visit(page,path);
+     const licenses=page.locator(".nr-license-grid");
+     assert.equal(await licenses.locator("[data-license]").count(),3);
+     const text=(await licenses.innerText()).replace(/\s+/g," ");
+     for(const price of ["11 880 ₽","17 880 ₽","47 880 ₽"]) assert(text.includes(price),path+" "+price);
+    }
+    await page.locator(".nr-license-grid").screenshot({path:folder+"/add01-licenses-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+    await visit(page,"/mini-agents/market-price-analyst/");
+    assert.equal(await page.locator(".nr-license-grid").count(),0);
+   });
    await record(width,"catalog-filters",page,async()=>{
     await visit(page,"/mini-agents");const filters=page.locator(".nr-filters button");
     assert(await filters.count()>1);
