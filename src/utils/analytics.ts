@@ -266,7 +266,7 @@ export const initEngagementTracking = () => {
   };
 };
 
-export const trackCommercialGoal = (goal: "offer_view" | "click_max" | "click_telegram" | "click_phone" | "lead_recorded") => {
+export const trackCommercialGoal = (goal: "offer_view" | "click_max" | "click_telegram" | "click_phone" | "lead_recorded" | "lead_recorded_test") => {
   ymGoal(YANDEX_COUNTER_ID, goal);
 };
 
