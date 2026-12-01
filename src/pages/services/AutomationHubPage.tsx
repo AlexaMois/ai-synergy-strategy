@@ -57,7 +57,7 @@ const AutomationHubPage = () => (
               <div className="min-w-0 md:col-span-7">
                 <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-primary-dark">Основной маршрут · Сквозные операции</p>
                 <h1 className="text-3xl font-bold leading-[1.07] tracking-tight text-foreground md:text-5xl">Комплексная автоматизация <span className="font-iriska font-normal italic text-accent">бизнеса</span></h1>
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/75 md:text-lg">Связываем процессы, данные, сотрудников и действующие системы. Измеряем исходные показатели и проверяем результат на реальных данных. Полноценные индивидуальные проекты от 260 000 ₽.</p>
+                <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/75 md:text-lg">Устраняем потери при обмене данными между системами. Связываем действующие программы, измеряем исходные показатели и проверяем результат на реальных данных. Полноценные индивидуальные проекты от 260 000 ₽.</p>
                 <p className="mt-4 text-lg font-semibold">Проекты от 260 000 ₽</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Inquiry label="Обсудить проект" />
@@ -118,6 +118,7 @@ const AutomationHubPage = () => (
               <li>Сопоставим поля заказа, время передачи и подтверждение приёма в 1С. Посчитаем пропуски и время ручной проверки.</li>
               <li>На контрольной партии проверим повторную передачу, отсутствие дублей и журнал заказов, которые требуют внимания сотрудника.</li>
             </ol>
+            <p className="mt-4 max-w-3xl leading-relaxed"><strong>Доработка конфигурации 1С.</strong> Если она нужна для обмена, согласуем объём и оценим эту работу отдельно.</p>
             <p className="mt-4 max-w-3xl leading-relaxed">В кейсе «Грузовой Экспресс» единый реестр заявок из Telegram в Google Таблицах высвободил 9–12 часов в неделю у команды из трёх человек. Результат обмена с 1С проверяется отдельно на данных заказчика.</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <PillButton to="/start?offer=automation-integration&format=project#contact">Проверить маршрут одного заказа</PillButton>
