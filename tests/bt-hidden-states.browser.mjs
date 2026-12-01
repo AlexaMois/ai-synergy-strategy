@@ -73,9 +73,12 @@ try{
     await visit(page,"/");
     const cookies=page.locator("footer details").filter({hasText:"Настройки cookies"});
     await cookies.waitFor();
-    assert.equal(await page.locator(".bt-cookie-dialog").count(),0);
+    const notice=page.getByRole("complementary",{name:"Аналитика сайта"});
+    await notice.waitFor();
+    assert.equal(await notice.getByRole("button").count(),1);
+    assert.equal(await page.getByRole("dialog").count(),0);
     await cookies.locator("summary").click();
-    await cookies.getByText("Яндекс Метрика измеряет посещаемость сайта.").waitFor();
+    await cookies.getByRole("button",{name:"Разрешить аналитику"}).waitFor();
     await screenshot(page,"cookies",width);
    });
    // Isolate the following scenarios even if the cookie test found a defect.

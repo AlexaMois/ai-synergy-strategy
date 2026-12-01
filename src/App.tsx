@@ -1,3 +1,4 @@
+import CookieConsent from "@/components/CookieConsent";
 import { trackCommercialGoal } from "@/utils/analytics";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -212,6 +213,7 @@ const App = () => (
           <BackToHome />
           <AppContent />
           <CallbackModal />
+          <CookieConsent banner />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

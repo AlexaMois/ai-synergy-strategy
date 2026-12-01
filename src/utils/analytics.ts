@@ -3,8 +3,8 @@
 
 declare global {
   interface Window {
-    isMetrikaEnabled?: () => boolean;
-    setMetrikaEnabled?: (enabled: boolean) => boolean;
+    loadAnalytics?: () => void;
+    disableAnalytics?: () => void;
     trackMetrikaPage?: () => void;
     ym?: (counterId: number, action: string, goalName?: string, params?: object) => void;
   }
@@ -15,27 +15,30 @@ const YANDEX_COUNTER_ID = 106050098;
 // ─── Yandex.Metrika goals ───────────────────────────────────────────────────
 
 const ymGoal = (counterId: number, goal: string) => {
-  if (typeof window !== 'undefined' && window.isMetrikaEnabled?.() && typeof window.ym === 'function') {
+  if (hasAnalyticsConsent() && typeof window.ym === 'function') {
     window.ym(counterId, 'reachGoal', goal);
   }
 };
 
 // Аналитические события отправляются только при согласии на аналитику.
-export const hasAnalyticsConsent = (): boolean => {
-  if (typeof window === 'undefined' || !window.isMetrikaEnabled?.()) return false;
+export const getAnalyticsChoice = (): boolean | null => {
+  if (typeof window === "undefined") return null;
   try {
-    const stored = localStorage.getItem('cookie_consent');
-    if (!stored) return false;
+    const stored = localStorage.getItem("cookie_consent");
+    if (!stored) return null;
     const parsed = JSON.parse(stored);
     const savedAt = Date.parse(parsed?.savedAt);
     const expiresAt = Date.parse(parsed?.expiresAt);
     const now = Date.now();
     const withinTtl = Number.isFinite(savedAt) && now >= savedAt && now - savedAt <= 365 * 86400000;
-    return parsed?.version === "v3" && parsed?.consent?.analytics === true && (withinTtl || expiresAt > now);
+    if (parsed?.version !== "v3" || (!withinTtl && !(expiresAt > now))) return null;
+    return typeof parsed?.consent?.analytics === "boolean" ? parsed.consent.analytics : null;
   } catch {
-    return false;
+    return null;
   }
 };
+
+export const hasAnalyticsConsent = () => getAnalyticsChoice() === true;
 
 export const trackZakazatZvonok = () => {
   ymGoal(YANDEX_COUNTER_ID, 'click_zakazat_zvonok');
@@ -155,16 +158,27 @@ export type ExitPopupGoal =
   | "exit_popup_meeting_click";
 
 export const trackExitPopupEvent = (goal: ExitPopupGoal, source: "exit_popup" | "direct" = "exit_popup") => {
-  if (typeof window !== "undefined" && window.isMetrikaEnabled?.() && window.ym) {
-    window.ym(YANDEX_COUNTER_ID, "reachGoal", goal, { source });
+  if (!hasAnalyticsConsent()) return;
+  if (typeof window !== "undefined" && window.ym) {
+    window.ym(YANDEX_COUNTER_ID, "reachGoal", goal, {
+      source,
+      page: window.location.pathname,
+    });
   }
 };
 
 export type FormType = 'contact' | 'diagnostic' | 'checklist' | 'callback' | 'task';
 
 export const trackFormSubmission = (formType: FormType) => {
-  if (typeof window !== "undefined" && window.isMetrikaEnabled?.() && window.ym) {
-    window.ym(YANDEX_COUNTER_ID, "reachGoal", "form_submit", { form_type: formType });
+  if (!hasAnalyticsConsent()) return;
+  const utmData = getUTMData();
+
+  // Yandex.Metrika goal
+  if (typeof window !== 'undefined' && window.ym) {
+    window.ym(YANDEX_COUNTER_ID, 'reachGoal', 'form_submit', {
+      form_type: formType,
+      ...utmData,
+    });
   }
 };
 
