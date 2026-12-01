@@ -14,6 +14,7 @@ import Partners from "@/components/Partners";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import IndustryQuestions from "@/components/home/IndustryQuestions";
 import heroCharacter from "@/assets/alexandra-hero.webp";
+import heroCharacterMobile from "@/assets/alexandra-hero-mobile.webp";
 import { requestDiagnosticAutostart } from "@/lib/diagnosticState";
 
 const workSteps = [
@@ -98,15 +99,18 @@ const NewHome = () => {
                 </div>
                 <div className="md:col-span-5 relative flex justify-center md:justify-end items-end self-end pointer-events-none">
                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-6 rounded-[50%] bg-black/30 blur-xl" aria-hidden="true" />
-                  <img
-                    src={heroCharacter}
-                    alt="Александра Моисеева"
-                    width={922}
-                    height={1152}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="relative w-[85%] max-w-[295px] sm:max-w-[368px] md:max-w-[380px] lg:max-w-[420px] h-auto object-contain [filter:drop-shadow(0_25px_25px_rgba(0,0,0,0.25))_drop-shadow(0_10px_10px_rgba(0,0,0,0.15))]"
-                  />
+                  <picture className="contents">
+                    <source media="(max-width: 767px)" srcSet={heroCharacterMobile} />
+                    <img
+                      src={heroCharacter}
+                      alt="Александра Моисеева"
+                      width={922}
+                      height={1152}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="relative w-[85%] max-w-[295px] sm:max-w-[368px] md:max-w-[380px] lg:max-w-[420px] h-auto object-contain md:[filter:drop-shadow(0_25px_25px_rgba(0,0,0,0.25))_drop-shadow(0_10px_10px_rgba(0,0,0,0.15))]"
+                    />
+                  </picture>
                 </div>
               </div>
             </div>

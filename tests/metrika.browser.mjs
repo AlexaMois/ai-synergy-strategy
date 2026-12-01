@@ -1,17 +1,26 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
-import { chromium } from "playwright";
+import { chromium, devices, webkit } from "playwright";
 
-const browser = await chromium.launch({ executablePath: process.env.TEST_CHROMIUM || undefined });
-const localDist = process.env.TEST_LOCAL_DIST === "1";
-const base = localDist ? "https://preview.invalid" : process.env.TEST_BASE_URL || "http://127.0.0.1:4173";
-const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css" };
+const checkWebKit = process.env.TEST_WEBKIT === "1";
+const browser = checkWebKit ? await webkit.launch() : await chromium.launch({ executablePath: process.env.TEST_CHROMIUM || undefined });
+const base = "https://aleksamois.ru";
+const preview = "https://preview.invalid";
+const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".webp": "image/webp" };
 try {
-  for (const width of [320, 390, 768, 1024, 1440]) {
+  for (const width of checkWebKit ? [390] : [320, 390, 768, 1024, 1440]) {
     const height = width === 320 ? 568 : 900;
-    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    const page = await browser.newPage({
+      ...(checkWebKit ? devices["iPhone 13"] : { viewport: { width, height } }),
+      reducedMotion: "reduce",
+    });
+    // The production-shaped visitor fixture uses local build files and synthetic counters.
+    await page.addInitScript(() => Object.defineProperty(navigator, "webdriver", {
+      get: () => location.search.includes("automated-test"),
+    }));
     let requests = 0;
+    let cloudflareRequests = 0;
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (url.hostname === "mc.yandex.ru" && url.pathname === "/metrika/tag.js") {
@@ -21,8 +30,11 @@ try {
           window.ym = (...args) => window.metrikaCalls.push(args);
         ` });
       }
-      if (url.origin !== new URL(base).origin) return route.abort();
-      if (!localDist) return route.continue();
+      if (url.hostname === "static.cloudflareinsights.com" && url.pathname === "/beacon.min.js") {
+        cloudflareRequests++;
+        return route.fulfill({ contentType: "application/javascript", body: "" });
+      }
+      if (![base, preview].includes(url.origin)) return route.abort();
       const path = extname(url.pathname) ? url.pathname : url.pathname.replace(/\/$/, "") + "/index.html";
       const file = new URL("../dist" + path, import.meta.url);
       try {
@@ -32,8 +44,24 @@ try {
       }
     });
     const commands = () => page.evaluate(() => (window.metrikaCalls || []).map(call => call[1]));
+    for (const url of [preview + "/", base + "/?automated-test=1"]) {
+      await page.goto(url);
+      await page.locator("footer details").filter({ hasText: "Настройки cookies" }).waitFor();
+      const testNotice = page.getByRole("complementary", { name: "Аналитика сайта" });
+      await testNotice.getByRole("button").click();
+      assert.equal(cloudflareRequests, 0);
+      assert.equal(requests, 0);
+      await page.evaluate(() => localStorage.removeItem("cookie_consent"));
+    }
     await page.clock.install();
     await page.goto(base + "/?utm_source=synthetic");
+    await page.waitForFunction(() => document.querySelector("script[data-cf-beacon]") !== null);
+    assert.equal(cloudflareRequests, 1);
+    const portrait = page.locator("#brand-hero picture img");
+    await portrait.evaluate(image => image.decode());
+    const portraitUrl = await portrait.evaluate(image => image.currentSrc);
+    assert(portraitUrl.includes("alexandra-hero-"));
+    assert.equal(portraitUrl.includes("alexandra-hero-mobile-"), width < 768);
     const settings = page.locator("footer details").filter({ hasText: "Настройки cookies" });
     await settings.waitFor();
     const notice = page.getByRole("complementary", { name: "Аналитика сайта" });
@@ -83,7 +111,14 @@ try {
     await telephone.click();
     await page.waitForFunction(() => window.metrikaCalls.some(call => call[1] === "reachGoal" && call[2] === "click_phone"));
     assert.deepEqual(await page.evaluate(() => [...new Set(window.metrikaCalls.map(call => call[0]))]), [106050098]);
-    console.log("Metrika consent, first hit, SPA navigation, repeat visit and revival:", width);
+    await page.goto(base + "/materials/plaud-guide/");
+    await page.getByRole("link", { name: "ИИ-агент для протоколов из PLAUD" }).click();
+    await page.waitForURL(/\/mini-agents\/plaud-meetings$/);
+    await page.getByRole("heading", { level: 1, name: /протоколы и поручения из PLAUD/i }).waitFor();
+    await page.goto(base + "/services/digital-solution-design/");
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    assert.equal(await page.locator('main img[src*="blueprint-plant-sketch"]').count(), 0);
+    console.log("Analytics host and automation filters, portrait, PLAUD journey, design hero:", checkWebKit ? "WebKit iPhone 13" : width);
     await page.close();
   }
 } finally {

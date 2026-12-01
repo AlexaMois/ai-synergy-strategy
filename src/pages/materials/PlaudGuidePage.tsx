@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import Footer from "@/components/Footer";
+import PillButton from "@/components/PillButton";
 import FAQTeaser from "@/components/FAQTeaser";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ExternalLink, ArrowRight, Mic, FileText, Sparkles, ListChecks } from "lucide-react";
@@ -25,6 +26,7 @@ import {
 } from "./plaud-guide-sections";
 
 const PLAUD_URL = "https://www.plaud.ai/";
+const PLAUD_AGENT_PATH = "/mini-agents/plaud-meetings";
 
 const howToSchema = {
   "@context": "https://schema.org",
@@ -506,6 +508,11 @@ const PlaudGuidePage = () => {
                       Сначала понять, какую модель выбрать <ArrowRight className="ml-2 h-5 w-5" />
                     </a>
                   </div>
+                  <p className="mt-4 text-sm">
+                    <Link to={PLAUD_AGENT_PATH} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                      ИИ-агент для протоколов из PLAUD <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </p>
                 </div>
                 <div className="md:col-span-5">
                   <div className="rounded-[28px] bg-background p-6 md:p-7 shadow-plate ring-1 ring-foreground/5">
@@ -1103,7 +1110,7 @@ const PlaudGuidePage = () => {
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-4 max-w-4xl">
             <h2 className="text-2xl font-bold text-foreground mb-4">Как использовать PLAUD эффективно</h2>
-            <p className="mb-4 text-foreground/80">Если команда регулярно оформляет итоги встреч, посмотрите, как устроены <Link className="underline underline-offset-4" to="/mini-agents/plaud-meetings">автоматические протоколы из PLAUD</Link>.</p>
+
             <div className="space-y-3 text-muted-foreground mb-6">
               <p>Начните с короткой тестовой записи. Проверьте звук, режим Meeting или Call, затем нажмите Generate и посмотрите Transcript и Summary.</p>
               <p>Для рабочих встреч сохраняйте два результата: краткое содержание для быстрого просмотра и расшифровку как полную базу разговора. Если нужно передать итог коллегам или клиенту, выгрузите результат через Export.</p>
@@ -1115,6 +1122,11 @@ const PlaudGuidePage = () => {
                   <li key={i}>{step}</li>
                 ))}
               </ol>
+            </div>
+            <div className="mb-6 rounded-2xl border border-foreground/10 bg-background p-5 shadow-card">
+              <h3 className="mb-2 text-xl font-semibold text-foreground">Протоколы и итоги встреч из PLAUD</h3>
+              <p className="mb-4 text-muted-foreground">ИИ-агент берёт готовые расшифровки, оформляет протокол по шаблону вашей компании и собирает решения, поручения, сроки и ответственных в общей сводке.</p>
+              <PillButton to={PLAUD_AGENT_PATH}>Посмотреть готового ИИ-агента</PillButton>
             </div>
             <div className="rounded-xl bg-secondary/30 p-5 text-center">
               <p className="text-muted-foreground mb-2">Узнать больше о PLAUD и выбрать устройство:</p>

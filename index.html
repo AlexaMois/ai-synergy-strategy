@@ -20,6 +20,7 @@
     
     <!-- Deferred Analytics Loading — только Яндекс.Метрика, запуск строго после согласия на аналитические cookies -->
     <script>
+      var publicAnalytics = location.hostname === "aleksamois.ru" && !navigator.webdriver;
       var counterActive = false;
       var lastPage = "";
       var metrikaTag = "https://mc.yandex.ru/metrika/tag.js";
@@ -41,7 +42,7 @@
       window.trackMetrikaPage = trackMetrikaPage;
 
       function loadAnalytics() {
-        if (!hasAnalyticsConsent()) return;
+        if (!publicAnalytics || !hasAnalyticsConsent()) return;
         if (!counterActive) {
           window.disableYaCounter106050098 = false;
           window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
@@ -109,7 +110,7 @@
         else disableAnalytics();
       });
 
-      if (hasAnalyticsConsent()) {
+      if (publicAnalytics && hasAnalyticsConsent()) {
         if (window.requestIdleCallback) {
           requestIdleCallback(loadAnalytics, { timeout: 3000 });
         } else {
@@ -171,9 +172,16 @@
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&subset=cyrillic&display=swap">
     </noscript>
     
-    <!-- Cloudflare Web Analytics -->
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7706299c301141ffa1f00e6da8caee15"}'></script>
-    <!-- End Cloudflare Web Analytics -->
+    <!-- Cloudflare Web Analytics for the public site -->
+    <script>
+      if (publicAnalytics) {
+        var cloudflareBeacon = document.createElement("script");
+        cloudflareBeacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        cloudflareBeacon.setAttribute("data-cf-beacon", '{"token":"7706299c301141ffa1f00e6da8caee15"}');
+        cloudflareBeacon.fetchPriority = "low";
+        document.head.appendChild(cloudflareBeacon);
+      }
+    </script>
     
     <!-- DNS Prefetch for external resources -->
     

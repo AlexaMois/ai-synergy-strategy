@@ -114,6 +114,11 @@ jobs:
       - name: Metrika consent and SPA page views
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/metrika.browser.mjs
+      - name: Mobile WebKit analytics and commercial journey
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        run: |
+          npx --no-install playwright install --with-deps webkit
+          TEST_WEBKIT=1 node tests/metrika.browser.mjs
       - name: SEO route metadata in browser
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/seo.browser.mjs

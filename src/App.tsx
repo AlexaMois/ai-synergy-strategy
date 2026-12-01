@@ -3,7 +3,6 @@ import { trackCommercialGoal } from "@/utils/analytics";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import "./black-titanium.css";
 import { lazy, Suspense, useEffect } from "react";
@@ -61,7 +60,7 @@ const PortalAdminPage = lazy(() => import("./pages/portal/PortalAdminPage"));
 const NeurostylistPage = lazy(() => import("./pages/neurostylist/NeurostylistPage"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 
-const queryClient = new QueryClient();
+const PortalQueryScope = lazy(() => import("./pages/portal/PortalQueryScope"));
 
 // Minimal spinner loader
 const PageLoader = () => (
@@ -177,8 +176,10 @@ const AppContent = () => {
           <Route path="/redirect" element={<Redirect />} />
           
           {/* Portal */}
-          <Route path="/portal" element={<PortalPage />} />
-          <Route path="/portal/admin" element={<PortalAdminPage />} />
+          <Route element={<PortalQueryScope />}>
+            <Route path="/portal" element={<PortalPage />} />
+            <Route path="/portal/admin" element={<PortalAdminPage />} />
+          </Route>
 
           {/* Neurostylist — продуктовая страница */}
           <Route path="/neurostylist" element={<NeurostylistPage />} />
@@ -199,24 +200,22 @@ const AppContent = () => {
 
 const App = () => (
   <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter
-          future={{
-            v7_startTransition: true,
-            v7_relativeSplatPath: true,
-          }}
-        >
-          <ScrollToTop />
-          <BackToHome />
-          <AppContent />
-          <CallbackModal />
-          <CookieConsent banner />
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true,
+        }}
+      >
+        <ScrollToTop />
+        <BackToHome />
+        <AppContent />
+        <CallbackModal />
+        <CookieConsent banner />
+      </BrowserRouter>
+    </TooltipProvider>
   </HelmetProvider>
 );
 
