@@ -99,6 +99,19 @@ const ServiceDetailPage = () => {
             </div>
           </section>
 
+          {service.slug === "digital-audit" && (
+            <section id="stalled-implementation" className="container mx-auto max-w-7xl scroll-mt-28 px-4 pb-12" aria-labelledby="stalled-implementation-heading">
+              <div className="rounded-[24px] border border-border bg-white p-6 text-foreground md:p-8">
+                <h2 id="stalled-implementation-heading">Внедрение остановилось. Что нужно, чтобы запустить один этап?</h2>
+                <p className="mt-3 max-w-3xl">Разберём, на каком шаге остановилось внедрение и какой результат ждёт команда. Определим, что проверить, кто принимает решение и по каким признакам этап готов к запуску.</p>
+                <p className="mt-3 max-w-3xl">Для первого разбора подготовьте список систем, статус работ и один пример операции. Если вопрос затрагивает несколько процессов и подразделений, оценим объём комплексного аудита.</p>
+                <Link className="mt-4 inline-flex items-center gap-2 font-semibold underline underline-offset-4" to="/start?offer=expert-onsite&format=consultation#contact">
+                  Записаться на экспертную консультацию <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </div>
+            </section>
+          )}
+
           {service.slug === "digital-audit" && <section className="container mx-auto max-w-7xl px-4 pb-12" aria-labelledby="audit-roadmap">
             <div className="rounded-[24px] border border-border p-6 md:p-8">
               <h2 id="audit-roadmap">Дорожная карта на 90 дней</h2>
