@@ -80,7 +80,7 @@ const ResourcesPage = () => {
   }, {
     id: 3,
     category: "architectures",
-    title: "Архитектура системы Cargo Express",
+    title: "Архитектура системы Грузовой Экспресс",
     description: "Детальная схема автоматизации обработки заказов с интеграцией Telegram, Make и CRM",
     type: "Архитектура",
     icon: Layout,

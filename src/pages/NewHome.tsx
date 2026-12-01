@@ -301,7 +301,7 @@ const NewHome = () => {
                   </p>
                   <h3 className="text-lg md:text-xl font-bold text-foreground mb-2">Крайпотребсоюз</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Собирались потратить 1,5 млн ₽ на сервер. А он оказался не нужен.
+                    Рассматривали покупку сервера за 1,5 млн ₽. По итогам проверки от этой закупки отказались.
                   </p>
                   <p className="mt-2 text-sm text-foreground/80 leading-relaxed">
                     Разобрались, как решить задачи с документами и тендерами без покупки дорогого

@@ -204,7 +204,7 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/legal/cookies": {
-      "title": "Политика использования cookies | Александра Моисеева",
+      "title": "Политика использования файлов браузера | Александра Моисеева",
       "description": "Политика использования файлов cookies на сайте aleksamois.ru. Информация о типах cookies, целях использования и управлении настройками.",
       "ogType": "website",
       "robots": "noindex,follow"

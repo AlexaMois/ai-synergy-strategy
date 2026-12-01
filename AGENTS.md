@@ -12,3 +12,10 @@
 - Process recommendations use conservative local work-type rules over the described current process, not storage or category precedence; ambiguous descriptions request clarification, and each recognized type supplies a measurable experiment without claiming an established cause.
 
 - Technical SEO: route metadata, canonicals, sitemap and legacy targets come from src/data/seoRoutes.json. Verify actual HTTP status separately from HTML redirects. The GitHub Pages build pre-renders only indexable routes from the public React render, with no external requests or forms in the snapshot. Run the pre-rendered SEO contract before publication. Keep browser performance measurements separate from real-user CWV and registration of analytics goals separate from client event implementation.
+
+## Языковой стандарт публичного сайта
+
+- Пишите по-русски, утвердительно, позитивно и конкретно. Убирайте самостоятельную частицу «не», длинное тире, англицизмы, иностранные слова и необоснованную латиницу. Используйте «ИИ» и утверждённые названия «НейроРешения», «Грузовой Экспресс» и названия продуктов из действующей коммерческой линейки.
+- Проверяйте видимый текст, меню, кнопки, формы, подсказки, ошибки, всплывающие окна, метаданные, альтернативные описания, структурированные данные и формируемые PDF. Сверяйте исходники, фактический рендер и динамические состояния. Сохраняйте маршруты, технические ключи, интеграции, цены, факты, дизайн и юридический смысл.
+- Сохраняйте официальное стороннее название, технический идентификатор или дословную юридическую формулировку в публичном тексте после согласования владельцем точного вхождения. Фиксируйте страницу, поле, текст, основание, дату и согласовавшего в реестре исключений.
+- К проверке GitHub Actions добавляйте смысловую редактуру и реестр замен. Публикация требует устранения замечаний, повторной проверки и окончательной приёмки собственником.

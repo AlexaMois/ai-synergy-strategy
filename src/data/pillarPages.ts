@@ -323,7 +323,7 @@ export const pillarPages: PillarPageData[] = [
       { href: "/expert#onsite", label: "Экспертная консультация", description: "Один процесс, до часа, онлайн или выезд в Красноярске, 8 000 ₽." },
     ],
     relatedCases: [
-      { href: "/cases/cargo-express", label: "Cargo Express", description: "Автоматизация обработки заявок и документов." },
+      { href: "/cases/cargo-express", label: "Грузовой Экспресс", description: "Автоматизация обработки заявок и документов." },
       { href: "/cases/kraypotrebsoyuz", label: "КрайПотребСоюз", description: "1,3 млн ₽ предотвращённых капитальных расходов на серверное оборудование." },
       { href: "/cases/production-doc-search", label: "Производственный поиск документов", description: "3 секунды вместо 25 минут на поиск." },
     ],
@@ -536,7 +536,7 @@ export const pillarPages: PillarPageData[] = [
     ],
     relatedCases: [
       { href: "/cases/kraypotrebsoyuz", label: "КрайПотребСоюз", description: "1,3 млн ₽ предотвращённых капитальных расходов на серверное оборудование." },
-      { href: "/cases/cargo-express", label: "Cargo Express", description: "От ручных заявок к управляемой системе." },
+      { href: "/cases/cargo-express", label: "Грузовой Экспресс", description: "От ручных заявок к управляемой системе." },
       { href: "/cases/aktransservice", label: "АкТрансСервис", description: "Порядок в процессах и данных." },
     ],
     relatedBlogSlugs: [
@@ -756,7 +756,7 @@ export const pillarPages: PillarPageData[] = [
     ],
     relatedCases: [
       { href: "/cases/production-doc-search", label: "Производственный поиск документов", description: "Поиск за 3 секунды вместо 25 минут." },
-      { href: "/cases/cargo-express", label: "Cargo Express", description: "Смежный кейс: автоматизация обработки заявок."  },
+      { href: "/cases/cargo-express", label: "Грузовой Экспресс", description: "Смежный кейс: автоматизация обработки заявок."  },
       { href: "/cases/kraypotrebsoyuz", label: "КрайПотребСоюз", description: "Смежный кейс: выбор цифровой архитектуры и затрат на инфраструктуру."  },
     ],
     relatedBlogSlugs: [

@@ -46,7 +46,7 @@ try {
     const commands = () => page.evaluate(() => (window.metrikaCalls || []).map(call => call[1]));
     for (const url of [preview + "/", base + "/?automated-test=1"]) {
       await page.goto(url);
-      await page.locator("footer details").filter({ hasText: "Настройки cookies" }).waitFor();
+      await page.locator("footer details").filter({ hasText: "Настройки файлов браузера" }).waitFor();
       const testNotice = page.getByRole("complementary", { name: "Аналитика сайта" });
       await testNotice.getByRole("button").click();
       assert.equal(cloudflareRequests, 0);
@@ -62,7 +62,7 @@ try {
     const portraitUrl = await portrait.evaluate(image => image.currentSrc);
     assert(portraitUrl.includes("alexandra-hero-"));
     assert.equal(portraitUrl.includes("alexandra-hero-mobile-"), width < 768);
-    const settings = page.locator("footer details").filter({ hasText: "Настройки cookies" });
+    const settings = page.locator("footer details").filter({ hasText: "Настройки файлов браузера" });
     await settings.waitFor();
     const notice = page.getByRole("complementary", { name: "Аналитика сайта" });
     await notice.waitFor();

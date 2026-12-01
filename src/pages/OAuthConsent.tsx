@@ -33,12 +33,12 @@ export default function OAuthConsent() {
   const [password, setPassword] = useState("");
 
   useEffect(() => {
-    document.title = "Разрешение доступа — aleksamois.ru";
+    document.title = "Разрешение доступа | aleksamois.ru";
   }, []);
 
   async function loadDetails() {
     if (!authorizationId) {
-      setError("Отсутствует authorization_id.");
+      setError("Откройте полную ссылку запроса на доступ.");
       return;
     }
     const { data: sess } = await supabase.auth.getSession();
@@ -101,7 +101,7 @@ export default function OAuthConsent() {
     const target = data?.redirect_url ?? data?.redirect_to;
     if (!target) {
       setBusy(false);
-      setError("Сервер авторизации не вернул адрес перенаправления.");
+      setError("Запросите новую ссылку на вход.");
       return;
     }
     window.location.href = target;
@@ -111,7 +111,7 @@ export default function OAuthConsent() {
     return (
       <main className="min-h-screen flex items-center justify-center px-4 py-12">
         <div className="max-w-md w-full bg-white border border-neutral-200 rounded-xl p-6">
-          <h1 className="text-xl font-semibold mb-2 text-neutral-900">Не удалось загрузить запрос</h1>
+          <h1 className="text-xl font-semibold mb-2 text-neutral-900">Запросите новую ссылку на доступ</h1>
           <p className="text-sm text-neutral-600">{error}</p>
         </div>
       </main>

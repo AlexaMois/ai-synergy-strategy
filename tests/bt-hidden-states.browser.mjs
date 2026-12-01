@@ -71,7 +71,7 @@ try{
   try{
    await record(width,"cookies",page,async()=>{
     await visit(page,"/");
-    const cookies=page.locator("footer details").filter({hasText:"Настройки cookies"});
+    const cookies=page.locator("footer details").filter({hasText:"Настройки файлов браузера"});
     await cookies.waitFor();
     const notice=page.getByRole("complementary",{name:"Аналитика сайта"});
     await notice.waitFor();

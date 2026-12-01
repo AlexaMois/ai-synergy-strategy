@@ -134,6 +134,18 @@ jobs:
       - name: SEO route metadata in browser
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/seo.browser.mjs
+      - name: Public editorial text contract
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        env:
+          EDITORIAL_REPORT: artifacts/site-pr/editorial-report.json
+        run: node tests/editorial.browser.mjs
+      - name: Upload public editorial audit
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-editorial-audit
+          path: artifacts/site-pr/editorial-report.json
+          if-no-files-found: warn
       - name: Commercial pages and mocked form submissions
         if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: node tests/product-architecture.browser.mjs

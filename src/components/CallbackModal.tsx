@@ -120,7 +120,7 @@ const CallbackModal = () => {
         });
         if (!taskResult.ok) {
           toast.error(
-            taskResult.error || "Не удалось отправить заявку. Попробуйте ещё раз или напишите на ai@aleksamois.ru",
+            taskResult.error || "Повторите отправку заявки или напишите на ai@aleksamois.ru",
           );
           setIsSubmitting(false);
           return;

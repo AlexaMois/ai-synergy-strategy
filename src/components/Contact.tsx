@@ -373,12 +373,12 @@ const Contact = ({ defaultComment = "", sectionId = "contact" }: ContactProps) =
               {/* Email */}
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor="email" className="text-foreground">
-                  Email
+                  Электронная почта
                 </Label>
                 <Input
                   id="email"
                   type="email"
-                  placeholder="your@email.com"
+                  placeholder="Рабочая почта"
                   {...register("email")}
                   className={errors.email ? "border-destructive" : ""}
                 />

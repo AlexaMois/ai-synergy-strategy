@@ -18,7 +18,7 @@ export function Toaster() {
           </Toast>
         );
       })}
-      <ToastViewport />
+      <ToastViewport label="Уведомления ({hotkey})" />
     </ToastProvider>
   );
 }

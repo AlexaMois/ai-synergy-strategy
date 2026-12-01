@@ -23,7 +23,7 @@ export interface FormsResult<T = Record<string, unknown>> {
 }
 
 const GENERIC_ERROR =
-  "Не удалось отправить заявку. Попробуйте ещё раз или напишите на ai@aleksamois.ru";
+  "Повторите отправку заявки или напишите на ai@aleksamois.ru";
 
 const NOT_CONFIGURED_ERROR =
   "Отправка форм временно недоступна. Напишите на ai@aleksamois.ru или в MAX.";

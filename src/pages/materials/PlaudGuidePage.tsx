@@ -289,7 +289,7 @@ const generateSteps: { title: string; text: string; badges?: string[] }[] = [
 const autoGenList = [
   "нужна быстрая обработка",
   "запись обычная: встреча, заметка, звонок",
-  "не нужен специальный формат документа",
+  "подходит обычный формат документа",
   "хочется получить результат без настроек",
 ];
 
@@ -414,10 +414,10 @@ const readyPrompts = [
 
 const minutesRules = [
   "В Starter каждый месяц доступно 300 бесплатных минут для расшифровки записей.",
-  "Бесплатные минуты обновляются в новом расчётном периоде, остаток не переносится.",
+  "Бесплатный лимит обновляется в начале расчётного периода, остаток предыдущего периода сгорает.",
   "Докупленные минуты тратятся только сверх бесплатного лимита.",
   "Чем длиннее запись, тем больше минут расходуется.",
-  "Если запись удалить после обработки, потраченные минуты не возвращаются.",
+  "После удаления обработанной записи использованные минуты остаются списанными.",
   "Если минуты закончились, можно продолжать записывать аудио, но расшифровка будет недоступна до пополнения или обновления лимита.",
 ];
 
@@ -910,7 +910,7 @@ const PlaudGuidePage = () => {
               ))}
             </div>
             <div className="mt-8 rounded-[28px] bg-surface-mint p-7 md:p-10 shadow-plate ring-1 ring-foreground/5">
-              <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-3">Если не знаете, что выбрать</p>
+              <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-3">Если требуется помощь с выбором</p>
               <p className="text-lg md:text-xl text-foreground/90 leading-snug">
                 Начните с обычного <span className="font-semibold">Summary</span> или <span className="font-semibold">Meeting</span>. После этого можно повторно обработать запись в более подходящем формате — если нужен протокол, список задач или конспект.
               </p>
@@ -1015,7 +1015,7 @@ const PlaudGuidePage = () => {
             <div className="mt-8 rounded-[28px] bg-surface-mint p-7 md:p-10 shadow-plate ring-1 ring-foreground/5">
               <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-3">Как задавать хороший вопрос</p>
               <p className="text-lg md:text-xl text-foreground/90 leading-snug">
-                Лучше задавать конкретный вопрос, а не общий. Например, вместо «Что там было?» написать: «Какие задачи и сроки обсудили на встрече?» Так ответ будет точнее и полезнее.
+                Задавайте вопрос о конкретных фактах или действиях. Например, вместо «Что там было?» написать: «Какие задачи и сроки обсудили на встрече?» Так ответ будет точнее и полезнее.
               </p>
             </div>
             <div className="mt-6 rounded-[28px] bg-background p-7 md:p-8 shadow-plate ring-1 ring-foreground/5">
@@ -1037,7 +1037,7 @@ const PlaudGuidePage = () => {
             <div className="max-w-3xl mb-10 md:mb-12">
               <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-[1.05] mb-5">
                 Минуты и оплата:{" "}
-                <span className="font-iriska font-normal italic text-accent">как не переплатить</span>
+                <span className="font-iriska font-normal italic text-accent">как оценить расходы</span>
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground leading-snug mb-4">
                 PLAUD использует минуты для расшифровки аудио в текст. Важно понимать разницу между записью аудио и обработкой записи.

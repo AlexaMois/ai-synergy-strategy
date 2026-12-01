@@ -312,7 +312,7 @@ const StartPage = () => {
               <article className="bt-start-steps">
                 <h2>Что происходит на <em>консультации</em></h2>
                 {flow.map((step,i)=><div className="bt-start-step" key={step.title}><span className="bt-start-number">{String(i+1).padStart(2,"0")}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></div>)}
-                <p className="bt-start-note">Не каждую проблему нужно решать автоматизацией. Иногда достаточно изменить порядок работы, распределить ответственность или устранить лишние действия.</p>
+                <p className="bt-start-note">В ряде случаев достаточно изменить порядок работы, распределить ответственность или сократить лишние действия. Автоматизацию оцениваем после разбора процесса.</p>
               </article>
               <article className="bt-start-results">
                 <h2>Что Вы получите после <em>консультации</em></h2>
