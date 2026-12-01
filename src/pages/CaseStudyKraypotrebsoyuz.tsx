@@ -134,7 +134,7 @@ const CaseStudyKraypotrebsoyuz = () => {
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-primary-dark font-bold">•</span>
-                      <span className="text-foreground">отдельная IT-инфраструктура</span>
+                      <span className="text-foreground">отдельная цифровая инфраструктура</span>
                     </li>
                   </ul>
                 </div>
@@ -341,7 +341,7 @@ const CaseStudyKraypotrebsoyuz = () => {
                   <span className="text-sm font-bold text-primary-dark uppercase tracking-widest">Месяц 2–3</span>
                 </div>
                 <ul className="space-y-1 text-foreground">
-                  <li>– внедрение Bpium</li>
+                  <li>– внедрение «Бипиума»</li>
                   <li>– автоматический контроль сроков договоров</li>
                   <li className="text-foreground/75 text-sm">(юридический и кадровый блок)</li>
                 </ul>

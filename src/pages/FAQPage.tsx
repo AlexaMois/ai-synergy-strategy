@@ -167,7 +167,7 @@ const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "Какие технические обязательства действуют после запуска?",
-        answer: `${operatingTerms} Состав тарифов указан в прайсе. ${licenseBoundaries}`,
+        answer: `${operatingTerms} Состав тарифов указан в перечне цен. ${licenseBoundaries}`,
         links: [{"label": "Лицензии и стоимость", "href": "/pricing"}, {"label": "Договор-оферта", "href": "/legal/terms"}],
       },
       {

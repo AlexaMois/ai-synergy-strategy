@@ -9,7 +9,7 @@ const CookiesPolicy = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Политика использования файлов браузера | Александра Моисеева</title>
-        <meta name="description" content="Политика использования файлов cookies на сайте aleksamois.ru. Информация о типах cookies, целях использования и управлении настройками." />
+        <meta name="description" content="Политика использования файлов браузера. Типы файлов, цели использования и управление настройками." />
         <link rel="canonical" href="https://aleksamois.ru/legal/cookies" />
         <meta name="robots" content="noindex, follow" />
       </Helmet>

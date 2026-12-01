@@ -75,7 +75,7 @@ try {
         await select.selectOption(format);
       }
       const count = posts.length;
-      const posted = page.waitForRequest(request => request.url().endsWith("/short-lead") && request.method() === "POST");
+      const posted = page.waitForResponse(response => response.url().endsWith("/short-lead") && response.request().method() === "POST");
       await form.locator('button[type="submit"]').click();
       await posted;
       assert.equal(posts.length, count + 1);
