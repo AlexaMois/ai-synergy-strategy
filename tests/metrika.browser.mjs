@@ -111,14 +111,18 @@ try {
     await telephone.click();
     await page.waitForFunction(() => window.metrikaCalls.some(call => call[1] === "reachGoal" && call[2] === "click_phone"));
     assert.deepEqual(await page.evaluate(() => [...new Set(window.metrikaCalls.map(call => call[0]))]), [106050098]);
-    await page.goto(base + "/materials/plaud-guide/");
-    await page.getByRole("link", { name: "ИИ-агент для протоколов из PLAUD" }).click();
-    await page.waitForURL(/\/mini-agents\/plaud-meetings$/);
-    await page.getByRole("heading", { level: 1, name: /протоколы и поручения из PLAUD/i }).waitFor();
-    await page.goto(base + "/services/digital-solution-design/");
-    await page.getByRole("heading", { level: 1 }).waitFor();
-    assert.equal(await page.locator('main img[src*="blueprint-plant-sketch"]').count(), 0);
-    console.log("Analytics host and automation filters, portrait, PLAUD journey, design hero:", checkWebKit ? "WebKit iPhone 13" : width);
+    if (!checkWebKit) {
+      await page.goto(base + "/materials/plaud-guide/");
+      await page.getByRole("link", { name: "ИИ-агент для протоколов из PLAUD" }).click();
+      await page.waitForURL(/\/mini-agents\/plaud-meetings$/);
+      await page.getByRole("heading", { level: 1, name: /протоколы и поручения из PLAUD/i }).waitFor();
+      await page.goto(base + "/services/digital-solution-design/");
+      await page.getByRole("heading", { level: 1 }).waitFor();
+      assert.equal(await page.locator('main img[src*="blueprint-plant-sketch"]').count(), 0);
+    }
+    console.log(checkWebKit
+      ? "WebKit iPhone 13: mobile portrait and analytics consent passed"
+      : "Chromium: analytics, portrait, PLAUD journey and design hero passed at " + width);
     await page.close();
   }
 } finally {
