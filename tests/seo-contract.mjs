@@ -73,7 +73,9 @@ if (process.argv.includes("--prerendered")) {
   }
   for (const route of ["/", "/start", "/pricing", "/services/automation", "/ai-agents/hermes"]) {
     const html = read(route);
-    const entry = html.match(/<script type="module"[^>]+src="([^"]+)"/)[1];
+    const entry = (route === "/" ? html.match(/<script data-home-entry="([^"]+)"/) : null)?.[1]
+      ?? html.match(/<script type="module"[^>]+src="([^"]+)"/)?.[1];
+    assert(entry, route + " entry module missing");
     const asset = fs.readFileSync(path.join("dist", entry.slice(1)));
     assert(gzipSync(asset).length <= 235 * 1024, route + " entry JS exceeds 235 KiB gzip");
     assert(gzipSync(html).length <= 48 * 1024, route + " HTML exceeds 48 KiB gzip");
