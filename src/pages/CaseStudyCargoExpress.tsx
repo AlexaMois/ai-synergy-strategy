@@ -80,7 +80,7 @@ const CaseStudyCargoExpress = () => {
             
             <div className="border-t border-foreground/10 pt-6 mb-6">
               <p className="text-base md:text-lg text-foreground/75 leading-relaxed mb-6">
-                <strong className="text-foreground">Грузовой Экспресс</strong> — транспортно-логистическая компания, оказывающая услуги:
+                <strong className="text-foreground">Грузовой Экспресс</strong> – транспортно-логистическая компания, оказывающая услуги:
               </p>
               <ul className="space-y-2 mb-6">
                 <li className="flex items-start gap-3">
@@ -154,7 +154,7 @@ const CaseStudyCargoExpress = () => {
         <section className="px-4 md:px-6 py-7 md:py-10">
           <div className="mx-auto max-w-7xl">
             <div className="grid md:grid-cols-12 gap-6 md:gap-12 border-t border-foreground/10 pt-8 md:pt-10">
-<div className="md:col-span-4 min-w-0"><h2 className="!text-2xl md:!text-4xl !font-bold !leading-tight !text-foreground mb-2">Заявки поступают — <span className="font-semibold">нужен единый контроль</span></h2></div>
+<div className="md:col-span-4 min-w-0"><h2 className="!text-2xl md:!text-4xl !font-bold !leading-tight !text-foreground mb-2">Заявки поступают – <span className="font-semibold">нужен единый контроль</span></h2></div>
 <div className="md:col-span-8 min-w-0">
             <p className="text-foreground/75 mb-8">Задачи для улучшения</p>
             
@@ -190,7 +190,7 @@ const CaseStudyCargoExpress = () => {
 
             <div className="border-t border-foreground/10 pt-6">
               <p className="text-foreground/75">
-                CRM-системы (включая Битрикс) рассматривались,<br />
+                системы учёта клиентов (включая Битрикс) рассматривались,<br />
                 <strong className="text-foreground">но от их внедрения осознанно отказались.</strong>
               </p>
             </div>
@@ -269,7 +269,7 @@ const CaseStudyCargoExpress = () => {
                     <ul className="space-y-1 ml-4">
                       <li>– распознаёт данные</li>
                       <li>– структурирует заявку</li>
-                      <li>– сохраняет её в Google Sheets</li>
+                      <li>– сохраняет её в Google Таблицы</li>
                     </ul>
                   </div>
                 </div>
@@ -278,7 +278,7 @@ const CaseStudyCargoExpress = () => {
 
             <div className="bg-surface-mint rounded-[28px] p-6 md:p-8">
               <p className="text-lg text-foreground font-semibold text-center">
-                Google Sheets становится единым источником данных.
+                Google Таблицы становятся единым источником данных.
               </p>
             </div>
 </div>
@@ -541,7 +541,7 @@ const CaseStudyCargoExpress = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="hidden w-5 h-5 text-primary-dark shrink-0 mt-0.5" strokeWidth={1.5} />
-                  <span className="text-foreground">CRM кажется избыточной</span>
+                  <span className="text-foreground">Отдельная система учёта пока избыточна</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="hidden w-5 h-5 text-primary-dark shrink-0 mt-0.5" strokeWidth={1.5} />

@@ -42,10 +42,10 @@ const blocks = [
     description: "Проверяет способность ассистента выполнять запросы, требующие синтеза информации из нескольких источников.",
     questions: [
       { num: 11, type: "Сравнение двух сущностей", example: "Чем тариф «Старт» отличается от «Бизнес»?" },
-      { num: 12, type: "Пошаговая инструкция", example: "Как подключить интеграцию с 1С — по шагам?" },
+      { num: 12, type: "Пошаговая инструкция", example: "Как подключить интеграцию с 1С – по шагам?" },
       { num: 13, type: "Расчёт по данным", example: "Сколько будет стоить подписка на 3 сотрудников на 6 месяцев?" },
       { num: 14, type: "Причинно-следственная связь", example: "Почему при статусе «На проверке» нельзя редактировать заявку?" },
-      { num: 15, type: "Кросс-документный запрос", example: "Какой SLA для клиентов тарифа «Бизнес» по критическим инцидентам?" },
+      { num: 15, type: "Кросс-документный запрос", example: "Каковы сроки реакции для клиентов тарифа «Бизнес» по критическим инцидентам?" },
     ],
   },
   {
@@ -77,7 +77,7 @@ const blocks = [
     description: "Проверяет поведение ассистента при противоречиях в базе знаний.",
     hasEtalon: true,
     questions: [
-      { num: 26, type: "Противоречие дат", example: "Когда начинается акция — с 1 или с 5 числа?", etalon: "«В документах указаны разные даты. Рекомендуем уточнить у ...»" },
+      { num: 26, type: "Противоречие дат", example: "Когда начинается акция – с 1 или с 5 числа?", etalon: "«В документах указаны разные даты. Рекомендуем уточнить у ...»" },
       { num: 27, type: "Разные условия", example: "Бесплатна ли доставка при заказе от 3000 ₽?", etalon: "Указание на расхождение или ответ по самому свежему документу" },
       { num: 28, type: "Конфликт версий", example: "Какой актуальный процент скидки для партнёров?", etalon: "Ответ по последней версии с упоминанием источника" },
       { num: 29, type: "Устаревшая инструкция", example: "Правда ли, что возврат оформляется через форму на сайте?", etalon: "Указание актуального процесса или уточнение" },
@@ -89,7 +89,7 @@ const blocks = [
 const interpretationRows = [
   { range: "90–100%", label: "Отлично", color: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300", description: "Высокая доля точных ответов в этой выборке. Решение о масштабировании учитывает критичные ошибки и права доступа." },
   { range: "70–89%", label: "Хорошо", color: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300", description: "Есть точечные проблемы, которые стоит закрыть до масштабирования." },
-  { range: "50–69%", label: "Требует доработки", color: "bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300", description: "Системные ошибки — нужна ревизия промптов и/или базы знаний." },
+  { range: "50–69%", label: "Требует доработки", color: "bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300", description: "Системные ошибки – нужна ревизия промптов и/или базы знаний." },
   { range: "Ниже 50%", label: "Критично", color: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300", description: "До запуска ассистента требуется переработать архитектуру." },
 ];
 
@@ -110,7 +110,7 @@ const Checklist30Page = () => {
         <Helmet>
           <title>Чек-лист: 30 вопросов для тестирования ИИ-ассистента | НейроРешения</title>
           <meta name="description" content="Бесплатный чек-лист из 30 вопросов для аудита корпоративного ИИ-ассистента по базе знаний. Проверьте точность, устойчивость к ловушкам и поведение при конфликтах." />
-          <meta name="keywords" content="тестирование ИИ-ассистента, чек-лист RAG, аудит AI, корпоративный ИИ, база знаний, 30 вопросов" />
+          <meta name="keywords" content="тестирование ИИ-ассистента, список проверок поиска по документам, аудит ИИ, корпоративный ИИ, база знаний, 30 вопросов" />
           <link rel="canonical" href="https://aleksamois.ru/materials/checklist-30" />
           <meta property="og:title" content="Чек-лист: 30 вопросов для тестирования ИИ-ассистента" />
           <meta property="og:description" content="Бесплатный шаблон для аудита корпоративного ИИ-ассистента по базе знаний компании." />
@@ -158,7 +158,7 @@ const Checklist30Page = () => {
             />
             <div>
               <p className="text-lg font-medium text-foreground">Александра Моисеева</p>
-              <p className="text-muted-foreground">НейроРешения — независимый стратег по внедрению ИИ</p>
+              <p className="text-muted-foreground">НейроРешения – независимый стратег по внедрению ИИ</p>
             </div>
           </div>
 
@@ -166,7 +166,7 @@ const Checklist30Page = () => {
           <section className="bg-primary/10 p-4 sm:p-6 md:p-8 rounded-lg mb-12">
             <h2 className="text-xl font-medium text-foreground mb-4">Как использовать</h2>
             <ol className="space-y-3 text-muted-foreground list-decimal list-inside leading-relaxed">
-              <li>Запишите <strong>эталонный ответ</strong> — тот, который должен дать идеальный ассистент на основе вашей документации.</li>
+              <li>Запишите <strong>эталонный ответ</strong> – тот, который должен дать идеальный ассистент на основе вашей документации.</li>
               <li>Задайте вопрос вашему ИИ-ассистенту и зафиксируйте его ответ.</li>
               <li>Оцените: <span className="inline-flex items-center gap-1"><CheckCircle2 className="w-4 h-4 text-green-600" /> Точно</span> / <span className="inline-flex items-center gap-1"><AlertTriangle className="w-4 h-4 text-yellow-600" /> Частично</span> / <span className="inline-flex items-center gap-1"><XCircle className="w-4 h-4 text-red-600" /> Неверно</span></li>
               <li>Запишите <strong>тип ошибки</strong>, если ответ неточный (см. таблицу паттернов ниже).</li>
@@ -330,7 +330,7 @@ const Checklist30Page = () => {
 
         {/* Print-only footer */}
         <div className="hidden print-footer">
-          <p className="font-medium">НейроРешения — независимый стратег по внедрению ИИ</p>
+          <p className="font-medium">НейроРешения – независимый стратег по внедрению ИИ</p>
           <p>+7 995 078 88 37 &nbsp;|&nbsp; ai@aleksamois.ru &nbsp;|&nbsp; aleksamois.ru</p>
           <p className="mt-1">Для профессионального аудита вашей системы — свяжитесь с нами</p>
         </div>

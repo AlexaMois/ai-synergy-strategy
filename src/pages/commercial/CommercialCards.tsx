@@ -11,7 +11,7 @@ export const money = (amount: number) => amount.toLocaleString("ru-RU") + " ₽"
 const mini = catalog.mini;
 export const commercialDirections =[
  {id:"products",title:"Продукты",body:"НейроТендеролог и корпоративный портал знаний.",href:"/products",meta:"Подключение по задаче",Icon:Package,tone:"mint"},
- {id:"ai",title:"ИИ-агенты для бизнеса",body:"15 ИИ-агентов, Hermes и индивидуальная разработка ИИ-агентов.",href:"/ai-agents",meta:"ИИ-агенты от 25 000 ₽ · Hermes от 36 000 ₽",Icon:Bot,tone:"turquoise"},
+ {id:"ai",title:"ИИ-агенты для бизнеса",body:"15 ИИ-агентов, «Гермес» и индивидуальная разработка ИИ-агентов.",href:"/ai-agents",meta:"ИИ-агенты от 25 000 ₽ · «Гермес» от 36 000 ₽",Icon:Bot,tone:"turquoise"},
  {id:"automation",title:"Комплексная автоматизация",body:"Связываем процессы, данные, сотрудников и системы.",href:"/services/automation",meta:"Проекты от 260 000 ₽",Icon:Network,tone:"white"},
  {id:"expert",title:"Экспертная работа",body:"Бесплатная проверка бизнес-процесса, экспертная консультация, аудит, корпоративное обучение и ДПО.",href:"/expert",meta:"Консультация 8 000 ₽",Icon:ClipboardCheck,tone:"mint"}
 ];

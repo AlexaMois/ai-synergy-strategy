@@ -11,7 +11,7 @@ const routes = [
   ["/", "#home-start", "Экспертная консультация по цифровому развитию бизнеса"],
   ["/start", ".bt-start-choices", "Комплексный аудит бизнес-процессов"],
   ["/expert", ".nr-expert-grid", "Дополнительное профессиональное образование"],
-  ["/ai-agents/hermes", "#hermes-formats", "Корпоративный Hermes"],
+  ["/ai-agents/hermes", "#hermes-formats", "Корпоративный «Гермес»"],
   ["/services/digital-audit", "section:has(#audit-roadmap)", "Дорожная карта на 90 дней"],
   ["/services/digital-tools-program", "#training-formats", "Персонализированная"],
   ["/services/automation", "#adaptation", "Адаптация и развитие действующих цифровых систем"],

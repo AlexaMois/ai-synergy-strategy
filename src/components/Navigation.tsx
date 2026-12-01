@@ -184,7 +184,7 @@ const Navigation = () => {
                    pointer-events-auto touch-manipulation
                    w-10 h-10 flex items-center justify-center
                    bg-card rounded-full shadow-soft border border-border
-                   transition-colors duration-200`} onClick={() => { if (isMobileMenuOpen || !document.querySelector("[role='dialog'][data-state='open'], [role='alertdialog'][data-state='open'], dialog[open]")) setIsMobileMenuOpen(!isMobileMenuOpen); }} aria-label="Toggle menu" aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation">
+                   transition-colors duration-200`} onClick={() => { if (isMobileMenuOpen || !document.querySelector("[role='dialog'][data-state='open'], [role='alertdialog'][data-state='open'], dialog[open]")) setIsMobileMenuOpen(!isMobileMenuOpen); }} aria-label="Открыть или закрыть меню" aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation">
       {isMobileMenuOpen ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
     </button>
   );

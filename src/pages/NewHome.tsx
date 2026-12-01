@@ -38,7 +38,7 @@ const stats: Array<{
   { value: 4, suffix: "+", label: "года практики в ИИ", sub: "прикладные проекты в бизнесе" },
   { value: 80, suffix: "%", label: "клиентов приходят по рекомендации" },
   { value: 85, suffix: "%", label: "клиентов возвращаются" },
-  { value: 3, suffix: "", label: "месяца — средняя окупаемость решений" },
+  { value: 3, suffix: "", label: "месяца – средняя окупаемость решений" },
 ];
 
 const NewHome = () => {
@@ -329,7 +329,7 @@ const NewHome = () => {
                     Клиенты обращались, а часть заявок терялась в сообщениях и голосовых.
                   </p>
                   <p className="mt-2 text-sm text-foreground/80 leading-relaxed">
-                    Вместо сложной CRM сделали простую систему: сотрудники передают заявки голосом
+                    Вместо сложной системы учёта клиентов сделали простую систему: сотрудники передают заявки голосом
                     или текстом, а информация автоматически попадает в общий учёт.
                   </p>
                 </div>
@@ -379,7 +379,7 @@ const NewHome = () => {
               </blockquote>
               <figcaption className="text-sm md:text-base text-muted-foreground">
                 <span className="font-semibold text-foreground">Ольга Яковлевна</span>
-                <span> — руководитель юридического отдела, Крайпотребсоюз</span>
+                <span> – руководитель юридического отдела, Крайпотребсоюз</span>
               </figcaption>
             </figure>
             <figure className="max-w-2xl mx-auto border-l-2 border-accent pl-6 md:pl-8">
@@ -388,7 +388,7 @@ const NewHome = () => {
               </blockquote>
               <figcaption className="text-sm text-muted-foreground">
                 <span className="font-semibold text-foreground">Максим Андриянов</span>
-                <span> — генеральный директор, АкТрансСервис</span>
+                <span> – генеральный директор, АкТрансСервис</span>
               </figcaption>
             </figure>
           </div>

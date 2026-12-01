@@ -21,7 +21,7 @@ const ideaFormSchema = z.object({
   email: z.string()
     .trim()
     .email("Некорректный email адрес")
-    .max(255, "Email слишком длинный"),
+    .max(255, "Укажите адрес почты длиной до 255 знаков"),
   idea: z.string()
     .trim()
     .min(10, "Описание идеи должно содержать минимум 10 символов")

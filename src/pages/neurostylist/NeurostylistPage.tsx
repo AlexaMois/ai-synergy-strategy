@@ -158,14 +158,14 @@ const NeurostylistPage = () => {
   return (
     <>
       <Helmet>
-        <title>Личный нейростилист — персональный стиль с ИИ | Александра Моисеева</title>
+        <title>Личный нейростилист – персональный стиль с ИИ | Александра Моисеева</title>
         <meta
           name="description"
           content="Личный нейростилист помогает собрать стиль, капсулы, список покупок и персональные рекомендации по образам, вещам, цветам и впечатлению."
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://aleksamois.ru/neurostylist/" />
-        <meta property="og:title" content="Личный нейростилист — персональный стиль с ИИ | Александра Моисеева" />
+        <meta property="og:title" content="Личный нейростилист – персональный стиль с ИИ | Александра Моисеева" />
         <meta
           property="og:description"
           content="Личный нейростилист помогает собрать стиль, капсулы, список покупок и персональные рекомендации по образам, вещам, цветам и впечатлению."
@@ -822,7 +822,7 @@ const NeurostylistPage = () => {
                   title="Настроение"
                   description="Ощущение, которое ты транслируешь."
                   image={cardMood}
-                  imageAlt="Атмосферный fashion-портрет: уверенный взгляд и шёлк"
+                  imageAlt="Атмосферный портрет: уверенный взгляд и шёлк"
                   focal="50% 30%"
                 />
               </div>

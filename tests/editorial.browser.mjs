@@ -94,6 +94,7 @@ try {
     }
     await page.goto(url.href, { waitUntil: 'domcontentloaded' });
     await page.locator('#root > *').first().waitFor({ state: 'attached', timeout: 10000 });
+    await page.locator('#root [data-static-content]').waitFor({ state: 'detached', timeout: 15000 });
     if (!manifest.pages[route]?.robots.includes('noindex') && manifest.pages[route]) {
       await staticPage.goto(url.href, { waitUntil: 'domcontentloaded' });
       await collect(route, 'готовый HTML', staticPage);

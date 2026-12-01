@@ -223,7 +223,7 @@ const BlogPost = () => {
                     <span className="font-semibold">{section.heading}</span>
                   </h2>
 
-                  {["Из чего складывается стоимость голосового бота", "Из чего складывается бюджет RAG", "Что включить в бюджет чат-бота", "OpenClaw, Hermes и индивидуальная разработка"].includes(section.heading) && (
+                  {["Из чего складывается стоимость голосового бота", "Из чего складывается бюджет поиска по документам", "Что включить в бюджет чат-бота", "OpenClaw, «Гермес» и индивидуальная разработка"].includes(section.heading) && (
                     <p className="mb-3"><Link className="text-primary-dark underline underline-offset-4" to="/pricing">Действующие цены и условия НейроРешений</Link></p>
                   )}
 

@@ -336,7 +336,7 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
         payload.push({
           section: "5 вещей для разбора",
           question: `Вещь на разбор №${i + 1}`,
-          value: parts.join("\n") || "—",
+          value: parts.join("\n") || "–",
         });
       });
 
@@ -350,7 +350,7 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
       filledReviewItems.forEach((it, i) => {
         if (!it.photoPath) return;
         const desc = it.description.trim();
-        const label = `Вещь на разбор №${i + 1}${desc ? " — " + desc : ""}`;
+        const label = `Вещь на разбор №${i + 1}${desc ? " – " + desc : ""}`;
         photoPayload.push({
           slotId: `review_item_${i + 1}`,
           slotLabel: label,
@@ -1104,7 +1104,7 @@ const TypedPhotoUploadView = ({
           <div className="opacity-80 mb-2">Лучше всего добавить:</div>
           <ul className="space-y-1 opacity-75">
             {hint.map((h, i) => (
-              <li key={i}>— {h}</li>
+              <li key={i}>– {h}</li>
             ))}
           </ul>
         </div>

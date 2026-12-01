@@ -156,7 +156,7 @@ const CookiesPolicy = () => {
             <section>
               <h2 className="!text-2xl sm:!text-3xl md:!text-4xl !font-semibold !leading-tight text-foreground mb-3">9. Контактные данные</h2>
               <p>ИП Моисеева Александра Алексеевна</p>
-              <p>Email: ai@aleksamois.ru</p>
+              <p>Электронная почта: ai@aleksamois.ru</p>
               <p>Телефон: +7 995 078 88 37</p>
               <p>Сайт: https://aleksamois.ru</p>
             </section>

@@ -252,7 +252,7 @@ try {
       const desktop=viewport.width>=1024;
       const nav=page.getByRole("navigation",{name:desktop?"Основное меню":"Мобильное меню",exact:true});
       if(!desktop){
-        const toggle=page.getByRole("button",{name:"Toggle menu"});
+        const toggle=page.getByRole("button",{name:"Открыть или закрыть меню"});
         await toggle.click();
         await page.waitForFunction(()=>document.querySelector('[aria-controls="mobile-navigation"]')?.getAttribute("aria-expanded")==="true");
         await nav.waitFor({state:"visible"});
@@ -280,13 +280,13 @@ try {
       await page.waitForURL(url=>url.pathname.replace(/\/$/,"")==="/services/digital-tools-program");
       if(!desktop){
         await page.waitForFunction(()=>document.querySelector('[aria-controls="mobile-navigation"]')?.getAttribute("aria-expanded")==="false");
-        assert.equal(await page.getByRole("button",{name:"Toggle menu"}).getAttribute("aria-expanded"),"false");
-        await page.getByRole("button",{name:"Toggle menu"}).click();
+        assert.equal(await page.getByRole("button",{name:"Открыть или закрыть меню"}).getAttribute("aria-expanded"),"false");
+        await page.getByRole("button",{name:"Открыть или закрыть меню"}).click();
         await page.waitForFunction(()=>document.querySelector('[aria-controls="mobile-navigation"]')?.getAttribute("aria-expanded")==="true");
         await nav.waitFor({state:"visible"});
       }
       await page.getByRole("button",{name:"Обсудить задачу",exact:true}).first().waitFor({state:"visible"});
-      if(!desktop) await page.getByRole("button",{name:"Toggle menu"}).click();
+      if(!desktop) await page.getByRole("button",{name:"Открыть или закрыть меню"}).click();
       report.push({width:viewport.width,path:"compact navigation and approved destinations",status:"pass"});
     }catch(e){report.push({width:viewport.width,path:"compact navigation and approved destinations",status:"fail",message:String(e)});await page.screenshot({path:folder+"/"+viewport.width+"-menu-failure.png"}).catch(()=>{});}
     let stage="open product";let payload;

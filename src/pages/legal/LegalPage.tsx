@@ -100,7 +100,7 @@ const LegalPage = () => {
                     <p>ОГРНИП: 323246800027635</p>
                   </div>
                   <div>
-                    <p>Email: ai@aleksamois.ru</p>
+                    <p>Электронная почта: ai@aleksamois.ru</p>
                     <p>Телефон: +7 995 078 88 37</p>
                     <p>Сайт: https://aleksamois.ru</p>
                   </div>
