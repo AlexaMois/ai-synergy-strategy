@@ -7,6 +7,7 @@ import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import { getServiceBySlug } from "@/data/services";
 import BrandSketch from "@/components/BrandSketch";
+import trainingSketch from "@/assets/sketches/black-titanium/training-workshop.webp";
 import { journeyForService, serviceAcceptance } from "@/data/serviceJourneys";
 import { setContactIntent } from "@/lib/contactIntent";
 
@@ -73,7 +74,7 @@ const ServiceDetailPage = () => {
                   </div>
                 </div>
                 <div className="flex justify-center md:col-span-4 md:justify-end">
-                  {service.slug==="digital-audit"?<BrandSketch name="auditLeakingPipe" className="bt-audit-sketch"/>:<BrandSketch name={service.slug === "digital-tools-program" ? "products" : "automation"} tone="graphite" className="bt-editorial-sketch"/>}
+                  {service.slug==="digital-audit"?<BrandSketch name="auditLeakingPipe" className="bt-audit-sketch"/>:service.slug === "digital-tools-program" ? <img src={trainingSketch} alt="" className="bt-editorial-sketch" decoding="async" /> : <BrandSketch name="automation" tone="graphite" className="bt-editorial-sketch"/>}
                 </div>
               </div>
             </div>
@@ -116,7 +117,7 @@ const ServiceDetailPage = () => {
           {service.slug === "digital-tools-program" && <section id="training-formats" className="container mx-auto max-w-7xl scroll-mt-28 px-4 pb-12">
             <h2>Выберите формат для вашей команды</h2>
             <div className="mt-5 grid gap-4 lg:grid-cols-3">
-              {trainingFormats.map(item => <article key={item.id} id={item.id} className="flex min-w-0 scroll-mt-28 flex-col items-start gap-3 rounded-[24px] border border-border bg-white p-5">
+              {trainingFormats.map(item => <article key={item.id} id={item.id} className="flex min-w-0 scroll-mt-28 flex-col items-start gap-3 rounded-[24px] border border-border p-5" data-training-format={item.id}>
                 <h3>{item.title}</h3>
                 <p className="bt-display-number text-2xl">{item.price} <span className="sr-only">за группу</span></p>
                 <p><strong>{item.hours} ч</strong> · {item.schedule}</p>
