@@ -210,7 +210,7 @@ const NewHome = () => {
           </div>
           <div className="mt-10 text-center">
             <Link to="/start" onClick={requestDiagnosticAutostart} className="mb-5 flex justify-center items-center text-accent underline underline-offset-4 font-medium">
-              Проверить свой процесс бесплатно <ArrowRight className="ml-2 h-4 w-4" />
+              Бесплатная проверка бизнес-процесса <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
             <Link to="/services" className="inline-flex items-center text-accent hover:underline font-semibold text-lg">
               Все решения <ArrowRight className="ml-2 h-5 w-5" />

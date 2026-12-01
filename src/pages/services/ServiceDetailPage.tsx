@@ -119,9 +119,10 @@ const ServiceDetailPage = () => {
               {trainingFormats.map(item => <article key={item.id} id={item.id} className="flex min-w-0 scroll-mt-28 flex-col items-start gap-3 rounded-[24px] border border-border bg-white p-5">
                 <h3>{item.title}</h3>
                 <p className="bt-display-number text-2xl">{item.price} <span className="sr-only">за группу</span></p>
-                <p>{item.schedule}</p>
-                <p>{item.result}</p>
-                <Link to={"/start?offer=" + item.id + "&format=training#contact"} className="bt-cta-text mt-auto inline-flex items-center gap-2">Обсудить формат <ArrowRight size={16} className="shrink-0" aria-hidden="true"/></Link>
+                <p><strong>{item.hours} ч</strong> · {item.schedule}</p>
+                <p><strong>Состав:</strong> {item.contents}</p>
+                <p><strong>Результат:</strong> {item.result}</p>
+                <Link to={"/start?offer=" + item.id + "&format=training#contact"} onClick={() => setContactIntent({ kind: "implementation", offerId: item.id, offerLabel: trainingTitle + " · " + item.title, format: "training", sourcePath: service.href, context: null, process: trainingTitle + " · " + item.title })} className="bt-cta-text mt-auto inline-flex items-center gap-2">Обсудить формат <ArrowRight size={16} className="shrink-0" aria-hidden="true"/></Link>
               </article>)}
             </div>
             <p className="mt-4 max-w-3xl">Цены указаны за группу. Подтверждаем программу, задачи команды, разрешённые материалы и график до начала. Платные сервисы, разработка и интеграции рассчитываются отдельно. Индивидуальные программы оцениваем по смете.</p>

@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import alexandraAbout from "@/assets/alexandra-about.webp";
 import diplomaImage from "@/assets/credentials/diploma-ai-2025.jpg";
 import kaeoImage from "@/assets/credentials/certificate-kaeo-level5.png";
+import mikCertificate from "@/assets/credentials/certificate-mik-product-rd.webp";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import awardDiploma from "@/assets/about/award-diploma.jpg";
 import speakingPodium from "@/assets/about/speaking-podium.jpg";
@@ -29,7 +30,7 @@ const About=()=>{
 const [lightboxOpen,setLightboxOpen]=useState(false);
 const galleryOpener=useRef<HTMLButtonElement|null>(null);
 const [lightboxIndex,setLightboxIndex]=useState(0);
-const [selectedCredential,setSelectedCredential]=useState<null|{image:string;title:string;subtitle:string;details:string;year:string}>(null);
+const [selectedCredential,setSelectedCredential]=useState<null|{image:string;title:string;subtitle:string;details:string;year?:string}>(null);
 const diplomaCredentials = [
     {
       image: diplomaImage,
@@ -47,7 +48,22 @@ const diplomaCredentials = [
     },
   ];
 
-const allCredentials=[...diplomaCredentials,{image:awardDiploma,title:"Диплом победителя регионального этапа премии «Бизнес-Успех»",subtitle:"Премия «Бизнес-Успех»",details:"Региональный этап",year:"2025"}];
+const allCredentials = [
+  ...diplomaCredentials,
+  {
+    image: awardDiploma,
+    title: "Диплом победителя регионального этапа премии «Бизнес-Успех»",
+    subtitle: "Премия «Бизнес-Успех»",
+    details: "Региональный этап",
+    year: "2025",
+  },
+  {
+    image: mikCertificate,
+    title: "Сертификат «Продуктовый подход в НИОКР»",
+    subtitle: "Московский инновационный кластер",
+    details: "Образовательный курс",
+  },
+];
 const galleryImages=[{src:speakingPodium,alt:"Выступление на форуме"},{src:presentingAudience,alt:"Выступление перед аудиторией"},{src:consultingMeeting,alt:"Консультация"},{src:exhibitionBooth,alt:"Выставка МЧС"},{src:businessAngels,alt:"Ангелы бизнеса"},{src:speakingCasual,alt:"Выступление на мероприятии"},{src:coPresenting2,alt:"Совместное выступление"},{src:lectureTools,alt:"Лекция об инструментах ИИ"},{src:coPresenting1,alt:"Совместное выступление"}];
 const galleryButton=(image:{src:string;alt:string},index:number)=><button type="button" key={index} data-bt-gallery-trigger aria-label={image.alt} onClick={(event)=>{galleryOpener.current=event.currentTarget;setLightboxIndex(index);setLightboxOpen(true);}}><img src={image.src} alt={image.alt} loading="lazy"/><span>{image.alt}</span></button>;
 return <PageTransition><Helmet>
@@ -104,7 +120,7 @@ return <PageTransition><Helmet>
                 },
               ].map(item=><article key={item.num} className="ae-entry"><span className="ae-num">{item.num}</span><div><h3>{item.title}</h3>{item.body.map(p=><p key={p}>{p}</p>)}</div></article>)}</div></div></section>
 <section className="ae-dark" id="methodology"><div className="ae-two ae-intro"><div><p className="ae-kicker">Мой метод</p><h2>Сначала архитектура, <em>затем технологии</em></h2></div><p>Цифровой инструмент даёт результат, когда совпадают бизнес-задача, технологии, процессы и люди.</p></div><div className="ae-method-grid">{[["Экономика","Считаю стоимость ручной работы, ошибок и задержек. Фиксирую цель, метрики и приемлемый срок окупаемости."],["Процессы","Проверяю данные, повторяемость операций, роли, статусы и контрольные точки. Выстраиваю рабочую логику до внедрения."],["Технологии","Подбираю архитектуру под задачу, требования безопасности, интеграции, бюджет и доступ к данным."],["Люди","Оцениваю готовность команды, участие руководителя и распределение ответственности. Закрепляю новый порядок работы."]].map(([title,body],i)=><article className="ae-method-item" key={title}><span className="ae-num">0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div><details><summary>Как оцениваю готовность бизнеса и риски</summary><p>Проверяю объём и повторяемость задач, стоимость ошибки, готовность данных и команды, срок окупаемости. Определяю, почему задача важна сейчас и как компания проверит результат.</p><p>Обычно работа занимает 4–8 недель. Срок зависит от процесса, команды, данных и масштаба внедрения; согласуется до старта.</p></details></section>
-<section className="ae-section"><div className="ae-two ae-intro"><div><p className="ae-kicker">Регалии и опыт</p><h2>Профессиональная <em>репутация</em></h2></div><p>Практический опыт, профильное образование и участие в профессиональном сообществе.</p></div><div className="ae-two"><div><div className="ae-steel ae-award"><img src={awardCeremony} alt="Церемония награждения премии «Бизнес-Успех» 2025" loading="lazy"/><h3>Премия «Бизнес-Успех» 2025</h3><p>Победитель регионального этапа национальной предпринимательской премии.</p></div><div className="ae-docs">{allCredentials.map(credential=><button type="button" className="bt-credential ae-doc" key={credential.title} onClick={()=>setSelectedCredential(credential)}><img src={credential.image} alt={credential.title} loading="lazy"/><span>{credential.title}</span></button>)}</div></div><div className="ae-list">{[["Дипломированный специалист по искусственному интеллекту","Квалификация KAEO, уровень 5"],["Резидент КРИТБИ","Красноярский региональный технологический бизнес-инкубатор"],["Резидент IT Park Казань",""],["Член ОПОРА России",""],["Участник NeuroTech Russia",""],["Спикер профильных мероприятий","Цифровизация и ИИ, выставка «Антитеррор»"],["Профильные программы","ИИ, стратегия, трансформация и авторская позиция"]].map(([title,desc])=><div key={title}><strong>{title}</strong>{desc}</div>)}</div></div></section>
+<section className="ae-section"><div className="ae-two ae-intro"><div><p className="ae-kicker">Регалии и опыт</p><h2>Профессиональная <em>репутация</em></h2></div><p>Практический опыт, профильное образование и участие в профессиональном сообществе.</p></div><div className="ae-two"><div><div className="ae-steel ae-award"><img src={awardCeremony} alt="Церемония награждения премии «Бизнес-Успех» 2025" loading="lazy"/><h3>Премия «Бизнес-Успех» 2025</h3><p>Победитель регионального этапа национальной предпринимательской премии.</p></div><div id="qualifications" className="ae-docs">{allCredentials.map(credential=><button type="button" className="bt-credential ae-doc" key={credential.title} onClick={()=>setSelectedCredential(credential)}><img src={credential.image} alt={credential.title} loading="lazy"/><span>{credential.title}</span></button>)}</div></div><div className="ae-list">{[["Дипломированный специалист по искусственному интеллекту","Квалификация KAEO, уровень 5"],["Резидент КРИТБИ","Красноярский региональный технологический бизнес-инкубатор"],["Резидент IT Park Казань",""],["Член ОПОРА России",""],["Участник NeuroTech Russia",""],["Спикер профильных мероприятий","Цифровизация и ИИ, выставка «Антитеррор»"],["Профильные программы","ИИ, стратегия, трансформация и авторская позиция"]].map(([title,desc])=><div key={title}><strong>{title}</strong>{desc}</div>)}</div></div></section>
 <section className="ae-section" style={{paddingTop:5}}><div className="ae-two ae-intro"><div><p className="ae-kicker">Публичная деятельность</p><h2>Выступления <em>и форумы</em></h2></div><p>Делюсь практикой внедрения ИИ в малом и среднем бизнесе.</p></div><div className="ae-gallery ae-featured">{galleryImages.slice(0,5).map(galleryButton)}</div><details className="ae-more"><summary>Все фотографии из профессиональной практики</summary><div className="ae-gallery">{galleryImages.slice(5).map((im,i)=>galleryButton(im,i+5))}</div></details></section></div>
 <PublicationsMarquee/>
 <div className="ae-page"><section id="company-directions" className="ae-steel ae-two ae-company"><div><p className="ae-kicker">Технологическая компания</p><h2>Основатель «НейроРешений»</h2><p>Компания выросла из моей практики внедрения ИИ, автоматизации и управленческих инструментов. Сокращаем ручную работу, связываем данные и системы, проверяем результат на согласованных показателях.</p></div><ul>{[["Продукты: НейроТендеролог и корпоративный портал знаний","/products"],["ИИ-агенты для бизнеса: готовые решения, Hermes и индивидуальная разработка","/ai-agents"],["Комплексная автоматизация","/services/automation"],["Экспертная работа: проверка бизнес-процесса, экспертная консультация, аудит, обучение и ДПО","/expert"]].map(([label,href])=><li key={href}><Link to={href}>{label} ↗</Link></li>)}</ul></section>
@@ -130,7 +146,7 @@ return <PageTransition><Helmet>
                     {selectedCredential.subtitle}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {selectedCredential.details} • {selectedCredential.year}
+                    {selectedCredential.details}{selectedCredential.year && ` • ${selectedCredential.year}`}
                   </p>
                 </div>
               </div>
