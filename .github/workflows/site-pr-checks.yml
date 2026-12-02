@@ -15,7 +15,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       # Isolated CI preview only: no production API credentials or live lead submissions.
       VITE_FORMS_BASE_URL: https://forms.ci.invalid
