@@ -305,7 +305,7 @@ const PortalIdeas = () => {
                   type="email"
                   value={formEmail}
                   onChange={(e) => setFormEmail(e.target.value)}
-                  placeholder="ivan@company.ru"
+                  placeholder="Введите адрес электронной почты"
                   className={formErrors.email ? "border-destructive" : ""}
                 />
                 {formErrors.email && (

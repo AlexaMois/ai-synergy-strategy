@@ -136,7 +136,15 @@ try {
       if (await toggle.isVisible() && await toggle.isEnabled() && await toggle.getAttribute('aria-expanded') === 'false') {
         await toggle.click();
         await collect(route, 'раскрытое содержимое');
-        if (await toggle.getAttribute('aria-expanded') === 'true') await toggle.click();
+        if (await toggle.getAttribute('aria-expanded') === 'true') {
+          if (await toggle.getAttribute('aria-haspopup') === 'dialog') {
+            // Modal overlays block clicks on the trigger while the dialog is open.
+            await page.keyboard.press('Escape');
+            await page.locator(`[id=${JSON.stringify(id)}]`).waitFor({ state: 'hidden' });
+          } else {
+            await toggle.click();
+          }
+        }
       }
     }
   }
