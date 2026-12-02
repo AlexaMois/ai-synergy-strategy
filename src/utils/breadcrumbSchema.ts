@@ -86,7 +86,7 @@ export const getBreadcrumbs = {
   
   faq: () => generateBreadcrumbSchema([
     { name: "Главная", path: "/" },
-    { name: "FAQ", path: "/faq" }
+    { name: "частые вопросы", path: "/faq" }
   ]),
   
   start: () => generateBreadcrumbSchema([

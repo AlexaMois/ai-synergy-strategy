@@ -223,7 +223,7 @@ const BlogPost = () => {
                     <span className="font-semibold">{section.heading}</span>
                   </h2>
 
-                  {["Из чего складывается стоимость голосового бота", "Из чего складывается бюджет RAG", "Что включить в бюджет чат-бота", "OpenClaw, Hermes и индивидуальная разработка"].includes(section.heading) && (
+                  {["Из чего складывается стоимость голосового бота", "Из чего складывается бюджет поиска по документам", "Что включить в бюджет чат-бота", "OpenClaw, «Гермес» и индивидуальная разработка"].includes(section.heading) && (
                     <p className="mb-3"><Link className="text-primary-dark underline underline-offset-4" to="/pricing">Действующие цены и условия НейроРешений</Link></p>
                   )}
 
@@ -344,7 +344,7 @@ const BlogPost = () => {
                       Чек-лист: 30 вопросов для проверки ИИ-ассистента
                     </h3>
                     <p className="text-muted-foreground mb-4">
-                      Готовый шаблон для аудита вашего корпоративного ассистента — с примерами вопросов, эталонными ответами и таблицей интерпретации.
+                      Шаблон проверки корпоративного помощника содержит примеры вопросов, эталонные ответы и таблицу оценки.
                     </p>
                     <PillButton to="/materials/checklist-30" size="lg" variant="outline-dark">Открыть чек-лист</PillButton>
                   </div>

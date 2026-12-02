@@ -153,7 +153,7 @@ const quickStartSteps = [
   {
     n: 2,
     title: "Установите приложение PLAUD",
-    text: "Установите приложение PLAUD AI на телефон и войдите в аккаунт. Если интерфейс на английском, не пугайтесь: основные кнопки разобраны ниже.",
+    text: "Установите официальное приложение PLAUD AI на телефон и войдите в свой профиль. Ниже разобраны основные кнопки англоязычного меню.",
     badges: [],
   },
   {
@@ -165,7 +165,7 @@ const quickStartSteps = [
   {
     n: 4,
     title: "Выберите режим записи",
-    text: "Для живой встречи используйте режим Meeting. Для телефонного разговора — режим Call. Правильный режим сильно влияет на качество записи.",
+    text: "Для живой встречи используйте режим Meeting. Для телефонного разговора – режим Call. Правильный режим сильно влияет на качество записи.",
     badges: ["Meeting", "Call"],
   },
   {
@@ -189,7 +189,7 @@ const quickStartSteps = [
   {
     n: 8,
     title: "Проверьте Transcript и Summary",
-    text: "Transcript — это полный текст записи. Summary — краткое содержание. Проверьте, насколько хорошо система распознала речь.",
+    text: "Transcript – это полный текст записи. Summary – краткое содержание. Проверьте, насколько хорошо система распознала речь.",
     badges: ["Transcript", "Summary"],
   },
 ];
@@ -216,7 +216,7 @@ const dictionary = [
 
 const firstRecordingSteps = [
   { title: "Откройте приложение PLAUD AI", text: "Убедитесь, что устройство подключено и видно в приложении." },
-  { title: "Выберите режим", text: "Meeting — для живого разговора. Call — для телефонного звонка.", badges: ["Meeting", "Call"] },
+  { title: "Выберите режим", text: "Meeting – для живого разговора. Call – для телефонного звонка.", badges: ["Meeting", "Call"] },
   { title: "Запустите запись", text: "Нажмите кнопку записи в приложении или используйте кнопку на устройстве. Убедитесь, что запись началась." },
   { title: "Положите устройство правильно", text: "Для встречи положите PLAUD ближе к говорящим. Для звонка используйте режим Call и расположите устройство так, как рекомендует приложение." },
   { title: "Завершите запись", text: "Остановите запись после разговора. Устройство сохранит файл." },
@@ -289,7 +289,7 @@ const generateSteps: { title: string; text: string; badges?: string[] }[] = [
 const autoGenList = [
   "нужна быстрая обработка",
   "запись обычная: встреча, заметка, звонок",
-  "не нужен специальный формат документа",
+  "подходит обычный формат документа",
   "хочется получить результат без настроек",
 ];
 
@@ -343,7 +343,7 @@ const exportSteps: { title: string; text: string; badges?: string[] }[] = [
   { title: "Откройте нужную запись", text: "Перейдите в All files и выберите файл, который хотите сохранить или отправить.", badges: ["All files"] },
   { title: "Нажмите кнопку экспорта", text: "Внутри записи найдите кнопку или иконку Export. Обычно она находится в меню файла.", badges: ["Export"] },
   { title: "Выберите, что выгружать", text: "Можно выгрузить аудио, Transcript, Summary или майнд-карту, если она доступна для этой записи.", badges: ["Audio", "Transcript", "Summary", "Mind map"] },
-  { title: "Выберите формат", text: "Выберите удобный формат файла. Для текста подойдёт документ, для пересылки — файл или ссылка, для хранения — формат, который удобно открыть позже." },
+  { title: "Выберите формат", text: "Выберите удобный формат файла. Для текста подойдёт документ, для пересылки – файл или ссылка, для хранения – формат, который удобно открыть позже." },
   { title: "Проверьте важные настройки", text: "Если выгружаете Transcript, проверьте, нужны ли временные метки и разделение по говорящим." },
   { title: "Нажмите Export", text: "После этого сохраните файл или отправьте его нужному человеку.", badges: ["Export"] },
 ];
@@ -414,10 +414,10 @@ const readyPrompts = [
 
 const minutesRules = [
   "В Starter каждый месяц доступно 300 бесплатных минут для расшифровки записей.",
-  "Бесплатные минуты обновляются в новом расчётном периоде, остаток не переносится.",
+  "Бесплатный лимит обновляется в начале расчётного периода, остаток предыдущего периода сгорает.",
   "Докупленные минуты тратятся только сверх бесплатного лимита.",
   "Чем длиннее запись, тем больше минут расходуется.",
-  "Если запись удалить после обработки, потраченные минуты не возвращаются.",
+  "После удаления обработанной записи использованные минуты остаются списанными.",
   "Если минуты закончились, можно продолжать записывать аудио, но расшифровка будет недоступна до пополнения или обновления лимита.",
 ];
 
@@ -425,7 +425,7 @@ const planChoices: { situation: string; advice: string }[] = [
   { situation: "Редко записываете встречи", advice: "используйте бесплатные 300 минут Starter и докупайте дополнительные при необходимости." },
   { situation: "Записываете волнами: то много, то мало", advice: "докупать минуты выгоднее, чем держать постоянную подписку." },
   { situation: "Стабильно много встреч каждую неделю", advice: "сравните расход минут с тарифом Pro или Unlimited." },
-  { situation: "Записываете каждый рабочий день", advice: "смотрите Pro или Unlimited, если регулярно не хватает бесплатного лимита." },
+  { situation: "Записываете каждый рабочий день", advice: "рассмотрите Pro или Unlimited, если объём записей регулярно превышает бесплатный лимит." },
   { situation: "Нужны расширенные функции", advice: "проверьте тарифы, потому что часть функций может зависеть от плана." },
 ];
 
@@ -558,17 +558,17 @@ const PlaudGuidePage = () => {
                 <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-[1.05] mb-6">
                   Что такое{" "}
                   <span className="font-iriska font-normal italic text-accent">PLAUD</span>{" "}
-                  — простыми словами
+                  – простыми словами
                 </h2>
                 <div className="space-y-4 text-base md:text-lg text-muted-foreground">
                   <p>
-                    <PlaudLink>PLAUD</PlaudLink> — это устройство и приложение, которые помогают записывать встречи, звонки, лекции, консультации и голосовые заметки.
+                    <PlaudLink>PLAUD</PlaudLink> – это устройство и приложение, которые помогают записывать встречи, звонки, лекции, консультации и голосовые заметки.
                   </p>
                   <p>
-                    Главная польза PLAUD не в самой записи, а в том, что после разговора вы получаете рабочий материал: полный текст, краткое содержание, ключевые мысли, задачи и договорённости.
+                    После разговора PLAUD формирует рабочий материал: полный текст, краткое содержание, ключевые мысли, задачи и договорённости.
                   </p>
                   <p>
-                    PLAUD особенно полезен тем, кто много общается по работе: собственникам, руководителям, консультантам, преподавателям, менеджерам, юристам, экспертам и специалистам, которые проводят встречи и хотят не держать всё в голове.
+                    PLAUD помогает тем, кто регулярно проводит встречи и хочет сохранять договорённости в одном месте: собственникам, руководителям, консультантам, преподавателям, менеджерам, юристам и экспертам.
                   </p>
                 </div>
                 <video
@@ -595,7 +595,7 @@ const PlaudGuidePage = () => {
                     {outputItems.map((o) => (
                       <li key={o.en} className="flex items-baseline gap-3 rounded-2xl bg-background/80 px-4 py-3 ring-1 ring-foreground/5">
                         <span className="font-bold text-foreground">{o.en}</span>
-                        <span className="text-muted-foreground">— {o.ru}</span>
+                        <span className="text-muted-foreground">– {o.ru}</span>
                       </li>
                     ))}
                   </ul>
@@ -615,7 +615,7 @@ const PlaudGuidePage = () => {
                 PLAUD выбрать
               </h2>
               <p className="text-base md:text-lg text-muted-foreground">
-                Все модели PLAUD записывают звук, синхронизируются с приложением и помогают получать расшифровку и краткое содержание. Разница — в формате устройства и сценарии использования.
+                Все модели PLAUD записывают звук, синхронизируются с приложением и помогают получать расшифровку и краткое содержание. Разница – в формате устройства и сценарии использования.
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -641,7 +641,7 @@ const PlaudGuidePage = () => {
                 Короткая рекомендация
               </p>
               <p className="text-lg md:text-xl leading-snug text-white/95">
-                Если выбираете первый PLAUD и хотите самый понятный старт, чаще всего достаточно начать с <span className="font-semibold">PLAUD Note</span>. Если у вас много выездов, интервью и живых встреч вне офиса — смотрите в сторону <span className="font-semibold">NotePin</span>. Если основная задача — переговорные и совещания, смотрите <span className="font-semibold">Note Pro</span>.
+                Если выбираете первый PLAUD и хотите самый понятный старт, чаще всего достаточно начать с <span className="font-semibold">PLAUD Note</span>. Если у вас много выездов, интервью и живых встреч вне офиса – смотрите в сторону <span className="font-semibold">NotePin</span>. Если основная задача – переговорные и совещания, смотрите <span className="font-semibold">Note Pro</span>.
               </p>
             </div>
           </div>
@@ -696,7 +696,7 @@ const PlaudGuidePage = () => {
                 <span className="font-iriska font-normal italic text-accent">словарь кнопок</span>
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground">
-                Большинство сложностей возникает из-за английских названий в приложении. Ниже — перевод основных кнопок простым языком.
+                Ниже приведён перевод основных кнопок приложения и описание их действий.
               </p>
             </div>
             <div className="rounded-[32px] bg-background p-6 md:p-10 shadow-plate-lg ring-1 ring-foreground/5">
@@ -822,7 +822,7 @@ const PlaudGuidePage = () => {
                 <span className="font-iriska font-normal italic text-accent">Transcript и Summary</span>
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground leading-snug">
-                Transcript — это полный текст записи. Summary — краткое содержание. Они появляются после обработки файла.
+                Transcript – это полный текст записи. Summary – краткое содержание. Они появляются после обработки файла.
               </p>
             </div>
             <div className="grid gap-6 lg:grid-cols-12 items-start">
@@ -910,9 +910,9 @@ const PlaudGuidePage = () => {
               ))}
             </div>
             <div className="mt-8 rounded-[28px] bg-surface-mint p-7 md:p-10 shadow-plate ring-1 ring-foreground/5">
-              <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-3">Если не знаете, что выбрать</p>
+              <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-3">Если требуется помощь с выбором</p>
               <p className="text-lg md:text-xl text-foreground/90 leading-snug">
-                Начните с обычного <span className="font-semibold">Summary</span> или <span className="font-semibold">Meeting</span>. После этого можно повторно обработать запись в более подходящем формате — если нужен протокол, список задач или конспект.
+                Начните с обычного <span className="font-semibold">Summary</span> или <span className="font-semibold">Meeting</span>. После этого можно повторно обработать запись в более подходящем формате – если нужен протокол, список задач или конспект.
               </p>
             </div>
             <div className="mt-6 rounded-[28px] bg-accent text-white p-7 md:p-10 shadow-plate ring-1 ring-foreground/5">
@@ -966,7 +966,7 @@ const PlaudGuidePage = () => {
                     {exportOptions.map((o) => (
                       <li key={o.en} className="flex items-start gap-3 rounded-2xl bg-background/80 px-4 py-3 ring-1 ring-foreground/5">
                         <div className="flex-shrink-0"><EnBadge>{o.en}</EnBadge></div>
-                        <span className="text-base text-foreground/85 leading-snug">— {o.text}</span>
+                        <span className="text-base text-foreground/85 leading-snug">– {o.text}</span>
                       </li>
                     ))}
                   </ul>
@@ -1015,7 +1015,7 @@ const PlaudGuidePage = () => {
             <div className="mt-8 rounded-[28px] bg-surface-mint p-7 md:p-10 shadow-plate ring-1 ring-foreground/5">
               <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-3">Как задавать хороший вопрос</p>
               <p className="text-lg md:text-xl text-foreground/90 leading-snug">
-                Лучше задавать конкретный вопрос, а не общий. Например, вместо «Что там было?» написать: «Какие задачи и сроки обсудили на встрече?» Так ответ будет точнее и полезнее.
+                Задавайте вопрос о конкретных фактах или действиях. Например, вместо «Что там было?» написать: «Какие задачи и сроки обсудили на встрече?» Так ответ будет точнее и полезнее.
               </p>
             </div>
             <div className="mt-6 rounded-[28px] bg-background p-7 md:p-8 shadow-plate ring-1 ring-foreground/5">
@@ -1037,13 +1037,13 @@ const PlaudGuidePage = () => {
             <div className="max-w-3xl mb-10 md:mb-12">
               <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-[1.05] mb-5">
                 Минуты и оплата:{" "}
-                <span className="font-iriska font-normal italic text-accent">как не переплатить</span>
+                <span className="font-iriska font-normal italic text-accent">как оценить расходы</span>
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground leading-snug mb-4">
                 PLAUD использует минуты для расшифровки аудио в текст. Важно понимать разницу между записью аудио и обработкой записи.
               </p>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                Запись аудио и расшифровка — это разные действия. PLAUD может записывать аудио даже тогда, когда минуты закончились. Но для получения Transcript и Summary нужны минуты на обработку.
+                Запись аудио и расшифровка – это разные действия. PLAUD может записывать аудио даже тогда, когда минуты закончились. Но для получения Transcript и Summary нужны минуты на обработку.
               </p>
             </div>
             <div className="grid gap-6 lg:grid-cols-12 items-start">
@@ -1096,7 +1096,7 @@ const PlaudGuidePage = () => {
             <div className="mt-6 rounded-[28px] bg-surface-mint p-7 md:p-8 shadow-plate ring-1 ring-foreground/5">
               <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-3">Важно про экономию</p>
               <p className="text-lg md:text-xl text-foreground/90 leading-snug">
-                Ежемесячные минуты по тарифу обычно не переносятся на следующий месяц. Поэтому, если вы используете PLAUD нерегулярно, часть оплаченного лимита может просто сгореть. Докупленные дополнительные минуты удобнее для тех, кто записывает не каждый день, а периодами.
+                Обычно месячный лимит PLAUD обновляется и остаток сгорает. Если записи идут периодами, рассмотрите покупку дополнительных минут по мере необходимости.
               </p>
             </div>
           </div>

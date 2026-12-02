@@ -11,7 +11,7 @@ const routes = [
   ["/", "#home-start", "Экспертная консультация по цифровому развитию бизнеса"],
   ["/start", ".bt-start-choices", "Комплексный аудит бизнес-процессов"],
   ["/expert", ".nr-expert-grid", "Дополнительное профессиональное образование"],
-  ["/ai-agents/hermes", "#hermes-formats", "Корпоративный Hermes"],
+  ["/ai-agents/hermes", "#hermes-formats", "Корпоративный «Гермес»"],
   ["/services/digital-audit", "section:has(#audit-roadmap)", "Дорожная карта на 90 дней"],
   ["/services/digital-tools-program", "#training-formats", "Персонализированная"],
   ["/services/automation", "#adaptation", "Адаптация и развитие действующих цифровых систем"],
@@ -75,7 +75,7 @@ try {
         await select.selectOption(format);
       }
       const count = posts.length;
-      const posted = page.waitForRequest(request => request.url().endsWith("/short-lead") && request.method() === "POST");
+      const posted = page.waitForResponse(response => response.url().endsWith("/short-lead") && response.request().method() === "POST");
       await form.locator('button[type="submit"]').click();
       await posted;
       assert.equal(posts.length, count + 1);

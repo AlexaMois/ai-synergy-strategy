@@ -23,7 +23,7 @@ export interface FormsResult<T = Record<string, unknown>> {
 }
 
 const GENERIC_ERROR =
-  "Не удалось отправить заявку. Попробуйте ещё раз или напишите на ai@aleksamois.ru";
+  "Повторите отправку заявки или напишите на ai@aleksamois.ru";
 
 const NOT_CONFIGURED_ERROR =
   "Отправка форм временно недоступна. Напишите на ai@aleksamois.ru или в MAX.";
@@ -76,16 +76,16 @@ export async function uploadFormFile(file: File, contentType: string): Promise<U
       | { ok?: boolean; url?: string; key?: string; error?: string }
       | null;
     if (!signRes.ok || !signed?.url || !signed?.key) {
-      return { ok: false, error: signed?.error || "Не удалось подготовить загрузку фото" };
+      return { ok: false, error: signed?.error || "Ошибка подготовки загрузки фото" };
     }
     const put = await fetch(signed.url, {
       method: "PUT",
       headers: { "Content-Type": contentType },
       body: file,
     });
-    if (!put.ok) return { ok: false, error: "Не удалось загрузить фото. Попробуйте снова." };
+    if (!put.ok) return { ok: false, error: "Ошибка загрузки фото. Повторите попытку." };
     return { ok: true, path: signed.key };
   } catch {
-    return { ok: false, error: "Не удалось загрузить фото. Проверьте интернет." };
+    return { ok: false, error: "Проверьте подключение к интернету и повторите загрузку фото." };
   }
 }

@@ -361,7 +361,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
         e.participants = "Укажите целое число сотрудников больше нуля";
       if (!form.frequency) e.frequency = "Выберите частоту повторения процесса";
       if (!validProcessTime(form.hoursPerWeek))
-        e.hoursPerWeek = "Укажите число часов больше нуля или выберите «Не знаю»";
+        e.hoursPerWeek = "Укажите число часов больше нуля или выберите «Часы предстоит оценить»";
     }
     if (s === 3) {
       if (form.losses.length === 0) e.losses = "Отметьте, что теряется или задерживается";
@@ -433,7 +433,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
                 await saveAssessmentPdf(form, result, clientReport);
                 trackExitPopupEvent("diagnostic_pdf_download", getDiagnosticSource() || "direct");
               }
-              catch { setPdfError("Не удалось сохранить PDF. Попробуйте ещё раз."); }
+              catch { setPdfError("Ошибка сохранения PDF. Повторите попытку."); }
               finally { setPdfBusy(false); }
             }}><span className="inline-flex items-center gap-2 whitespace-nowrap"><Download aria-hidden="true" className="h-4 w-4 shrink-0" />{pdfBusy ? "Готовим PDF…" : "Сохранить результат в PDF"}</span></PillButton>
             <Button variant="ghost" className="!text-[#212121] hover:!bg-[#F3F5F6] focus-visible:!ring-[#212121]" onClick={() => { setCompleted(false); setStep(1); scrollTop(); }}>Изменить ответы</Button>
@@ -549,7 +549,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
                 <Label required>{prompts?.hours.label || "Сколько часов в неделю уходит на процесс?"}</Label>
                 <div className="flex flex-wrap gap-3 mb-3" role="group" aria-label="Оценка времени">
                   <Button variant={form.hoursPerWeek === "unknown" ? "outline" : "default"} onClick={() => set("hoursPerWeek", "")}>Указать часы</Button>
-                  <Button variant={form.hoursPerWeek === "unknown" ? "default" : "outline"} aria-pressed={form.hoursPerWeek === "unknown"} onClick={() => set("hoursPerWeek", "unknown")}>Не знаю</Button>
+                  <Button variant={form.hoursPerWeek === "unknown" ? "default" : "outline"} aria-pressed={form.hoursPerWeek === "unknown"} onClick={() => set("hoursPerWeek", "unknown")}>Часы предстоит оценить</Button>
                 </div>
                 {form.hoursPerWeek !== "unknown" && <TextField
                   label="Часов в неделю, суммарно по всем участникам"
@@ -579,7 +579,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
                 label="К чему приводят текущие проблемы?"
                 value={form.consequences}
                 onChange={(v) => set("consequences", v)}
-                placeholder={prompts?.losses.placeholder || "Например: клиенты ждут ответа, руководитель не видит статус заявок"}
+                placeholder={prompts?.losses.placeholder || "Например: клиенты ждут ответа, статусы заявок приходится искать вручную"}
                 required
                 error={errors.consequences}
               />
@@ -622,7 +622,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
                 label={prompts?.successCriteria.label || "По какому критерию вы поймёте, что результат достигнут?"}
                 value={form.successCriteria}
                 onChange={(v) => set("successCriteria", v)}
-                placeholder={prompts?.successCriteria.placeholder || "Например: ни одна заявка не теряется"}
+                placeholder={prompts?.successCriteria.placeholder || "Например: все заявки зарегистрированы"}
                 required
                 error={errors.successCriteria}
               />

@@ -34,10 +34,10 @@ const LegalPage = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>Юридическая информация — НейроРешения</title>
+        <title>Юридическая информация | НейроРешения</title>
         <meta name="description" content="Юридические документы НейроРешений: условия работы, политика обработки данных, согласия и контактная информация для клиентов." />
         <link rel="canonical" href="https://aleksamois.ru/legal" />
-        <meta property="og:title" content="Юридическая информация — НейроРешения" />
+        <meta property="og:title" content="Юридическая информация | НейроРешения" />
         <meta property="og:description" content="Юридические документы НейроРешений: условия работы, политика обработки данных, согласия и контактная информация для клиентов." />
         <meta property="og:url" content="https://aleksamois.ru/legal" />
         <meta property="og:type" content="website" />
@@ -100,7 +100,7 @@ const LegalPage = () => {
                     <p>ОГРНИП: 323246800027635</p>
                   </div>
                   <div>
-                    <p>Email: ai@aleksamois.ru</p>
+                    <p>Электронная почта: ai@aleksamois.ru</p>
                     <p>Телефон: +7 995 078 88 37</p>
                     <p>Сайт: https://aleksamois.ru</p>
                   </div>

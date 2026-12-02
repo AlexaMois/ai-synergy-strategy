@@ -71,7 +71,7 @@ try{
   try{
    await record(width,"cookies",page,async()=>{
     await visit(page,"/");
-    const cookies=page.locator("footer details").filter({hasText:"Настройки cookies"});
+    const cookies=page.locator("footer details").filter({hasText:"Настройки файлов браузера"});
     await cookies.waitFor();
     const notice=page.getByRole("complementary",{name:"Аналитика сайта"});
     await notice.waitFor();
@@ -361,7 +361,7 @@ try{
     await screenshot(page,"blog-viewer",width);await page.keyboard.press("Escape");await viewer.waitFor({state:"hidden"});
    });
    if(width<1024)await record(width,"mobile-menu",page,async()=>{
-    await visit(page,"/start");const toggle=page.getByRole("button",{name:"Toggle menu"});await toggle.click();
+    await visit(page,"/start");const toggle=page.getByRole("button",{name:"Открыть или закрыть меню"});await toggle.click();
     const drawer=page.locator("#mobile-navigation");await page.waitForFunction(()=>document.querySelector("#mobile-navigation")?.getAttribute("data-bt-menu-open")==="true");await drawer.waitFor({state:"visible"});assert.equal(await drawer.getAttribute("data-bt-menu-open"),"true");
     const active=drawer.getByRole("link",{name:"С чего начать"});assert.equal(await active.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(33, 33, 33)");
     await page.evaluate(()=>window.dispatchEvent(new CustomEvent("openCallbackModal",{detail:{variant:"callback"}})));

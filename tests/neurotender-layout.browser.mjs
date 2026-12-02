@@ -4,12 +4,12 @@ const BASE = process.env.TEST_BASE_URL || "http://127.0.0.1:8080";
 const browser = await chromium.launch({headless:true});
 async function checkMenu(page, width) {
   const header = page.locator("[data-site-header]");
-  const toggle = page.getByRole("button", {name:"Toggle menu"});
+  const toggle = page.getByRole("button", {name:"Открыть или закрыть меню"});
   if (width >= 1024) {
     assert.equal(await toggle.isVisible(), false);
     return;
   }
-  assert.equal(await header.getByRole("button", {name:"Toggle menu"}).count(), 1);
+  assert.equal(await header.getByRole("button", {name:"Открыть или закрыть меню"}).count(), 1);
   await page.evaluate(() => window.scrollTo({top:innerHeight,behavior:"instant"}));
   const [button, bar] = await Promise.all([toggle.boundingBox(), header.boundingBox()]);
   assert(button.y >= bar.y && button.y + button.height <= bar.y + bar.height);

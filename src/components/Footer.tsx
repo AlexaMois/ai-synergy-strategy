@@ -58,7 +58,7 @@ const Footer = ({ showContact = true }: { showContact?: boolean }) => {
               <DisabledLink to="/materials" className="hover:text-primary transition-colors">Материалы</DisabledLink>
               <DisabledLink to="/materials/blog" className="hover:text-primary transition-colors">Блог</DisabledLink>
               <DisabledLink to="/pricing" className="hover:text-primary transition-colors">Цены</DisabledLink>
-              <DisabledLink to="/faq" className="hover:text-primary transition-colors">FAQ</DisabledLink>
+              <DisabledLink to="/faq" className="hover:text-primary transition-colors">Частые вопросы</DisabledLink>
               <a href="#contact" className="hover:text-primary transition-colors">Контакты</a>
             </div>
           </div>
@@ -114,13 +114,13 @@ const Footer = ({ showContact = true }: { showContact?: boolean }) => {
                   Политика в отношении обработки персональных данных
                 </Link>
                 <Link to="/legal/cookies" className="hover:text-primary transition-colors">
-                  Политика использования cookies
+                  Политика использования файлов браузера
                 </Link>
                 <Link to="/legal/terms" className="hover:text-primary transition-colors">
                   Договор-оферта
                 </Link>
               </div>
-              <p className="mt-2">Статистика посещений и скорости сайта собирается без cookies.</p>
+              <p className="mt-2">Статистика посещений и скорости сайта собирается без файлов браузера.</p>
               <CookieConsent />
               <p className="mt-3 text-background/50 text-xs">
                 ИП Моисеева А.А. / ИНН 245906802500 / ОГРНИП 323246800027635

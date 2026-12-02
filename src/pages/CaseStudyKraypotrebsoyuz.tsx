@@ -114,7 +114,7 @@ const CaseStudyKraypotrebsoyuz = () => {
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <p className="text-lg text-foreground/75 leading-relaxed mb-6">
-                  Летом руководство Крайпотребсоюза поставило задачу — начать внедрение ИИ в управленческие и операционные процессы.
+                  Летом руководство Крайпотребсоюза поставило задачу – начать внедрение ИИ в управленческие и операционные процессы.
                 </p>
                 
                 <div className="border-t border-foreground/10 pt-6">
@@ -134,7 +134,7 @@ const CaseStudyKraypotrebsoyuz = () => {
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-primary-dark font-bold">•</span>
-                      <span className="text-foreground">отдельная IT-инфраструктура</span>
+                      <span className="text-foreground">отдельная цифровая инфраструктура</span>
                     </li>
                   </ul>
                 </div>
@@ -142,7 +142,7 @@ const CaseStudyKraypotrebsoyuz = () => {
               
               <div className="border-l-2 border-accent pl-5 py-2 flex items-center">
                 <p className="text-lg font-medium text-foreground">
-                  Оценка инвестиций — около <span className="text-primary-dark font-bold">1,5 млн ₽</span> на оборудование. Стоимость сопровождения и масштабирования рассчитывается отдельно.
+                  Оценка инвестиций – около <span className="text-primary-dark font-bold">1,5 млн ₽</span> на оборудование. Стоимость сопровождения и масштабирования рассчитывается отдельно.
                 </p>
               </div>
             </div>
@@ -270,7 +270,7 @@ const CaseStudyKraypotrebsoyuz = () => {
             <div className="grid sm:grid-cols-2 gap-4 mb-6">
               <div className="border-t border-foreground/10 pt-6 text-center">
                 <div className="text-foreground/75 text-3xl mb-2">✕</div>
-                <p className="text-foreground">отказаться от покупки серверов и локальной LLM на старте</p>
+                <p className="text-foreground">отказаться от покупки серверов и локальной языковой модели на старте</p>
               </div>
               <div className="bg-surface-mint rounded-[28px] p-6 md:p-8 text-center">
                 <div className="text-primary-dark text-3xl mb-2">✓</div>
@@ -281,7 +281,7 @@ const CaseStudyKraypotrebsoyuz = () => {
             <div className="border-t border-foreground/10 pt-6 mb-6">
               <p className="text-base font-medium text-foreground mb-4">В качестве основы выбрали:</p>
               <div className="border-l border-foreground/15 pl-5 py-2 mb-4">
-                <p className="text-lg font-semibold text-primary">Bpium — российская low-code платформа</p>
+                <p className="text-lg font-semibold text-primary">Бипиум, российская платформа для настройки процессов с минимальной разработкой</p>
               </div>
               
               <p className="text-base font-medium text-foreground mb-3">Решение включало:</p>
@@ -331,8 +331,8 @@ const CaseStudyKraypotrebsoyuz = () => {
                   <span className="text-sm font-bold text-primary-dark uppercase tracking-widest">Месяц 1</span>
                 </div>
                 <ul className="space-y-1 text-foreground">
-                  <li>— аудит и обучение</li>
-                  <li>— согласование архитектуры</li>
+                  <li>– аудит и обучение</li>
+                  <li>– согласование архитектуры</li>
                 </ul>
               </div>
               
@@ -341,8 +341,8 @@ const CaseStudyKraypotrebsoyuz = () => {
                   <span className="text-sm font-bold text-primary-dark uppercase tracking-widest">Месяц 2–3</span>
                 </div>
                 <ul className="space-y-1 text-foreground">
-                  <li>— внедрение Bpium</li>
-                  <li>— автоматический контроль сроков договоров</li>
+                  <li>– внедрение «Бипиума»</li>
+                  <li>– автоматический контроль сроков договоров</li>
                   <li className="text-foreground/75 text-sm">(юридический и кадровый блок)</li>
                 </ul>
               </div>
@@ -352,14 +352,14 @@ const CaseStudyKraypotrebsoyuz = () => {
                   <span className="text-sm font-bold text-primary-dark uppercase tracking-widest">Месяц 3–4</span>
                 </div>
                 <ul className="space-y-1 text-foreground">
-                  <li>— запуск OCR-распознавания входящей отчётности</li>
+                  <li>– запуск распознавание документов-распознавания входящей отчётности</li>
                   <li className="text-foreground/75 text-sm">(финансово-экономический отдел)</li>
                 </ul>
               </div>
             </div>
             
             <p className="text-base text-foreground/75 italic">
-              OCR на текущий момент внедрён в формате пилота, проходит тестирование и масштабируется.
+              распознавание документов на текущий момент внедрён в формате пилота, проходит тестирование и масштабируется.
             </p>
 </div>
 </div>

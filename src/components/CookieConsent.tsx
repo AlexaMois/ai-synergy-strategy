@@ -84,7 +84,7 @@ const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
   return (
     <details className="mt-2">
       <summary className="cursor-pointer hover:text-primary transition-colors">
-        Настройки cookies
+        Настройки файлов браузера
       </summary>
       <p className="mt-2">Яндекс Метрика включается после вашего выбора. <Link to="/legal/cookies#metrika" className="underline">Условия аналитики</Link></p>
       <p role="status" className="mt-1">

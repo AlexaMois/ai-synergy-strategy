@@ -48,6 +48,17 @@ jobs:
           node scripts/prerender-indexable.mjs
           node tests/seo-contract.mjs --prerendered
 
+      - name: Check public editorial text before publication
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/editorial.browser.mjs
+
       - name: Inspect dist (debug)
         run: |
           echo "=== dist root ==="

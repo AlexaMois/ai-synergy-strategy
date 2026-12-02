@@ -168,7 +168,7 @@ try {
       if (!desktop && !parent && ["/services","/expert"].includes(target)) continue;
       await page.goto(BASE+"/cases");
       const nav=page.getByRole("navigation",{name:desktop?"Основное меню":"Мобильное меню",exact:true});
-      if (!desktop) await page.getByRole("button",{name:"Toggle menu"}).click();
+      if (!desktop) await page.getByRole("button",{name:"Открыть или закрыть меню"}).click();
       if (parent) {
         const trigger=nav.getByRole(desktop?"link":"button",{name:parent,exact:true});
         if (desktop) await trigger.hover(); else await trigger.click();

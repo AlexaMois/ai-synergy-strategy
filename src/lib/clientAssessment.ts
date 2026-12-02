@@ -29,9 +29,9 @@ export function buildClientAssessment(form: DiagnosticForm, result: AssessmentRe
   if (!actions.length) missing.push("ручное действие");
   if (hours === null) missing.push("фактическое время выполнения");
   const cause = state === "complete"
-    ? scenario ? "Гипотеза: " + scenario.cause : "Причина пока не установлена. " + causeHint
-    : state === "conflicting" ? "Причина пока не установлена. Ответы требуют сверки: отмеченные потери и описанные последствия следует проверить раздельно."
-    : "Причина пока не установлена. Уточнить: " + (missing.length ? missing.join(", ") : "источник данных и наблюдаемое отклонение") + ".";
+    ? scenario ? "Гипотеза: " + scenario.cause : "Причина требует уточнения. " + causeHint
+    : state === "conflicting" ? "Причина требует уточнения. Ответы требуют сверки: отмеченные потери и описанные последствия следует проверить раздельно."
+    : "Причина требует уточнения. Уточнить: " + (missing.length ? missing.join(", ") : "источник данных и наблюдаемое отклонение") + ".";
   const solution = state === "complete" ? "При подтверждении гипотезы: " + (scenario?.solution || result.solution)
     : "Сначала зафиксировать исходные данные по выбранному процессу. Решение о дальнейшем изменении принять по результатам замера.";
   const experiment = scenario?.experiment || universal?.recommendation && universal.experiment || "Возьмите ближайший реальный случай процесса «" + process + "». Запишите действие, ответственного, источник данных, время начала и окончания и наблюдаемый результат.";
