@@ -80,6 +80,10 @@ const ServiceDetailPage = () => {
             </div>
           </section>
 
+          {service.slug === "digital-tools-program" && <div className="container mx-auto max-w-7xl px-4 pt-5 md:px-6">
+            <Link to="/services/ai-practice" className="bt-cta-text inline-flex items-center gap-2 font-medium">Очный курс для взрослых, 14–22 декабря 2026 года <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+          </div>}
+
           <section className="container mx-auto max-w-7xl px-4 py-14 md:py-20">
             <div className="grid gap-6 md:grid-cols-12">
               <div className="md:col-span-4">
