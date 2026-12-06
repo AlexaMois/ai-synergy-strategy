@@ -32,7 +32,7 @@ try {
     });
     await context.addInitScript(() => {
       localStorage.setItem("cookie_consent", JSON.stringify({
-        version: "v3", savedAt: new Date().toISOString(),
+        version: "v3", policyVersion: "2026-12-06", savedAt: new Date().toISOString(), expiresAt: new Date(Date.now()+86400000).toISOString(),
         consent: { necessary: true, analytics: false },
       }));
       // Suppress an unrelated exit popup while exercising the main journeys.

@@ -32,6 +32,8 @@ const NOTIFY_TIMEOUT_MS = 3000
 const UPLOADS_BUCKET = process.env.UPLOADS_BUCKET ?? ''
 const STORAGE_ENDPOINT = process.env.STORAGE_ENDPOINT || 'https://s3.timeweb.cloud'
 const STORAGE_REGION = process.env.STORAGE_REGION || 'ru-1'
+// Enable only after verifying storage region, access rules, deletion and the approved photo consent.
+const STYLIST_PHOTOS_ENABLED = process.env.STYLIST_PHOTOS_ENABLED === 'true'
 
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ??
   'https://aleksamois.ru,https://www.aleksamois.ru').split(',').map((s) => s.trim())
@@ -236,6 +238,7 @@ const ShortLeadSchema = z.object({
   task: z.string().trim().max(2000).optional().default(''),
   formName: z.string().trim().max(120).optional().default('Короткая заявка'),
   consent: z.literal(true),
+  consentVersion: z.enum(['2026-06-03', '2026-12-06']).optional(),
   pageUrl: z.string().trim().max(300).optional().default(''),
   website: z.string().max(0).optional(),
   test_mode: z.boolean().optional().default(false),
@@ -272,16 +275,22 @@ const DiagnosticSchema = z.object({
   notes: z.string().trim().max(3000).optional().default(''),
   wantsDraft: optId,
   consent: z.literal(true),
+  consentVersion: z.enum(['2026-06-03', '2026-12-06']).optional(),
   pageUrl: z.string().trim().max(300).optional().default(''),
   company_extra: z.string().max(0).optional(),
 })
 
 const StylistLeadSchema = z.object({
+  consent: z.literal(true),
+  consentVersion: z.literal('stylist-2026-12-06'),
+  adult: z.literal(true),
+  photoConsent: z.boolean().default(false),
+  photoConsentVersion: z.literal('stylist-photo-2026-12-06').optional(),
   name: str(150),
   contact: str(150),
   contact_type: z.enum(['telegram', 'phone', 'email', 'max']).default('telegram'),
   answers: z
-    .array(z.object({ section: z.string().max(200), question: z.string().max(500), value: z.string().max(3000) }))
+    .array(z.object({ section: z.string().max(200), question: z.string().max(500), value: z.union([z.string().max(3000), z.array(z.string().max(300)).max(30)]).transform(value => Array.isArray(value) ? value.join(', ') : value).pipe(z.string().max(3000)) }))
     .max(200),
   photos: z
     .array(z.object({ slotId: z.string().max(80), slotLabel: z.string().max(300), path: z.string().max(300) }))
@@ -294,6 +303,11 @@ const StylistLeadSchema = z.object({
 })
 
 const UploadUrlSchema = z.object({
+  consent: z.literal(true),
+  consentVersion: z.literal('stylist-2026-12-06'),
+  adult: z.literal(true),
+  photoConsent: z.literal(true),
+  photoConsentVersion: z.literal('stylist-photo-2026-12-06'),
   fileName: str(200),
   contentType: z.enum(['image/jpeg', 'image/png', 'image/webp', 'image/heic']),
   size: z.number().int().min(1).max(15 * 1024 * 1024),
@@ -434,6 +448,11 @@ async function issueUploadUrl(d) {
       ContentType: d.contentType,
       ContentLength: d.size,
       ACL: 'private',
+      Metadata: {
+        'consent-version': d.consentVersion,
+        'photo-consent-version': d.photoConsentVersion,
+        'consent-received-at': new Date().toISOString(),
+      },
     }),
     { expiresIn: 300, signableHeaders: new Set(['content-type', 'content-length']) },
   )
@@ -505,6 +524,7 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
       log(requestId, 'upload-url', 400, 'validation_error')
       return reply({ error: 'Некорректный файл' }, 400)
     }
+    if (!STYLIST_PHOTOS_ENABLED) return reply({ error: 'Загрузка фото временно приостановлена' }, 503)
     if (!checkRate(`up:${rateKey}`, 60)) return reply({ error: 'Слишком много загрузок. Попробуйте позже.' }, 429)
     const issued = await issueUploadUrl(parsed.data)
     if (!issued) {
@@ -530,6 +550,17 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
   }
   const d = parsed.data
 
+  if (cleanPath === '/stylist-lead') {
+    const ageAnswer = d.answers.find(a => a.question === 'Возраст')
+    const age = Number(ageAnswer?.value)
+    if (!Number.isInteger(age) || age < 18 || age > 120) {
+      return reply({ error: 'Анкета доступна совершеннолетним пользователям' }, 400)
+    }
+    if ((d.photoConsent && !d.photoConsentVersion) || (d.photos.length && (!STYLIST_PHOTOS_ENABLED || !d.photoConsent || !d.photoConsentVersion))) {
+      return reply({ error: 'Для фото требуется отдельное согласие и доступность загрузки' }, 400)
+    }
+  }
+
   if (d.phone !== undefined && !normalizePhone(d.phone)) {
     log(requestId, route.form, 400, 'bad_phone')
     return reply({ error: 'Некорректный номер телефона' }, 400)
@@ -553,7 +584,20 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
     return reply({ error: 'Исход первой отправки не подтверждён. Напишите на ai@aleksamois.ru' }, 503)
   }
 
-  const result = createBpiumRecord(route.values(d), requestId, route.form)
+  const values = route.values(d)
+  // Evidence travels with the record in the existing additional-information field (28).
+  // Old cached clients remain compatible, but their document version is explicitly unknown.
+  const evidence = [
+    'Согласие ПДн: получено при отправке формы',
+    `Документ: ${d.consentVersion || 'версия отсутствует (прежний клиент)'}`,
+    `Время получения сервером (UTC): ${new Date().toISOString()}`,
+    `Источник: ${cleanPath}`,
+    `Цель: ${cleanPath === '/stylist-lead' ? 'индивидуальный разбор стиля' : 'обработка обращения'}`,
+    `ID запроса: ${requestId}`,
+    ...(cleanPath === '/stylist-lead' && d.photoConsent ? [`Согласие на фото: ${d.photoConsentVersion || 'версия отсутствует'}`] : []),
+  ].join('\n')
+  values['28'] = [evidence, values['28']].filter(Boolean).join('\n\n')
+  const result = createBpiumRecord(values, requestId, route.form)
   recentSubmissions.set(submissionKey, { result, expiresAt: Date.now() + SUBMISSION_TTL_MS })
   let recordId
   try { recordId = await result } catch { recordId = null }

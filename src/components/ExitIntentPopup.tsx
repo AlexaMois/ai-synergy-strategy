@@ -4,7 +4,7 @@ import {
 } from "@/components/ui/dialog";
 import { useLocation, useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
-import { trackCTAClick, trackExitPopupEvent } from "@/utils/analytics";
+import { getAnalyticsChoice, trackCTAClick, trackExitPopupEvent } from "@/utils/analytics";
 import PillButton from "@/components/PillButton";
 import {
   isExitPopupShown,
@@ -25,11 +25,7 @@ const isEligibleRoute = (pathname: string) =>
 
 /* Popup waits until cookie preferences are recorded and other dialogs/forms are idle. */
 const isInterfaceIdle = () => {
-  try {
-    if (!localStorage.getItem("cookie_consent")) return false;
-  } catch {
-    return false;
-  }
+  if (getAnalyticsChoice() === null) return false;
   const active = document.activeElement;
   if (active?.matches("input, textarea, select, [contenteditable='true']")) return false;
   if (document.querySelector("form:focus-within")) return false;

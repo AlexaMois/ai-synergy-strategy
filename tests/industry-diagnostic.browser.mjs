@@ -1784,7 +1784,7 @@ try {
       return route.continue();
     });
     await context.addInitScript(() => {
-      localStorage.setItem("cookie_consent", JSON.stringify({version:"v3",savedAt:new Date().toISOString(),consent:{necessary:true,analytics:false}}));
+      localStorage.setItem("cookie_consent", JSON.stringify({version: "v3", policyVersion: "2026-12-06", savedAt: new Date().toISOString(), expiresAt: new Date(Date.now()+86400000).toISOString(),consent:{necessary:true,analytics:false}}));
       localStorage.setItem("self-start-popup-suppressed-until-v1", String(Date.now()+86400000));
     });
     const page = await context.newPage(), errors = [];

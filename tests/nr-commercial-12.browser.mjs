@@ -29,7 +29,7 @@ try {
   for (const width of [320, 390, 768, 1024, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     await context.addInitScript(() => localStorage.setItem("cookie_consent", JSON.stringify({
-      version: "v3", savedAt: new Date().toISOString(), consent: { necessary: true, analytics: false },
+      version: "v3", policyVersion: "2026-12-06", savedAt: new Date().toISOString(), expiresAt: new Date(Date.now()+86400000).toISOString(), consent: { necessary: true, analytics: false },
     })));
     const page = await context.newPage();
     const errors = [];

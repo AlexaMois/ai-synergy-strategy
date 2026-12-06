@@ -18,8 +18,8 @@ const blockStyle="header, button.fixed, [data-floating-home] { visibility: hidde
 try {
   for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568}]){
     const context=await browser.newContext({viewport,isMobile:viewport.width<600,hasTouch:viewport.width<600,deviceScaleFactor:1,reducedMotion:"reduce",serviceWorkers:"block"});
-    await context.addInitScript(()=>{localStorage.setItem("cookie_consent",JSON.stringify({version:"v3",savedAt:new Date().toISOString(),consent:{necessary:true,analytics:false}}));localStorage.setItem("self-start-popup-suppressed-until-v1",String(Date.now()+86400000));});
-    await context.route("**/*",route=>{const req=route.request();const url=new URL(req.url());return (url.origin===BASE.origin||["fonts.googleapis.com","fonts.gstatic.com"].includes(url.hostname))&&["GET","HEAD"].includes(req.method())?route.continue():route.abort("blockedbyclient");});
+    await context.addInitScript(()=>{localStorage.setItem("cookie_consent",JSON.stringify({version: "v3", policyVersion: "2026-12-06", savedAt: new Date().toISOString(), expiresAt: new Date(Date.now()+86400000).toISOString(),consent:{necessary:true,analytics:false}}));localStorage.setItem("self-start-popup-suppressed-until-v1",String(Date.now()+86400000));});
+    await context.route("**/*",route=>{const req=route.request();const url=new URL(req.url());return url.origin===BASE.origin&&["GET","HEAD"].includes(req.method())?route.continue():route.abort("blockedbyclient");});
     const page=await context.newPage();const errors=[];let fontEvidence;page.on("pageerror",e=>errors.push(e.message));
     for(const path of routes){
       try {
@@ -66,7 +66,7 @@ try {
             }
             const imgs=[...document.querySelectorAll("header img,main img")].filter(x=>/Александра Моисеева|Нейрорешения/i.test(x.alt));
             await Promise.all(imgs.map(x=>x.decode().catch(()=>{})));
-            return {faces,images:imgs.map(x=>({alt:x.alt,loaded:x.complete&&x.naturalWidth>0,width:x.naturalWidth})),fontStyles:[...document.querySelectorAll('link[rel="stylesheet"]')].filter(x=>x.href.includes("fonts.googleapis.com")).map(x=>({media:x.media,loaded:!!x.sheet}))};
+            return {faces,images:imgs.map(x=>({alt:x.alt,loaded:x.complete&&x.naturalWidth>0,width:x.naturalWidth})),fontStyles:[...document.querySelectorAll('link[rel="stylesheet"]')].filter(x=>x.href.includes("/fonts/site-fonts.css")).map(x=>({media:x.media,loaded:!!x.sheet}))};
           });
           report.push({width:viewport.width,path:"brand-assets",status:fontEvidence.faces.every(f=>f.loaded)&&fontEvidence.images.length>0&&fontEvidence.images.every(x=>x.loaded)?"pass":"fail",evidence:fontEvidence});
         }

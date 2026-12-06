@@ -166,8 +166,7 @@ export const QUIZ_QUESTIONS: Question[] = [
       { value: "slightly", label: "Немного меняется" },
       { value: "losing", label: "Сейчас худею" },
       { value: "gaining", label: "Сейчас набираю" },
-      { value: "after_birth", label: "После родов / восстановления" },
-      { value: "skip", label: "Не хочу отвечать" },
+      { value: "skip", label: "Пропустить вопрос" },
     ],
   },
 

@@ -9,6 +9,11 @@ import { getLeadAttribution, trackCommercialGoal } from "@/utils/analytics";
 
 export type FormsEndpoint = "short-lead" | "diagnostic" | "stylist-lead";
 
+export const LEAD_CONSENT_VERSION = "2026-12-06";
+export const STYLIST_CONSENT_VERSION = "stylist-2026-12-06";
+export const STYLIST_PHOTO_CONSENT_VERSION = "stylist-photo-2026-12-06";
+export const STYLIST_PHOTOS_AVAILABLE = import.meta.env.VITE_STYLIST_PHOTOS_ENABLED === "true";
+
 const BASE = (import.meta.env.VITE_FORMS_BASE_URL as string | undefined)?.replace(/\/+$/, "") || "";
 
 export const isRuFormsRouteEnabled = () => BASE.length > 0;
@@ -42,7 +47,7 @@ export async function submitForm(
     const res = await fetch(`${BASE}/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pageUrl, ...body, ...(endpoint === "short-lead" ? getLeadAttribution() : {}) }),
+      body: JSON.stringify({ pageUrl, ...body, ...(body.consent === true && endpoint !== "stylist-lead" ? { consentVersion: LEAD_CONSENT_VERSION } : {}), ...(endpoint === "short-lead" ? getLeadAttribution() : {}) }),
     });
     const payload = (await res.json().catch(() => null)) as FormsResult | null;
     if (!res.ok || !payload?.ok) {
@@ -64,13 +69,14 @@ export interface UploadResult {
 }
 
 /** Загрузка фото анкеты в Object Storage (ru-central1) по предподписанной ссылке. */
-export async function uploadFormFile(file: File, contentType: string): Promise<UploadResult> {
+export async function uploadFormFile(file: File, contentType: string, photoConsent: boolean): Promise<UploadResult> {
+  if (!STYLIST_PHOTOS_AVAILABLE || !photoConsent) return { ok: false, error: "Загрузка фото доступна после отдельного согласия и проверки условий хранения." };
   if (!BASE) return { ok: false, error: NOT_CONFIGURED_ERROR };
   try {
     const signRes = await fetch(`${BASE}/upload-url`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fileName: file.name || "photo.jpg", contentType, size: file.size }),
+      body: JSON.stringify({ fileName: file.name || "photo.jpg", contentType, size: file.size, consent: true, consentVersion: STYLIST_CONSENT_VERSION, adult: true, photoConsent: true, photoConsentVersion: STYLIST_PHOTO_CONSENT_VERSION }),
     });
     const signed = (await signRes.json().catch(() => null)) as
       | { ok?: boolean; url?: string; key?: string; error?: string }

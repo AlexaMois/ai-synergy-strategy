@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+process.env.STYLIST_PHOTOS_ENABLED = 'false'
 process.env.BPIUM_BASE_URL = 'https://bpium.invalid'
 process.env.BPIUM_CATALOG_ID = '81'
 process.env.BPIUM_LOGIN = 'mock'
@@ -83,4 +84,23 @@ assert.equal(records.at(-1)['8'], 'Учебная компания')
 assert.match(records.at(-1)['14'], /Предпочтительный мессенджер: Telegram/)
 assert.equal(records.at(-1)['45'], '6')
 assert.equal(notices.at(-1).formName, 'НейроТендеролог · заявка на тестирование')
-console.log('PASS: 27 commercial routes, duplicate, test_mode, legacy, invalid offer and tender trial; no live requests')
+assert.match(records.at(-1)['28'], /версия отсутствует/)
+const current = await send({ name: 'Синтетическая проверка', phone: '+79990000001', consent: true, consentVersion: '2026-12-06' }, '192.0.2.103')
+assert.equal(current.statusCode, 200)
+assert.match(records.at(-1)['28'], /Документ: 2026-12-06/)
+assert.match(records.at(-1)['28'], /Время получения сервером \(UTC\):/)
+const sendStylist = (body, ip) => handleRequest({ path: '/stylist-lead', rawBody: JSON.stringify(body), headers: { origin: 'https://aleksamois.ru', 'x-forwarded-for': ip } })
+const stylist = { name: 'Синтетический тест', contact: '+79990000000', answers: [{ section: 'Данные клиентки', question: 'Возраст', value: '32' }, { section: 'Стиль', question: 'Предпочтения', value: ['Синтетический вариант A','Синтетический вариант B'] }], photos: [] }
+const before = records.length
+assert.equal((await sendStylist(stylist, '192.0.2.104')).statusCode, 400)
+assert.equal(records.length, before)
+const approved = { ...stylist, consent: true, consentVersion: 'stylist-2026-12-06', adult: true, photoConsent: false }
+assert.equal((await sendStylist(approved, '192.0.2.105')).statusCode, 200)
+assert.equal(records.at(-1)['31'], true)
+assert.match(records.at(-1)['28'], /stylist-2026-12-06/)
+assert.match(records.at(-1)['28'], /Синтетический вариант A, Синтетический вариант B/)
+assert.equal((await sendStylist({ ...approved, answers: [{ section: 'Данные клиентки', question: 'Возраст', value: '17' }] }, '192.0.2.106')).statusCode, 400)
+assert.equal((await sendStylist({ ...approved, photos: [{ slotId: 'face', slotLabel: 'synthetic', path: 'synthetic.jpg' }] }, '192.0.2.107')).statusCode, 400)
+const upload = await handleRequest({ path: '/upload-url', rawBody: JSON.stringify({ fileName: 'synthetic.jpg', contentType: 'image/jpeg', size: 10 }), headers: { origin: 'https://aleksamois.ru', 'x-forwarded-for': '192.0.2.108' } })
+assert.equal(upload.statusCode, 400)
+console.log('PASS: commercial routes, legacy and versioned consent, stylist consent and age, upload gate; no live requests')
