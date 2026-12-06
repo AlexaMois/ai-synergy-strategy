@@ -38,6 +38,14 @@ function BookingForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const [recordId, setRecordId] = useState("");
+  const confirmationHeading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (status === "sent" && confirmationHeading.current) {
+      confirmationHeading.current.focus({ preventScroll: true });
+      confirmationHeading.current.scrollIntoView({ block: "center", behavior: "auto" });
+    }
+  }, [status]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -92,7 +100,7 @@ function BookingForm() {
 
   if (status === "sent") return (
     <div className="ap-confirmation" role="status">
-      <h3>Заявка на бронирование принята</h3>
+      <h3 ref={confirmationHeading} tabIndex={-1}>Заявка на бронирование принята</h3>
       <p>Номер заявки: {recordId}.</p>
       <p>Организатор свяжется с вами, подтвердит наличие места и сообщит порядок оплаты. При полной группе предложит лист ожидания.</p>
     </div>

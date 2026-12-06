@@ -41,6 +41,7 @@
 .ai-practice .ap-note a { color: #212121; text-decoration: underline; }
 .ai-practice .ap-error { color: #93251b; font-size: 14px; }
 .ai-practice .ap-confirmation { overflow-wrap: anywhere; }
+.ai-practice .ap-confirmation h3:focus-visible { outline: 2px solid #212121; outline-offset: 4px; }
 .ai-practice .ap-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .ai-practice :is(input,textarea,a,button):focus-visible { outline: 3px solid #212121; outline-offset: 3px; }
 .ai-practice .ap-hero :is(a,button):focus-visible { outline-color: #3ddce8; }

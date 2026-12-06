@@ -388,7 +388,14 @@ try{
       assert.match(payload.task,/Тестовая профессия/);
       assert.match(payload.task,/Тестовая задача/);
       assert.equal(payload.formName,"Обучение · предварительная бронь 14 декабря 2026");
-      await main.getByText("Заявка на бронирование принята").waitFor();
+      const confirmation = main.getByRole("heading", { name: "Заявка на бронирование принята" });
+      await confirmation.waitFor();
+      await page.waitForFunction(() => {
+        const heading = document.querySelector(".ap-confirmation h3");
+        if (!heading || document.activeElement !== heading) return false;
+        const rect = heading.getBoundingClientRect();
+        return rect.top >= 85 && rect.bottom <= window.innerHeight;
+      });
       assert.match(await main.locator(".ap-confirmation").innerText(),/ci-only/);
       await screenshot(page,"ai-practice-success",width);
       await page.clock.setFixedTime(new Date("2026-12-15T10:00:00+07:00"));
