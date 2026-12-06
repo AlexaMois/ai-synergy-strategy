@@ -75,14 +75,14 @@ try{
     await cookies.waitFor();
     const notice=page.getByRole("complementary",{name:"Аналитика сайта"});
     await notice.waitFor();
-    assert.equal(await notice.getByRole("button").count(),1);
+    assert.equal(await notice.getByRole("button").count(),2);
     assert.equal(await page.getByRole("dialog").count(),0);
     await cookies.locator("summary").click();
     await cookies.getByRole("button",{name:"Разрешить аналитику"}).waitFor();
     await screenshot(page,"cookies",width);
    });
    // Isolate the following scenarios even if the cookie test found a defect.
-   await page.evaluate(()=>{localStorage.setItem("cookie_consent",JSON.stringify({version:"v3",savedAt:new Date().toISOString(),consent:{necessary:true,analytics:false}}));localStorage.setItem("self-start-popup-suppressed-until-v1",String(Date.now()+86400000));});
+   await page.evaluate(()=>{localStorage.setItem("cookie_consent",JSON.stringify({version: "v3", policyVersion: "2026-12-06", savedAt: new Date().toISOString(), expiresAt: new Date(Date.now()+86400000).toISOString(),consent:{necessary:true,analytics:false}}));localStorage.setItem("self-start-popup-suppressed-until-v1",String(Date.now()+86400000));});
    await record(width,"callback",page,async()=>{
     await visit(page,"/");
     await page.evaluate(()=>window.dispatchEvent(new CustomEvent("openCallbackModal",{detail:{variant:"callback"}})));

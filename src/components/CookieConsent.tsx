@@ -8,7 +8,6 @@ const CONSENT_CHANGE_EVENT = "website-cookie-choice";
 
 const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
   const [choice, setChoice] = useState(getAnalyticsChoice);
-  const [dismissed, setDismissed] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const analytics = choice === true;
 
@@ -22,28 +21,12 @@ const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
     };
   }, []);
 
-  useEffect(() => {
-    if (!banner || choice !== null) return;
-    try {
-      if (sessionStorage.getItem("metrika_notice_seen")) {
-        setDismissed(true);
-        return;
-      }
-    } catch { /* The notice can still close for this page. */ }
-    const timer = window.setTimeout(() => {
-      setDismissed(true);
-      try { sessionStorage.setItem("metrika_notice_seen", "1"); }
-      catch { /* Continue without session storage. */ }
-    }, 12000);
-    return () => window.clearTimeout(timer);
-  }, [banner, choice]);
-
   const saveConsent = (allowed: boolean) => {
     const now = Date.now();
     try {
       localStorage.setItem("cookie_consent", JSON.stringify({
         version: "v3",
-        policyVersion: "2026-12-01",
+        policyVersion: "2026-12-06",
         consent: { necessary: true, analytics: allowed },
         savedAt: new Date(now).toISOString(),
         expiresAt: new Date(now + CONSENT_TTL_MS).toISOString(),
@@ -59,23 +42,28 @@ const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
   };
 
   if (banner) {
-    if (choice !== null || dismissed) return null;
+    if (choice !== null) return null;
     return (
       <aside
         aria-label="Аналитика сайта"
         className="fixed inset-x-3 bottom-28 z-40 rounded-2xl border border-[#d9d9d9] bg-white p-4 text-[#212121] shadow-plate-lg sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-96"
       >
         <p className="text-sm leading-5">
-          Яндекс Метрика помогает оценить, какие страницы полезны посетителям.{" "}
+          Яндекс Метрика измеряет посещаемость сайта по вашему выбору.{" "}
           <Link to="/legal/cookies#metrika" className="underline underline-offset-2">Условия аналитики</Link>
         </p>
-        <button
-          type="button"
-          className="mt-3 min-h-11 rounded-full bg-[#212121] px-4 text-sm font-semibold text-white hover:bg-[#363636] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
-          onClick={() => saveConsent(true)}
-        >
-          Разрешить аналитику Яндекса
-        </button>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button"
+            className="min-h-11 rounded-full bg-[#212121] px-4 text-sm font-semibold text-white hover:bg-[#363636] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
+            onClick={() => saveConsent(true)}>
+            Разрешить аналитику Яндекса
+          </button>
+          <button type="button"
+            className="min-h-11 rounded-full bg-[#212121] px-4 text-sm font-semibold text-white hover:bg-[#363636] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
+            onClick={() => saveConsent(false)}>
+            Отклонить аналитику Яндекса
+          </button>
+        </div>
         {storageError && <p role="status" className="mt-2 text-sm">Браузер заблокировал сохранение выбора.</p>}
       </aside>
     );

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { X, ArrowLeft, ArrowRight, Check, Loader2, Upload, ImagePlus, Trash2, Plus } from "lucide-react";
 import { toast } from "sonner";
-import { submitForm, uploadFormFile } from "@/lib/formsClient";
+import { submitForm, uploadFormFile, STYLIST_CONSENT_VERSION, STYLIST_PHOTO_CONSENT_VERSION, STYLIST_PHOTOS_AVAILABLE } from "@/lib/formsClient";
 import {
   QUIZ_QUESTIONS,
   SECTIONS,
@@ -40,7 +40,7 @@ const STATUS_OPTIONS = [
 
 // Автосейв прогресса анкеты: чтобы при ошибке загрузки/закрытии вкладки
 // клиент не начинал заново.
-const DRAFT_KEY = "ns_quiz_draft_v1";
+const DRAFT_KEY = "ns_quiz_draft_v2";
 const DRAFT_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 дней
 
 type QuizDraft = {
@@ -77,13 +77,58 @@ function clearDraft() {
   }
 }
 
+const StylistPhotoConsent = createContext(false);
+
+// Separate acceptance screen before the questionnaire collects personal data.
+// Photo handling remains disabled until storage, access and deletion are verified.
 const StylistQuiz = ({ onClose }: StylistQuizProps) => {
+  const [adult, setAdult] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [photoConsent, setPhotoConsent] = useState(false);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    try { localStorage.removeItem("ns_quiz_draft_v1"); } catch { /* browser storage may be unavailable */ }
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, []);
+  if (started) return (
+    <StylistPhotoConsent.Provider value={photoConsent && STYLIST_PHOTOS_AVAILABLE}>
+      <ConsentedStylistQuiz onClose={onClose} photoConsent={photoConsent && STYLIST_PHOTOS_AVAILABLE} />
+    </StylistPhotoConsent.Provider>
+  );
+  return (
+    <div role="dialog" aria-modal="true" aria-labelledby="stylist-consent-title"
+      className="fixed inset-0 z-[100] overflow-y-auto bg-[#212121] text-white px-5 py-8">
+      <div className="max-w-2xl mx-auto space-y-5">
+        <button type="button" onClick={onClose} className="underline min-h-11">Закрыть</button>
+        <h2 id="stylist-consent-title" className="text-2xl font-semibold">Согласие на обработку данных анкеты</h2>
+        <p>Оператор: ИП Моисеева Александра Алексеевна, ИНН 245906802500, ОГРНИП 323246800027635, ai@aleksamois.ru.</p>
+        <p>Цель: индивидуальный разбор стиля и связь по вашему обращению. Данные: имя, контакт, город, возраст, размеры, сведения о гардеробе и предпочтениях, ответы анкеты. Указывайте только собственные данные. Передача сведений о здоровье, медицинских документов и данных других людей запрещена.</p>
+        <p>Действия: сбор, запись, систематизация, хранение, уточнение, извлечение, использование, передача уполномоченным обработчикам в рамках услуги, блокирование, удаление и уничтожение. Обработка выполняется с использованием программных средств. Срок для обращения составляет один год с последнего контакта, при заключении договора три года после исполнения; обязательные сроки хранения по закону сохраняются. Черновик в браузере хранится до 14 дней.</p>
+        <p>Согласие действует в пределах указанной цели. Отзыв и запрос на удаление данных направляются на ai@aleksamois.ru. Рекламные рассылки оформляются отдельно. Редакция согласия: 06.12.2026.</p>
+        <p><a href="/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline">Политика обработки персональных данных</a></p>
+        <label className="flex items-start gap-3"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={adult} onChange={e=>setAdult(e.target.checked)} /> Мне исполнилось 18 лет.</label>
+        <label className="flex items-start gap-3"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={consent} onChange={e=>setConsent(e.target.checked)} /> Даю отдельное согласие на обработку данных анкеты на указанных условиях.</label>
+        {STYLIST_PHOTOS_AVAILABLE ? <section className="space-y-3 border border-white/30 rounded-xl p-4">
+          <h3 className="font-semibold">Отдельное согласие на фотографии</h3>
+          <p>Загрузка собственных фотографий добровольна. Цель: оценка посадки одежды и подбор образа. Фотографии используются в рамках разбора стиля, исключительно для указанной цели. Действия: загрузка, хранение, просмотр, использование, удаление. До активации загрузки требуется утверждение конкретных сроков хранения и техническая проверка удаления фотографий. Отзыв: ai@aleksamois.ru. Редакция: 06.12.2026.</p>
+          <label className="flex items-start gap-3"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={photoConsent} onChange={e=>setPhotoConsent(e.target.checked)} /> Даю отдельное согласие на обработку своих фотографий.</label>
+        </section> : <p>Анкета доступна в текстовом формате. Загрузка фото временно приостановлена.</p>}
+        <button type="button" disabled={!adult || !consent} onClick={()=>setStarted(true)}
+          className="min-h-12 rounded-full bg-white text-[#212121] font-semibold px-6 disabled:opacity-50">Перейти к анкете</button>
+      </div>
+    </div>
+  );
+};
+
+const ConsentedStylistQuiz = ({ onClose, photoConsent }: StylistQuizProps & { photoConsent: boolean }) => {
   // Поднимаем черновик из localStorage синхронно при инициализации стейта.
   const draft = typeof window !== "undefined" ? loadDraft() : null;
   const [step, setStep] = useState<number>(draft?.step ?? 0);
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>(draft?.answers ?? {});
-  const [photos, setPhotos] = useState<UploadedPhoto[]>(draft?.photos ?? []);
-  const [reviewItems, setReviewItems] = useState<ReviewItem[]>(draft?.reviewItems ?? []);
+  const [photos, setPhotos] = useState<UploadedPhoto[]>(photoConsent ? draft?.photos ?? [] : []);
+  const [reviewItems, setReviewItems] = useState<ReviewItem[]>((draft?.reviewItems ?? []).map(item => photoConsent ? item : { ...item, photoPath: undefined, photoName: undefined }));
   const [otherText, setOtherText] = useState<Record<string, string>>(draft?.otherText ?? {});
   const [website, setWebsite] = useState<string>(draft?.website ?? "");
   const [submitting, setSubmitting] = useState(false);
@@ -186,6 +231,10 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
     if (q.type === "multifield") {
       const obj = (v as Record<string, string>) || {};
       const requiredFields = (q.fields || []).filter((f) => f.required);
+      if (q.id === "client_data") {
+        const age = Number(obj.age);
+        if (!Number.isInteger(age) || age < 18 || age > 120) return false;
+      }
       return requiredFields.every((f) => (obj[f.id] || "").trim().length > 0);
     }
     if (q.type === "single_with_other") {
@@ -359,6 +408,11 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
       });
 
       const result = await submitForm("stylist-lead", {
+        consent: true,
+        consentVersion: STYLIST_CONSENT_VERSION,
+        adult: true,
+        photoConsent,
+        ...(photoConsent ? { photoConsentVersion: STYLIST_PHOTO_CONSENT_VERSION } : {}),
         name,
         contact: contactRaw,
         contact_type,
@@ -959,7 +1013,8 @@ const MultiFieldView = ({
 
 // ===== Typed photo uploader (with per-photo type) =====
 
-async function uploadFileToStorage(file: File, _keyPrefix: string): Promise<string | null> {
+async function uploadFileToStorage(file: File, _keyPrefix: string, photoConsent: boolean): Promise<string | null> {
+  if (!photoConsent) return null;
   // Пустой файл — iOS иногда отдаёт File с size=0, если фото ещё не выгрузилось из iCloud.
   if (file.size === 0) {
     toast.error(
@@ -1007,7 +1062,7 @@ async function uploadFileToStorage(file: File, _keyPrefix: string): Promise<stri
   // Retry до 3 раз — мобильные сети часто рвут запросы.
   let lastError = "";
   for (let attempt = 0; attempt < 3; attempt++) {
-    const result = await uploadFormFile(file, contentType);
+    const result = await uploadFormFile(file, contentType, photoConsent);
     if (result.ok && result.path) return result.path;
     lastError = result.error || "";
     if (attempt < 2) await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
@@ -1028,12 +1083,13 @@ const TypedPhotoUploadView = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<{ done: number; total: number } | null>(null);
+  const photoConsent = useContext(StylistPhotoConsent);
   const max = q.maxPhotos ?? 20;
   const types = q.photoTypes ?? PHOTO_TYPES;
   const hint = q.photoHint ?? [];
 
   const handleFiles = async (files: FileList | null) => {
-    if (!files || files.length === 0) return;
+    if (!photoConsent || !files || files.length === 0) return;
     const remaining = max - photos.length;
     if (remaining <= 0) {
       toast.error(
@@ -1061,7 +1117,7 @@ const TypedPhotoUploadView = ({
         while (queue.length > 0) {
           const file = queue.shift();
           if (!file) break;
-          const path = await uploadFileToStorage(file, "photo");
+          const path = await uploadFileToStorage(file, "photo", photoConsent);
           completed++;
           setUploadProgress({ done: completed, total: toUpload.length });
           if (path) uploaded.push({ type: "", path, name: file.name, size: file.size });
@@ -1120,7 +1176,7 @@ const TypedPhotoUploadView = ({
         </div>
         <button
           onClick={() => inputRef.current?.click()}
-          disabled={uploading || reachedMax}
+          disabled={uploading || reachedMax || !photoConsent}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors disabled:opacity-50"
           style={{
             background: "hsl(20 60% 75% / 0.15)",
@@ -1316,11 +1372,13 @@ const ReviewItemCard = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  const photoConsent = useContext(StylistPhotoConsent);
 
   const handleFile = async (file: File) => {
+    if (!photoConsent) return;
     setUploading(true);
     try {
-      const path = await uploadFileToStorage(file, `review-${index + 1}`);
+      const path = await uploadFileToStorage(file, `review-${index + 1}`, photoConsent);
       if (path) {
         onChange({ photoPath: path, photoName: file.name });
       }
@@ -1358,7 +1416,7 @@ const ReviewItemCard = ({
         <div className="flex items-center gap-3">
           <button
             onClick={() => inputRef.current?.click()}
-            disabled={uploading}
+            disabled={uploading || !photoConsent}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors disabled:opacity-50"
             style={{
               background: "hsl(20 60% 75% / 0.15)",

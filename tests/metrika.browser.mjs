@@ -7,7 +7,7 @@ const checkWebKit = process.env.TEST_WEBKIT === "1";
 const browser = checkWebKit ? await webkit.launch() : await chromium.launch({ executablePath: process.env.TEST_CHROMIUM || undefined });
 const base = "https://aleksamois.ru";
 const preview = "https://preview.invalid";
-const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".webp": "image/webp" };
+const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".webp": "image/webp", ".ttf": "font/ttf", ".woff": "font/woff", ".woff2": "font/woff2" };
 try {
   for (const width of checkWebKit ? [390] : [320, 390, 768, 1024, 1440]) {
     const height = width === 320 ? 568 : 900;
@@ -48,7 +48,7 @@ try {
       await page.goto(url);
       await page.locator("footer details").filter({ hasText: "Настройки файлов браузера" }).waitFor();
       const testNotice = page.getByRole("complementary", { name: "Аналитика сайта" });
-      await testNotice.getByRole("button").click();
+      await testNotice.getByRole("button", { name: "Разрешить аналитику Яндекса" }).click();
       assert.equal(cloudflareRequests, 0);
       assert.equal(requests, 0);
       await page.evaluate(() => localStorage.removeItem("cookie_consent"));
@@ -67,20 +67,25 @@ try {
     const notice = page.getByRole("complementary", { name: "Аналитика сайта" });
     await notice.waitFor();
     assert.equal(await page.getByRole("dialog").count(), 0);
-    assert.equal(await notice.getByRole("button").count(), 1);
+    assert.equal(await notice.getByRole("button").count(), 2);
     assert.equal(requests, 0);
     const box = await notice.boundingBox();
     assert(box && box.x >= 0 && box.x + box.width <= width && box.y + box.height <= height);
     await page.clock.fastForward(13000);
-    await notice.waitFor({ state: "hidden" });
+    await notice.waitFor({ state: "visible" });
     assert.equal(requests, 0);
     assert.equal(await page.evaluate(() => localStorage.getItem("cookie_consent")), null);
+    await notice.getByRole("button", { name: "Отклонить аналитику Яндекса" }).click();
+    await notice.waitFor({ state: "hidden" });
+    assert.equal(requests, 0);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("cookie_consent")).consent.analytics), false);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("cookie_consent")).policyVersion), "2026-12-06");
 
     await page.locator("footer").getByRole("link", { name: "Цены", exact: true }).click();
     await page.waitForURL(/\/pricing$/);
     assert.equal(requests, 0);
 
-    await page.evaluate(() => sessionStorage.removeItem("metrika_notice_seen"));
+    await page.evaluate(() => localStorage.removeItem("cookie_consent"));
     await page.goto(base + "/?utm_source=synthetic&utm_medium=qa&utm_content=qa%40example.invalid&offer=private&yclid=123456");
     await notice.getByRole("button", { name: "Разрешить аналитику Яндекса" }).click();
     await page.waitForFunction(() => window.metrikaCalls?.some(call => call[1] === "hit"));

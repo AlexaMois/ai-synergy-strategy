@@ -31,7 +31,7 @@ export const getAnalyticsChoice = (): boolean | null => {
     const expiresAt = Date.parse(parsed?.expiresAt);
     const now = Date.now();
     const withinTtl = Number.isFinite(savedAt) && now >= savedAt && now - savedAt <= 365 * 86400000;
-    if (parsed?.version !== "v3" || (!withinTtl && !(expiresAt > now))) return null;
+    if (parsed?.version !== "v3" || parsed?.policyVersion !== "2026-12-06" || !withinTtl || !Number.isFinite(expiresAt) || expiresAt <= now || expiresAt > savedAt + 365 * 86400000) return null;
     return typeof parsed?.consent?.analytics === "boolean" ? parsed.consent.analytics : null;
   } catch {
     return null;

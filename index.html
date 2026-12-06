@@ -98,7 +98,7 @@
           var raw = localStorage.getItem('cookie_consent');
           if (!raw) { return false; }
           var parsed = JSON.parse(raw);
-          if (!parsed || parsed.version !== 'v3') { return false; }
+          if (!parsed || parsed.version !== 'v3' || parsed.policyVersion !== '2026-12-06') { return false; }
           if (!parsed.consent || parsed.consent.analytics !== true) { return false; }
           // Согласие действует 12 месяцев; без валидного срока — не запускаем
           var TTL = 365 * 24 * 60 * 60 * 1000;
@@ -106,8 +106,8 @@
           var expiresAt = parsed.expiresAt ? new Date(parsed.expiresAt).getTime() : NaN;
           var now = Date.now();
           var savedOk = isFinite(savedAt) && now - savedAt >= 0 && now - savedAt <= TTL;
-          var expiresOk = isFinite(expiresAt) && expiresAt > now;
-          if (!savedOk && !expiresOk) { return false; }
+          var expiresOk = isFinite(expiresAt) && expiresAt > now && expiresAt <= savedAt + TTL;
+          if (!savedOk || !expiresOk) { return false; }
           return true;
         } catch (e) { return false; }
       }
@@ -165,20 +165,8 @@
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/favicon.png">
     
-    <!-- Fonts - Optimized loading -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&family=Golos+Text:wght@400;600;700&subset=cyrillic&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&family=Golos+Text:wght@400;600;700&subset=cyrillic&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&family=Golos+Text:wght@400;600;700&subset=cyrillic&display=swap">
-    </noscript>
-    <!-- Neurostylist page fonts -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&subset=cyrillic&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&subset=cyrillic&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&subset=cyrillic&display=swap">
-    </noscript>
+    <!-- Local fonts: same families, self-hosted, SIL OFL -->
+    <link rel="stylesheet" href="/fonts/site-fonts.css">
     
     <!-- Cloudflare Web Analytics for the public site -->
     <script>
@@ -283,11 +271,7 @@
       }
     </style>
 
-    <!-- Pinyon Script (latin) + Cormorant Garamond + Marck Script — calligraphy + premium serif for НейроСтилист (non-blocking) -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Marck+Script&family=Pinyon+Script&subset=cyrillic&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Marck+Script&family=Pinyon+Script&subset=cyrillic&display=swap">
-    </noscript>
+
     
   
   
