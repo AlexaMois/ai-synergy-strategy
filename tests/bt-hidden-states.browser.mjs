@@ -347,6 +347,63 @@ try{
     await main.getByText("Заявка отправлена",{exact:true}).waitFor();
     mockSuccess=false;
    });
+   await record(width,"ai-practice-booking",page,async()=>{
+    await page.clock.setFixedTime(new Date("2026-12-07T10:00:00+07:00"));
+    try {
+      await visit(page,"/services/ai-practice?utm_source=max");
+      const main=page.locator("main.ai-practice");
+      assert.equal(await main.locator("h1").count(),1);
+      assert.match(await main.innerText(),/19 990 ₽/);
+      assert.match(await main.innerText(),/Татьяна Матчина/);
+      assert.equal(await main.locator(".ap-lessons li").count(),5);
+      assert(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+2),"course page horizontal overflow");
+      const hero=main.locator(".ap-hero a.bt-cta-primary");
+      await assertCTA(hero);
+      await screenshot(page,"ai-practice-hero",width);
+      await hero.click();
+      const form=main.locator("form.ap-form");
+      await form.getByLabel("Фамилия, имя, отчество").fill("Тестовый участник");
+      await form.getByLabel("Телефон").fill("+7 (999) 000-00-00");
+      await form.getByLabel("Профессия или должность").fill("Тестовая профессия");
+      await form.getByLabel("Какую задачу хотите решать с ИИ?").fill("Тестовая задача");
+      await form.getByRole("checkbox").check();
+      const submit=form.locator("button[type=submit]");
+      await assertCTA(submit);
+      mockSuccess=false;
+      await submit.click();
+      await form.getByRole("alert").waitFor();
+      assert.equal(await main.getByText("Заявка на бронирование принята").count(),0);
+      await screenshot(page,"ai-practice-error",width);
+      const request=page.waitForRequest(req=>req.url()==="https://forms.ci.invalid/short-lead"&&req.method()==="POST");
+      mockSuccess=true;
+      await submit.click();
+      const payload=(await request).postDataJSON();
+      assert.equal(payload.offerId,"expert-training");
+      assert.equal(payload.format,"training");
+      assert.equal(payload.phone,"+79990000000");
+      assert.equal(payload.consent,true);
+      assert.equal(payload.sourcePath,"/services/ai-practice");
+      assert.match(payload.task,/NR-COURSE-2026-12-14/);
+      assert.match(payload.task,/Рекламный канал: MAX/);
+      assert.match(payload.task,/Тестовая профессия/);
+      assert.match(payload.task,/Тестовая задача/);
+      assert.equal(payload.formName,"Обучение · предварительная бронь 14 декабря 2026");
+      const confirmation = main.getByRole("heading", { name: "Заявка на бронирование принята" });
+      await confirmation.waitFor();
+      await page.waitForFunction(() => {
+        const heading = document.querySelector(".ap-confirmation h3");
+        if (!heading || document.activeElement !== heading) return false;
+        const rect = heading.getBoundingClientRect();
+        return rect.top >= 85 && rect.bottom <= window.innerHeight;
+      });
+      assert.match(await main.locator(".ap-confirmation").innerText(),/ci-only/);
+      await screenshot(page,"ai-practice-success",width);
+      await page.clock.setFixedTime(new Date("2026-12-15T10:00:00+07:00"));
+      await visit(page,"/services/ai-practice/");
+      assert.equal(await main.locator("form.ap-form").count(),0);
+      await main.getByText("Набор завершён",{exact:true}).waitFor();
+    } finally { mockSuccess=false; await page.clock.setFixedTime(new Date()); }
+   });
    await record(width,"tender-viewer",page,async()=>{
     await visit(page,"/cases/neurotenderolog");await page.getByRole("button",{name:/Увеличить изображение:/}).first().click();
     const viewer=page.locator("dialog.bt-tender-viewer");await assertDialog(viewer,width);await closeInside(viewer,viewer.getByRole("button",{name:"Закрыть просмотр"}));
