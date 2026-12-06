@@ -1,0 +1,60 @@
+/* Isolated landing page, Black Titanium 2.1. */
+.ai-practice { max-width: 1120px; margin: auto; padding: 0 24px; color: #212121; background: #fff; line-height: 1.55; font-family: Raleway, Arial, sans-serif; }
+.ai-practice *, .ai-practice *::before, .ai-practice *::after { box-sizing: border-box; }
+.ai-practice h1,.ai-practice h2,.ai-practice h3 { font-family: "Golos Text", Arial, sans-serif; line-height: 1.18; margin: 0 0 16px; }
+.ai-practice h1 { font-size: 36px; font-weight: 700; max-width: 760px; }
+.ai-practice h2 { font-size: 28px; font-weight: 600; }
+.ai-practice h3 { font-size: 22px; font-weight: 600; }
+.ai-practice p { margin: 0 0 16px; }
+.ai-practice .ap-crumb { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin: 24px 0 12px; color: #505050; overflow-wrap: anywhere; }
+.ai-practice .ap-crumb a { text-decoration: underline; text-underline-offset: 3px; }
+.ai-practice .ap-hero { padding: 36px 36px 32px; background: #212121; background-image: linear-gradient(125deg,#181818,#303030 50%,#212121); color: #fff; border-radius: 20px; }
+.ai-practice .ap-hero h1,.ai-practice .ap-hero p { color: #fff; }
+.ai-practice .ap-intro { max-width: 760px; font-size: 18px; }
+.ai-practice .ap-hero .ap-tag { color: #3ddce8; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+.ai-practice .ap-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; border-top: 1px solid #717171; padding-top: 24px; margin: 24px 0; }
+.ai-practice .ap-facts b { display: block; font: italic 400 32px Georgia, serif; color: #3ddce8; white-space: nowrap; }
+.ai-practice .ap-facts span { font-size: 14px; color: #fff; }
+.ai-practice .ap-hero .ap-hero-note { font-size: 13px; color: #eee; margin: 10px 0 0; }
+.ai-practice .ap-section { padding: 42px 0; border-bottom: 1px solid #ddd; }
+.ai-practice .ap-two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 40px; }
+.ai-practice .ap-items > div { border-bottom: 1px solid #ddd; padding: 12px 0; }
+.ai-practice .ap-items > div:first-child { padding-top: 0; }
+.ai-practice .ap-items > div:last-child { border: 0; }
+.ai-practice .ap-items strong { display: block; margin-bottom: 4px; }
+.ai-practice .ap-items p { margin: 0; }
+.ai-practice .ap-lessons { list-style: none; padding: 0; margin: 0; }
+.ai-practice .ap-lessons li { display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 20px; padding: 20px 0; border-top: 1px solid #ddd; }
+.ai-practice .ap-lessons li:first-child { border-top: 0; padding-top: 0; }
+.ai-practice .ap-lessons time { font-weight: 700; font-size: 17px; }
+.ai-practice .ap-lessons li > div:first-child span { display: block; font-size: 13px; }
+.ai-practice .ap-lessons p { margin: 6px 0 0; }
+.ai-practice .ap-booking { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 44px; background: #f4f4f4; padding: 32px; border-radius: 16px; margin: 32px 0; scroll-margin-top: 100px; }
+.ai-practice .ap-price { font: italic 400 40px Georgia, serif; margin: 0 0 12px; }
+.ai-practice .ap-field { display: block; margin: 0 0 14px; font-weight: 600; }
+.ai-practice .ap-field input,.ai-practice .ap-field textarea { display: block; width: 100%; margin-top: 5px; border: 1px solid #777; background: #fff; color: #212121; border-radius: 8px; padding: 12px; font: inherit; font-weight: 400; }
+.ai-practice .ap-field input::placeholder,.ai-practice .ap-field textarea::placeholder { color: #595959; opacity: 1; }
+.ai-practice .ap-field textarea { resize: vertical; }
+.ai-practice .ap-check { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; margin: 16px 0 6px; }
+.ai-practice .ap-check input { flex-shrink: 0; margin-top: 4px; accent-color: #212121; }
+.ai-practice .ap-note { font-size: 13px; color: #505050; margin: 12px 0; }
+.ai-practice .ap-note a { color: #212121; text-decoration: underline; }
+.ai-practice .ap-error { color: #93251b; font-size: 14px; }
+.ai-practice .ap-confirmation { overflow-wrap: anywhere; }
+.ai-practice .ap-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.ai-practice :is(input,textarea,a,button):focus-visible { outline: 3px solid #212121; outline-offset: 3px; }
+.ai-practice .ap-hero :is(a,button):focus-visible { outline-color: #3ddce8; }
+@media (max-width: 700px) {
+  .ai-practice { padding: 0 16px; }
+  .ai-practice .ap-hero { padding: 24px 20px; }
+  .ai-practice .ap-intro { font-size: 16px; }
+  .ai-practice h1 { font-size: 28px; overflow-wrap: anywhere; }
+  .ai-practice h2 { font-size: 24px; }
+  .ai-practice h3 { font-size: 20px; }
+  .ai-practice .ap-facts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  .ai-practice .ap-facts b { font-size: clamp(22px,6.5vw,27px); }
+  .ai-practice .ap-two,.ai-practice .ap-booking { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .ai-practice .ap-section { padding: 30px 0; }
+  .ai-practice .ap-lessons li { grid-template-columns: 82px minmax(0,1fr); gap: 12px; }
+  .ai-practice .ap-booking { padding: 20px; }
+}

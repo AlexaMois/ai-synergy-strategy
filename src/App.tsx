@@ -32,6 +32,7 @@ const CommercialPricingPage = lazy(() => import("./pages/commercial/CommercialPa
 const StartPage = lazy(() => import("./pages/start/StartPage"));
 const AutomationHubPage = lazy(() => import("./pages/services/AutomationHubPage"));
 const TenderServicePage = lazy(() => import("./pages/services/TenderServicePage"));
+const AiPracticePage = lazy(() => import("./pages/services/AiPracticePage"));
 const ServiceDetailPage = lazy(() => import("./pages/services/ServiceDetailPage"));
 const PillarPage = lazy(() => import("./pages/services/PillarPage"));
 const CasesPage = lazy(() => import("./pages/CasesPage"));
@@ -122,6 +123,7 @@ const AppContent = () => {
           {/* Services */}
           <Route path="/services" element={<CommercialSolutions />} />
           <Route path="/services/automation" element={<AutomationHubPage />} />
+          <Route path="/services/ai-practice" element={<AiPracticePage />} />
           <Route path="/services/neurotenderolog" element={<TenderServicePage />} />
           <Route path="/services/neurotenderolog/" element={<TenderServicePage />} />
           {/* Legacy slugs → 301-style redirects to current service pages */}
