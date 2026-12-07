@@ -381,17 +381,28 @@ try{
         el.appendChild(probe);
         const expected = getComputedStyle(probe).backgroundImage;
         probe.remove();
-        return Array.from(el.querySelectorAll(".ap-facts > div:first-child, .ap-items > div:nth-child(6), .ap-lessons li:nth-child(5)"), node => ({
+        return Array.from(el.querySelectorAll(".ap-items > div:nth-child(6), .ap-lessons li:nth-child(5)"), node => ({
           expected, actual: getComputedStyle(node).backgroundImage, base: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color
         }));
       });
-      assert.equal(blueSurfaces.length, 3);
+      assert.equal(blueSurfaces.length, 2);
       for (const surface of blueSurfaces) {
         assert.equal(surface.actual, surface.expected, JSON.stringify(surface));
         assert.equal(surface.base, "rgb(198, 233, 237)", JSON.stringify(surface));
         assert.equal(surface.color, "rgb(33, 33, 33)", JSON.stringify(surface));
       }
 
+      // Owner-approved winter composition: typography-mounted hats, decorative crystal and flat hero metrics.
+      assert.equal(await main.locator(".ap-hatted").count(),2);
+      assert.equal(await main.locator(".ap-crystal").count(),1);
+      assert.equal(await main.locator(".ap-snow span").count(),28);
+      assert.equal(await main.locator(".ap-snow").evaluate(el=>getComputedStyle(el).pointerEvents),"none");
+      for (const hat of await main.locator(".ap-hatted").all()) {
+        assert.match(await hat.evaluate(el=>getComputedStyle(el,"::before").backgroundImage),/data:image\/svg\+xml/);
+        assert.equal(await hat.evaluate(el=>getComputedStyle(el,"::before").pointerEvents),"none");
+      }
+      assert.equal(await main.locator(".ap-facts > div:first-child b").evaluate(el=>getComputedStyle(el).color),"rgb(61, 220, 232)");
+      assert.equal(await main.locator(".ap-facts > div:first-child").evaluate(el=>getComputedStyle(el).backgroundImage),"none");
       await page.screenshot({path:folder+"/ai-practice-full-"+width+".png",fullPage:true,animations:"disabled"});
 
       const hero=main.locator(".ap-hero a.bt-cta-primary");
