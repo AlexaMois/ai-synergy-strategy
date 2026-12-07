@@ -30,3 +30,37 @@
 .ai-practice .ap-booking > div:first-child > h2 { padding-right: 66px; }
 .ai-practice .ap-booking > div:first-child::after { width: 59px; height: 46px; top: 0; right: 0; }
 @media (max-width: 700px) { .ai-practice .ap-hero::after { width: 51px; height: 40px; top: 8px; right: 10px; } .ai-practice .ap-hero .ap-tag { padding-right: 48px; } .ai-practice .ap-booking > div:first-child::after { width: 48px; height: 37px; } .ai-practice .ap-booking > div:first-child > h2 { padding-right: 51px; } }
+
+/* Approved Black Titanium Winter: local course presentation, December 2026. */
+.ai-practice .ap-hero,.ai-practice .ap-booking {
+  background-image:radial-gradient(ellipse at 85% 20%,rgba(61,220,232,.16),transparent 54%),linear-gradient(145deg,#303435,#151919 58%,#212121);
+}
+.ai-practice .ap-hero {padding:44px 40px 30px}
+.ai-practice .ap-hero::before,.ai-practice .ap-hero::after,.ai-practice .ap-booking>div:first-child::after{content:none;pointer-events:none}
+.ai-practice .ap-hero-layout{position:relative;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);align-items:center;gap:14px;z-index:1}
+.ai-practice .ap-hero-copy{min-width:0}
+.ai-practice .ap-hero .ap-tag{padding:0;margin:0 0 30px;color:#b9f4f7;letter-spacing:.11em}
+.ai-practice .ap-hero h1{max-width:680px;margin-bottom:20px}
+.ai-practice .ap-title-accent{color:#3DDCE8}
+.ai-practice .ap-hero .ap-intro{max-width:650px;margin-bottom:24px}
+.ai-practice .ap-hatted{position:relative;display:inline-block;white-space:nowrap;isolation:isolate}
+.ai-practice .ap-hatted::before{content:"";position:absolute;z-index:1;pointer-events:none;left:-.23em;top:-.66em;width:1.55em;height:1.05em;background:var(--ap-holiday-hat) center/contain no-repeat;transform:rotate(-13deg);filter:drop-shadow(0 2px 2px #0005)}
+.ai-practice #ap-results .ap-hatted::before{width:1.3em;height:.9em;left:-.05em;top:-.58em;transform:rotate(12deg)}
+.ai-practice .ap-crystal{width:100%;height:auto;max-width:350px;justify-self:center;display:block;filter:drop-shadow(0 0 18px #3ddce842)}
+.ai-practice .ap-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ai-practice .ap-snow span{position:absolute;display:block;color:#dbfaff;opacity:.42;line-height:1;text-shadow:0 0 6px #3ddce8;animation:ap-snow-drift 23s linear infinite}
+@keyframes ap-snow-drift{0%{transform:translate(0,-75px)}50%{transform:translate(12px,0)}100%{transform:translate(-5px,75px)}}
+.ai-practice .ap-facts{position:relative;z-index:1;border-top:1px solid #ffffff42;gap:0;padding-top:20px;margin:26px 0 0}
+.ai-practice .ap-facts>div:nth-child(n){background:transparent;color:#fff;border:0;border-radius:0;padding:0 18px;min-width:0}
+.ai-practice .ap-facts>div:first-child{padding-left:0}
+.ai-practice .ap-facts>div+div{border-left:1px solid #ffffff35}
+.ai-practice .ap-facts>div:nth-child(n) b{color:#3DDCE8}
+.ai-practice .ap-facts>div:nth-child(n) span{color:white}
+.ai-practice .ap-results-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:24px}
+.ai-practice .ap-results-heading h2{margin-bottom:0}
+.ai-practice .ap-results-heading>p{margin:0}
+.ai-practice .ap-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:24px}
+.ai-practice .ap-booking>div:first-child>h2{padding-right:0}
+@media(min-width:701px) and (max-width:900px){.ai-practice .ap-hero{padding:32px 28px}.ai-practice .ap-hero-layout{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.ai-practice .ap-facts b{font-size:27px}}
+@media(max-width:700px){.ai-practice .ap-hero{padding:26px 20px}.ai-practice .ap-hero-layout{grid-template-columns:minmax(0,1fr);gap:8px}.ai-practice .ap-hero .ap-tag{margin-bottom:26px;font-size:12px}.ai-practice .ap-crystal{max-width:190px}.ai-practice .ap-hero h1{font-size:28px}.ai-practice .ap-facts{gap:16px 0;margin-top:8px;padding-top:16px}.ai-practice .ap-facts>div:nth-child(n){padding:0 10px}.ai-practice .ap-facts>div:nth-child(odd){padding-left:0;border-left:0}.ai-practice .ap-facts>div:nth-child(even){border-left:1px solid #ffffff35}.ai-practice .ap-facts b{font-size:clamp(22px,6.5vw,27px)}.ai-practice .ap-results-heading{grid-template-columns:minmax(0,1fr);gap:10px}.ai-practice .ap-results-heading h2{line-height:1.35}.ai-practice .ap-booking>div:first-child>h2{padding-right:0}}
+@media(prefers-reduced-motion:reduce){.ai-practice .ap-snow span{animation:none}}
