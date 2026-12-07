@@ -19,7 +19,7 @@ jobs:
     env:
       # Isolated CI preview only: no production API credentials or live lead submissions.
       VITE_FORMS_BASE_URL: https://forms.ci.invalid
-      VITE_PHONE_MAX_CONSENT_VERSION: max-phone-2026-12-07-v1
+      VITE_PHONE_MAX_CONSENT_VERSION: max-phone-2026-12-07-v2
       VITE_SUPABASE_URL: https://supabase.ci.invalid
       VITE_SUPABASE_PUBLISHABLE_KEY: ci-preview-placeholder
       VITE_SUPABASE_PROJECT_ID: ci-preview
