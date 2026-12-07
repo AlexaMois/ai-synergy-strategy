@@ -134,6 +134,25 @@ function BookingForm() {
   );
 }
 
+function WinterCrystal() {
+  return <svg className="ap-crystal" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="ap-crystal-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" /></filter>
+      <g id="ap-crystal-arm"><path d="M180 180V38 M180 75l-25-25 M180 75l25-25 M180 117l-40-40 M180 117l40-40 M180 149l-21-21 M180 149l21-21 M180 38l-8 12 8 12 8-12Z" /></g>
+    </defs>
+    <g fill="none" stroke="#93dce3" strokeWidth="1" opacity=".36"><circle cx="180" cy="180" r="154" /><circle cx="180" cy="180" r="141" strokeDasharray="1 7" /><ellipse cx="180" cy="180" rx="172" ry="78" transform="rotate(32 180 180)" /><ellipse cx="180" cy="180" rx="172" ry="78" transform="rotate(-32 180 180)" /></g>
+    <g fill="none" stroke="#3DDCE8" strokeWidth="5" strokeLinecap="round" filter="url(#ap-crystal-glow)" opacity=".8">{[0,60,120,180,240,300].map(angle=><use key={angle} href="#ap-crystal-arm" transform={`rotate(${angle} 180 180)`} />)}</g>
+    <g fill="none" stroke="#d7fbff" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">{[0,60,120,180,240,300].map(angle=><use key={angle} href="#ap-crystal-arm" transform={`rotate(${angle} 180 180)`} />)}<path d="M180 144l31 18v36l-31 18-31-18v-36Z M180 162l16 9v18l-16 9-16-9v-18Z M180 144v72 M149 162l62 36 M211 162l-62 36" /></g>
+    <g fill="#e1fcff"><circle cx="34" cy="105" r="3" /><circle cx="322" cy="95" r="3" /><circle cx="310" cy="263" r="3" /><circle cx="93" cy="306" r="2" /></g>
+  </svg>;
+}
+
+function WinterSnow() {
+  return <div className="ap-snow" aria-hidden="true">{Array.from({ length: 28 }, (_, i) =>
+    <span key={i} style={{ left: `${(i * 37 + 3) % 98}%`, top: `${(i * 23) % 100}%`, animationDelay: `-${i * 1.7}s`, animationDuration: `${17 + i % 12}s`, fontSize: i % 5 === 0 ? 13 : 9 }}>{i % 5 === 0 ? "❄" : "·"}</span>
+  )}</div>;
+}
+
 export default function AiPracticePage() {
   const [closed, setClosed] = useState(() => Date.now() >= DEADLINE);
   useEffect(() => {
@@ -146,22 +165,28 @@ export default function AiPracticePage() {
     <main className="ai-practice">
       <nav className="ap-crumb" aria-label="Хлебные крошки"><Link to="/">Главная</Link><span aria-hidden="true"> · </span><Link to="/services/digital-tools-program">Обучение</Link><span aria-hidden="true"> · </span><span aria-current="page">Практический курс</span></nav>
       <section className="ap-hero" aria-labelledby="ap-title">
-        <p className="ap-tag">Очное обучение · Красноярск</p>
-        <h1 id="ap-title">{TITLE}</h1>
-        <p className="ap-intro">Пять практических занятий в компьютерном классе. Освойте ИИ и создайте цифрового помощника под свою профессию.</p>
+        <WinterSnow />
+        <div className="ap-hero-layout">
+          <div className="ap-hero-copy">
+            <p className="ap-tag">Очный декабрьский курс · Красноярск</p>
+            <h1 id="ap-title" aria-label={TITLE}><span className="ap-hatted">И</span>скусственный интеллект: от первого запроса до <span className="ap-title-accent">собственного цифрового помощника</span></h1>
+            <p className="ap-intro">Пять практических занятий в компьютерном классе. Освойте ИИ и создайте цифрового помощника под свою профессию.</p>
+            {closed ? <p className="ap-hero-note">Приём заявок на этот поток завершён.</p> : <>
+              <PillButton href="#booking">Забронировать место</PillButton>
+              <p className="ap-hero-note">Предварительное бронирование без оплаты</p>
+            </>}
+          </div>
+          <WinterCrystal />
+        </div>
         <div className="ap-facts">
           <div><b>19 990 ₽</b><span>Полный курс</span></div>
           <div><b>12</b><span>Мест для взрослых</span></div>
           <div><b>14–22</b><span>Декабря 2026 года</span></div>
           <div><b>20</b><span>Академических часов</span></div>
         </div>
-        {closed ? <p className="ap-hero-note">Приём заявок на этот поток завершён.</p> : <>
-          <PillButton href="#booking">Забронировать место</PillButton>
-          <p className="ap-hero-note">Предварительное бронирование без оплаты</p>
-        </>}
       </section>
       <section className="ap-section ap-two" aria-labelledby="ap-results">
-        <div><h2 id="ap-results">Что вы получите</h2><p>Рабочие инструменты и навыки, которые останутся у вас после курса.</p></div>
+        <div className="ap-results-heading"><div><p className="ap-kicker">Практический результат</p><h2 id="ap-results">Что вы получите к <span className="ap-hatted">22</span> декабря</h2></div><p>Рабочие инструменты и навыки, которые останутся у вас после курса.</p></div>
         <div className="ap-items">{outcomes.map(([title, detail]) => <div key={title}><strong>{title}</strong><p>{detail}</p></div>)}</div>
       </section>
       <section className="ap-section ap-two" aria-labelledby="ap-program">
