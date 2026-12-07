@@ -357,6 +357,25 @@ try{
       assert.match(await main.innerText(),/Татьяна Матчина/);
       assert.equal(await main.locator(".ap-lessons li").count(),5);
       assert(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+2),"course page horizontal overflow");
+      // Regression: global heading and paragraph colors must not override dark course panels.
+      const contrastEvidence = await main.evaluate(el => {
+        const selectors = [
+          ".ap-hero h1", ".ap-hero .ap-intro", ".ap-hero .ap-hero-note",
+          "#ap-program", '[aria-labelledby="ap-program"] > div:first-child > p',
+          "#ap-booking-title", ".ap-booking > div:first-child > p:not(.ap-price)",
+          ".ap-booking > div:first-child > p > strong"
+        ];
+        return selectors.flatMap(selector => Array.from(el.querySelectorAll(selector), node => ({
+          selector, text: node.textContent, color: getComputedStyle(node).color
+        })));
+      });
+      assert(contrastEvidence.length >= 9, JSON.stringify(contrastEvidence));
+      for (const item of contrastEvidence) assert.equal(item.color, "rgb(255, 255, 255)", JSON.stringify(item));
+      assert.equal(await main.locator(".ap-price").evaluate(el=>getComputedStyle(el).color),"rgb(61, 220, 232)");
+      assert.equal(await main.locator(".ap-form .ap-field input").first().evaluate(el=>getComputedStyle(el).color),"rgb(33, 33, 33)");
+      assert.equal(await main.locator(".ap-hero").evaluate(el=>getComputedStyle(el,"::after").pointerEvents),"none");
+      await page.screenshot({path:folder+"/ai-practice-full-"+width+".png",fullPage:true,animations:"disabled"});
+
       const hero=main.locator(".ap-hero a.bt-cta-primary");
       await assertCTA(hero);
       await screenshot(page,"ai-practice-hero",width);
