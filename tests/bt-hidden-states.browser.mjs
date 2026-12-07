@@ -374,6 +374,24 @@ try{
       assert.equal(await main.locator(".ap-price").evaluate(el=>getComputedStyle(el).color),"rgb(61, 220, 232)");
       assert.equal(await main.locator(".ap-form .ap-field input").first().evaluate(el=>getComputedStyle(el).color),"rgb(33, 33, 33)");
       assert.equal(await main.locator(".ap-hero").evaluate(el=>getComputedStyle(el,"::after").pointerEvents),"none");
+      // Match the exact canonical blue titanium surface, not the cyan accent.
+      const blueSurfaces = await main.evaluate(el => {
+        const probe = document.createElement("div");
+        probe.style.backgroundImage = "repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 2px),linear-gradient(115deg,#9CCBD1,#E0F8FA 30%,#A5D4DA 58%,#C6E9ED 80%,#9CCBD1)";
+        el.appendChild(probe);
+        const expected = getComputedStyle(probe).backgroundImage;
+        probe.remove();
+        return Array.from(el.querySelectorAll(".ap-facts > div:first-child, .ap-items > div:nth-child(6), .ap-lessons li:nth-child(5)"), node => ({
+          expected, actual: getComputedStyle(node).backgroundImage, base: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color
+        }));
+      });
+      assert.equal(blueSurfaces.length, 3);
+      for (const surface of blueSurfaces) {
+        assert.equal(surface.actual, surface.expected, JSON.stringify(surface));
+        assert.equal(surface.base, "rgb(198, 233, 237)", JSON.stringify(surface));
+        assert.equal(surface.color, "rgb(33, 33, 33)", JSON.stringify(surface));
+      }
+
       await page.screenshot({path:folder+"/ai-practice-full-"+width+".png",fullPage:true,animations:"disabled"});
 
       const hero=main.locator(".ap-hero a.bt-cta-primary");
