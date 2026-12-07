@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import PhoneMaxConsent from "@/components/PhoneMaxConsent";
+import { phoneMaxConsentInput, phoneMaxConsentPayload } from "@/lib/phoneMaxConsent";
 import { Link } from "react-router-dom";
 import PillButton from "@/components/PillButton";
 import Footer from "@/components/Footer";
@@ -83,6 +85,7 @@ function BookingForm() {
       const result = await submitForm("short-lead", {
         name, phone, offerId: "expert-training", format: "training", sourcePath: PATH,
         formName: FORM_NAME, task: request, consent: true,
+        ...phoneMaxConsentPayload(data.get(phoneMaxConsentInput) === "on"),
         website: String(data.get("website") ?? ""),
       });
       if (result.ok && result.recordId) {
@@ -127,6 +130,7 @@ function BookingForm() {
         <label htmlFor="ap-consent">Даю согласие на обработку персональных данных для записи на курс.</label>
       </div>
       <p className="ap-note"><Link to="/legal/consent" target="_blank" rel="noopener noreferrer">Текст согласия на обработку персональных данных</Link></p>
+      <PhoneMaxConsent />
       {error && <p className="ap-error" role="alert">{error}</p>}
       <PillButton type="submit" disabled={status === "sending"}>{status === "sending" ? "Отправляем заявку…" : "Забронировать место"}</PillButton>
       <p className="ap-note">Предварительное бронирование без оплаты.</p>

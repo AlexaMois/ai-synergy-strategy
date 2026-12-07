@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
+import { phoneMaxConsentVersion } from "@/lib/phoneMaxConsent";
 
 const Consent = () => {
   return (
@@ -78,6 +79,11 @@ const Consent = () => {
             <section>
               <h2 className="!text-2xl sm:!text-3xl md:!text-4xl !font-semibold !leading-tight text-foreground mb-3">5. Передача данных третьим лицам</h2>
               <p className="mb-3">Персональные данные могут передаваться третьим лицам исключительно в целях исполнения обязательств перед субъектом ПДн (подрядчики, сервисы хранения документов на серверах РФ) при наличии договора поручения обработки ПДн.</p>
+              {phoneMaxConsentVersion && (
+                <p className="mb-3">Передача телефона в MAX для ответа на заявку оформляется отдельным
+                  добровольным согласием в форме сайта. Общее согласие на обработку заявки охватывает
+                  действия, описанные в настоящем документе.</p>
+              )}
               <p className="mb-3">Трансграничная передача данных (в том числе через сервисы Google LLC, США) осуществляется только с отдельного согласия субъекта на передачу данных за рубеж (отмечается ниже) и при условии уведомления Роскомнадзора.</p>
               <p className="mb-2">☐ Я даю согласие на трансграничную передачу моих персональных данных на серверы Google LLC (США) в целях аналитики посещаемости Сайта (Google Analytics, Google Tag Manager). Я уведомлён(а), что данные будут обрабатываться на серверах за пределами РФ.</p>
               <p>☐ Я не даю согласие на трансграничную передачу. Мои данные обрабатываются только на серверах в РФ.</p>
