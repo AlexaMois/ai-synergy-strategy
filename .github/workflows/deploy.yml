@@ -33,6 +33,7 @@ jobs:
         run: npm run build
         env:
           VITE_FORMS_BASE_URL: ${{ vars.VITE_FORMS_BASE_URL || 'https://forms.aleksamois.ru' }}
+          VITE_PHONE_MAX_CONSENT_VERSION: ${{ vars.VITE_PHONE_MAX_CONSENT_VERSION }}
           # Раньше эти значения приезжали из файла .env в репозитории. Файл убран,
           # поэтому их обязан подставлять CI: без них сборка тихо соберётся, но
           # портал, админка и MCP на боевом сайте перестанут работать.

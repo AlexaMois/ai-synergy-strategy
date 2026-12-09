@@ -19,6 +19,7 @@ jobs:
     env:
       # Isolated CI preview only: no production API credentials or live lead submissions.
       VITE_FORMS_BASE_URL: https://forms.ci.invalid
+      VITE_PHONE_MAX_CONSENT_VERSION: max-phone-2026-12-07-v2
       VITE_SUPABASE_URL: https://supabase.ci.invalid
       VITE_SUPABASE_PUBLISHABLE_KEY: ci-preview-placeholder
       VITE_SUPABASE_PROJECT_ID: ci-preview
@@ -46,6 +47,8 @@ jobs:
       - name: Build production preview
         id: build
         run: npm run build
+      - name: Verify consent evidence mapping
+        run: node --test forms-handler/phone-consent.test.mjs
       - name: SEO contract (static HTML and sitemap)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: node tests/seo-contract.mjs
