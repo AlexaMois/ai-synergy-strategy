@@ -287,6 +287,12 @@
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/blog/lovable-bolt-replit-dlya-biznesa": {
+      "title": "Lovable, Bolt и Replit: как создать приложение для бизнеса с помощью ИИ | НейроРешения",
+      "description": "Сравнение Lovable, Bolt и Replit, создание рабочей версии приложения, расчёт окупаемости, безопасность и контроль над цифровыми активами компании.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/blog/openclaw-dlya-biznesa-msp": {
       "title": "OpenClaw для бизнеса: 3 сценария, риски и экономика внедрения | НейроРешения",
       "description": "Три сценария OpenClaw, границы доступа, расходы на модели и эксплуатацию, критерии выбора между настройкой агента и разработкой.",
