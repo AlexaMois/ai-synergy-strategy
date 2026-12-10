@@ -58,6 +58,8 @@ const BlogRichContent = ({ blocks }: { blocks: BlogRichBlock[] }) => (
           return <p key={index} className="text-lg text-foreground leading-relaxed">Пройдите <Link className="text-foreground underline underline-offset-4" to="/start/">бесплатную проверку бизнес-процесса</Link> или изучите <Link className="text-foreground underline underline-offset-4" to="/ai-agents/hermes/">варианты установки и внедрения Hermes</Link>.</p>;
         case "link":
           return <p key={index}><Link className="text-foreground underline underline-offset-4" to={block.href ?? "/start/"}>{block.text}</Link>.</p>;
+        case "messengerSources":
+          return <p key={index} className="text-base text-muted-foreground">Источники: <a className="text-foreground underline underline-offset-4" href="https://core.telegram.org/bots/api">документация Telegram</a>, <a className="text-foreground underline underline-offset-4" href="https://dev.max.ru/docs-api/">документация MAX для бизнеса</a>, <a className="text-foreground underline underline-offset-4" href="https://dev.max.ru/docs/chatbots/bots-create/create">порядок создания и модерации ботов MAX</a>.</p>;
         case "comparisonSources":
           return <p key={index} className="text-base text-muted-foreground">Источники: <a className="text-foreground underline underline-offset-4" href="https://docs.openclaw.ai/">официальная документация OpenClaw</a> и <a className="text-foreground underline underline-offset-4" href="https://hermes-agent.nousresearch.com/docs/">официальная документация Hermes Agent</a>.</p>;
         case "source":

@@ -269,6 +269,12 @@
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/blog/ii-agent-telegram-max": {
+      "title": "ИИ-агент в Telegram и MAX: как поручать задачи и получать результат | НейроРешения",
+      "description": "Как организовать работу ИИ-агента в Telegram и MAX: заявки, голосовые поручения, интеграции, безопасность, стоимость внедрения и расчёт экономии времени.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/blog/openclaw-dlya-biznesa-msp": {
       "title": "OpenClaw для бизнеса: 3 сценария, риски и экономика внедрения | НейроРешения",
       "description": "Три сценария OpenClaw, границы доступа, расходы на модели и эксплуатацию, критерии выбора между настройкой агента и разработкой.",
