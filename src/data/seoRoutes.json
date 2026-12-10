@@ -281,6 +281,12 @@
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/blog/mcp-dlya-biznesa": {
+      "title": "MCP для бизнеса: как подключить ИИ-агента к 1С, системе управления клиентами и документам | НейроРешения",
+      "description": "Как подключить ИИ-агента к корпоративным программам через MCP, организовать сверку заказов, ограничить полномочия и контролировать безопасность.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/blog/openclaw-dlya-biznesa-msp": {
       "title": "OpenClaw для бизнеса: 3 сценария, риски и экономика внедрения | НейроРешения",
       "description": "Три сценария OpenClaw, границы доступа, расходы на модели и эксплуатацию, критерии выбора между настройкой агента и разработкой.",
