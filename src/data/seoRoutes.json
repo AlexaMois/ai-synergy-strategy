@@ -257,6 +257,42 @@
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/blog/hermes-agent-dlya-biznesa": {
+      "title": "Hermes Agent: что это, как работает и что умеет делать для бизнеса | НейроРешения",
+      "description": "Что такое Hermes Agent, какие задачи он решает для руководителя, как устроена память и инструменты, сколько стоит внедрение и как оценить экономию времени.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/openclaw-ili-hermes-agent": {
+      "title": "OpenClaw или Hermes Agent: какой ИИ-агент выбрать для бизнеса в 2026 году | НейроРешения",
+      "description": "Сравнение OpenClaw и Hermes Agent: архитектура, рабочие роли, память, стоимость эксплуатации, полномочия и критерии испытаний на задачах бизнеса.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/ii-agent-telegram-max": {
+      "title": "ИИ-агент в Telegram и MAX: как поручать задачи и получать результат | НейроРешения",
+      "description": "Как организовать работу ИИ-агента в Telegram и MAX: заявки, голосовые поручения, интеграции, безопасность, стоимость внедрения и расчёт экономии времени.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/claude-code-codex-cursor-opencode": {
+      "title": "Claude Code, Codex, Cursor и OpenCode: какой ИИ выбрать для разработки программ | НейроРешения",
+      "description": "Сравнение инструментов разработки с ИИ: возможности, стоимость, безопасность, контроль исходного кода и независимость цифровых решений бизнеса.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/mcp-dlya-biznesa": {
+      "title": "MCP для бизнеса: как подключить ИИ-агента к 1С, системе управления клиентами и документам | НейроРешения",
+      "description": "Как подключить ИИ-агента к корпоративным программам через MCP, организовать сверку заказов, ограничить полномочия и контролировать безопасность.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/lovable-bolt-replit-dlya-biznesa": {
+      "title": "Lovable, Bolt и Replit: как создать приложение для бизнеса с помощью ИИ | НейроРешения",
+      "description": "Сравнение Lovable, Bolt и Replit, создание рабочей версии приложения, расчёт окупаемости, безопасность и контроль над цифровыми активами компании.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/blog/openclaw-dlya-biznesa-msp": {
       "title": "OpenClaw для бизнеса: 3 сценария, риски и экономика внедрения | НейроРешения",
       "description": "Три сценария OpenClaw, границы доступа, расходы на модели и эксплуатацию, критерии выбора между настройкой агента и разработкой.",

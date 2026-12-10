@@ -9,7 +9,7 @@ import PhotoLightbox from "@/components/PhotoLightbox";
 import PillButton from "@/components/PillButton";
 import FAQTeaser from "@/components/FAQTeaser";
 import { Calendar, Clock, ArrowLeft, ArrowRight, Quote, CheckCircle2 } from "lucide-react";
-import { getBlogPostBySlug, getRelatedPosts, type BlogImage } from "@/data/blogPosts";
+import { getBlogPostBySlug, getRelatedPosts, type BlogImage, type BlogRichBlock } from "@/data/blogPosts";
 import PageTransition from "@/components/PageTransition";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import { trackCTAClick } from "@/utils/analytics";
@@ -31,6 +31,44 @@ const BlogPostImageCompact = ({ image, onClick }: { image: BlogImage; onClick?: 
       {image.alt}
     </figcaption>
   </figure>
+);
+
+const BlogRichContent = ({ blocks }: { blocks: BlogRichBlock[] }) => (
+  <div className="space-y-4">
+    {blocks.map((block, index) => {
+      switch (block.kind) {
+        case "paragraph":
+          return <p key={index} className="text-lg text-muted-foreground leading-relaxed whitespace-pre-line">{block.text}</p>;
+        case "bold":
+          return <p key={index} className="text-lg text-foreground leading-relaxed"><strong>{block.text}</strong></p>;
+        case "heading":
+          return <h3 key={index} className="text-foreground font-semibold">{block.text}</h3>;
+        case "list":
+          return <ul key={index} className="list-disc pl-6 space-y-2 text-base text-muted-foreground">{block.items?.map((item, i) => <li key={i}>{item}</li>)}</ul>;
+        case "ordered":
+          return <ol key={index} className="list-decimal pl-6 space-y-2 text-base text-muted-foreground">{block.items?.map((item, i) => <li key={i}>{item}</li>)}</ol>;
+        case "table":
+          return <div key={index} className="w-full overflow-x-auto rounded-xl border border-border">
+            <table className="w-full table-fixed text-left text-sm sm:text-base text-[#212121] bg-white break-words my-0">
+              <thead className="bg-[#212121] text-white"><tr>{block.rows?.[0]?.map((cell, i) => <th scope="col" key={i} className="p-3 sm:p-4 text-white">{cell}</th>)}</tr></thead>
+              <tbody>{block.rows?.slice(1).map((row, i) => <tr key={i} className="border-t border-border">{row.map((cell, j) => j === 0 ? <th scope="row" key={j} className="p-3 sm:p-4 font-medium text-[#212121]">{cell}</th> : <td key={j} className="p-3 sm:p-4 align-top text-[#212121]">{cell}</td>)}</tr>)}</tbody>
+            </table>
+          </div>;
+        case "cta":
+          return <p key={index} className="text-lg text-foreground leading-relaxed">Пройдите <Link className="text-foreground underline underline-offset-4" to="/start/">бесплатную проверку бизнес-процесса</Link> или изучите <Link className="text-foreground underline underline-offset-4" to="/ai-agents/hermes/">варианты установки и внедрения Hermes</Link>.</p>;
+        case "link":
+          return <p key={index}><Link className="text-foreground underline underline-offset-4" to={block.href ?? "/start/"}>{block.text}</Link>.</p>;
+        case "inlineLinks":
+          return <p key={index} className="text-lg text-muted-foreground leading-relaxed">{block.text}{block.links?.map((link, i) => <span key={i}>{i > 0 ? (block.separator ?? ", ") : ""}{link.href.startsWith("/") ? <Link className="text-foreground underline underline-offset-4" to={link.href}>{link.label}</Link> : <a className="text-foreground underline underline-offset-4" href={link.href}>{link.label}</a>}</span>)}.</p>;
+        case "messengerSources":
+          return <p key={index} className="text-base text-muted-foreground">Источники: <a className="text-foreground underline underline-offset-4" href="https://core.telegram.org/bots/api">документация Telegram</a>, <a className="text-foreground underline underline-offset-4" href="https://dev.max.ru/docs-api/">документация MAX для бизнеса</a>, <a className="text-foreground underline underline-offset-4" href="https://dev.max.ru/docs/chatbots/bots-create/create">порядок создания и модерации ботов MAX</a>.</p>;
+        case "comparisonSources":
+          return <p key={index} className="text-base text-muted-foreground">Источники: <a className="text-foreground underline underline-offset-4" href="https://docs.openclaw.ai/">официальная документация OpenClaw</a> и <a className="text-foreground underline underline-offset-4" href="https://hermes-agent.nousresearch.com/docs/">официальная документация Hermes Agent</a>.</p>;
+        case "source":
+          return <p key={index} className="text-base text-muted-foreground">Источник: <a className="text-foreground underline underline-offset-4" href="https://hermes-agent.nousresearch.com/docs/">официальная документация Hermes Agent</a>.</p>;
+      }
+    })}
+  </div>
 );
 
 const BlogPost = () => {
@@ -62,7 +100,7 @@ const BlogPost = () => {
     const isoDate = dateMatch
       ? `${dateMatch[3]}-${russianMonths[dateMatch[2]] || '01'}-${dateMatch[1].padStart(2, '0')}`
       : post.date;
-    const wordCount = [post.content.intro, ...post.content.sections.map(s => s.content), post.content.conclusion]
+    const wordCount = [post.content.intro, ...post.content.sections.flatMap(s => [s.content, ...(s.rich ?? []).flatMap(block => [block.text ?? '', ...(block.items ?? []), ...(block.rows ?? []).flat()])]), post.content.conclusion]
       .join(' ').split(/\s+/).length;
     const articleImage = post.content.introImage?.src
       ? (post.content.introImage.src.startsWith('http') ? post.content.introImage.src : `https://aleksamois.ru${post.content.introImage.src}`)
@@ -294,6 +332,8 @@ const BlogPost = () => {
                     </div>
                   )}
 
+                  {section.rich && <BlogRichContent blocks={section.rich} />}
+
                   {/* Multiple images in compact grid */}
                   {hasImages && (
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
@@ -311,7 +351,7 @@ const BlogPost = () => {
             })}
 
             {/* Conclusion with quote styling */}
-            <div className="bg-primary/10 rounded-2xl p-4 sm:p-6 md:p-8 my-12 relative overflow-hidden">
+            {post.content.conclusion && <div className="bg-primary/10 rounded-2xl p-4 sm:p-6 md:p-8 my-12 relative overflow-hidden">
               <Quote className="absolute top-4 right-4 h-12 w-12 text-primary/15" />
               <p className="text-lg text-muted-foreground leading-relaxed font-medium whitespace-pre-line relative z-10">
                 {post.content.conclusion.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
@@ -330,7 +370,7 @@ const BlogPost = () => {
                   )
                 )}
               </p>
-            </div>
+            </div>}
 
             {/* Lead magnet banner for checklist article */}
             {post.slug === 'testirovanie-ii-assistenta-baza-znanii' && (
