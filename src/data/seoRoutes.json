@@ -275,6 +275,12 @@
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/blog/claude-code-codex-cursor-opencode": {
+      "title": "Claude Code, Codex, Cursor и OpenCode: какой ИИ выбрать для разработки программ | НейроРешения",
+      "description": "Сравнение инструментов разработки с ИИ: возможности, стоимость, безопасность, контроль исходного кода и независимость цифровых решений бизнеса.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/blog/openclaw-dlya-biznesa-msp": {
       "title": "OpenClaw для бизнеса: 3 сценария, риски и экономика внедрения | НейроРешения",
       "description": "Три сценария OpenClaw, границы доступа, расходы на модели и эксплуатацию, критерии выбора между настройкой агента и разработкой.",

@@ -58,6 +58,8 @@ const BlogRichContent = ({ blocks }: { blocks: BlogRichBlock[] }) => (
           return <p key={index} className="text-lg text-foreground leading-relaxed">Пройдите <Link className="text-foreground underline underline-offset-4" to="/start/">бесплатную проверку бизнес-процесса</Link> или изучите <Link className="text-foreground underline underline-offset-4" to="/ai-agents/hermes/">варианты установки и внедрения Hermes</Link>.</p>;
         case "link":
           return <p key={index}><Link className="text-foreground underline underline-offset-4" to={block.href ?? "/start/"}>{block.text}</Link>.</p>;
+        case "inlineLinks":
+          return <p key={index} className="text-lg text-muted-foreground leading-relaxed">{block.text}{block.links?.map((link, i) => <span key={i}>{i > 0 ? (block.separator ?? ", ") : ""}{link.href.startsWith("/") ? <Link className="text-foreground underline underline-offset-4" to={link.href}>{link.label}</Link> : <a className="text-foreground underline underline-offset-4" href={link.href}>{link.label}</a>}</span>)}.</p>;
         case "messengerSources":
           return <p key={index} className="text-base text-muted-foreground">Источники: <a className="text-foreground underline underline-offset-4" href="https://core.telegram.org/bots/api">документация Telegram</a>, <a className="text-foreground underline underline-offset-4" href="https://dev.max.ru/docs-api/">документация MAX для бизнеса</a>, <a className="text-foreground underline underline-offset-4" href="https://dev.max.ru/docs/chatbots/bots-create/create">порядок создания и модерации ботов MAX</a>.</p>;
         case "comparisonSources":
