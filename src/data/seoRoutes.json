@@ -263,6 +263,12 @@
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/blog/openclaw-ili-hermes-agent": {
+      "title": "OpenClaw или Hermes Agent: какой ИИ-агент выбрать для бизнеса в 2026 году | НейроРешения",
+      "description": "Сравнение OpenClaw и Hermes Agent: архитектура, рабочие роли, память, стоимость эксплуатации, полномочия и критерии испытаний на задачах бизнеса.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/blog/openclaw-dlya-biznesa-msp": {
       "title": "OpenClaw для бизнеса: 3 сценария, риски и экономика внедрения | НейроРешения",
       "description": "Три сценария OpenClaw, границы доступа, расходы на модели и эксплуатацию, критерии выбора между настройкой агента и разработкой.",

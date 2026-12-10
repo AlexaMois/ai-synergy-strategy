@@ -56,6 +56,10 @@ const BlogRichContent = ({ blocks }: { blocks: BlogRichBlock[] }) => (
           </div>;
         case "cta":
           return <p key={index} className="text-lg text-foreground leading-relaxed">Пройдите <Link className="text-foreground underline underline-offset-4" to="/start/">бесплатную проверку бизнес-процесса</Link> или изучите <Link className="text-foreground underline underline-offset-4" to="/ai-agents/hermes/">варианты установки и внедрения Hermes</Link>.</p>;
+        case "link":
+          return <p key={index}><Link className="text-foreground underline underline-offset-4" to={block.href ?? "/start/"}>{block.text}</Link>.</p>;
+        case "comparisonSources":
+          return <p key={index} className="text-base text-muted-foreground">Источники: <a className="text-foreground underline underline-offset-4" href="https://docs.openclaw.ai/">официальная документация OpenClaw</a> и <a className="text-foreground underline underline-offset-4" href="https://hermes-agent.nousresearch.com/docs/">официальная документация Hermes Agent</a>.</p>;
         case "source":
           return <p key={index} className="text-base text-muted-foreground">Источник: <a className="text-foreground underline underline-offset-4" href="https://hermes-agent.nousresearch.com/docs/">официальная документация Hermes Agent</a>.</p>;
       }
@@ -343,7 +347,7 @@ const BlogPost = () => {
             })}
 
             {/* Conclusion with quote styling */}
-            <div className="bg-primary/10 rounded-2xl p-4 sm:p-6 md:p-8 my-12 relative overflow-hidden">
+            {post.content.conclusion && <div className="bg-primary/10 rounded-2xl p-4 sm:p-6 md:p-8 my-12 relative overflow-hidden">
               <Quote className="absolute top-4 right-4 h-12 w-12 text-primary/15" />
               <p className="text-lg text-muted-foreground leading-relaxed font-medium whitespace-pre-line relative z-10">
                 {post.content.conclusion.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
@@ -362,7 +366,7 @@ const BlogPost = () => {
                   )
                 )}
               </p>
-            </div>
+            </div>}
 
             {/* Lead magnet banner for checklist article */}
             {post.slug === 'testirovanie-ii-assistenta-baza-znanii' && (
