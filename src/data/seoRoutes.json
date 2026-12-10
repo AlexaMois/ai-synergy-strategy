@@ -257,6 +257,12 @@
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/blog/hermes-agent-dlya-biznesa": {
+      "title": "Hermes Agent: что это, как работает и что умеет делать для бизнеса | НейроРешения",
+      "description": "Что такое Hermes Agent, какие задачи он решает для руководителя, как устроена память и инструменты, сколько стоит внедрение и как оценить экономию времени.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/blog/openclaw-dlya-biznesa-msp": {
       "title": "OpenClaw для бизнеса: 3 сценария, риски и экономика внедрения | НейроРешения",
       "description": "Три сценария OpenClaw, границы доступа, расходы на модели и эксплуатацию, критерии выбора между настройкой агента и разработкой.",
