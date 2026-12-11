@@ -116,8 +116,11 @@ try {
     assert.deepEqual(await page.evaluate(() => [...new Set(window.metrikaCalls.map(call => call[0]))]), [106050098]);
     if (!checkWebKit) {
       await page.goto(base + "/materials/plaud-guide/");
+      const webLogin = page.getByRole("link", { name: "Открыть PLAUD Web", exact: true });
+      await webLogin.waitFor({ state: "visible" });
+      assert.equal(await webLogin.getAttribute("href"), "https://web.plaud.ai/");
       await page.getByRole("link", { name: "ИИ-агент для протоколов из PLAUD" }).click();
-      await page.waitForURL(/\/mini-agents\/plaud-meetings$/);
+      await page.waitForURL(/\/mini-agents\/plaud-meetings\/$/);
       await page.getByRole("heading", { level: 1, name: /протоколы и поручения из PLAUD/i }).waitFor();
       await page.goto(base + "/services/digital-solution-design/");
       await page.getByRole("heading", { level: 1 }).waitFor();

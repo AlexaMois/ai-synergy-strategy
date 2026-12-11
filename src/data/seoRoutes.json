@@ -198,8 +198,8 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/materials/plaud-guide": {
-      "title": "PLAUD Note: инструкция на русском языке | НейроРешения",
-      "description": "Как выбрать модель, записать встречу, получить расшифровку и краткое содержание, проверить минуты и экспортировать результат.",
+      "title": "PLAUD Note: инструкция на русском и вход в PLAUD Web | НейроРешения",
+      "description": "Вход в личный кабинет с компьютера, синхронизация записей, расшифровка и сохранение итогов встречи. Инструкция на русском языке.",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
