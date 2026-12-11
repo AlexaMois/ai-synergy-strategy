@@ -159,6 +159,7 @@ const AutomationHubPage = () => (
             <Link to="/services/digital-audit" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Комплексный аудит · от 116 000 ₽</Link>
             <Link to="/services/digital-solution-design" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Индивидуальное программное решение</Link>
             <Link to="/services/avtomatizaciya-biznes-processov" className="bt-cta-text rounded-full border border-border px-4 py-3">Как автоматизировать бизнес-процесс</Link>
+            <Link to="/services/vnedrenie-ii-v-biznes/" className="bt-cta-text rounded-full border border-border px-4 py-3">Как проходит пилот внедрения ИИ</Link>
             <Link to="/services/cifrovizaciya-biznesa" className="bt-cta-text rounded-full border border-border px-4 py-3">С чего начать цифровизацию бизнеса</Link>
             <Link to="/faq/#technical-obligations" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Договорные условия эксплуатации</Link>
           </div>
