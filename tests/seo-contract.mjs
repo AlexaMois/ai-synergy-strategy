@@ -60,6 +60,9 @@ if (process.argv.includes("--prerendered")) {
       if (link.origin !== m.origin) continue;
       const destination = link.pathname.replace(/\/+$/, "") || "/";
       assert(m.pages[destination] || m.redirects[destination] || fs.existsSync(path.join("dist", destination.slice(1))), route + " broken link " + href);
+      if (destination !== "/" && m.pages[destination] && !m.pages[destination].robots.includes("noindex")) {
+        assert.equal(link.pathname, destination + "/", route + " noncanonical content link " + href);
+      }
       if (route !== destination) incoming.add(destination);
     }
     for (const schema of html.matchAll(/<script type="application\/ld\+json" data-static-schema>([\s\S]*?)<\/script>/g)) {
