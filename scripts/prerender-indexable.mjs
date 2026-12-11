@@ -7,6 +7,7 @@ const dist = path.resolve("dist");
 const manifest = JSON.parse(await fs.readFile("src/data/seoRoutes.json", "utf8"));
 const paths = Object.keys(manifest.pages).filter(route => !manifest.pages[route].robots.includes("noindex"));
 const origin = new URL(manifest.origin).origin;
+const canonicalPaths = paths.filter(route => route !== "/");
 const browser = await chromium.launch({ executablePath: process.env.TEST_CHROMIUM || undefined });
 const mime = { ".html":"text/html", ".js":"text/javascript", ".css":"text/css", ".json":"application/json", ".svg":"image/svg+xml", ".png":"image/png", ".jpg":"image/jpeg", ".webp":"image/webp", ".woff2":"font/woff2" };
 try {
@@ -32,7 +33,7 @@ try {
     const pathname = route === "/" ? "/" : route + "/";
     await page.goto(origin + pathname, { waitUntil: "domcontentloaded" });
     await page.locator("#root h1").first().waitFor({ state: "visible", timeout: 15000 });
-    const data = await page.evaluate(() => {
+    const data = await page.evaluate(({ origin, canonicalPaths }) => {
       const area = document.querySelector("#root main") ?? document.querySelector("#root");
       const clone = area.cloneNode(true);
       clone.querySelectorAll("script, iframe, form, [role=dialog], [data-site-header], footer, header nav").forEach(node => node.remove());
@@ -40,12 +41,21 @@ try {
         if (el.style.opacity === "0") el.style.removeProperty("opacity");
         if (el.matches("button")) el.setAttribute("type", "button");
       }
+      const indexable = new Set(canonicalPaths);
+      for (const link of clone.querySelectorAll("a[href]")) {
+        const href = link.getAttribute("href");
+        if (!href.startsWith("/") && !href.startsWith(origin + "/")) continue;
+        const url = new URL(href, origin);
+        if (url.origin !== origin || !indexable.has(url.pathname)) continue;
+        url.pathname += "/";
+        link.setAttribute("href", href.startsWith(origin) ? url.href : url.pathname + url.search + url.hash);
+      }
       const text = clone.textContent.trim();
       const heading = clone.querySelector("h1")?.textContent.trim();
       const markup = clone.tagName === "MAIN" ? clone.outerHTML : "<main>" + clone.innerHTML + "</main>";
       const schema = [...document.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent));
       return { markup, textLength: text.length, heading, schema };
-    });
+    }, { origin, canonicalPaths });
     if (!data.heading || data.textLength < 100) throw new Error("Missing rendered content: " + route);
     snapshots.set(route, data);
   }

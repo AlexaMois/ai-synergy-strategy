@@ -75,7 +75,7 @@ try{
     await cookies.waitFor();
     const notice=page.getByRole("complementary",{name:"Аналитика сайта"});
     await notice.waitFor();
-    assert.equal(await notice.getByRole("button").count(),1);
+    assert.equal(await notice.getByRole("button").count(),2);
     assert.equal(await page.getByRole("dialog").count(),0);
     await cookies.locator("summary").click();
     await cookies.getByRole("button",{name:"Разрешить аналитику"}).waitFor();

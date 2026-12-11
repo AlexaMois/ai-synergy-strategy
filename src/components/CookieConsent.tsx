@@ -8,7 +8,6 @@ const CONSENT_CHANGE_EVENT = "website-cookie-choice";
 
 const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
   const [choice, setChoice] = useState(getAnalyticsChoice);
-  const [dismissed, setDismissed] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const analytics = choice === true;
 
@@ -21,22 +20,6 @@ const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
       window.removeEventListener("storage", sync);
     };
   }, []);
-
-  useEffect(() => {
-    if (!banner || choice !== null) return;
-    try {
-      if (sessionStorage.getItem("metrika_notice_seen")) {
-        setDismissed(true);
-        return;
-      }
-    } catch { /* The notice can still close for this page. */ }
-    const timer = window.setTimeout(() => {
-      setDismissed(true);
-      try { sessionStorage.setItem("metrika_notice_seen", "1"); }
-      catch { /* Continue without session storage. */ }
-    }, 12000);
-    return () => window.clearTimeout(timer);
-  }, [banner, choice]);
 
   const saveConsent = (allowed: boolean) => {
     const now = Date.now();
@@ -59,7 +42,7 @@ const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
   };
 
   if (banner) {
-    if (choice !== null || dismissed) return null;
+    if (choice !== null) return null;
     return (
       <aside
         aria-label="Аналитика сайта"
@@ -75,6 +58,13 @@ const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
           onClick={() => saveConsent(true)}
         >
           Разрешить аналитику Яндекса
+        </button>
+        <button
+          type="button"
+          className="mt-2 min-h-11 rounded-full border border-[#212121] px-4 text-sm font-semibold text-[#212121] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
+          onClick={() => saveConsent(false)}
+        >
+          Продолжить без аналитики Яндекса
         </button>
         {storageError && <p role="status" className="mt-2 text-sm">Браузер заблокировал сохранение выбора.</p>}
       </aside>
