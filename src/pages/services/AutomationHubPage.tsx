@@ -57,11 +57,11 @@ const AutomationHubPage = () => (
               <div className="min-w-0 md:col-span-7">
                 <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-primary-dark">Основной маршрут · Сквозные операции</p>
                 <h1 className="text-3xl font-bold leading-[1.07] tracking-tight text-foreground md:text-5xl">Комплексная автоматизация <span className="font-iriska font-normal italic text-accent">бизнеса</span></h1>
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/75 md:text-lg">Устраняем потери при обмене данными между системами. Связываем действующие программы, измеряем исходные показатели и проверяем результат на реальных данных. Полноценные индивидуальные проекты от 260 000 ₽.</p>
+                <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/75 md:text-lg">Связываем сайт, таблицы и учётные системы, чтобы сотрудники видели, какие заказы дошли до 1С и где нужна проверка. До внедрения сверяем пропуски, дубли и время ручной работы.</p>
                 <p className="mt-4 text-lg font-semibold">Проекты от 260 000 ₽</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Inquiry label="Обсудить проект" />
-                  <Link className="bt-cta-text inline-flex min-h-12 items-center gap-2 px-3 font-semibold text-foreground hover:text-primary-dark" to="/cases">Реальные кейсы <ArrowUpRight className="h-4 w-4" /></Link>
+                  <Link className="bt-cta-text inline-flex min-h-12 items-center gap-2 px-3 font-semibold text-foreground hover:text-primary-dark" to="/cases/">Реальные кейсы <ArrowUpRight className="h-4 w-4" /></Link>
                 </div>
               </div>
               <div className="min-w-0 rounded-[26px] bg-background p-5 shadow-card md:col-span-5 md:p-7">
@@ -159,8 +159,9 @@ const AutomationHubPage = () => (
             <Link to="/services/digital-audit" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Комплексный аудит · от 116 000 ₽</Link>
             <Link to="/services/digital-solution-design" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Индивидуальное программное решение</Link>
             <Link to="/services/avtomatizaciya-biznes-processov" className="bt-cta-text rounded-full border border-border px-4 py-3">Как автоматизировать бизнес-процесс</Link>
+            <Link to="/services/vnedrenie-ii-v-biznes/" className="bt-cta-text rounded-full border border-border px-4 py-3">Как проходит пилот внедрения ИИ</Link>
             <Link to="/services/cifrovizaciya-biznesa" className="bt-cta-text rounded-full border border-border px-4 py-3">С чего начать цифровизацию бизнеса</Link>
-            <Link to="/faq#technical-obligations" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Договорные условия эксплуатации</Link>
+            <Link to="/faq/#technical-obligations" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Договорные условия эксплуатации</Link>
           </div>
         </section>
 

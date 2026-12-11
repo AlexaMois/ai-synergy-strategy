@@ -176,6 +176,8 @@ try {
       await inView("#technical-obligations");
       const obligations = page.getByRole("button", { name: "Какие технические обязательства действуют после запуска?" });
       assert.equal(await obligations.getAttribute("aria-expanded"), "true");
+      // Visit the deep link from a different page so Playwright performs a document request.
+      await goto("/services/automation/");
       await goto("/faq/#technical-obligations");
       await inView("#technical-obligations");
       assert.equal(await obligations.getAttribute("aria-expanded"), "true");
