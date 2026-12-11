@@ -26,7 +26,7 @@ import {
 } from "./plaud-guide-sections";
 
 const PLAUD_URL = "https://www.plaud.ai/";
-const PLAUD_AGENT_PATH = "/mini-agents/plaud-meetings";
+const PLAUD_AGENT_PATH = "/mini-agents/plaud-meetings/";
 
 const howToSchema = {
   "@context": "https://schema.org",
@@ -483,6 +483,15 @@ const PlaudGuidePage = () => {
                   <p className="text-lg md:text-xl text-foreground/75 mb-8 max-w-2xl leading-snug">
                     Разберитесь в кнопках приложения: запустите запись, получите расшифровку и краткое содержание. Проверьте доступные минуты и выберите, как сохранить результат встречи.
                   </p>
+                  <section id="plaud-web" aria-labelledby="plaud-web-heading" className="mb-8 max-w-2xl scroll-mt-24 rounded-2xl bg-background p-4 text-foreground">
+                    <h2 id="plaud-web-heading" className="mb-2 text-lg font-semibold">Как войти в личный кабинет с компьютера</h2>
+                    <p className="text-sm leading-relaxed">
+                      Используйте ту же учётную запись, что в мобильном приложении. Чтобы записи с телефона появились в браузере, включите облачную синхронизацию в приложении.
+                    </p>
+                    <a href="https://web.plaud.ai/" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                      Открыть PLAUD Web <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                  </section>
                   <ul className="grid sm:grid-cols-2 gap-2 mb-10 max-w-2xl">
                     {heroBullets.map((b) => (
                       <li key={b} className="flex items-start gap-2 rounded-2xl bg-background/70 px-4 py-3 ring-1 ring-foreground/5">
@@ -1126,6 +1135,7 @@ const PlaudGuidePage = () => {
             <div className="mb-6 rounded-2xl border border-foreground/10 bg-background p-5 shadow-card">
               <h3 className="mb-2 text-xl font-semibold text-foreground">Протоколы и итоги встреч из PLAUD</h3>
               <p className="mb-4 text-muted-foreground">ИИ-агент берёт готовые расшифровки, оформляет протокол по шаблону вашей компании и собирает решения, поручения, сроки и ответственных в общей сводке.</p>
+              <p className="mb-4 text-muted-foreground">Например, после планёрки передайте агенту готовую расшифровку и проверьте, все ли решения, ответственные и сроки попали в протокол.</p>
               <PillButton to={PLAUD_AGENT_PATH}>Посмотреть готового ИИ-агента</PillButton>
             </div>
             <div className="rounded-xl bg-secondary/30 p-5 text-center">
