@@ -21,6 +21,7 @@ try {
      robots:[...document.querySelectorAll('meta[name="robots"]')].map(x=>x.content),
      ogTitle:[...document.querySelectorAll('meta[property="og:title"]')].map(x=>x.content),
      ogUrl:[...document.querySelectorAll('meta[property="og:url"]')].map(x=>x.content),
+     ogSiteName:[...document.querySelectorAll('meta[property="og:site_name"]')].map(x=>x.content),
      twitterTitle:[...document.querySelectorAll('meta[name="twitter:title"]')].map(x=>x.content),
      jsonLd:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>x.textContent),
      h1:document.querySelectorAll('h1').length
@@ -30,6 +31,7 @@ try {
    assert.deepEqual(actual.robots,[meta.robots],route+' robots');
    assert.deepEqual(actual.ogTitle,[meta.title],route+' og:title');
    assert.deepEqual(actual.ogUrl,[m.origin+pathname],route+' og:url');
+   assert.deepEqual(actual.ogSiteName,[m.siteName],route+' og:site_name');
    assert.equal(actual.h1,1,route+' H1');
    assert.deepEqual(actual.twitterTitle,[meta.title],route+' twitter:title');
    for(const item of actual.jsonLd) assert.doesNotThrow(()=>JSON.parse(item),route+' JSON-LD syntax');

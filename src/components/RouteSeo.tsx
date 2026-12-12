@@ -29,7 +29,7 @@ function PageHead({ meta, path, children }: { meta: Meta; path: string; children
     <meta property="og:url" content={url} />
     <meta property="og:type" content={meta.ogType} />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="og:site_name" content="НейроРешения" />
+    <meta property="og:site_name" content={manifest.siteName} />
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
