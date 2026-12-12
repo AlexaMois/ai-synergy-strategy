@@ -74,6 +74,12 @@ if (process.argv.includes("--prerendered")) {
     const route = new URL(url).pathname.replace(/\/+$/, "") || "/";
     assert(incoming.has(route), route + " missing inbound content link");
   }
+  const automation = read("/services/avtomatizaciya-biznes-processov");
+  assert.match(automation, /<h1(?:\s[^>]*)?>Автоматизация бизнес-процессов в Красноярске<\/h1>/);
+  assert.ok(automation.includes("Грузовой Экспресс"), "automation case in static HTML");
+  assert.ok(automation.includes("9–12 часов в неделю"), "automation case outcome in static HTML");
+  assert.match(automation, /href="\/cases\/cargo-express\/"[^>]*>Посмотреть кейс «Грузовой Экспресс»<\/a>/);
+  assert.match(automation, /href="\/start\/\?offer=expert-onsite&amp;format=onsite#contact"[^>]*>Записаться на выездную консультацию в Красноярске<\/a>/);
   for (const route of ["/", "/start", "/pricing", "/services/automation", "/ai-agents/hermes"]) {
     const html = read(route);
     const entry = (route === "/" ? html.match(/<script data-home-entry="([^"]+)"/) : null)?.[1]
