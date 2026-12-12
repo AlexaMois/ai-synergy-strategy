@@ -8,6 +8,9 @@ import excelDeadlineSketch from "@/assets/sketches/black-titanium/mini-deadline.
 import employeePermitsSketch from "@/assets/sketches/black-titanium/mini-employee-permits.webp";
 import fleetMaintenanceSketch from "@/assets/sketches/black-titanium/mini-fleet-maintenance.webp";
 import plaudMeetingsSketch from "@/assets/sketches/black-titanium/mini-plaud-meetings.webp";
+import fieldTripReportsSketch from "@/assets/sketches/black-titanium/mini-field-trip-reports.webp";
+import chatTasksSketch from "@/assets/sketches/black-titanium/mini-chat-tasks.webp";
+import employeeMessagesSketch from "@/assets/sketches/black-titanium/mini-employee-messages.webp";
 import "./commercial.css";
 
 export const money = (amount: number) => amount.toLocaleString("ru-RU") + " ₽";
@@ -50,6 +53,9 @@ const miniCatalogSketches: Partial<Record<string, string>> = {
   "employee-permits": employeePermitsSketch,
   "fleet-docs-maintenance": fleetMaintenanceSketch,
   "plaud-meetings": plaudMeetingsSketch,
+  "field-trip-reports": fieldTripReportsSketch,
+  "chat-tasks": chatTasksSketch,
+  "employee-messages": employeeMessagesSketch,
 };
 
 export function MiniCard({ item, inCatalog = false }: { item: typeof mini[number]; inCatalog?: boolean }) {
