@@ -104,7 +104,7 @@ const BlogPost = () => {
       .join(' ').split(/\s+/).length;
     const articleImage = post.content.introImage?.src
       ? (post.content.introImage.src.startsWith('http') ? post.content.introImage.src : `https://aleksamois.ru${post.content.introImage.src}`)
-      : "https://aleksamois.ru/og-aleksa-2026-v1.png";
+      : "https://aleksamois.ru/og-neuroresheniya-v1.png";
 
     const structuredData = {
       "@context": "https://schema.org",

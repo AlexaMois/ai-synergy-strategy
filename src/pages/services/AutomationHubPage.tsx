@@ -46,7 +46,7 @@ const AutomationHubPage = () => (
       <meta property="og:description" content="Убираем ручную передачу заявок и документов между почтой, мессенджерами, таблицами и 1С/CRM. Измеряем время, ошибки и стоимость операции. Проектирование, внедрение и контроль результата." />
       <meta property="og:url" content="https://aleksamois.ru/services/automation/" />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+      <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
     </Helmet>
     <div className="min-h-screen bg-background">
       <PageBreadcrumbs currentPage="Автоматизация операций" parentPages={[{ label:"Услуги",href:"/services" }]} />
