@@ -119,10 +119,12 @@ const AutomationHubPage = () => (
               <li>На контрольной партии проверим повторную передачу, отсутствие дублей и журнал заказов, которые требуют внимания сотрудника.</li>
             </ol>
             <p className="mt-4 max-w-3xl leading-relaxed"><strong>Доработка конфигурации 1С.</strong> Если она нужна для обмена, согласуем объём и оценим эту работу отдельно.</p>
+            <h3 className="mt-6 text-xl font-bold">Как передавать заявки из чата в 1С</h3>
+            <p className="mt-3 max-w-3xl leading-relaxed">Согласуем, где приходит заявка, какие поля обязательны и куда записывать данные в 1С. Голосовое сообщение превращается в заполненную заявку, которую проверяет сотрудник. На контрольных примерах проверим запись, защиту от дублей и уведомление при ошибке передачи.</p>
             <p className="mt-4 max-w-3xl leading-relaxed">В кейсе «Грузовой Экспресс» единый реестр заявок из Telegram в Google Таблицах высвободил 9–12 часов в неделю у команды из трёх человек. Результат обмена с 1С проверяется отдельно на данных заказчика.</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <PillButton to="/start?offer=automation-integration&format=project#contact">Проверить маршрут одного заказа</PillButton>
-              <Link className="font-semibold underline underline-offset-4" to="/cases/cargo-express">Кейс «Грузовой Экспресс»</Link>
+              <PillButton to="/start/?offer=automation-integration&format=project#contact">Проверить передачу заявок и заказов</PillButton>
+              <Link className="font-semibold underline underline-offset-4" to="/cases/cargo-express/#cargo-solution">Кейс «Грузовой Экспресс»</Link>
             </div>
           </div>
         </section>
