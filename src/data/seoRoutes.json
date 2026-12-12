@@ -1,13 +1,14 @@
 {
   "origin": "https://aleksamois.ru",
+  "defaultImage": "https://aleksamois.ru/og-neuroresheniya-v1.png",
   "siteName": "НейроРешения",
-  "defaultImage": "https://aleksamois.ru/og-aleksa-2026-v1.png",
   "pages": {
     "/": {
       "title": "НейроРешения | Программные продукты, ИИ-агенты и автоматизация бизнеса",
       "description": "Программные продукты, ИИ-агенты и автоматизация бизнеса. Сокращаем ручную работу, потери времени и ошибки. Проверяем результат на данных компании",
       "ogType": "website",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp"
     },
     "/start": {
       "title": "Проверка бизнес-процесса, консультация и аудит | НейроРешения",
@@ -19,7 +20,8 @@
       "title": "Александра Моисеева, архитектор цифрового развития бизнеса | НейроРешения",
       "description": "Александра Моисеева, основатель «НейроРешений», Красноярск. Проектирование цифровых систем, автоматизация процессов и внедрение ИИ.",
       "ogType": "profile",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "shareImage": "https://aleksamois.ru/og-aleksa-2026-v1.png"
     },
     "/faq": {
       "title": "Внедрение ИИ и автоматизация бизнеса: частые вопросы | НейроРешения",
@@ -41,12 +43,12 @@
     },
     "/services/automation": {
       "title": "Интеграция сайта, таблиц и 1С | НейроРешения",
-      "description": "Проверяем обмен заказами между сайтом, таблицами и 1С. Находим пропуски, дубли и задержки, проверяем повторную передачу на контрольной партии.",
+      "description": "Настраиваем передачу заявок из чатов и заказов с сайта в таблицы и 1С. Проверяем обязательные поля, пропуски и дубли на контрольных заявках.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/services/digital-audit": {
-      "title": "Комплексный аудит бизнес-процессов | НейроРешения",
+      "title": "Аудит бизнес-процессов перед автоматизацией | НейроРешения",
       "description": "Разбираем потери, ручные операции и причины остановки внедрения. Карта процессов, предварительная экономика и дорожная карта на 90 дней. Аудит от 116 000 ₽.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
@@ -70,22 +72,25 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/services/avtomatizaciya-biznes-processov": {
-      "title": "Автоматизация бизнес-процессов: операции, потери и метрики | НейроРешения",
-      "description": "Как найти ручные операции и оценить потери. Примеры автоматизации заявок, документов и сверки данных между рабочими системами и Excel.",
+      "title": "Автоматизация бизнеса в Красноярске | НейроРешения",
+      "description": "Автоматизируем заявки, документы и сверку данных. Разбираем один рабочий процесс и оцениваем потери времени. Выездная консультация в Красноярске.",
       "ogType": "website",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp"
     },
     "/services/cifrovizaciya-biznesa": {
-      "title": "Цифровизация бизнеса: процессы, данные и приоритеты | НейроРешения",
-      "description": "Как оценить состояние процессов, определить ответственных и выбрать цифровые изменения по потерям, качеству данных и готовности команды.",
+      "title": "С чего начать цифровизацию бизнеса | НейроРешения",
+      "description": "Выберите один процесс, измерьте ручную работу и задержки, назначьте ответственного и проверьте первое изменение на рабочих данных.",
       "ogType": "website",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/cifrovizaciya.webp"
     },
     "/services/vnedrenie-ii-v-biznes": {
       "title": "Внедрение ИИ в бизнес: пилот на данных компании | НейроРешения",
-      "description": "Проверяем ИИ на одном рабочем процессе: поиск по документам, обработка заявок или отчётность. Согласуем качество ответа и правила проверки сотрудником.",
+      "description": "Как внедрить ИИ для обработки заявок клиентов, работы с документами и отчётности. Как проверяем пилот и от чего зависит стоимость внедрения.",
       "ogType": "website",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/vnedrenie-ii.webp"
     },
     "/cases": {
       "title": "Кейсы автоматизации бизнеса и внедрения ИИ | НейроРешения",
@@ -112,7 +117,7 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/cases/cargo-express": {
-      "title": "Автоматизация логистики: кейс Грузового Экспресса | НейроРешения",
+      "title": "Автоматизация заявок на грузоперевозки | НейроРешения",
       "description": "Голосовые заявки в Telegram, единый реестр и отчётность. Экономия 9–12 часов в неделю на обработке заявок для команды из трёх сотрудников",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"

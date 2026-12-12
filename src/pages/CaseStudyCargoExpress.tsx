@@ -29,12 +29,12 @@ const CaseStudyCargoExpress = () => {
         <meta property="og:description" content="Прозрачный учёт заявок через Telegram и таблицы. Экономия 9-12 часов/неделю на команду." />
         <meta property="og:url" content="https://aleksamois.ru/cases/cargo-express" />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta name="twitter:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
       </Helmet>
       <div className="min-h-screen">
         
@@ -252,7 +252,7 @@ const CaseStudyCargoExpress = () => {
                 Было принято решение дополнить существующий процесс единым учётом обращений.
               </p>
               
-              <h3 className="text-lg font-semibold text-foreground mb-4">Как работает система:</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-4">Как голосовые и текстовые заявки попадают в одну таблицу</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
                   <span className="text-primary-dark w-8 text-xl font-bold shrink-0 tabular-nums">1</span>
@@ -567,7 +567,7 @@ const CaseStudyCargoExpress = () => {
               <PillButton variant="light" size="md" onClick={scrollToContact}>
                 Обсудить похожую задачу
               </PillButton>
-              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/automation#order-exchange" className="text-sm font-semibold underline underline-offset-4 text-background">Другой сценарий: обмен заказами сайта с 1С</Link> <Link to="/mini-agents/customer-voice-requests" className="text-sm font-semibold underline underline-offset-4 text-background">Голосовые заявки</Link> <Link to="/mini-agents/fleet-docs-maintenance" className="text-sm font-semibold underline underline-offset-4 text-background">Контроль транспорта</Link></div>
+              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/automation/#order-exchange" className="text-sm font-semibold underline underline-offset-4 text-background">Передача заявок и заказов в 1С</Link> <Link to="/mini-agents/customer-voice-requests/" className="text-sm font-semibold underline underline-offset-4 text-background">Голосовые заявки</Link> <Link to="/mini-agents/fleet-docs-maintenance/" className="text-sm font-semibold underline underline-offset-4 text-background">Контроль транспорта</Link></div>
             </div>
           </div>
         </section>

@@ -36,6 +36,14 @@ for(const [r,v] of Object.entries(m.pages)){
   assert.equal((html.match(/<meta\s+property="og:site_name"/g)||[]).length,1,r+' single og:site_name');
   assert.ok(html.includes('property="og:site_name" content="'+escaped(m.siteName)+'"'),r+' og:site_name');
   assert.ok(html.includes('property="og:title" content="'+escaped(v.title)+'"'),r+' og:title');
+  const shareImage = v.shareImage ?? m.defaultImage;
+  assert.deepEqual([...html.matchAll(/property="og:image" content="([^"]+)"/g)].map(match=>match[1]),[shareImage],r+' Open Graph image');
+  assert.deepEqual([...html.matchAll(/name="twitter:image" content="([^"]+)"/g)].map(match=>match[1]),[shareImage],r+' share image');
+  assert.ok(fs.existsSync(path.join('dist',new URL(shareImage).pathname.slice(1))),r+' share asset');
+  if (v.searchImage) {
+    assert.ok(html.includes('"primaryImageOfPage":"'+m.origin+v.searchImage+'"'),r+' preferred search image');
+    assert.ok(fs.existsSync(path.join('dist',v.searchImage.slice(1))),r+' search asset');
+  }
 }
 for(const [r,to] of Object.entries(m.redirects)){
   const html=read(r);
@@ -75,6 +83,28 @@ if (process.argv.includes("--prerendered")) {
   for (const url of expected) {
     const route = new URL(url).pathname.replace(/\/+$/, "") || "/";
     assert(incoming.has(route), route + " missing inbound content link");
+  }
+  const automation = read("/services/avtomatizaciya-biznes-processov");
+  assert.match(automation, /<h1(?:\s[^>]*)?>Автоматизация бизнес-процессов в Красноярске<\/h1>/);
+  const automationHero = automation.match(/<main[^>]*>\s*<section\b[\s\S]*?<\/section>/)?.[0];
+  assert.ok(automationHero, "automation hero in static HTML");
+  assert.ok(automationHero.includes("/start/?offer=expert-onsite&amp;format=onsite#contact"), "onsite consultation in automation hero");
+  assert.ok(automationHero.includes("/cases/cargo-express/#cargo-results"), "case results in automation hero");
+  assert.ok(automationHero.includes("8 000 ₽"), "consultation price in automation hero");
+  assert.ok(automation.includes("Грузовой Экспресс"), "automation case in static HTML");
+  assert.ok(automation.includes("9–12 часов в неделю"), "automation case outcome in static HTML");
+  assert.match(automation, /href="\/cases\/cargo-express\/"[^>]*>Посмотреть кейс «Грузовой Экспресс»<\/a>/);
+  assert.match(automation, /href="\/start\/\?offer=expert-onsite&amp;format=onsite#contact"[^>]*>Записаться на выездную консультацию в Красноярске<\/a>/);
+  const implementationPath = "/services/vnedrenie-ii-v-biznes";
+  const implementation = read(implementationPath);
+  const implementationHero = implementation.match(/<main[^>]*>\s*<section\b[\s\S]*?<\/section>/)?.[0];
+  assert.ok(implementationHero, "AI implementation hero in static HTML");
+  assert.ok(implementationHero.includes("8 000 ₽"), "AI consultation price in hero");
+  assert.ok(implementationHero.includes("/start/?offer=expert-onsite&amp;format=consultation#contact"), "AI consultation in hero");
+  assert.ok(implementationHero.includes("/cases/production-doc-search/#case-outcomes"), "AI case in hero");
+  assert.ok(implementation.includes('id="pilot-acceptance"') && implementation.includes("Критерии приёмки пилота"), "pilot acceptance criteria in static HTML");
+  for (const source of ["/", "/services"]) {
+    assert.ok(read(source).includes(`href="${implementationPath}/"`), `${source} links to the AI implementation page`);
   }
   for (const route of ["/", "/start", "/pricing", "/services/automation", "/ai-agents/hermes"]) {
     const html = read(route);

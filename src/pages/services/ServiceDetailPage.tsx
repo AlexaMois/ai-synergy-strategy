@@ -52,7 +52,7 @@ const ServiceDetailPage = () => {
         <meta property="og:description" content={meta.description} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
       </Helmet>
       <div className="min-h-screen bg-background">
         <PageBreadcrumbs currentPage={service.shortTitle} parentPages={[{label:"Услуги",href:"/services"},{label:journey.title,href:journey.href}]} />
