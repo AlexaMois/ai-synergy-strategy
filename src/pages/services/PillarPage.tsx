@@ -23,11 +23,11 @@ const PillarPage = () => {
   const route = serviceJourneyById(slug === "cifrovizaciya-biznesa" ? "priority" : "operation");
   const routeLead = slug === "cifrovizaciya-biznesa"
     ? "Сначала выясняем, где компания теряет время и управляемость. Затем выбираем главное ограничение, ответственного и последовательность изменений."
-    : slug === "vnedrenie-ii-v-biznes"
-      ? "Используем ИИ для анализа документов, обращений и контекста там, где он приносит измеримую пользу. Проверяем качество и сохраняем решения человека."
-      : data.hero.subtitle;
+    : data.hero.subtitle;
   const localAutomation = data.slug === "avtomatizaciya-biznes-processov";
-  const primaryAction = localAutomation ? data.hero.primaryCta : { to: route.href, label: route.action };
+  const implementation = data.slug === "vnedrenie-ii-v-biznes";
+  const consultationHero = localAutomation || implementation;
+  const primaryAction = consultationHero ? data.hero.primaryCta : { to: route.href, label: route.action };
   const canonicalUrl = `https://aleksamois.ru${data.url}`;
 
   return (
@@ -72,18 +72,18 @@ const PillarPage = () => {
           <section className="pt-8 md:pt-12 px-4 md:px-6">
             <div className="container mx-auto max-w-7xl">
               <div className="relative rounded-[32px] md:rounded-[40px] bg-surface-mint overflow-hidden shadow-plate-lg ring-1 ring-foreground/5 bt-sketch-layout">
-                <div className={`px-6 md:px-12 lg:px-16 md:py-20 ${localAutomation ? "py-8" : "py-12"}`}>
+                <div className={`px-6 md:px-12 lg:px-16 md:py-20 ${consultationHero ? "py-8" : "py-12"}`}>
                   <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-6">
-                    {route.eyebrow} · Подробный разбор
+                    {implementation ? "Пилот перед внедрением" : `${route.eyebrow} · Подробный разбор`}
                   </p>
                   <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tight text-foreground mb-6 max-w-4xl">
                     {data.seo.h1}
                   </h1>
-                  <p className="text-lg md:text-xl text-foreground/75 mb-10 max-w-3xl leading-snug">
+                  <p className={`text-lg md:text-xl text-foreground/75 max-w-3xl leading-snug ${implementation ? "mb-4" : "mb-10"}`}>
                     {routeLead}
                   </p>
 
-                  {!localAutomation && (
+                  {!consultationHero && (
                     <div className="flex flex-wrap gap-2 mb-10 max-w-4xl">
                       {data.hero.miniBlocks.map((b, i) => {
                         const Icon = b.icon;
@@ -102,6 +102,11 @@ const PillarPage = () => {
                     </div>
                   )}
 
+                  {implementation && (
+                    <p className="mb-5 max-w-xl text-sm leading-relaxed text-foreground/80">
+                      <strong>{consultation.price}</strong> за консультацию. До часа на разбор задачи. Дадим письменные рекомендации и ориентир по бюджету.
+                    </p>
+                  )}
                   <div className="flex flex-wrap gap-3">
                     <PillButton to={primaryAction.to} variant="dark" onClick={trackCtaPillar}>
                       {primaryAction.label}
@@ -111,7 +116,7 @@ const PillarPage = () => {
                       onClick={trackCtaPillar}
                       className="inline-flex items-center text-foreground/80 hover:text-foreground underline-offset-4 hover:underline font-semibold text-base md:text-lg px-2 py-2"
                     >
-                      {localAutomation ? data.hero.secondaryCta.label : "Все направления"}
+                      {consultationHero ? data.hero.secondaryCta.label : "Все направления"}
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                   </div>
@@ -130,13 +135,13 @@ const PillarPage = () => {
             <div className="grid gap-5 rounded-[24px] bg-card p-6 shadow-card md:grid-cols-12 md:items-center md:p-9">
               <div className="md:col-span-7">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary-dark">Как это превращается в работу</p>
-                <h2 className="text-2xl font-bold text-foreground md:text-3xl">{route.title}</h2>
-                <p className="mt-3 text-base leading-relaxed text-foreground/75">{route.whatChanges}</p>
+                <h2 className="text-2xl font-bold text-foreground md:text-3xl">{implementation ? "Что проверяем на пилоте" : route.title}</h2>
+                <p className="mt-3 text-base leading-relaxed text-foreground/75">{implementation ? "Согласуем контрольные примеры и пороги приёмки. Сравниваем точность, время обработки и работу с исключениями." : route.whatChanges}</p>
               </div>
               <div className="md:col-span-5">
-                <p className="mb-3 text-sm text-foreground/65">Что можно измерить: {route.evidence}</p>
-                <Link to={route.href} className="bt-cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-5 font-semibold text-background hover:bg-foreground/85">
-                  {route.action} <ArrowRight className="h-4 w-4" />
+                {!implementation && <p className="mb-3 text-sm text-foreground/65">Что можно измерить: {route.evidence}</p>}
+                <Link to={implementation ? "#pilot-acceptance" : route.href} className="bt-cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-5 font-semibold text-background hover:bg-foreground/85">
+                  {implementation ? "Критерии приёмки пилота" : route.action} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>

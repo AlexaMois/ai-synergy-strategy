@@ -237,7 +237,10 @@ const NewHome = () => {
                   </li>
                 ))}
               </ol>
-              <p className="bt-process-description">До запуска согласуем правила работы с данными и договорные условия эксплуатации.</p>
+              <p className="bt-process-description">
+                До запуска согласуем правила работы с данными и договорные условия эксплуатации.{" "}
+                <Link to="/services/vnedrenie-ii-v-biznes/" className="font-semibold underline underline-offset-4">Внедрение ИИ в бизнес</Link>
+              </p>
             </div>
           </div>
         </section>

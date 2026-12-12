@@ -85,6 +85,17 @@ if (process.argv.includes("--prerendered")) {
   assert.ok(automation.includes("9–12 часов в неделю"), "automation case outcome in static HTML");
   assert.match(automation, /href="\/cases\/cargo-express\/"[^>]*>Посмотреть кейс «Грузовой Экспресс»<\/a>/);
   assert.match(automation, /href="\/start\/\?offer=expert-onsite&amp;format=onsite#contact"[^>]*>Записаться на выездную консультацию в Красноярске<\/a>/);
+  const implementationPath = "/services/vnedrenie-ii-v-biznes";
+  const implementation = read(implementationPath);
+  const implementationHero = implementation.match(/<main[^>]*>\s*<section\b[\s\S]*?<\/section>/)?.[0];
+  assert.ok(implementationHero, "AI implementation hero in static HTML");
+  assert.ok(implementationHero.includes("8 000 ₽"), "AI consultation price in hero");
+  assert.ok(implementationHero.includes("/start/?offer=expert-onsite&amp;format=consultation#contact"), "AI consultation in hero");
+  assert.ok(implementationHero.includes("/cases/production-doc-search/#case-outcomes"), "AI case in hero");
+  assert.ok(implementation.includes('id="pilot-acceptance"') && implementation.includes("Критерии приёмки пилота"), "pilot acceptance criteria in static HTML");
+  for (const source of ["/", "/services"]) {
+    assert.ok(read(source).includes(`href="${implementationPath}/"`), `${source} links to the AI implementation page`);
+  }
   for (const route of ["/", "/start", "/pricing", "/services/automation", "/ai-agents/hermes"]) {
     const html = read(route);
     const entry = (route === "/" ? html.match(/<script data-home-entry="([^"]+)"/) : null)?.[1]
