@@ -5,6 +5,9 @@ import catalog from "@/data/commercialCatalog.json";
 import maxFilesSketch from "@/assets/sketches/black-titanium/mini-file-intake.webp";
 import maxReconcileSketch from "@/assets/sketches/black-titanium/mini-reconcile.webp";
 import excelDeadlineSketch from "@/assets/sketches/black-titanium/mini-deadline.webp";
+import employeePermitsSketch from "@/assets/sketches/black-titanium/mini-employee-permits.webp";
+import fleetMaintenanceSketch from "@/assets/sketches/black-titanium/mini-fleet-maintenance.webp";
+import plaudMeetingsSketch from "@/assets/sketches/black-titanium/mini-plaud-meetings.webp";
 import "./commercial.css";
 
 export const money = (amount: number) => amount.toLocaleString("ru-RU") + " ₽";
@@ -44,6 +47,9 @@ const miniCatalogSketches: Partial<Record<string, string>> = {
   "max-files": maxFilesSketch,
   "max-accounting-reconciliation": maxReconcileSketch,
   "excel-deadlines": excelDeadlineSketch,
+  "employee-permits": employeePermitsSketch,
+  "fleet-docs-maintenance": fleetMaintenanceSketch,
+  "plaud-meetings": plaudMeetingsSketch,
 };
 
 export function MiniCard({ item, inCatalog = false }: { item: typeof mini[number]; inCatalog?: boolean }) {
