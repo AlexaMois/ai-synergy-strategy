@@ -33,6 +33,8 @@ for(const [r,v] of Object.entries(m.pages)){
   assert.ok(html.includes('name="robots" content="'+escaped(v.robots)+'"'),r+' robots');
   assert.ok(html.includes('rel="canonical" href="'+canonical(r)+'"'),r+' canonical');
   assert.ok(html.includes('property="og:url" content="'+canonical(r)+'"'),r+' og:url');
+  assert.equal((html.match(/<meta\s+property="og:site_name"/g)||[]).length,1,r+' single og:site_name');
+  assert.ok(html.includes('property="og:site_name" content="'+escaped(m.siteName)+'"'),r+' og:site_name');
   assert.ok(html.includes('property="og:title" content="'+escaped(v.title)+'"'),r+' og:title');
 }
 for(const [r,to] of Object.entries(m.redirects)){

@@ -8,7 +8,7 @@ const pages: Record<string, Meta> = manifest.pages;
 const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
 const canonical = (p: string) => manifest.origin + (p === "/" ? "/" : p + "/");
 const controlledNames = new Set(["description", "robots", "twitter:card", "twitter:title", "twitter:description", "twitter:url", "twitter:image"]);
-const controlledProperties = new Set(["og:title", "og:description", "og:url", "og:type", "og:image", "og:image:type", "og:image:width", "og:image:height", "og:locale"]);
+const controlledProperties = new Set(["og:title", "og:description", "og:url", "og:type", "og:image", "og:image:type", "og:image:width", "og:image:height", "og:locale", "og:site_name"]);
 
 function PageHead({ meta, path, children }: { meta: Meta; path: string; children?: ReactNode }) {
   const url = canonical(path);
@@ -22,6 +22,7 @@ function PageHead({ meta, path, children }: { meta: Meta; path: string; children
     <meta property="og:url" content={url} />
     <meta property="og:type" content={meta.ogType} />
     <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={manifest.siteName} />
     <meta property="og:image" content={manifest.defaultImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
