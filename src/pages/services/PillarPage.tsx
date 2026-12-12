@@ -8,6 +8,7 @@ import FAQTeaser from "@/components/FAQTeaser";
 import RelatedBlogPosts from "@/components/RelatedBlogPosts";
 import BrandSketch from "@/components/BrandSketch";
 import PillButton from "@/components/PillButton";
+import { consultation } from "@/data/expertOffers";
 import { getPillarBySlug } from "@/data/pillarPages";
 import { serviceJourneyById } from "@/data/serviceJourneys";
 import { trackCtaPillar, trackPillarToService } from "@/utils/analytics";
@@ -25,6 +26,8 @@ const PillarPage = () => {
     : slug === "vnedrenie-ii-v-biznes"
       ? "Используем ИИ для анализа документов, обращений и контекста там, где он приносит измеримую пользу. Проверяем качество и сохраняем решения человека."
       : data.hero.subtitle;
+  const localAutomation = data.slug === "avtomatizaciya-biznes-processov";
+  const primaryAction = localAutomation ? data.hero.primaryCta : { to: route.href, label: route.action };
   const canonicalUrl = `https://aleksamois.ru${data.url}`;
 
   return (
@@ -69,7 +72,7 @@ const PillarPage = () => {
           <section className="pt-8 md:pt-12 px-4 md:px-6">
             <div className="container mx-auto max-w-7xl">
               <div className="relative rounded-[32px] md:rounded-[40px] bg-surface-mint overflow-hidden shadow-plate-lg ring-1 ring-foreground/5 bt-sketch-layout">
-                <div className="px-6 md:px-12 lg:px-16 py-12 md:py-20">
+                <div className={`px-6 md:px-12 lg:px-16 md:py-20 ${localAutomation ? "py-8" : "py-12"}`}>
                   <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-6">
                     {route.eyebrow} · Подробный разбор
                   </p>
@@ -80,36 +83,43 @@ const PillarPage = () => {
                     {routeLead}
                   </p>
 
-                  <div className="flex flex-wrap gap-2 mb-10 max-w-4xl">
-                    {data.hero.miniBlocks.map((b, i) => {
-                      const Icon = b.icon;
-                      return (
-                        <div
-                          key={i}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/80 ring-1 ring-foreground/10 backdrop-blur"
-                        >
-                          <Icon className="w-4 h-4 text-accent flex-shrink-0" />
-                          <span className="text-sm font-medium text-foreground leading-tight">
-                            {b.label}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  {!localAutomation && (
+                    <div className="flex flex-wrap gap-2 mb-10 max-w-4xl">
+                      {data.hero.miniBlocks.map((b, i) => {
+                        const Icon = b.icon;
+                        return (
+                          <div
+                            key={i}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/80 ring-1 ring-foreground/10 backdrop-blur"
+                          >
+                            <Icon className="w-4 h-4 text-accent flex-shrink-0" />
+                            <span className="text-sm font-medium text-foreground leading-tight">
+                              {b.label}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap gap-3">
-                    <PillButton to={route.href} variant="dark" onClick={trackCtaPillar}>
-                      {route.action}
+                    <PillButton to={primaryAction.to} variant="dark" onClick={trackCtaPillar}>
+                      {primaryAction.label}
                     </PillButton>
                     <Link
                       to={data.hero.secondaryCta.to}
                       onClick={trackCtaPillar}
                       className="inline-flex items-center text-foreground/80 hover:text-foreground underline-offset-4 hover:underline font-semibold text-base md:text-lg px-2 py-2"
                     >
-                      Все направления
+                      {localAutomation ? data.hero.secondaryCta.label : "Все направления"}
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                   </div>
+                  {localAutomation && (
+                    <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/80">
+                      <strong>{consultation.price}</strong> за консультацию с выездом. До часа на разбор одного процесса. По итогам дадим письменные рекомендации и ориентир по бюджету.
+                    </p>
+                  )}
                 </div>
                 <BrandSketch name={slug === "vnedrenie-ii-v-biznes" ? "routing" : slug === "cifrovizaciya-biznesa" ? "audit" : "automation"} tone="graphite" className="bt-editorial-sketch"/>
               </div>

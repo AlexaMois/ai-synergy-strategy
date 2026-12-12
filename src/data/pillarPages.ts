@@ -73,15 +73,15 @@ export const pillarPages: PillarPageData[] = [
     hero: {
       eyebrow: "Pillar · Автоматизация",
       subtitle:
-        "Помогаем компаниям Красноярска автоматизировать заявки, документы, отчёты и сверки. Начинаем с одной ручной операции: считаем затраты времени и проверяем, что изменится после автоматизации.",
+        "Автоматизируем заявки, документы и сверку данных. Начинаем с одного процесса и считаем, где команда теряет время.",
       miniBlocks: [
         { icon: Workflow, label: "Ручные задачи" },
         { icon: ClipboardList, label: "Заявки и отчёты" },
         { icon: Table2, label: "Таблицы и согласования" },
         { icon: BarChart3, label: "Контроль сроков" },
       ],
-      primaryCta: { label: "Подобрать формат работы", to: "/start" },
-      secondaryCta: { label: "Обсудить комплексную автоматизацию", to: "/services/automation" },
+      primaryCta: { label: "Записаться на выезд", to: "/start/?offer=expert-onsite&format=onsite#contact" },
+      secondaryCta: { label: "Кейс «Грузовой Экспресс»", to: "/cases/cargo-express/#cargo-results" },
     },
     sections: [
       {
