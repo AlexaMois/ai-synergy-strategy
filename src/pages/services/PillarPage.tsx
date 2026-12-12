@@ -8,6 +8,7 @@ import FAQTeaser from "@/components/FAQTeaser";
 import RelatedBlogPosts from "@/components/RelatedBlogPosts";
 import BrandSketch from "@/components/BrandSketch";
 import PillButton from "@/components/PillButton";
+import { consultation } from "@/data/expertOffers";
 import { getPillarBySlug } from "@/data/pillarPages";
 import { serviceJourneyById } from "@/data/serviceJourneys";
 import { trackCtaPillar, trackPillarToService } from "@/utils/analytics";
@@ -25,6 +26,8 @@ const PillarPage = () => {
     : slug === "vnedrenie-ii-v-biznes"
       ? "Используем ИИ для анализа документов, обращений и контекста там, где он приносит измеримую пользу. Проверяем качество и сохраняем решения человека."
       : data.hero.subtitle;
+  const localAutomation = data.slug === "avtomatizaciya-biznes-processov";
+  const primaryAction = localAutomation ? data.hero.primaryCta : { to: route.href, label: route.action };
   const canonicalUrl = `https://aleksamois.ru${data.url}`;
 
   return (
@@ -98,18 +101,23 @@ const PillarPage = () => {
                   </div>
 
                   <div className="flex flex-wrap gap-3">
-                    <PillButton to={route.href} variant="dark" onClick={trackCtaPillar}>
-                      {route.action}
+                    <PillButton to={primaryAction.to} variant="dark" onClick={trackCtaPillar}>
+                      {primaryAction.label}
                     </PillButton>
                     <Link
                       to={data.hero.secondaryCta.to}
                       onClick={trackCtaPillar}
                       className="inline-flex items-center text-foreground/80 hover:text-foreground underline-offset-4 hover:underline font-semibold text-base md:text-lg px-2 py-2"
                     >
-                      Все направления
+                      {localAutomation ? data.hero.secondaryCta.label : "Все направления"}
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                   </div>
+                  {localAutomation && (
+                    <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/80">
+                      <strong>{consultation.price}</strong> за выезд. До часа на разбор одного процесса. По итогам дадим письменные рекомендации и ориентир по бюджету.
+                    </p>
+                  )}
                 </div>
                 <BrandSketch name={slug === "vnedrenie-ii-v-biznes" ? "routing" : slug === "cifrovizaciya-biznesa" ? "audit" : "automation"} tone="graphite" className="bt-editorial-sketch"/>
               </div>

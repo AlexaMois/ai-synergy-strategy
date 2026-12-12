@@ -76,6 +76,11 @@ if (process.argv.includes("--prerendered")) {
   }
   const automation = read("/services/avtomatizaciya-biznes-processov");
   assert.match(automation, /<h1(?:\s[^>]*)?>Автоматизация бизнес-процессов в Красноярске<\/h1>/);
+  const automationHero = automation.match(/<main[^>]*>\s*<section\b[\s\S]*?<\/section>/)?.[0];
+  assert.ok(automationHero, "automation hero in static HTML");
+  assert.ok(automationHero.includes("/start/?offer=expert-onsite&amp;format=onsite#contact"), "onsite consultation in automation hero");
+  assert.ok(automationHero.includes("/cases/cargo-express/#cargo-results"), "case results in automation hero");
+  assert.ok(automationHero.includes("8 000 ₽"), "consultation price in automation hero");
   assert.ok(automation.includes("Грузовой Экспресс"), "automation case in static HTML");
   assert.ok(automation.includes("9–12 часов в неделю"), "automation case outcome in static HTML");
   assert.match(automation, /href="\/cases\/cargo-express\/"[^>]*>Посмотреть кейс «Грузовой Экспресс»<\/a>/);

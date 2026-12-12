@@ -80,8 +80,8 @@ export const pillarPages: PillarPageData[] = [
         { icon: Table2, label: "Таблицы и согласования" },
         { icon: BarChart3, label: "Контроль сроков" },
       ],
-      primaryCta: { label: "Подобрать формат работы", to: "/start" },
-      secondaryCta: { label: "Обсудить комплексную автоматизацию", to: "/services/automation" },
+      primaryCta: { label: "Записаться на выезд", to: "/start/?offer=expert-onsite&format=onsite#contact" },
+      secondaryCta: { label: "Кейс «Грузовой Экспресс»", to: "/cases/cargo-express/#cargo-results" },
     },
     sections: [
       {
