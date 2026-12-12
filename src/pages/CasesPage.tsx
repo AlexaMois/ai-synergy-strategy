@@ -23,7 +23,7 @@ const CasesPage = () => {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://aleksamois.ru/cases" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">{JSON.stringify(getBreadcrumbs.cases())}</script>
       </Helmet>

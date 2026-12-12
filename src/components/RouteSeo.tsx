@@ -3,15 +3,22 @@ import { Helmet as OriginalHelmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import manifest from "@/data/seoRoutes.json";
 
-type Meta = { title: string; description: string; ogType: string; robots: string; structuredData?: object };
+type Meta = { title: string; description: string; ogType: string; robots: string; structuredData?: object; shareImage?: string; searchImage?: string };
 const pages: Record<string, Meta> = manifest.pages;
 const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
 const canonical = (p: string) => manifest.origin + (p === "/" ? "/" : p + "/");
 const controlledNames = new Set(["description", "robots", "twitter:card", "twitter:title", "twitter:description", "twitter:url", "twitter:image"]);
-const controlledProperties = new Set(["og:title", "og:description", "og:url", "og:type", "og:image", "og:image:type", "og:image:width", "og:image:height", "og:locale"]);
+const controlledProperties = new Set(["og:title", "og:description", "og:url", "og:type", "og:image", "og:image:type", "og:image:width", "og:image:height", "og:locale", "og:site_name"]);
 
 function PageHead({ meta, path, children }: { meta: Meta; path: string; children?: ReactNode }) {
   const url = canonical(path);
+  const shareImage = meta.shareImage ?? manifest.defaultImage;
+  const imageSchema = meta.searchImage && {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url,
+    primaryImageOfPage: manifest.origin + meta.searchImage,
+  };
   return <OriginalHelmet defer={false}>
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
@@ -22,7 +29,8 @@ function PageHead({ meta, path, children }: { meta: Meta; path: string; children
     <meta property="og:url" content={url} />
     <meta property="og:type" content={meta.ogType} />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="og:image" content={manifest.defaultImage} />
+    <meta property="og:site_name" content="НейроРешения" />
+    <meta property="og:image" content={shareImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -30,7 +38,8 @@ function PageHead({ meta, path, children }: { meta: Meta; path: string; children
     <meta name="twitter:title" content={meta.title} />
     <meta name="twitter:description" content={meta.description} />
     <meta name="twitter:url" content={url} />
-    <meta name="twitter:image" content={manifest.defaultImage} />
+    <meta name="twitter:image" content={shareImage} />
+    {imageSchema && <script type="application/ld+json">{JSON.stringify(imageSchema)}</script>}
     {meta.structuredData && <script type="application/ld+json">{JSON.stringify(meta.structuredData).replace(/</g, "\\u003c")}</script>}
     {children}
   </OriginalHelmet>;

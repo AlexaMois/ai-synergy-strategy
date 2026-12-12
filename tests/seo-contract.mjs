@@ -34,6 +34,14 @@ for(const [r,v] of Object.entries(m.pages)){
   assert.ok(html.includes('rel="canonical" href="'+canonical(r)+'"'),r+' canonical');
   assert.ok(html.includes('property="og:url" content="'+canonical(r)+'"'),r+' og:url');
   assert.ok(html.includes('property="og:title" content="'+escaped(v.title)+'"'),r+' og:title');
+  const shareImage = v.shareImage ?? m.defaultImage;
+  assert.deepEqual([...html.matchAll(/property="og:image" content="([^"]+)"/g)].map(match=>match[1]),[shareImage],r+' Open Graph image');
+  assert.deepEqual([...html.matchAll(/name="twitter:image" content="([^"]+)"/g)].map(match=>match[1]),[shareImage],r+' share image');
+  assert.ok(fs.existsSync(path.join('dist',new URL(shareImage).pathname.slice(1))),r+' share asset');
+  if (v.searchImage) {
+    assert.ok(html.includes('"primaryImageOfPage":"'+m.origin+v.searchImage+'"'),r+' preferred search image');
+    assert.ok(fs.existsSync(path.join('dist',v.searchImage.slice(1))),r+' search asset');
+  }
 }
 for(const [r,to] of Object.entries(m.redirects)){
   const html=read(r);

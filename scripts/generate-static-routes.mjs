@@ -31,17 +31,22 @@ for (const [route,meta] of Object.entries(pages)) {
     titleSet.add(meta.title);
   }
   const url = canonical(route);
+  const shareImage = meta.shareImage ?? defaultImage;
   let html = shell.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+escape(meta.title)+'</title>');
   // Remove existing controlled head tags to avoid competing values.
-  html = html.replace(/<meta\s+(?:name="(?:description|robots|twitter:(?:card|title|description|url|image))"|property="og:(?:title|description|url|type|locale|image(?::(?:type|width|height))?)")[^>]*>/gi,'');
+  html = html.replace(/<meta\s+(?:name="(?:description|robots|twitter:(?:card|title|description|url|image))"|property="og:(?:title|description|url|type|locale|site_name|image(?::(?:type|width|height))?)")[^>]*>/gi,'');
   html = html.replace(/<link\s+rel="canonical"[^>]*>/gi,'');
   const tag = (key,value,prop='name') => '<meta '+prop+'="'+key+'" content="'+escape(value)+'" data-rh="true">';
   const entries = [
     '<link rel="canonical" href="'+escape(url)+'" data-rh="true">',
     tag('description',meta.description), tag('robots',meta.robots),
-    ...Object.entries({'og:title':meta.title,'og:description':meta.description,'og:url':url,'og:type':meta.ogType,'og:locale':'ru_RU','og:image':defaultImage,'og:image:type':'image/png','og:image:width':'1200','og:image:height':'630'}).map(([k,v])=>tag(k,v,'property')),
-    ...Object.entries({'twitter:card':'summary_large_image','twitter:title':meta.title,'twitter:description':meta.description,'twitter:url':url,'twitter:image':defaultImage}).map(([k,v])=>tag(k,v))
+    ...Object.entries({'og:title':meta.title,'og:description':meta.description,'og:url':url,'og:type':meta.ogType,'og:locale':'ru_RU','og:site_name':'НейроРешения','og:image':shareImage,'og:image:type':'image/png','og:image:width':'1200','og:image:height':'630'}).map(([k,v])=>tag(k,v,'property')),
+    ...Object.entries({'twitter:card':'summary_large_image','twitter:title':meta.title,'twitter:description':meta.description,'twitter:url':url,'twitter:image':shareImage}).map(([k,v])=>tag(k,v))
   ];
+  if (meta.searchImage) {
+    const schema = { '@context': 'https://schema.org', '@type': 'WebPage', url, primaryImageOfPage: origin + meta.searchImage };
+    entries.push('<script type="application/ld+json" data-rh="true">'+JSON.stringify(schema)+'</script>');
+  }
   if (meta.structuredData) entries.push('<script type="application/ld+json" data-rh="true">'+JSON.stringify(meta.structuredData).replace(/</g,'\\u003c')+'</script>');
   html = html.replace('</head>',entries.join('\n')+'\n</head>');
   output(route,html);
