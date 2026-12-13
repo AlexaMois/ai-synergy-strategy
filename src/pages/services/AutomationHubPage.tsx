@@ -192,7 +192,7 @@ const AutomationHubPage = () => (
         </section>
 
         <section className="container mx-auto max-w-7xl px-4 pb-12">
-          <h2 className="mb-5">Автоматизация по отраслям</h2>
+          <h2 className="mb-5">Автоматизация по отраслям и отделам</h2>
           <div className="grid gap-4 md:grid-cols-2">
             <Link to="/services/avtomatizaciya-transportnoy-kompanii/" className="rounded-3xl border border-border p-6 hover:shadow-card">
               <h3 className="mb-3">Автоматизация транспортной компании</h3>
@@ -201,6 +201,18 @@ const AutomationHubPage = () => (
             <Link to="/services/avtomatizaciya-proizvodstva/" className="rounded-3xl border border-border p-6 hover:shadow-card">
               <h3 className="mb-3">Автоматизация производства с помощью ИИ</h3>
               <p>Поиск по действующим инструкциям на рабочем месте</p>
+            </Link>
+            <Link to="/services/avtomatizaciya-stroitelstva/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация строительства</h3>
+              <p>Расчёт материалов по спецификации, проверка упаковок и бюджета закупки</p>
+            </Link>
+            <Link to="/services/avtomatizaciya-snabzheniya/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация снабжения</h3>
+              <p>Сравнение предложений поставщиков по артикулам, единицам и ценам</p>
+            </Link>
+            <Link to="/services/avtomatizaciya-otdela-prodazh/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация отдела продаж</h3>
+              <p>Передача заявок с сайта в систему учёта и уведомления менеджерам</p>
             </Link>
           </div>
         </section>

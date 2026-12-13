@@ -8,6 +8,24 @@ import { setContactIntent } from "@/lib/contactIntent";
 import truck from "@/assets/sketches/black-titanium/mini-fleet-maintenance.webp";
 import book from "@/assets/sketches/black-titanium/knowledge-book-key.webp";
 
+import catalog from "@/data/commercialCatalog.json";
+import { rubles } from "@/data/tenderCommercial";
+import { licenseException } from "@/data/commercialTerms";
+import materials from "@/assets/sketches/black-titanium/mini-reconcile.webp";
+import prices from "@/assets/sketches/black-titanium/method-measure.webp";
+import leads from "@/assets/sketches/black-titanium/routing.webp";
+
+function solution(slug: string) {
+  const agent = catalog.mini.find(item => item.slug === slug);
+  if (!agent) throw new Error("Missing catalog solution: " + slug);
+  return {
+    metric: "от " + rubles(agent.price),
+    caseUrl: "/mini-agents/" + slug + "/",
+    caseName: agent.name,
+    license: agent.license === "standard" ? "Ежемесячная лицензия оплачивается отдельно." : licenseException,
+  };
+}
+
 const industries = {
   transport: {
     title: "Автоматизация транспортной компании",
@@ -61,6 +79,78 @@ const industries = {
       ["/services/vnedrenie-ii-v-biznes/#pilot-acceptance", "Критерии приёмки пилота с ИИ"],
     ],
   },
+  construction: {
+    ...solution("construction-purchase-calculator"),
+    title: "Автоматизация строительства",
+    sector: "Строительство",
+    art: materials,
+    lead: "Помогаем подрядчику рассчитать закупку стройматериалов по спецификации. Снабженец видит количество упаковок, вес и бюджет по объекту до отправки заказа.",
+    action: "Разобрать расчёт",
+    offer: "automation-process",
+    question: "Как из спецификации получить закупочную ведомость",
+    steps: [
+      ["Разобрать позиции", "Сопоставляем строки спецификации со справочником материалов. Проверяем, где расход указан в метрах, а поставщик отгружает товар бухтами."],
+      ["Рассчитать закупку", "Применяем ваши нормы расхода и правила округления. Добавляем комплектующие и считаем стоимость по закупочным ценам."],
+      ["Сверить с планом", "Сравниваем расчёт с заявкой прораба. Показываем разницу в количестве и рублях, чтобы снабженец проверил спорные позиции до заказа."],
+    ],
+    evidence: "за настройку калькулятора под один формат спецификации, ваши справочники и правила расчёта.",
+    trial: "Пример расчёта для объекта",
+    sample: "По спецификации нужно 235 метров кабеля. Поставщик продаёт целые бухты по 50 метров. При нулевом остатке на складе потребуется 5 бухт. Из 250 закупленных метров 15 останутся в запасе. Для проверки возьмём вашу ведомость и сравним итог по каждой позиции.",
+    cost: "На первом разборе уточним, сколько форматов ведомостей используют прорабы. Дополнительные форматы, группы материалов и новые правила расчёта оцениваем отдельно.",
+    related: [
+      ["/services/avtomatizaciya-snabzheniya/", "Как сравнить цены поставщиков"],
+      ["/mini-agents/field-trip-reports/", "Отчёты с объекта"],
+      ["/mini-agents/employee-permits/", "Допуски сотрудников"],
+    ],
+  },
+  supply: {
+    ...solution("market-price-analyst"),
+    title: "Автоматизация снабжения и закупок",
+    sector: "Снабжение",
+    art: prices,
+    lead: "Настраиваем еженедельное сравнение цен поставщиков. Снабженец получает отчёт с источниками и видит, по каким позициям стоит запросить новые условия.",
+    action: "Сравнить предложения",
+    offer: "automation-process",
+    question: "Как сравнить предложения поставщиков",
+    steps: [
+      ["Выбрать товары", "Берём позиции, которые отдел закупает регулярно. Фиксируем артикул, характеристики и единицу измерения для сравнения."],
+      ["Сопоставить цены", "Сверяем данные на сайтах поставщиков или в загруженных перечнях цен. Если характеристики расходятся, снабженец проверяет соответствие товара."],
+      ["Проверить предложение", "В отчёте видны диапазон цен и источники. Перед заказом специалист уточняет наличие, сроки и условия доставки у выбранных поставщиков."],
+    ],
+    evidence: "за настройку еженедельного мониторинга до 50 позиций. В стоимость входит один тип источников на выбор.",
+    trial: "Когда дешёвая упаковка обходится дороже",
+    sample: "Например, один поставщик предлагает 10 деталей за 900 ₽, другой продаёт 12 за 1 020 ₽. За штуку получается 90 и 85 ₽ соответственно. На первой проверке сверим единицы измерения и цены с исходными предложениями.",
+    cost: "Выберите один источник данных для начала работы. Несколько типов источников, расширение списка товаров и расчёт доставки оцениваем отдельно.",
+    related: [
+      ["/services/avtomatizaciya-stroitelstva/", "Закупка материалов по спецификации"],
+      ["/mini-agents/management-dashboards/", "Показатели для руководителя"],
+      ["/services/avtomatizaciya-biznes-processov/#data-reconciliation", "Сверка данных из разных систем"],
+    ],
+  },
+  sales: {
+    ...solution("website-crm-leads"),
+    title: "Автоматизация отдела продаж",
+    sector: "Продажи",
+    art: leads,
+    lead: "Передаём заявки с сайта в систему учёта клиентов. Менеджер получает ссылку на карточку с контактами и запросом покупателя. Руководитель может сверить обращения с сайта и созданные карточки.",
+    action: "Разобрать путь заявки",
+    offer: "automation-process",
+    question: "Как заявка с сайта попадает к менеджеру",
+    steps: [
+      ["Согласовать поля", "Выбираем одну форму. Определяем, куда в карточке клиента передавать имя, телефон, интересующий товар и текст обращения."],
+      ["Создать карточку", "После отправки формы система переносит согласованные данные в карточку заявки. Менеджеру остаётся проверить детали и связаться с покупателем."],
+      ["Уведомить сотрудника", "Ответственный получает ссылку на заявку в выбранном канале. Проверяем, что сотрудник открывает нужную карточку и видит запрос целиком."],
+    ],
+    evidence: "за подключение одной формы сайта к согласованной системе учёта клиентов и уведомление ответственного по одному каналу.",
+    trial: "Как проверить, что заявки доходят",
+    sample: "Возьмём контрольные обращения с разными товарами и телефонами. Для каждого сверим время отправки, поля карточки и ссылку из уведомления. Отдельно разберём повторное обращение клиента и согласуем правило обработки дублей.",
+    cost: "Сначала уточним число форм и получателей. Дополнительные формы, распределение между отделами и подключение других систем рассчитываем отдельно.",
+    related: [
+      ["/mini-agents/customer-voice-requests/", "Заявки из голосовых сообщений"],
+      ["/services/automation/#order-exchange", "Передача заказов в 1С"],
+      ["/cases/cargo-express/#cargo-results", "Как «Грузовой Экспресс» ведёт учёт заявок"],
+    ],
+  },
 } as const;
 
 export default function IndustryAutomationPage({ industry }: { industry: keyof typeof industries }) {
@@ -105,6 +195,7 @@ export default function IndustryAutomationPage({ industry }: { industry: keyof t
           <div className="rounded-[28px] bg-foreground p-6 text-background md:p-9">
             <h2 className="!text-accent">{page.metric}</h2>
             <p className="my-4 !text-background">{page.evidence}</p>
+            {"license" in page && <p className="mb-4 !text-background">{page.license}</p>}
             <Link className="font-semibold !text-background underline underline-offset-4" to={page.caseUrl}>{page.caseName}</Link>
           </div>
           <div className="md:py-5">

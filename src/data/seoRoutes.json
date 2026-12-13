@@ -81,6 +81,66 @@
         ]
       }
     },
+    "/services/avtomatizaciya-stroitelstva": {
+      "title": "Автоматизация строительства: расчёт закупки материалов | НейроРешения",
+      "description": "Переведём спецификацию в закупочную ведомость. Проверим единицы, упаковки, комплектующие и стоимость материалов. Выездная консультация в Красноярске.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация строительства",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-stroitelstva/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
+    "/services/avtomatizaciya-snabzheniya": {
+      "title": "Автоматизация снабжения и закупок для бизнеса | НейроРешения",
+      "description": "Настроим сравнение цен поставщиков по списку товаров. Покажем источники цен, расхождения и позиции для проверки. Работаем в Красноярске и по России.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация снабжения",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-snabzheniya/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
+    "/services/avtomatizaciya-otdela-prodazh": {
+      "title": "Автоматизация отдела продаж и обработки заявок | НейроРешения",
+      "description": "Свяжем форму сайта с системой учёта клиентов. Менеджер получит уведомление со ссылкой на карточку заявки. Консультации в Красноярске и онлайн.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация отдела продаж",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-otdela-prodazh/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
     "/services/automation": {
       "title": "Интеграция сайта, таблиц и 1С | НейроРешения",
       "description": "Настраиваем передачу заявок из чатов и заказов с сайта в таблицы и 1С. Проверяем обязательные поля, пропуски и дубли на контрольных заявках.",

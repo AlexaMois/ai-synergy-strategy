@@ -147,5 +147,35 @@ if (process.argv.includes("--prerendered")) {
     }
     assert.ok(html.includes("8 000 ₽"), route + " consultation price");
   }
+  const solutions = JSON.parse(fs.readFileSync("src/data/commercialCatalog.json", "utf8")).mini;
+  for (const [sector, product] of [
+    ["stroitelstva", "construction-purchase-calculator"],
+    ["snabzheniya", "market-price-analyst"],
+    ["otdela-prodazh", "website-crm-leads"],
+  ]) {
+    const route = "/services/avtomatizaciya-" + sector;
+    const card = "/mini-agents/" + product;
+    const html = read(route).replaceAll("&nbsp;", " ").replace(/\s+/gu, " ");
+    const agent = solutions.find(entry => entry.slug === product);
+    assert.ok(agent, product);
+    const price = agent.price.toLocaleString("ru-RU").replace(/\s/g, " ");
+    assert.ok(html.includes(`от ${price} ₽`), route + " catalog price");
+    assert.ok(html.includes(agent.license === "standard" ? "Ежемесячная лицензия" : "условия эксплуатации рассчитываются индивидуально"), route + " licensing");
+    assert.ok(html.includes(`href="${card}/"`), route + " product link");
+    for (const source of [card, "/services/automation"]) {
+      assert.ok(read(source).includes(`href="${route}/"`), source + " industry link");
+    }
+    for (const [offer, format] of [["automation-process", "project"], ["expert-onsite", "online"], ["expert-onsite", "onsite"]]) {
+      assert.ok(html.includes(`href="/start/?offer=${offer}&amp;format=${format}#contact"`), route + " " + format);
+    }
+  }
+  const industries = Object.entries(m.pages).filter(([route, meta]) =>
+    route.startsWith("/services/avtomatizaciya-") && meta.structuredData?.["@type"] === "Service");
+  assert.ok(industries.length >= 5, "industry service routes");
+  for (const [route, meta] of industries) {
+    assert.equal(meta.structuredData.url, canonical(route), route + " service URL");
+    assert.equal(meta.structuredData.provider["@id"], m.origin + "/#organization", route + " service provider");
+    assert.ok(read(route).includes(JSON.stringify(meta.structuredData)), route + " service schema in HTML");
+  }
   console.log("Verified accessible static content on every indexable route");
 }

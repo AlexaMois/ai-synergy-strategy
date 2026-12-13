@@ -125,6 +125,9 @@ const AppContent = () => {
           <Route path="/services" element={<CommercialSolutions />} />
           <Route path="/services/avtomatizaciya-transportnoy-kompanii" element={<IndustryAutomationPage industry="transport" />} />
           <Route path="/services/avtomatizaciya-proizvodstva" element={<IndustryAutomationPage industry="production" />} />
+          <Route path="/services/avtomatizaciya-stroitelstva" element={<IndustryAutomationPage industry="construction" />} />
+          <Route path="/services/avtomatizaciya-snabzheniya" element={<IndustryAutomationPage industry="supply" />} />
+          <Route path="/services/avtomatizaciya-otdela-prodazh" element={<IndustryAutomationPage industry="sales" />} />
           <Route path="/services/automation" element={<AutomationHubPage />} />
           <Route path="/services/ai-practice" element={<AiPracticePage />} />
           <Route path="/services/neurotenderolog" element={<TenderServicePage />} />
