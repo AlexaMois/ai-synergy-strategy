@@ -153,5 +153,13 @@ if (process.argv.includes("--prerendered")) {
       assert.ok(html.includes(`href="/start/?offer=${offer}&amp;format=${format}#contact"`), route + " " + format);
     }
   }
+  const industries = Object.entries(m.pages).filter(([route, meta]) =>
+    route.startsWith("/services/avtomatizaciya-") && meta.structuredData?.["@type"] === "Service");
+  assert.ok(industries.length >= 5, "industry service routes");
+  for (const [route, meta] of industries) {
+    assert.equal(meta.structuredData.url, canonical(route), route + " service URL");
+    assert.equal(meta.structuredData.provider["@id"], m.origin + "/#organization", route + " service provider");
+    assert.ok(read(route).includes(JSON.stringify(meta.structuredData)), route + " service schema in HTML");
+  }
   console.log("Verified accessible static content on every indexable route");
 }
