@@ -303,6 +303,12 @@
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/materials/hermes-guide": {
+      "title": "Установка и настройка Hermes Agent на русском языке | НейроРешения",
+      "description": "Практикум по настройке ИИ-агента на примере трёх заказов. Подключите модель, проверьте сводку и определите, какие действия требуют согласования.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
     "/materials/plaud-guide": {
       "title": "PLAUD Note: инструкция на русском и вход в PLAUD Web | НейроРешения",
       "description": "Вход в личный кабинет с компьютера, синхронизация записей, расшифровка и сохранение итогов встречи. Инструкция на русском языке.",

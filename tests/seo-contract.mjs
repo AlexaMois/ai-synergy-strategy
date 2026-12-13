@@ -84,6 +84,16 @@ if (process.argv.includes("--prerendered")) {
     const route = new URL(url).pathname.replace(/\/+$/, "") || "/";
     assert(incoming.has(route), route + " missing inbound content link");
   }
+  const guideRoute = "/materials/hermes-guide";
+  const guide = read(guideRoute);
+  assert.equal((guide.match(/<h2>/g) || []).length, 14);
+  assert.equal((guide.match(/<details[ >]/g) || []).length, 18);
+  for (const source of ["/materials", "/ai-agents/hermes", "/materials/blog/hermes-agent-dlya-biznesa", "/materials/blog/openclaw-ili-hermes-agent"]) {
+    assert.ok(read(source).includes(`href="${guideRoute}/"`), source + " guide link");
+  }
+  for (const target of ["/ai-agents/hermes/#hermes-formats", "/materials/blog/hermes-agent-dlya-biznesa/", "/materials/blog/openclaw-ili-hermes-agent/"]) {
+    assert.ok(guide.includes(`href="${target}"`), target);
+  }
   const digital = read("/services/cifrovizaciya-biznesa");
   for (const source of ["/", "/services"]) {
     const main = read(source).match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];

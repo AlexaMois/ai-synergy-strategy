@@ -342,6 +342,7 @@ export function HermesPage() {
     <section className="nr-wrap nr-section">
       <h2>Стоимость запуска и эксплуатации</h2>
       <p>«Гермес» распространяется по лицензии MIT. Разовый платёж покрывает развёртывание и настройку. Регулярные расходы зависят от выбранной модели и объёма обращений к ней, размещения и платных подключений. До запуска согласуем доступы, настройки и условия использования.</p>
+      <a className="nr-text-link" href="/materials/hermes-guide/">Проверить «Гермес» на трёх учебных заказах</a>
       <a className="nr-text-link" href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE" target="_blank" rel="noreferrer">Лицензия базовой технологии <ArrowUpRight size={18}/></a>
     </section>
   </Page>;

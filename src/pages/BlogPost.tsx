@@ -373,6 +373,9 @@ const BlogPost = () => {
             </div>}
 
             {/* Lead magnet banner for checklist article */}
+            {['hermes-agent-dlya-biznesa', 'openclaw-ili-hermes-agent'].includes(post.slug) && (
+              <p className="my-6"><a className="underline underline-offset-4" href="/materials/hermes-guide/">Как установить «Гермес» и проверить сводку по трём заказам</a></p>
+            )}
             {post.slug === 'testirovanie-ii-assistenta-baza-znanii' && (
               <div className="my-12 bg-gradient-to-r from-primary/15 to-primary/5 border-l-4 border-primary rounded-xl p-5 sm:p-8">
                 <div className="flex items-start gap-4">
