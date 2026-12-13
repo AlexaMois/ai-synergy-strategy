@@ -84,6 +84,22 @@ if (process.argv.includes("--prerendered")) {
     const route = new URL(url).pathname.replace(/\/+$/, "") || "/";
     assert(incoming.has(route), route + " missing inbound content link");
   }
+  const digital = read("/services/cifrovizaciya-biznesa");
+  for (const source of ["/", "/services"]) {
+    const main = read(source).match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
+    for (const slug of ["avtomatizaciya-biznes-processov", "cifrovizaciya-biznesa"]) {
+      assert.ok(main?.includes(`href="/services/${slug}/"`), `${source} links directly to ${slug}`);
+    }
+  }
+  assert.ok(digital.includes('href="/cases/aktransservice/"') && digital.includes("1,7 млн ₽"));
+  const homeGraph = [...read("/").matchAll(/<script type="application\/ld\+json" data-static-schema>([\s\S]*?)<\/script>/g)]
+    .flatMap(([, value]) => { const data = JSON.parse(value); return data["@graph"] ?? [data]; });
+  const businesses = homeGraph.filter(item => ["Organization", "LocalBusiness"].includes(item["@type"]));
+  assert.equal(businesses.length, 1, "single company on homepage");
+  assert.equal(businesses[0].name, "НейроРешения");
+  assert.equal(businesses[0].address.addressLocality, "Красноярск");
+  assert.ok(homeGraph.some(item => item["@type"] === "Person" && item["@id"] === businesses[0].founder["@id"]));
+  assert.ok(read("/mini-agents").includes("Внедрение от 25 000 ₽"), "catalog starting price");
   const automation = read("/services/avtomatizaciya-biznes-processov");
   assert.match(automation, /<h1(?:\s[^>]*)?>Автоматизация бизнес-процессов в Красноярске<\/h1>/);
   const automationHero = automation.match(/<main[^>]*>\s*<section\b[\s\S]*?<\/section>/)?.[0];
