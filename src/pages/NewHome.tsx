@@ -193,7 +193,7 @@ const NewHome = () => {
               Разберём один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.
             </p>
             <p className="text-sm md:text-base font-medium text-foreground mb-4">
-              Онлайн или выезд в Красноярске · До 1 часа
+              <span>Онлайн или выезд в Красноярске · До 1 часа</span>
               <span className="block mt-2"><Link to="/services/avtomatizaciya-biznes-processov/" className="font-semibold underline underline-offset-4">Автоматизация бизнеса в Красноярске</Link></span>
             </p>
             <p className="flex items-start gap-2 text-sm md:text-base text-foreground/85 mb-6">
