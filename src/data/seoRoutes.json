@@ -41,6 +41,46 @@
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/services/avtomatizaciya-transportnoy-kompanii": {
+      "title": "Автоматизация транспортной компании | НейроРешения",
+      "description": "Автоматизируем приём заявок на грузоперевозки, проверку дублей и передачу заказов в 1С. Кейс «Грузового Экспресса» и выездная консультация в Красноярске.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация транспортной компании",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-transportnoy-kompanii/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
+    "/services/avtomatizaciya-proizvodstva": {
+      "title": "Автоматизация производства с помощью ИИ | НейроРешения",
+      "description": "Поиск по технической документации в цехе. Проверяем ответы по действующим инструкциям и измеряем время поиска. Работаем в Красноярске и по России.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/vnedrenie-ii.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация производства с помощью ИИ",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-proizvodstva/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
     "/services/automation": {
       "title": "Интеграция сайта, таблиц и 1С | НейроРешения",
       "description": "Настраиваем передачу заявок из чатов и заказов с сайта в таблицы и 1С. Проверяем обязательные поля, пропуски и дубли на контрольных заявках.",

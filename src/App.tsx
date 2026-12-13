@@ -30,6 +30,7 @@ const CommercialPricingPage = lazy(() => import("./pages/commercial/CommercialPa
 
 // Lazy load pages
 const StartPage = lazy(() => import("./pages/start/StartPage"));
+const IndustryAutomationPage = lazy(() => import("./pages/services/IndustryAutomationPage"));
 const AutomationHubPage = lazy(() => import("./pages/services/AutomationHubPage"));
 const TenderServicePage = lazy(() => import("./pages/services/TenderServicePage"));
 const AiPracticePage = lazy(() => import("./pages/services/AiPracticePage"));
@@ -122,6 +123,8 @@ const AppContent = () => {
           
           {/* Services */}
           <Route path="/services" element={<CommercialSolutions />} />
+          <Route path="/services/avtomatizaciya-transportnoy-kompanii" element={<IndustryAutomationPage industry="transport" />} />
+          <Route path="/services/avtomatizaciya-proizvodstva" element={<IndustryAutomationPage industry="production" />} />
           <Route path="/services/automation" element={<AutomationHubPage />} />
           <Route path="/services/ai-practice" element={<AiPracticePage />} />
           <Route path="/services/neurotenderolog" element={<TenderServicePage />} />

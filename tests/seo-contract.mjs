@@ -115,5 +115,21 @@ if (process.argv.includes("--prerendered")) {
     assert(gzipSync(asset).length <= 235 * 1024, route + " entry JS exceeds 235 KiB gzip");
     assert(gzipSync(html).length <= 48 * 1024, route + " HTML exceeds 48 KiB gzip");
   }
+  for (const [slug, example, result, offer] of [
+    ["transportnoy-kompanii", "cargo-express", "9–12 часов", "automation-process"],
+    ["proizvodstva", "production-doc-search", "3 секунды", "product-knowledge-management"],
+  ]) {
+    const route = "/services/avtomatizaciya-" + slug;
+    const html = read(route);
+    for (const source of ["/services/automation", "/cases/" + example]) {
+      assert.ok(read(source).includes(`href="${route}/"`), source + " industry link");
+    }
+    assert.ok(html.includes(`href="/cases/${example}/#`) && html.includes(result), route + " case evidence");
+    assert.ok(html.includes(`href="/start/?offer=${offer}&amp;format=project#contact"`), route + " project action");
+    for (const format of ["online", "onsite"]) {
+      assert.ok(html.includes(`href="/start/?offer=expert-onsite&amp;format=${format}#contact"`), route + " " + format);
+    }
+    assert.ok(html.includes("8 000 ₽"), route + " consultation price");
+  }
   console.log("Verified accessible static content on every indexable route");
 }
