@@ -21,9 +21,7 @@ const PillarPage = () => {
   if (!data) return <Navigate to="/services" replace />;
 
   const route = serviceJourneyById(slug === "cifrovizaciya-biznesa" ? "priority" : "operation");
-  const routeLead = slug === "cifrovizaciya-biznesa"
-    ? "Сначала выясняем, где компания теряет время и управляемость. Затем выбираем главное ограничение, ответственного и последовательность изменений."
-    : data.hero.subtitle;
+  const routeLead = data.hero.subtitle;
   const localAutomation = data.slug === "avtomatizaciya-biznes-processov";
   const implementation = data.slug === "vnedrenie-ii-v-biznes";
   const consultationHero = localAutomation || implementation;
