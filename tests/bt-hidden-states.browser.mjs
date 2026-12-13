@@ -71,15 +71,15 @@ try{
   try{
    await record(width,"cookies",page,async()=>{
     await visit(page,"/");
-    const cookies=page.locator(".bt-cookie-dialog");
-    await assertDialog(cookies,width);
-    await assertCTA(cookies.getByRole("button",{name:"Разрешить аналитику"}));
-    await assertCTA(cookies.getByRole("button",{name:"Продолжить без аналитики"}),false);
-    for(let i=0;i<6;i++){await page.keyboard.press("Tab");assert(await cookies.evaluate(el=>el.contains(document.activeElement)),"cookie focus contained");}
+    const cookies=page.locator("footer details").filter({hasText:"Настройки файлов браузера"});
+    await cookies.waitFor();
+    const notice=page.getByRole("complementary",{name:"Аналитика сайта"});
+    await notice.waitFor();
+    assert.equal(await notice.getByRole("button").count(),2);
+    assert.equal(await page.getByRole("dialog").count(),0);
+    await cookies.locator("summary").click();
+    await cookies.getByRole("button",{name:"Разрешить аналитику"}).waitFor();
     await screenshot(page,"cookies",width);
-    await cookies.getByRole("button",{name:"Продолжить без аналитики"}).click();
-    await cookies.waitFor({state:"hidden"});
-    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("cookie_consent")).consent.analytics),false);
    });
    // Isolate the following scenarios even if the cookie test found a defect.
    await page.evaluate(()=>{localStorage.setItem("cookie_consent",JSON.stringify({version:"v3",savedAt:new Date().toISOString(),consent:{necessary:true,analytics:false}}));localStorage.setItem("self-start-popup-suppressed-until-v1",String(Date.now()+86400000));});
@@ -146,8 +146,8 @@ try{
      }
     });
    }
-   await record(width,"bt-sketch-three-blocks",page,async()=>{
-    for(const [path,selector,name,count] of [["/","#commercial-directions","home-sketches",4],["/expert",".nr-hero","expert-sketch",1],["/services/digital-audit","[data-bt-audit-hero]","audit-sketch",1]]){
+   await record(width,"bt-sketch-blocks",page,async()=>{
+    for(const [path,selector,name,count] of [["/","#commercial-directions","home-sketches",4],["/expert",".nr-hero","expert-sketch",1],["/ai-agents",".nr-hero","routing-sketch",1],["/mini-agents",".nr-hero","task-sketch",1],["/services/digital-audit","[data-bt-audit-hero]","audit-sketch",1]]){
      await visit(page,path);
      const block=page.locator(selector).first();await block.waitFor({state:"visible"});
      const art=block.locator("img[data-bt-sketch]");assert.equal(await art.count(),count,name+" artwork count");
@@ -157,7 +157,7 @@ try{
       assert(evidence.loaded&&evidence.w>0&&evidence.h>0&&evidence.fit==="contain",name+" "+JSON.stringify(evidence));
      }
      if(path==="/"){
-      assert.deepEqual(await art.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-bt-sketch"))),["automation","products","agents","audit"]);
+      assert.deepEqual(await art.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-bt-sketch"))),["automation","products","routing","audit"]);
       const geometry=await block.evaluate(el=>{const cards=[...el.querySelectorAll(".nr-dir")].map(n=>{const r=n.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};});return {height:el.getBoundingClientRect().height,cards};});
       if(width>=1024){const [a,b,c,d]=geometry.cards;assert(geometry.height<=650,"one-screen home artwork "+JSON.stringify(geometry));assert(Math.abs(a.top-b.top)<3&&Math.abs(a.bottom-c.bottom)<3&&c.top>b.top&&Math.abs(b.left-c.left)<3&&d.top>=a.bottom,"approved card geometry");}
      }
@@ -168,6 +168,87 @@ try{
      if(path.includes("digital-audit")){assert(await block.evaluate(el=>getComputedStyle(el).backgroundImage!=="none"),"steel surface retained");assert.equal(await block.getByRole("link").count(),2);}
      await block.screenshot({path:folder+"/"+name+"-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
     }
+   });
+   await record(width,"approved-unique-sketches",page,async()=>{
+    const approved = [
+     ["/services/neurotenderolog","tenderSieve"],
+     ["/services/automation","automationCables"],
+     ["/products/knowledge-management","knowledgeBookKey"],
+     ["/mini-agents","readyAgentsMultitool"],
+     ["/services/digital-audit","auditLeakingPipe"],
+    ];
+    for(const [path,sketch] of approved){
+     await visit(page,path);
+     const art=page.locator(`img[data-bt-sketch="${sketch}"]`);
+     assert.equal(await art.count(),1,path);
+     const metrics=await art.evaluate(async img=>{
+      await img.decode();
+      const rect=img.getBoundingClientRect(), style=getComputedStyle(img);
+      return {loaded:img.naturalWidth>0,width:rect.width,height:rect.height,left:rect.left,right:rect.right,screen:innerWidth,filter:style.filter,fit:style.objectFit};
+     });
+     assert(metrics.loaded&&metrics.width>0&&metrics.height>0&&metrics.left>=-1&&metrics.right<=metrics.screen+1,JSON.stringify(metrics));
+     assert.equal(metrics.filter,"none",path);
+     assert.equal(metrics.fit,"contain",path);
+    }
+   });
+   await record(width,"industry-without-sketch",page,async()=>{
+    await visit(page,"/");
+    const industry=page.locator("#industry-questions");
+    assert.equal(await industry.locator("img[data-bt-sketch]").count(),0);
+    assert.equal(await industry.locator(".bt-industry-row").count(),6);
+    await industry.locator(".bt-industry-row").first().click();
+    await industry.locator("#industry-question-answer").waitFor({state:"visible"});
+    assert.equal(await industry.locator(".bt-industry-row").first().getAttribute("aria-expanded"),"true");
+   });
+   await record(width,"faq-and-training-materials",page,async()=>{
+    await visit(page,"/faq/#technical-obligations");
+    const categories=page.locator(".bt-faq-categories");
+    const active=categories.getByRole("button",{pressed:true});
+    assert.match(await active.innerText(),/Эксплуатация и результат/);
+    const colors=await active.evaluate(button=>{
+      const style=getComputedStyle(button);
+      return [style.color,style.backgroundColor];
+    });
+    assert.deepEqual(colors,["rgb(33, 33, 33)","rgb(61, 220, 232)"]);
+    assert(await categories.evaluate(el=>el.scrollWidth<=el.clientWidth+1),"FAQ categories fit without clipping");
+    await categories.screenshot({path:folder+"/faq-categories-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+    await visit(page,"/services/digital-tools-program/");
+    const artwork=page.locator('img[src*="training-workshop"]');
+    await artwork.evaluate(img=>img.decode());
+    assert.equal(await artwork.evaluate(img=>getComputedStyle(img).filter),"none");
+    const cards=page.locator("#training-formats [data-training-format]");
+    const surfaces=await cards.evaluateAll(items=>items.map(card=>{
+      const style=getComputedStyle(card);
+      return {color:style.color,background:style.backgroundColor,image:style.backgroundImage};
+    }));
+    assert.deepEqual(surfaces.map(x=>x.background),["rgb(255, 255, 255)","rgb(198, 233, 237)","rgb(217, 217, 217)"]);
+    assert(surfaces.every(x=>x.color==="rgb(33, 33, 33)"));
+    assert(surfaces.slice(1).every(x=>x.image!=="none"));
+    await artwork.locator("xpath=../..").screenshot({path:folder+"/training-hero-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+    await page.locator("#training-formats").screenshot({path:folder+"/training-formats-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+   });
+   await record(width,"commercial-add01",page,async()=>{
+    await visit(page,"/ai-agents/hermes/");
+    const advanced=page.locator("#hermes-advanced");
+    const corporate=page.locator("#hermes-corporate");
+    assert.equal(await advanced.locator("dd ul li").count(),9);
+    assert.match(await advanced.innerText(),/До двух согласованных источников/);
+    assert.match(await advanced.innerText(),/До трёх индивидуальных навыков/);
+    assert.equal(await corporate.locator("dd ul li").count(),7);
+    assert.match(await corporate.innerText(),/Индивидуальный расчёт по модульной смете/);
+    assert.match(await advanced.locator("a.nr-cta").getAttribute("href"),/offer=hermes-advanced&format=adaptation/);
+    assert.match(await corporate.locator("a.nr-cta").getAttribute("href"),/offer=hermes-corporate&format=project/);
+    await page.locator("#hermes-formats").screenshot({path:folder+"/add01-hermes-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+    for(const path of ["/mini-agents/","/mini-agents/max-files/","/pricing/"]){
+     await visit(page,path);
+     const licenses=page.locator(".nr-license-grid");
+     assert.equal(await licenses.locator("[data-license]").count(),3);
+     const text=(await licenses.innerText()).replace(/\s+/g," ");
+     for(const price of ["11 880 ₽","17 880 ₽","47 880 ₽"]) assert(text.includes(price),path+" "+price);
+    }
+    await page.locator(".nr-license-grid").screenshot({path:folder+"/add01-licenses-"+width+".png",animations:"disabled",style:"[data-site-header], [data-floating-home], button.fixed {visibility:hidden!important}"});
+    await visit(page,"/mini-agents/market-price-analyst/");
+    assert.equal(await page.locator(".nr-license-grid").count(),0);
    });
    await record(width,"catalog-filters",page,async()=>{
     await visit(page,"/mini-agents");const filters=page.locator(".nr-filters button");
@@ -198,6 +279,12 @@ try{
     await screenshot(page,"diploma",width);await page.keyboard.press("Escape");await diploma.waitFor({state:"hidden"});
     const opener=page.locator("[data-bt-gallery-trigger]").first();await opener.click();
     const photo=page.locator(".bt-photo-dialog");await assertDialog(photo,width);await closeInside(photo,photo.getByRole("button",{name:"Закрыть"}));
+    assert.equal(await photo.locator("img.ae-original-photo-inset").count(),1,"original forum photograph cropped in viewer");
+    const trim=await photo.locator("img").evaluate(img=>{
+      const style=getComputedStyle(img);
+      return style.objectViewBox || style.clipPath;
+    });
+    assert.match(trim,/8%/);
     await screenshot(page,"photo",width);await page.keyboard.press("Escape");await photo.waitFor({state:"hidden"});
     await page.waitForFunction(el=>el===document.activeElement,await opener.elementHandle(),{timeout:3000});
     assert(await opener.evaluate(el=>el===document.activeElement),"gallery focus restored");
@@ -206,6 +293,164 @@ try{
     await visit(page,"/");const trigger=page.locator("[data-bt-review-trigger]").first();await trigger.focus();await page.keyboard.press("Enter");
     const review=page.locator(".bt-review-dialog");await assertDialog(review,width);await closeInside(review,review.getByRole("button",{name:"Закрыть"}));
     await screenshot(page,"review",width);await page.keyboard.press("Escape");await review.waitFor({state:"hidden"});
+   });
+   await record(width,"tender-commercial",page,async()=>{
+    await visit(page,"/services/neurotenderolog");
+    const main=page.locator("main.nt-page");
+    assert.equal(await main.locator(":scope > section").count(),13);
+    assert.equal(await main.getByRole("heading",{name:/Вы занимаетесь бизнесом/,level:1}).count(),1);
+    assert.equal(await page.locator("#contact").count(),1);
+    assert.equal(await main.locator("#nt-contact-title").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)");
+    assert.equal(await main.locator("#tender-economics input").count(),2);
+    assert.equal(await main.locator("[data-result=minutes]").innerText(),"17 ч 30 мин");
+    assert.equal(await main.locator("[data-result=days]").innerText(),"2,2");
+    await main.locator("[name=minutes]").fill("5");
+    assert.equal(await main.locator("[data-result=minutes]").innerText(),"29 ч 10 мин");
+    await main.locator("[name=count]").fill("-1");
+    assert.equal(await main.locator("[data-result=minutes]").count(),0);
+    assert.equal(await main.locator(".bt-faq-trigger:visible").count(),10);
+    assert.match(await main.locator(".nt-platforms").innerText(),/РТС-тендер/);
+    assert.match(await main.locator("#tender-evidence").innerText(),/350[\s\S]*20–27 ноября 2026[\s\S]*341/);
+    const examples=main.locator(".nt-example");
+    assert.equal(await examples.count(),5);
+    for(const image of await examples.locator("img").all()){
+      assert(await image.evaluate(async node=>{node.loading="eager";await node.decode();return node.naturalWidth>0;}));
+    }
+
+    const usage=main.locator(".nt-faq-group").filter({has:page.getByRole("heading",{name:"Использование сервиса",exact:true})});
+    await usage.getByRole("button",{name:/Показать ещё/}).click();
+    const retention=main.getByRole("button",{name:"Как долго хранятся результаты поиска?",exact:true});
+    await retention.click();
+    assert.match(await main.locator(".bt-faq-answer").filter({hasText:"История отсева"}).innerText(),/60 дней.*90 дней/);
+    await usage.getByRole("button",{name:"Свернуть дополнительные вопросы"}).click();
+    assert.equal(await retention.count(),0);
+    const question=main.getByRole("button",{name:"Что такое НейроТендеролог?",exact:true});
+    await question.click();
+    assert.equal(await question.getAttribute("aria-expanded"),"true");
+    const heroCta=main.locator(".nt-hero a.bt-cta-primary");
+    assert.equal(await heroCta.getAttribute("href"),"#contact");
+    await heroCta.click();
+    await page.waitForURL(url=>url.hash==="#contact");
+    const form=main.locator("#contact form");
+    await form.getByLabel("Ваше имя").fill("Тестовый клиент");
+    await form.getByLabel("Название компании").fill("Тестовая компания");
+    await form.getByLabel("Телефон").fill("+79990000000");
+    await form.getByLabel("Удобный мессенджер").selectOption(width<768?"Telegram":"MAX");
+    await form.getByRole("checkbox").check();
+    const request=page.waitForRequest(req=>req.url()==="https://forms.ci.invalid/short-lead"&&req.method()==="POST");
+    mockSuccess=true;
+    await form.locator("button[type=submit]").click();
+    const payload=(await request).postDataJSON();
+    assert.equal(payload.offerId,"product-neurotenderolog");
+    assert.equal(payload.consent,true);
+    assert.match(payload.task,width<768?/Telegram/:/MAX/);
+    await main.getByText("Заявка отправлена",{exact:true}).waitFor();
+    mockSuccess=false;
+   });
+   await record(width,"ai-practice-booking",page,async()=>{
+    await page.clock.setFixedTime(new Date("2026-12-07T10:00:00+07:00"));
+    try {
+      await visit(page,"/services/ai-practice?utm_source=max");
+      const main=page.locator("main.ai-practice");
+      assert.equal(await main.locator("h1").count(),1);
+      assert.match(await main.innerText(),/19 990 ₽/);
+      assert.match(await main.innerText(),/Татьяна Матчина/);
+      assert.equal(await main.locator(".ap-lessons li").count(),5);
+      assert(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+2),"course page horizontal overflow");
+      // Regression: global heading and paragraph colors must not override dark course panels.
+      const contrastEvidence = await main.evaluate(el => {
+        const selectors = [
+          ".ap-hero h1", ".ap-hero .ap-intro", ".ap-hero .ap-hero-note",
+          "#ap-program", '[aria-labelledby="ap-program"] > div:first-child > p',
+          "#ap-booking-title", ".ap-booking > div:first-child > p:not(.ap-price)",
+          ".ap-booking > div:first-child > p > strong"
+        ];
+        return selectors.flatMap(selector => Array.from(el.querySelectorAll(selector), node => ({
+          selector, text: node.textContent, color: getComputedStyle(node).color
+        })));
+      });
+      assert(contrastEvidence.length >= 9, JSON.stringify(contrastEvidence));
+      for (const item of contrastEvidence) assert.equal(item.color, "rgb(255, 255, 255)", JSON.stringify(item));
+      assert.equal(await main.locator(".ap-price").evaluate(el=>getComputedStyle(el).color),"rgb(61, 220, 232)");
+      assert.equal(await main.locator(".ap-form .ap-field input").first().evaluate(el=>getComputedStyle(el).color),"rgb(33, 33, 33)");
+      assert.equal(await main.locator(".ap-hero").evaluate(el=>getComputedStyle(el,"::after").pointerEvents),"none");
+      // Match the exact canonical blue titanium surface, not the cyan accent.
+      const blueSurfaces = await main.evaluate(el => {
+        const probe = document.createElement("div");
+        probe.style.backgroundImage = "repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 2px),linear-gradient(115deg,#9CCBD1,#E0F8FA 30%,#A5D4DA 58%,#C6E9ED 80%,#9CCBD1)";
+        el.appendChild(probe);
+        const expected = getComputedStyle(probe).backgroundImage;
+        probe.remove();
+        return Array.from(el.querySelectorAll(".ap-items > div:nth-child(6), .ap-lessons li:nth-child(5)"), node => ({
+          expected, actual: getComputedStyle(node).backgroundImage, base: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color
+        }));
+      });
+      assert.equal(blueSurfaces.length, 2);
+      for (const surface of blueSurfaces) {
+        assert.equal(surface.actual, surface.expected, JSON.stringify(surface));
+        assert.equal(surface.base, "rgb(198, 233, 237)", JSON.stringify(surface));
+        assert.equal(surface.color, "rgb(33, 33, 33)", JSON.stringify(surface));
+      }
+
+      // Owner-approved winter composition: typography-mounted hats, decorative crystal and flat hero metrics.
+      assert.equal(await main.locator(".ap-hatted").count(),2);
+      assert.equal(await main.locator(".ap-crystal").count(),1);
+      assert.equal(await main.locator(".ap-snow span").count(),28);
+      assert.equal(await main.locator(".ap-snow").evaluate(el=>getComputedStyle(el).pointerEvents),"none");
+      for (const hat of await main.locator(".ap-hatted").all()) {
+        assert.match(await hat.evaluate(el=>getComputedStyle(el,"::before").backgroundImage),/data:image\/svg\+xml/);
+        assert.equal(await hat.evaluate(el=>getComputedStyle(el,"::before").pointerEvents),"none");
+      }
+      assert.equal(await main.locator(".ap-facts > div:first-child b").evaluate(el=>getComputedStyle(el).color),"rgb(61, 220, 232)");
+      assert.equal(await main.locator(".ap-facts > div:first-child").evaluate(el=>getComputedStyle(el).backgroundImage),"none");
+      await page.screenshot({path:folder+"/ai-practice-full-"+width+".png",fullPage:true,animations:"disabled"});
+
+      const hero=main.locator(".ap-hero a.bt-cta-primary");
+      await assertCTA(hero);
+      await screenshot(page,"ai-practice-hero",width);
+      await hero.click();
+      const form=main.locator("form.ap-form");
+      await form.getByLabel("Фамилия, имя, отчество").fill("Тестовый участник");
+      await form.getByLabel("Телефон").fill("+7 (999) 000-00-00");
+      await form.getByLabel("Профессия или должность").fill("Тестовая профессия");
+      await form.getByLabel("Какую задачу хотите решать с ИИ?").fill("Тестовая задача");
+      await form.getByRole("checkbox").check();
+      const submit=form.locator("button[type=submit]");
+      await assertCTA(submit);
+      mockSuccess=false;
+      await submit.click();
+      await form.getByRole("alert").waitFor();
+      assert.equal(await main.getByText("Заявка на бронирование принята").count(),0);
+      await screenshot(page,"ai-practice-error",width);
+      const request=page.waitForRequest(req=>req.url()==="https://forms.ci.invalid/short-lead"&&req.method()==="POST");
+      mockSuccess=true;
+      await submit.click();
+      const payload=(await request).postDataJSON();
+      assert.equal(payload.offerId,"expert-training");
+      assert.equal(payload.format,"training");
+      assert.equal(payload.phone,"+79990000000");
+      assert.equal(payload.consent,true);
+      assert.equal(payload.sourcePath,"/services/ai-practice");
+      assert.match(payload.task,/NR-COURSE-2026-12-14/);
+      assert.match(payload.task,/Рекламный канал: MAX/);
+      assert.match(payload.task,/Тестовая профессия/);
+      assert.match(payload.task,/Тестовая задача/);
+      assert.equal(payload.formName,"Обучение · предварительная бронь 14 декабря 2026");
+      const confirmation = main.getByRole("heading", { name: "Заявка на бронирование принята" });
+      await confirmation.waitFor();
+      await page.waitForFunction(() => {
+        const heading = document.querySelector(".ap-confirmation h3");
+        if (!heading || document.activeElement !== heading) return false;
+        const rect = heading.getBoundingClientRect();
+        return rect.top >= 85 && rect.bottom <= window.innerHeight;
+      });
+      assert.match(await main.locator(".ap-confirmation").innerText(),/ci-only/);
+      await screenshot(page,"ai-practice-success",width);
+      await page.clock.setFixedTime(new Date("2026-12-15T10:00:00+07:00"));
+      await visit(page,"/services/ai-practice/");
+      assert.equal(await main.locator("form.ap-form").count(),0);
+      await main.getByText("Набор завершён",{exact:true}).waitFor();
+    } finally { mockSuccess=false; await page.clock.setFixedTime(new Date()); }
    });
    await record(width,"tender-viewer",page,async()=>{
     await visit(page,"/cases/neurotenderolog");await page.getByRole("button",{name:/Увеличить изображение:/}).first().click();
@@ -221,7 +466,7 @@ try{
     await screenshot(page,"blog-viewer",width);await page.keyboard.press("Escape");await viewer.waitFor({state:"hidden"});
    });
    if(width<1024)await record(width,"mobile-menu",page,async()=>{
-    await visit(page,"/start");const toggle=page.getByRole("button",{name:"Toggle menu"});await toggle.click();
+    await visit(page,"/start");const toggle=page.getByRole("button",{name:"Открыть или закрыть меню"});await toggle.click();
     const drawer=page.locator("#mobile-navigation");await page.waitForFunction(()=>document.querySelector("#mobile-navigation")?.getAttribute("data-bt-menu-open")==="true");await drawer.waitFor({state:"visible"});assert.equal(await drawer.getAttribute("data-bt-menu-open"),"true");
     const active=drawer.getByRole("link",{name:"С чего начать"});assert.equal(await active.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(33, 33, 33)");
     await page.evaluate(()=>window.dispatchEvent(new CustomEvent("openCallbackModal",{detail:{variant:"callback"}})));

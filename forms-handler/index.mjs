@@ -205,21 +205,29 @@ const commercialRoutes = {
   'product-knowledge-management': ['6', 'Уточнить задачи, документы, доступы и условия демонстрации'],
   'hermes-basic': ['5', 'Согласовать модель, размещение, мессенджер и доступы'],
   'hermes-advanced': ['5', 'Согласовать сценарий, навыки и техническое задание'],
+  'hermes-corporate': ['5', 'Согласовать роли, данные, сценарии и критерии приёмки Hermes'],
   'custom-agent': ['5', 'Определить сценарии, данные, полномочия и критерии приёмки'],
+  'automation-adaptation': ['5', 'Согласовать объём доработки действующей системы и приёмку'],
   'automation-process': ['5', 'Определить процесс, системы и критерии приёмки'],
   'automation-corporate-system': ['5', 'Уточнить роли, данные и состав системы'],
   'automation-integration': ['5', 'Уточнить системы, данные и правила интеграции'],
   'automation-custom-software': ['5', 'Согласовать задачу, объём и критерии приёмки'],
-  'expert-onsite': ['2', 'Согласовать адрес, процесс и время выезда в Красноярске'],
+  'expert-onsite': ['2', 'Согласовать процесс, формат и время экспертной консультации'],
   'expert-training': ['3', 'Согласовать задачу обучения, состав участников и действующие условия'],
+  'expert-dpo': ['3', 'Уточнить программу ДПО, документы и условия'],
+  'expert-training-compact': ['3', 'Согласовать компактную программу, задачи и состав группы'],
+  'expert-training-practical': ['3', 'Согласовать практическую программу, задачи и состав группы'],
+  'expert-training-personalized': ['3', 'Согласовать персонализацию, подразделения и состав группы'],
   'expert-audit': ['2', 'Согласовать объём аудита и данные'],
 }
 
 const ShortLeadSchema = z.object({
   offerId: z.enum(Object.keys(commercialRoutes)).optional(),
-  format: z.enum(['demo', 'connect', 'setup', 'adaptation', 'project', 'onsite', 'audit', 'training']).optional(),
+  format: z.enum(['demo', 'connect', 'setup', 'adaptation', 'project', 'onsite', 'online', 'consultation', 'audit', 'training']).optional(),
   licensePlan: z.enum(['license', 'plus', 'managed']).optional(),
   sourcePath: z.string().trim().max(300).optional(),
+  entryPath: z.string().regex(/^\/[a-z0-9/._-]{0,299}$/).optional().catch(undefined),
+  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct']).optional().catch(undefined),
   name: str(150),
   phone: z.string().trim().min(6).max(30),
   email: z.string().trim().email().max(200).optional().or(z.literal('')),
@@ -317,15 +325,19 @@ function shortLeadValues(d) {
   if (d.offerId) {
     const [category, next] = commercialRoutes[d.offerId]
     values['45'] = category
-    values['47'] = next
+    const formatLabel = d.format === 'online' ? 'Онлайн' : d.format === 'onsite' ? 'Выезд в Красноярске' : undefined
+    values['47'] = d.offerId === 'expert-onsite' && formatLabel ? next + ': ' + formatLabel : next
     const license = d.offerId.startsWith('mini-') && d.offerId !== 'mini-15' ? d.licensePlan : undefined
     values['14'] = [
       d.task,
       `ID предложения: ${d.offerId}`,
-      `Формат: ${d.format || 'connect'}`,
+      `Формат: ${formatLabel || d.format || 'connect'}`,
       license ? `Лицензия: ${license}` : '',
       d.sourcePath ? `Источник: ${d.sourcePath}` : '',
     ].filter(Boolean).join('\n\n')
+  }
+  if (d.entryPath || d.trafficSource) {
+    values['14'] = [values['14'], d.entryPath && `Страница входа: ${d.entryPath}`, d.trafficSource && `Канал привлечения: ${d.trafficSource}`].filter(Boolean).join('\n\n')
   }
   values['intake_next_action'] = values['47']
   if (d.test_mode) values['52'] = true

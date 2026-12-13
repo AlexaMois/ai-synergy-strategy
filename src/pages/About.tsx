@@ -6,11 +6,12 @@ import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { getBreadcrumbs } from "@/utils/breadcrumbSchema";
 import PillButton from "@/components/PillButton";
-import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import alexandraAbout from "@/assets/alexandra-about.webp";
 import diplomaImage from "@/assets/credentials/diploma-ai-2025.jpg";
 import kaeoImage from "@/assets/credentials/certificate-kaeo-level5.png";
+import mikCertificate from "@/assets/credentials/certificate-mik-product-rd.webp";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import awardDiploma from "@/assets/about/award-diploma.jpg";
 import speakingPodium from "@/assets/about/speaking-podium.jpg";
@@ -29,7 +30,7 @@ const About=()=>{
 const [lightboxOpen,setLightboxOpen]=useState(false);
 const galleryOpener=useRef<HTMLButtonElement|null>(null);
 const [lightboxIndex,setLightboxIndex]=useState(0);
-const [selectedCredential,setSelectedCredential]=useState<null|{image:string;title:string;subtitle:string;details:string;year:string}>(null);
+const [selectedCredential,setSelectedCredential]=useState<null|{image:string;title:string;subtitle:string;details:string;year?:string}>(null);
 const diplomaCredentials = [
     {
       image: diplomaImage,
@@ -40,18 +41,31 @@ const diplomaCredentials = [
     },
     {
       image: kaeoImage,
-      title: 'Квалификационный сертификат KAEO',
+      title: 'Квалификационный сертификат КАЭО',
       subtitle: 'Уровень 5 — максимальный',
       details: 'Постановка целей на этапе обучения нейронных сетей',
       year: '2025',
     },
   ];
 
-const allCredentials=[...diplomaCredentials,{image:awardDiploma,title:"Диплом победителя регионального этапа премии «Бизнес-Успех»",subtitle:"Премия «Бизнес-Успех»",details:"Региональный этап",year:"2025"}];
-const galleryImages=[{src:speakingPodium,alt:"Выступление на форуме"},{src:presentingAudience,alt:"Выступление перед аудиторией"},{src:consultingMeeting,alt:"Консультация"},{src:exhibitionBooth,alt:"Выставка МЧС"},{src:businessAngels,alt:"Ангелы бизнеса"},{src:speakingCasual,alt:"Выступление на мероприятии"},{src:coPresenting2,alt:"Совместное выступление"},{src:lectureTools,alt:"Лекция об инструментах ИИ"},{src:coPresenting1,alt:"Совместное выступление"}];
-const location=useLocation();
-useEffect(()=>{if(location.hash){const t=window.setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"start"}),100);return ()=>window.clearTimeout(t);}},[location.hash]);
-const galleryButton=(image:{src:string;alt:string},index:number)=><button type="button" key={index} data-bt-gallery-trigger aria-label={image.alt} onClick={(event)=>{galleryOpener.current=event.currentTarget;setLightboxIndex(index);setLightboxOpen(true);}}><img src={image.src} alt={image.alt} loading="lazy"/><span>{image.alt}</span></button>;
+const allCredentials = [
+  ...diplomaCredentials,
+  {
+    image: awardDiploma,
+    title: "Диплом победителя регионального этапа премии «Бизнес-Успех»",
+    subtitle: "Премия «Бизнес-Успех»",
+    details: "Региональный этап",
+    year: "2025",
+  },
+  {
+    image: mikCertificate,
+    title: "Сертификат «Продуктовый подход в НИОКР»",
+    subtitle: "Московский инновационный кластер",
+    details: "Образовательный курс",
+  },
+];
+const galleryImages=[{src:speakingPodium,alt:"Выступление на форуме",className:"ae-original-photo-inset"},{src:presentingAudience,alt:"Выступление перед аудиторией"},{src:consultingMeeting,alt:"Консультация"},{src:exhibitionBooth,alt:"Выставка МЧС"},{src:businessAngels,alt:"Ангелы бизнеса"},{src:speakingCasual,alt:"Выступление на мероприятии"},{src:coPresenting2,alt:"Совместное выступление"},{src:lectureTools,alt:"Лекция об инструментах ИИ"},{src:coPresenting1,alt:"Совместное выступление"}];
+const galleryButton=(image:typeof galleryImages[number],index:number)=><button type="button" key={index} data-bt-gallery-trigger aria-label={image.alt} onClick={(event)=>{galleryOpener.current=event.currentTarget;setLightboxIndex(index);setLightboxOpen(true);}}><img src={image.src} alt={image.alt} className={image.className} loading="lazy"/><span>{image.alt}</span></button>;
 return <PageTransition><Helmet>
         <title>Александра Моисеева: инженер цифрового развития бизнеса</title>
         <meta name="description" content="Александра Моисеева, основатель компании «НейроРешения», Красноярск. Проектирование и внедрение цифровых систем, автоматизация бизнеса и ИИ-агенты." />
@@ -74,7 +88,7 @@ return <PageTransition><Helmet>
 <section className="ae-hero"><div className="ae-copy"><p className="ae-kicker">Основатель компании «НейроРешения»</p><h1>Александра Моисеева</h1><p className="ae-role">Независимый инженер и архитектор цифрового развития бизнеса</p><p className="ae-lead">Проектирую и внедряю цифровые системы, которые сокращают потери, повышают производительность команды и возвращают собственнику контроль над бизнесом.</p><div className="ae-actions"><PillButton to="/start" variant="dark">Подобрать формат работы</PillButton><Link to="/services" className="ae-link bt-cta-text">Посмотреть решения ↗</Link></div></div><div className="ae-portrait"><img src={alexandraAbout} alt="Александра Моисеева" width={900} height={900} loading="eager" fetchPriority="high"/></div></section>
 <section className="ae-metrics" aria-label="Опыт в цифрах">{[["4+","года практики в ИИ"],["40","внедрённых проектов"],["360","разборов бизнес-процессов"],["10","отраслей"],["7","городов, очно и дистанционно"]].map(([n,label])=><div className="ae-metric" key={label}><span className="ae-num">{n}</span><small>{label}</small></div>)}</section>
 <section className="ae-two ae-quote"><p className="ae-kicker">Моя главная задача</p><blockquote>«Выстроить систему, в которой собственник видит реальное состояние бизнеса, сотрудники понимают свою ответственность, а данные, сроки и результаты находятся под контролем».</blockquote></section>
-<section className="ae-section"><div className="ae-two ae-intro"><div><p className="ae-kicker">Профессиональный путь</p><h2>Опыт, который <em>сформировал подход</em></h2></div><p>Я работаю на стыке управления, процессов, данных и цифровых инструментов. Для меня важны смысл, экономика, люди и результат.</p></div><div className="ae-two ae-journey"><figure><img src={portraitFormal} alt="Профессиональный портрет Александры" loading="lazy"/><figcaption>Александра Моисеева. Инженер и архитектор цифрового развития.</figcaption></figure><div>{[{num: "01",
+<section className="ae-section"><div className="ae-two ae-intro"><div><p className="ae-kicker">Профессиональный путь</p><h2>Опыт, который <em>сформировал подход</em></h2></div><p>Я работаю на стыке управления, процессов, данных и цифровых инструментов. Для меня важны смысл, экономика, люди и результат.</p></div><div className="ae-two ae-journey"><figure><img src={portraitFormal} className="ae-original-photo-inset" alt="Профессиональный портрет Александры" loading="lazy"/><figcaption>Александра Моисеева. Инженер и архитектор цифрового развития.</figcaption></figure><div>{[{num: "01",
                   title: "Когда честность важнее должности",
                   body: [
                     "В 27 лет я возглавила кредитный кооператив, где 60 пайщиков потеряли деньги из-за решений прошлого руководства. Мне пришлось выйти к людям, честно объяснить ситуацию и выстроить план возврата средств.",
@@ -85,14 +99,14 @@ return <PageTransition><Helmet>
                   num: "02",
                   title: "Почему я ушла из банков: выбор ответственности",
                   body: [
-                    "После кризисного управления я поняла: мне важна честность процессов и возможность влиять на результат. Я выбираю работу, где можно отвечать за решение, видеть последствия и менять систему, а не просто выполнять указания сверху.",
+                    "Опыт кризисного управления показал, что для меня важны прозрачные процессы и возможность влиять на результат. Я выбираю работу, где могу отвечать за решения, видеть их последствия и улучшать систему.",
                   ],
                 },
                 {
                   num: "03",
                   title: "От первых экспериментов с ИИ к инженерии цифрового развития",
                   body: [
-                    "Весной 2023 года я начала работать с ChatGPT-3.5. Сначала это были первые фразы и эксперименты, затем — разбор механики, архитектуры, данных и сценариев применения в бизнесе.",
+                    "Весной 2023 года я начала работать с ChatGPT-3.5. Сначала это были первые фразы и эксперименты, затем – разбор механики, архитектуры, данных и сценариев применения в бизнесе.",
                     "Я увидела в ИИ новый слой работы с информацией, процессами и управленческими решениями. Так я перешла в инженерный подход к цифровому развитию.",
                   ],
                 },
@@ -106,10 +120,10 @@ return <PageTransition><Helmet>
                 },
               ].map(item=><article key={item.num} className="ae-entry"><span className="ae-num">{item.num}</span><div><h3>{item.title}</h3>{item.body.map(p=><p key={p}>{p}</p>)}</div></article>)}</div></div></section>
 <section className="ae-dark" id="methodology"><div className="ae-two ae-intro"><div><p className="ae-kicker">Мой метод</p><h2>Сначала архитектура, <em>затем технологии</em></h2></div><p>Цифровой инструмент даёт результат, когда совпадают бизнес-задача, технологии, процессы и люди.</p></div><div className="ae-method-grid">{[["Экономика","Считаю стоимость ручной работы, ошибок и задержек. Фиксирую цель, метрики и приемлемый срок окупаемости."],["Процессы","Проверяю данные, повторяемость операций, роли, статусы и контрольные точки. Выстраиваю рабочую логику до внедрения."],["Технологии","Подбираю архитектуру под задачу, требования безопасности, интеграции, бюджет и доступ к данным."],["Люди","Оцениваю готовность команды, участие руководителя и распределение ответственности. Закрепляю новый порядок работы."]].map(([title,body],i)=><article className="ae-method-item" key={title}><span className="ae-num">0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div><details><summary>Как оцениваю готовность бизнеса и риски</summary><p>Проверяю объём и повторяемость задач, стоимость ошибки, готовность данных и команды, срок окупаемости. Определяю, почему задача важна сейчас и как компания проверит результат.</p><p>Обычно работа занимает 4–8 недель. Срок зависит от процесса, команды, данных и масштаба внедрения; согласуется до старта.</p></details></section>
-<section className="ae-section"><div className="ae-two ae-intro"><div><p className="ae-kicker">Регалии и опыт</p><h2>Профессиональная <em>репутация</em></h2></div><p>Практический опыт, профильное образование и участие в профессиональном сообществе.</p></div><div className="ae-two"><div><div className="ae-steel ae-award"><img src={awardCeremony} alt="Церемония награждения премии «Бизнес-Успех» 2025" loading="lazy"/><h3>Премия «Бизнес-Успех» 2025</h3><p>Победитель регионального этапа национальной предпринимательской премии.</p></div><div className="ae-docs">{allCredentials.map(credential=><button type="button" className="bt-credential ae-doc" key={credential.title} onClick={()=>setSelectedCredential(credential)}><img src={credential.image} alt={credential.title} loading="lazy"/><span>{credential.title}</span></button>)}</div></div><div className="ae-list">{[["Дипломированный специалист по искусственному интеллекту","Квалификация KAEO, уровень 5"],["Резидент КРИТБИ","Красноярский региональный технологический бизнес-инкубатор"],["Резидент IT Park Казань",""],["Член ОПОРА России",""],["Участник NeuroTech Russia",""],["Спикер профильных мероприятий","Цифровизация и ИИ, выставка «Антитеррор»"],["Профильные программы","ИИ, стратегия, трансформация и авторская позиция"]].map(([title,desc])=><div key={title}><strong>{title}</strong>{desc}</div>)}</div></div></section>
+<section className="ae-section"><div className="ae-two ae-intro"><div><p className="ae-kicker">Регалии и опыт</p><h2>Профессиональная <em>репутация</em></h2></div><p>Практический опыт, профильное образование и участие в профессиональном сообществе.</p></div><div className="ae-two"><div><div className="ae-steel ae-award"><img src={awardCeremony} alt="Церемония награждения премии «Бизнес-Успех» 2025" loading="lazy"/><h3>Премия «Бизнес-Успех» 2025</h3><p>Победитель регионального этапа национальной предпринимательской премии.</p></div><div id="qualifications" className="ae-docs">{allCredentials.map(credential=><button type="button" className="bt-credential ae-doc" key={credential.title} onClick={()=>setSelectedCredential(credential)}><img src={credential.image} className={credential.image === awardDiploma ? "ae-original-photo-inset" : undefined} alt={credential.title} loading="lazy"/><span>{credential.title}</span></button>)}</div></div><div className="ae-list">{[["Дипломированный специалист по искусственному интеллекту","Квалификация КАЭО, уровень 5"],["Резидент КРИТБИ","Красноярский региональный технологический бизнес-инкубатор"],["Резидент IT Park Казань",""],["Член ОПОРА России",""],["Участник NeuroTech Russia",""],["Спикер профильных мероприятий","Цифровизация и ИИ, выставка «Антитеррор»"],["Профильные программы","ИИ, стратегия, трансформация и авторская позиция"]].map(([title,desc])=><div key={title}><strong>{title}</strong>{desc}</div>)}</div></div></section>
 <section className="ae-section" style={{paddingTop:5}}><div className="ae-two ae-intro"><div><p className="ae-kicker">Публичная деятельность</p><h2>Выступления <em>и форумы</em></h2></div><p>Делюсь практикой внедрения ИИ в малом и среднем бизнесе.</p></div><div className="ae-gallery ae-featured">{galleryImages.slice(0,5).map(galleryButton)}</div><details className="ae-more"><summary>Все фотографии из профессиональной практики</summary><div className="ae-gallery">{galleryImages.slice(5).map((im,i)=>galleryButton(im,i+5))}</div></details></section></div>
 <PublicationsMarquee/>
-<div className="ae-page"><section id="company-directions" className="ae-steel ae-two ae-company"><div><p className="ae-kicker">Технологическая компания</p><h2>Основатель «НейроРешений»</h2><p>Компания выросла из моей практики внедрения ИИ, автоматизации и управленческих инструментов. Сокращаем ручную работу, связываем данные и системы, проверяем результат на согласованных показателях.</p></div><ul>{[["Продукты: НейроТендеролог и корпоративный портал знаний","/products"],["ИИ-агенты для бизнеса: готовые решения, Hermes и индивидуальная разработка","/ai-agents"],["Комплексная автоматизация","/services/automation"],["Экспертная работа: бесплатная проверка, выездная консультация, аудит, обучение и ДПО","/expert"]].map(([label,href])=><li key={href}><Link to={href}>{label} ↗</Link></li>)}</ul></section>
+<div className="ae-page"><section id="company-directions" className="ae-steel ae-two ae-company"><div><p className="ae-kicker">Технологическая компания</p><h2>Основатель «НейроРешений»</h2><p>Компания выросла из моей практики внедрения ИИ, автоматизации и управленческих инструментов. Сокращаем ручную работу, связываем данные и системы, проверяем результат на согласованных показателях.</p></div><ul>{[["Продукты: НейроТендеролог и корпоративный портал знаний","/products"],["ИИ-агенты для бизнеса: готовые решения, «Гермес» и индивидуальная разработка","/ai-agents"],["Комплексная автоматизация","/services/automation"],["Экспертная работа: проверка бизнес-процесса, экспертная консультация, аудит, обучение и ДПО","/expert"]].map(([label,href])=><li key={href}><Link to={href}>{label} ↗</Link></li>)}</ul></section>
 <section className="ae-two ae-personal"><div><p className="ae-kicker">Личное</p><h2>Энергия и устойчивость</h2></div><p>Проекты по цифровому развитию требуют глубокого внимания, выдержки и ясной головы. Йога, медитация и регулярное восстановление сохраняют фокус и помогают видеть задачу целиком.</p></section>
 <section className="ae-section"><div className="ae-dark ae-two"><div><p className="ae-kicker">Следующий шаг</p><h2>Начните с понятного формата работы</h2><p>Выберите готовое решение или начните с проверки рабочего процесса. Посмотрите, как этот подход применяется в <Link className="ae-link" to="/cases">проектах «НейроРешений»</Link>.</p></div><div className="ae-actions"><PillButton to="/start" variant="light">Подобрать формат работы</PillButton><a className="ae-link" href="https://t.me/aleksamois" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a><Link className="ae-link" to="/services">Посмотреть решения ↗</Link></div></div></section></div>
 <Dialog open={!!selectedCredential} onOpenChange={(open) => !open && setSelectedCredential(null)}>
@@ -122,7 +136,7 @@ return <PageTransition><Helmet>
                 <img
                   src={selectedCredential.image}
                   alt={selectedCredential.title}
-                  className="bt-credential-full w-full h-auto max-h-[85vh] object-contain"
+                  className={`bt-credential-full w-full h-auto max-h-[85vh] object-contain ${selectedCredential.image === awardDiploma ? "ae-original-photo-inset" : ""}`}
                 />
                 <div className="bt-credential-caption p-4 md:p-6">
                   <h3 className="font-semibold text-foreground text-base md:text-lg">
@@ -132,7 +146,7 @@ return <PageTransition><Helmet>
                     {selectedCredential.subtitle}
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {selectedCredential.details} • {selectedCredential.year}
+                    {selectedCredential.details}{selectedCredential.year && ` • ${selectedCredential.year}`}
                   </p>
                 </div>
               </div>

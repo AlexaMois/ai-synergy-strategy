@@ -162,7 +162,7 @@ const cases = [
   {
     "id": "production-stock",
     "industry": "Производство",
-    "question": "Склады забиты, деньги в запасах заморожены. Почему для нужного заказа опять не хватает сырья?",
+    "question": "Склады полны, деньги лежат в запасах. Как вовремя найти сырьё на новый заказ?",
     "process": "Проверка запасов и потребности",
     "problem": "При наличии запасов отдельных материалов для заказа возникает дефицит.",
     "cause": "Потребность, остатки и резервы сведены на разные даты или по разным правилам.",
@@ -306,7 +306,7 @@ const cases = [
   {
     "id": "production-knowledge",
     "industry": "Производство",
-    "question": "Один опытный сотрудник ушёл в отпуск — и полпроизводства не знает, как теперь работать?",
+    "question": "Один опытный сотрудник ушёл в отпуск. Как команде найти порядок работы и действовать по нему?",
     "process": "Передача производственных знаний",
     "problem": "При отсутствии опытного сотрудника коллегам сложнее выполнять привычные операции.",
     "cause": "Правила, инструкции и исключения хранятся у отдельных специалистов.",
@@ -597,7 +597,7 @@ const cases = [
   {
     "id": "transport-documents",
     "industry": "Транспорт",
-    "question": "В компании сотни инструкций, договоров и приказов. А нужный документ опять никто не может найти?",
+    "question": "В компании сотни инструкций, договоров и приказов. Как сотруднику быстро найти нужный документ?",
     "process": "Поиск актуальных документов",
     "problem": "Сотрудникам приходится долго искать нужный документ и проверять его версию.",
     "cause": "Файлы размещены в нескольких хранилищах, правила версий различаются.",
@@ -960,7 +960,7 @@ const cases = [
   {
     "id": "construction-materials",
     "industry": "Строительство",
-    "question": "Опять закупили лишнее? Или нужных материалов снова не хватило?",
+    "question": "Как закупать материалы под заказ и хранить только нужный объём?",
     "process": "Расчёт комплектации и материалов",
     "problem": "Ошибки расчёта материалов приводят к лишним закупкам или дефициту.",
     "cause": "Объёмы, комплектация, упаковки и правила пересчёта ведутся вручную.",
@@ -1321,7 +1321,7 @@ const cases = [
   {
     "id": "services-requests",
     "industry": "Услуги",
-    "question": "Клиент позвонил, написал в мессенджер, прислал голосовое — а заявка опять потерялась?",
+    "question": "Клиент позвонил, написал в мессенджер, прислал голосовое, а заявку всё равно потеряли?",
     "process": "Приём и регистрация заявок",
     "problem": "Часть обращений может оставаться вне общего учёта.",
     "cause": "Звонки, сообщения и голосовые поступают по разным каналам и регистрируются вручную.",
@@ -1471,7 +1471,7 @@ const cases = [
   {
     "id": "services-schedules",
     "industry": "Услуги",
-    "question": "Смена начинается завтра, а кто из сотрудников на неё выйдет — снова выясняем по перепискам?",
+    "question": "Смена начинается завтра, а список сотрудников на эту смену снова ищем по рабочим перепискам?",
     "process": "Графики смен и замены",
     "problem": "При изменении графика администратору приходится вручную искать замену.",
     "cause": "Графики, доступность сотрудников и договорённости хранятся раздельно.",
@@ -1616,7 +1616,7 @@ const cases = [
   {
     "id": "services-contracts",
     "industry": "Услуги",
-    "question": "Каждый новый клиент — снова вручную заполняем один и тот же договор?",
+    "question": "Для каждого нового клиента снова вручную заполняем один и тот же договор?",
     "process": "Подготовка договоров",
     "problem": "Одни и те же сведения приходится повторно вводить в договоры.",
     "cause": "Реквизиты и шаблоны хранятся отдельно, перенос и проверка выполняются вручную.",
@@ -1861,7 +1861,7 @@ try {
         await form.locator('input[type="number"]').first().fill("3");
         await radio(s.prompts.frequency.label).getByRole("radio",{name:"Каждый день",exact:true}).click();
         assert((await form.innerText()).includes(s.prompts.hours.label));
-        if(i===1)await form.getByRole("button",{name:"Не знаю",exact:true}).click();
+        if(i===1)await form.getByRole("button",{name:"Часы предстоит оценить",exact:true}).click();
         else await form.locator('input[type="number"]').last().fill("12");
         await next(3);
         await check(group(s.prompts.losses.label),"Время сотрудников").click();
@@ -1952,7 +1952,7 @@ try {
       await next(2);
       await form.locator('input[type="number"]').first().fill("2");
       await radio(cases[0].prompts.frequency.label).getByRole("radio",{name:"Каждый день",exact:true}).click();
-      await form.getByRole("button",{name:"Не знаю",exact:true}).click();
+      await form.getByRole("button",{name:"Часы предстоит оценить",exact:true}).click();
       await next(3);
       await check(group(cases[0].prompts.losses.label),"Время сотрудников").click();
       await form.locator("textarea").fill("Задержек нет.");
@@ -1964,7 +1964,7 @@ try {
       await form.locator('input[type="text"]').fill("Время поиска");
       await form.getByRole("button",{name:"Показать результат",exact:true}).click();
       const contradicted=form.locator("[data-assessment-result]"); await visible(contradicted);
-      assert((await contradicted.innerText()).includes("Причина пока не установлена"));
+      assert((await contradicted.innerText()).includes("Причина требует уточнения"));
       assert(!(await contradicted.innerText()).includes(cases[0].solution));
       assert.equal(posts.length,1);
       // Singular explicit absence is also a contradiction; it must not yield the scenario solution.
@@ -1978,7 +1978,7 @@ try {
       await next(5);
       await form.getByRole("button",{name:"Показать результат",exact:true}).click();
       await visible(contradicted);
-      assert((await contradicted.innerText()).includes("Причина пока не установлена"));
+      assert((await contradicted.innerText()).includes("Причина требует уточнения"));
       assert(!(await contradicted.innerText()).includes(cases[0].solution));
       assert.equal(posts.length,1);
       console.log("PASS",width,"explicit absence of downtime");

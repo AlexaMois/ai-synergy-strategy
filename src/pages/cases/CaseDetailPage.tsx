@@ -1,3 +1,4 @@
+import Contact from "@/components/Contact";
 
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
@@ -34,7 +35,7 @@ const casesData: Record<string, CaseData> = {
     subtitle: "Как связали документы, знания и рабочие процессы в одну цифровую систему",
     targetAudience: "транспортная компания, работа на вахте и в нефтегазовом секторе",
     industry: "Транспорт · Вахта · Нефтегаз",
-    price: "—",
+    price: "–",
     status: "действующий",
     task: "Портал собирает документы и права доступа, Jarvis помогает сотрудникам работать с корпоративными знаниями, а автоматизации на локальном сервере сами проверяют данные и доставляют результат людям.",
     actions: [
@@ -55,7 +56,7 @@ const casesData: Record<string, CaseData> = {
     subtitle: "QR-код на рабочем месте → ответ из документации за 3 секунды",
     targetAudience: "производственная компания",
     industry: "производство, документооборот",
-    price: "—",
+    price: "–",
     status: "действующий",
     task: "Сотрудникам нужно было быстро находить ответы в технической документации, где встречались текст, изображения и смешанные языки. Поиск вручную занимал много времени и тормозил работу на участках.",
     actions: [
@@ -65,28 +66,8 @@ const casesData: Record<string, CaseData> = {
       "Настроили выдачу релевантного ответа за секунды вместо ручного просмотра",
     ],
     results: [
-      "Время ответа на технический запрос — 3 секунды",
+      "Время ответа на технический запрос составляет 3 секунды",
       "Снижена зависимость от ручного поиска по документации",
-    ],
-  },
-  "neurotenderolog": {
-    slug: "neurotenderolog",
-    title: "НейроТендеролог",
-    subtitle: "Собственный программный сервис НейроРешений по подписке для отбора закупок",
-    targetAudience: "компании, которые отбирают подходящие закупки",
-    industry: "Закупки · Отбор закупок",
-    price: "—",
-    status: "в промышленной эксплуатации",
-    task: "Уменьшить ручной просмотр закупок и повысить управляемость отбора. Это собственный сервис НейроРешений по подписке для компаний, работающих с закупками. Сервис развивается с 2025; текущая обновлённая версия в промышленной эксплуатации с июня 2026.",
-    actions: [
-      "Создали многоступенчатую фильтрацию закупок",
-      "Добавили ИИ-оценку соответствия и углублённый разбор документации",
-      "Настроили доставку карточек подходящих закупок в MAX",
-    ],
-    results: [
-      "3 постоянных клиента, один пользуется сервисом более года",
-      "Система просматривает до 750 закупок в день на одно направление. Это эксплуатационный показатель. Финансовый эффект оценивается отдельно",
-      "Сервис анализирует закупки и передаёт подходящие варианты для решения специалиста. Оценка экономического эффекта требует данных об использовании сервиса",
     ],
   },
   "caregiver-matching": {
@@ -95,7 +76,7 @@ const casesData: Record<string, CaseData> = {
     subtitle: "Telegram-бот и контур учёта в Google Таблицах для заявок на уход",
     targetAudience: "организация в сфере услуг по уходу; заказчик: конфиденциально",
     industry: "Услуги · Уход",
-    price: "—",
+    price: "–",
     status: "реализован",
     task: "Организовать приём заявок на уход, подбор сиделок и сопровождение работы в едином контуре учёта. Заказчик: конфиденциально. Публичное описание основано на функциональности внедрённого решения.",
     actions: [
@@ -116,7 +97,7 @@ const casesData: Record<string, CaseData> = {
     subtitle: "Решение для задач организации командировок",
     targetAudience: "две компании; заказчики: конфиденциально",
     industry: "Организация командировок",
-    price: "—",
+    price: "–",
     status: "используется в рабочих процессах",
     task: "Решение применяется для задач организации командировок. Публичное описание ограничено подтверждёнными фактами внедрения и использования. Заказчики: конфиденциально. Публичная информация отражает факт внедрения и применения решения.",
     actions: [
@@ -135,6 +116,23 @@ const CaseDetailPage = () => {
 
   const caseData = slug ? casesData[slug] : null;
   const project = slug ? caseForPath(`/cases/${slug}`) : undefined;
+
+  if (project?.id === "neurotenderolog") {
+    return (
+      <PageTransition>
+        <div className="min-h-screen">
+          <PageBreadcrumbs currentPage={project.client} parentPages={[{ label: "Кейсы", href: "/cases" }]} />
+          <NeuroTenderologContent />
+          <details id="contact" className="ntc-secondary-contact">
+            <summary>Обсудить другую задачу</summary>
+            <Contact sectionId="tender-case-contact-form" />
+          </details>
+          <Partners />
+          <Footer showContact={false} />
+        </div>
+      </PageTransition>
+    );
+  }
 
   if (!caseData) {
     return (
@@ -160,12 +158,12 @@ const CaseDetailPage = () => {
         <meta property="og:description" content={`${caseData.subtitle}. ${caseData.task}`} />
         <meta property="og:url" content={`https://aleksamois.ru/cases/${caseData.slug}`} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta name="twitter:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
       </Helmet>
       <div className="min-h-screen">
         
@@ -177,12 +175,6 @@ const CaseDetailPage = () => {
         {slug === "aktransservice" ? (
           <>
             <AkTransServiceContent />
-            <Partners />
-            <Footer />
-          </>
-        ) : slug === "neurotenderolog" ? (
-          <>
-            <NeuroTenderologContent />
             <Partners />
             <Footer />
           </>

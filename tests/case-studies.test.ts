@@ -45,9 +45,11 @@ describe("approved case catalog rules", () => {
       expect(isRouteAllowed(`/cases/${slug}`)).toBe(true);
     }
   });
-  test("tender service keeps three clients and a daily per-direction viewing measure", () => {
+  test("tender case uses the confirmed weekly results and period", () => {
     const item = caseForPath("/cases/neurotenderolog");
-    expect(item?.results.map(result => result.value)).toEqual(["3 клиента", "До 750"]);
+    expect(item?.results.map(result => result.value)).toEqual(["350", "97,4%", "6"]);
+    expect(item?.period).toBe("20–27 ноября 2026 года");
+    expect(item?.linkLabel).toBe("Смотреть кейс");
     expect(item?.problems).toEqual(["procurement", "manual"]);
   });
   test("caregiver case uses the implementation year without invented efficiency figures", () => {

@@ -123,7 +123,7 @@ try {
       const cta=root.querySelector(".bt-sol-cta");
       return {panels,hero:bg(root.querySelector(".bt-sol-hero-art")),cta:bg(cta),ctaContrast:ratio(getComputedStyle(cta).color,bg(cta))};
     });
-    assert.deepEqual(solutionsPalette.panels.map(p=>p.background),["rgb(255, 255, 255)","rgb(52, 57, 59)","rgb(33, 33, 33)","rgb(217, 217, 217)"],"Solutions approved colors");
+    assert.deepEqual(solutionsPalette.panels.map(p=>p.background),["rgb(198, 233, 237)","rgb(52, 57, 59)","rgb(33, 33, 33)","rgb(217, 217, 217)"],"Solutions approved colors");
     assert.equal(solutionsPalette.hero,"rgb(33, 33, 33)","Solutions gloss hero");
     assert(solutionsPalette.panels.slice(1).every(p=>p.image.includes("linear-gradient")) && solutionsPalette.panels[3].image.includes("repeating-linear-gradient"),"Solutions approved materials");
     assert(solutionsPalette.panels.every(p=>p.text.length>0 && p.text.every(r=>r>=7)),"Solutions primary text contrast "+JSON.stringify(solutionsPalette));
@@ -155,8 +155,8 @@ try {
       ["ИИ-агенты для бизнеса", "/ai-agents", "Продукты и автоматизация"],
       ["Комплексная автоматизация", "/services/automation", "Продукты и автоматизация"],
       ["Экспертная работа", "/expert"],
-      ["Выездная консультация", "/expert#onsite", "Экспертная работа"],
-      ["Аудит бизнес-процессов", "/services/digital-audit", "Экспертная работа"],
+      ["Экспертная консультация", "/expert#onsite", "Экспертная работа"],
+      ["Комплексный аудит", "/services/digital-audit", "Экспертная работа"],
       ["Корпоративное обучение", "/services/digital-tools-program", "Экспертная работа"],
       ["ДПО", "/expert#dpo", "Экспертная работа"],
       ["Кейсы", "/cases"],
@@ -168,7 +168,7 @@ try {
       if (!desktop && !parent && ["/services","/expert"].includes(target)) continue;
       await page.goto(BASE+"/cases");
       const nav=page.getByRole("navigation",{name:desktop?"Основное меню":"Мобильное меню",exact:true});
-      if (!desktop) await page.getByRole("button",{name:"Toggle menu"}).click();
+      if (!desktop) await page.getByRole("button",{name:"Открыть или закрыть меню"}).click();
       if (parent) {
         const trigger=nav.getByRole(desktop?"link":"button",{name:parent,exact:true});
         if (desktop) await trigger.hover(); else await trigger.click();
@@ -180,10 +180,19 @@ try {
       const expected=new URL(target,BASE);
       await page.waitForURL(url=>url.pathname.replace(/\/$/,"")===expected.pathname&&url.hash===expected.hash,{timeout:8000});
       await page.locator("main h1").first().waitFor({state:"visible"});
+      if (!expected.hash) {
+        await page.waitForFunction(() => scrollY === 0 && document.querySelector("main h1")?.getBoundingClientRect().top >= 0);
+      }
       if(expected.hash) {
         const anchor=page.locator(expected.hash);
         await anchor.waitFor({state:"visible"});
         await page.waitForFunction(id=>{const r=document.querySelector(id)?.getBoundingClientRect();return r&&r.top>=0&&r.top<innerHeight;},expected.hash);
+      }
+      if (desktop && label === "ДПО") {
+        await page.evaluate(() => scrollTo({ top: document.body.scrollHeight / 3, behavior: "instant" }));
+        await nav.getByRole("link", { name: parent, exact: true }).hover();
+        await nav.getByRole("link", { name: "Экспертная работа", exact: true }).click();
+        await page.waitForFunction(() => location.pathname === "/expert" && !location.hash && scrollY === 0);
       }
       console.log("PASS menu",viewport.width,label,target);
     }

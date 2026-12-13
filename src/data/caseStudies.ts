@@ -1,3 +1,5 @@
+import { tenderCaseCount, tenderCaseCounts, tenderCasePath, tenderCasePercent, tenderCasePeriod, tenderCaseSummary } from "./tenderCase";
+
 export type CaseProblem = "documents" | "requests" | "control" | "manual" | "travel" | "procurement";
 export interface CaseStudy {
   id: string;
@@ -11,6 +13,7 @@ export interface CaseStudy {
   visibility: "public" | "draft";
   link: string;
   linkLabel: string;
+  period?: string;
 }
 
 export const caseProblems: { id: CaseProblem; label: string }[] = [
@@ -26,11 +29,11 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "aktransservice", client: "АкТрансСервис", industry: "Транспорт · Нефтегаз",
     problem: "Документы, инструкции и рабочие данные разбросаны по разным системам?",
-    solution: "Создали корпоративный портал, поиск по документам и базе знаний, Jarvis в MAX и автоматические проверки рабочих данных. Сохранили привычные инструменты сотрудников.",
+    solution: "Создали корпоративный портал, поиск по документам и базе знаний, Джарвис в MAX и автоматические проверки рабочих данных. Сохранили привычные инструменты сотрудников.",
     images: [
       { key: "portal", alt: "Корпоративный портал АкТрансСервиса", caption: "Корпоративный портал", kind: "screenshot" },
-      { key: "dashboard", alt: "Дашборд рабочих данных АкТрансСервиса", caption: "Дашборд рабочих данных", kind: "screenshot" },
-      { key: "jarvis", alt: "Меню Jarvis в MAX для сотрудников АкТрансСервиса", caption: "Jarvis в MAX", kind: "screenshot" },
+      { key: "dashboard", alt: "Панель рабочих данных АкТрансСервиса", caption: "Панель рабочих данных", kind: "screenshot" },
+      { key: "jarvis", alt: "Меню Джарвис в MAX для сотрудников АкТрансСервиса", caption: "Джарвис в MAX", kind: "screenshot" },
     ],
     results: [{ value: "1,7 млн ₽", label: "Сохранено за квартал в рамках проекта цифровизации", confirmation: "Результат, опубликованный в подробном кейсе АкТрансСервиса; относится к проекту в целом." }],
     problems: ["documents", "control", "manual"], visibility: "public", link: "/cases/aktransservice",
@@ -65,15 +68,17 @@ export const caseStudies: CaseStudy[] = [
     linkLabel: "Посмотреть, как это работает",
   },
   {
-    id: "neurotenderolog", client: "НейроТендеролог", industry: "Закупки · Сервис НейроРешений по подписке",
-    problem: "Ручной просмотр закупок мешает управлять отбором подходящих предложений?",
-    solution: "Создали собственный программный сервис по подписке: многоступенчатая фильтрация, ИИ-оценка соответствия и углублённый разбор документации. Карточки подходящих закупок поступают в MAX. Обновлённая версия в промышленной эксплуатации с июня 2026.",
+    id: "neurotenderolog", client: "НейроТендеролог", industry: "Закупки · Собственный кейс «НейроРешений»",
+    problem: "НейроТендеролог",
+    solution: tenderCaseSummary,
+    period: tenderCasePeriod,
     images: [], results: [
-      { value: "3 клиента", label: "Постоянные клиенты сервиса в эксплуатации", confirmation: "Эксплуатационный показатель: три постоянных клиента, один пользуется более года. Оценка финансового эффекта требует отдельных исходных данных." },
-      { value: "До 750", label: "Закупок просматривается в день на одно направление", confirmation: "Эксплуатационный показатель количества просмотренных закупок. Заявки и результаты участия оцениваются отдельно. Оценка финансового эффекта требует отдельных исходных данных." },
+      { value: tenderCaseCount(tenderCaseCounts.checked), label: "Проверено", confirmation: "Рабочий реестр за " + tenderCasePeriod },
+      { value: tenderCasePercent(tenderCaseCounts.excluded), label: "Вне заданных критериев", confirmation: "Критерии ИИ-консалтинга и ИИ-разработки за " + tenderCasePeriod },
+      { value: tenderCaseCount(tenderCaseCounts.selected), label: "Подходящих", confirmation: "Статус «подходит» в рабочем реестре за " + tenderCasePeriod },
     ],
-    problems: ["procurement", "manual"], visibility: "public", link: "/cases/neurotenderolog",
-    linkLabel: "Читать кейс",
+    problems: ["procurement", "manual"], visibility: "public", link: tenderCasePath,
+    linkLabel: "Смотреть кейс",
   },
   {
     id: "caregiver-matching", client: "Система подбора и сопровождения сиделок", industry: "Услуги · Уход",

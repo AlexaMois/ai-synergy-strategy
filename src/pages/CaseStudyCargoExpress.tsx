@@ -29,12 +29,12 @@ const CaseStudyCargoExpress = () => {
         <meta property="og:description" content="Прозрачный учёт заявок через Telegram и таблицы. Экономия 9-12 часов/неделю на команду." />
         <meta property="og:url" content="https://aleksamois.ru/cases/cargo-express" />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta name="twitter:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
       </Helmet>
       <div className="min-h-screen">
         
@@ -80,7 +80,7 @@ const CaseStudyCargoExpress = () => {
             
             <div className="border-t border-foreground/10 pt-6 mb-6">
               <p className="text-base md:text-lg text-foreground/75 leading-relaxed mb-6">
-                <strong className="text-foreground">Грузовой Экспресс</strong> — транспортно-логистическая компания, оказывающая услуги:
+                <strong className="text-foreground">Грузовой Экспресс</strong> – транспортно-логистическая компания, оказывающая услуги:
               </p>
               <ul className="space-y-2 mb-6">
                 <li className="flex items-start gap-3">
@@ -154,7 +154,7 @@ const CaseStudyCargoExpress = () => {
         <section className="px-4 md:px-6 py-7 md:py-10">
           <div className="mx-auto max-w-7xl">
             <div className="grid md:grid-cols-12 gap-6 md:gap-12 border-t border-foreground/10 pt-8 md:pt-10">
-<div className="md:col-span-4 min-w-0"><h2 className="!text-2xl md:!text-4xl !font-bold !leading-tight !text-foreground mb-2">Заявки поступают — <span className="font-semibold">нужен единый контроль</span></h2></div>
+<div className="md:col-span-4 min-w-0"><h2 className="!text-2xl md:!text-4xl !font-bold !leading-tight !text-foreground mb-2">Заявки поступают – <span className="font-semibold">нужен единый контроль</span></h2></div>
 <div className="md:col-span-8 min-w-0">
             <p className="text-foreground/75 mb-8">Задачи для улучшения</p>
             
@@ -190,7 +190,7 @@ const CaseStudyCargoExpress = () => {
 
             <div className="border-t border-foreground/10 pt-6">
               <p className="text-foreground/75">
-                CRM-системы (включая Битрикс) рассматривались,<br />
+                системы учёта клиентов (включая Битрикс) рассматривались,<br />
                 <strong className="text-foreground">но от их внедрения осознанно отказались.</strong>
               </p>
             </div>
@@ -252,7 +252,7 @@ const CaseStudyCargoExpress = () => {
                 Было принято решение дополнить существующий процесс единым учётом обращений.
               </p>
               
-              <h3 className="text-lg font-semibold text-foreground mb-4">Как работает система:</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-4">Как голосовые и текстовые заявки попадают в одну таблицу</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
                   <span className="text-primary-dark w-8 text-xl font-bold shrink-0 tabular-nums">1</span>
@@ -269,7 +269,7 @@ const CaseStudyCargoExpress = () => {
                     <ul className="space-y-1 ml-4">
                       <li>– распознаёт данные</li>
                       <li>– структурирует заявку</li>
-                      <li>– сохраняет её в Google Sheets</li>
+                      <li>– сохраняет её в Google Таблицы</li>
                     </ul>
                   </div>
                 </div>
@@ -278,7 +278,7 @@ const CaseStudyCargoExpress = () => {
 
             <div className="bg-surface-mint rounded-[28px] p-6 md:p-8">
               <p className="text-lg text-foreground font-semibold text-center">
-                Google Sheets становится единым источником данных.
+                Google Таблицы становятся единым источником данных.
               </p>
             </div>
 </div>
@@ -541,7 +541,7 @@ const CaseStudyCargoExpress = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="hidden w-5 h-5 text-primary-dark shrink-0 mt-0.5" strokeWidth={1.5} />
-                  <span className="text-foreground">CRM кажется избыточной</span>
+                  <span className="text-foreground">Отдельная система учёта пока избыточна</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle className="hidden w-5 h-5 text-primary-dark shrink-0 mt-0.5" strokeWidth={1.5} />
@@ -567,7 +567,7 @@ const CaseStudyCargoExpress = () => {
               <PillButton variant="light" size="md" onClick={scrollToContact}>
                 Обсудить похожую задачу
               </PillButton>
-              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/automation" className="text-sm font-semibold underline underline-offset-4 text-background">Комплексная автоматизация</Link> <Link to="/mini-agents/customer-voice-requests" className="text-sm font-semibold underline underline-offset-4 text-background">Голосовые заявки</Link> <Link to="/mini-agents/fleet-docs-maintenance" className="text-sm font-semibold underline underline-offset-4 text-background">Контроль транспорта</Link></div>
+              <div className="mt-4 flex flex-wrap gap-2"><Link to="/services/avtomatizaciya-transportnoy-kompanii/" className="text-sm font-semibold underline underline-offset-4 text-background">Автоматизация транспортной компании</Link> <Link to="/services/automation/#order-exchange" className="text-sm font-semibold underline underline-offset-4 text-background">Передача заявок и заказов в 1С</Link> <Link to="/mini-agents/customer-voice-requests/" className="text-sm font-semibold underline underline-offset-4 text-background">Голосовые заявки</Link> <Link to="/mini-agents/fleet-docs-maintenance/" className="text-sm font-semibold underline underline-offset-4 text-background">Контроль транспорта</Link></div>
             </div>
           </div>
         </section>

@@ -120,7 +120,7 @@ const CallbackModal = () => {
         });
         if (!taskResult.ok) {
           toast.error(
-            taskResult.error || "Не удалось отправить заявку. Попробуйте ещё раз или напишите на ai@aleksamois.ru",
+            taskResult.error || "Повторите отправку заявки или напишите на ai@aleksamois.ru",
           );
           setIsSubmitting(false);
           return;
@@ -158,7 +158,7 @@ const CallbackModal = () => {
   const description =
     variant === "task"
       ? "Оставьте контакты. Я свяжусь с вами в MAX и уточню задачу за 15–20 минут."
-      : "Оставьте номер — я перезвоню в ближайшее рабочее время.";
+      : "Оставьте номер, и я перезвоню в ближайшее рабочее время.";
   const submitLabel = variant === "task" ? "Отправить заявку" : "Заказать звонок";
 
   return (

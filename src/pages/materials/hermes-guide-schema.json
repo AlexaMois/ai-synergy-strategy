@@ -3,8 +3,8 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Hermes Agent на русском: установка, настройка и работа",
-      "description": "Практический гайд по Hermes Agent: установка, выбор модели, Telegram и MAX, память, Skills, безопасность и стоимость. Сравнение с OpenClaw.",
+      "headline": "Установка и настройка Hermes Agent на русском языке",
+      "description": "Практикум по настройке ИИ-агента на примере трёх заказов. Подключите модель, проверьте сводку и определите, какие действия требуют согласования.",
       "mainEntityOfPage": "https://aleksamois.ru/materials/hermes-guide/",
       "image": "https://aleksamois.ru/hermes-install-debian.png",
       "author": {

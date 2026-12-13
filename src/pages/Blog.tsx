@@ -1,3 +1,4 @@
+import BrandSketch from "@/components/BrandSketch";
 
 import Footer from "@/components/Footer";
 import Partners from "@/components/Partners";
@@ -50,18 +51,18 @@ const Blog = () => {
         <Helmet>
           <title>Блог об автоматизации бизнеса и внедрении ИИ</title>
           <meta name="description" content="Экспертные статьи о цифровизации, автоматизации бизнес-процессов, ИИ-инструментах, аудите процессов, ROI и внедрении решений." />
-          <meta name="keywords" content="блог об ИИ, внедрение искусственного интеллекта, методология AI, ROI от ИИ, автоматизация процессов, обучение команды ИИ, российские LLM, аналитика ИИ проектов" />
+          <meta name="keywords" content="блог об ИИ, внедрение искусственного интеллекта, методика внедрения ИИ, рентабельность вложений от ИИ, автоматизация процессов, обучение команды ИИ, российские языковые модели, аналитика ИИ проектов" />
           <link rel="canonical" href="https://aleksamois.ru/materials/blog/" />
           <meta property="og:title" content="Блог об автоматизации бизнеса и внедрении ИИ" />
           <meta property="og:description" content="Экспертные статьи о цифровизации, автоматизации бизнес-процессов, ИИ-инструментах, аудите процессов, ROI и внедрении решений." />
           <meta property="og:url" content="https://aleksamois.ru/materials/blog" />
           <meta property="og:type" content="website" />
-          <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+          <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
           <meta property="og:image:type" content="image/png" />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+          <meta name="twitter:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
           <script type="application/ld+json">
             {JSON.stringify(getBreadcrumbs.blog())}
           </script>
@@ -75,20 +76,22 @@ const Blog = () => {
       <main>
       {/* Hero Section */}
       <section className="pt-4 md:pt-6 pb-8 bg-background">
-        <div className="container mx-auto px-4 max-w-7xl text-left">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium text-foreground mb-6">
-            Блог об автоматизации <span className="font-semibold">бизнеса</span>
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl">
-            Практические статьи для руководителей и специалистов. Выберите тему: от заявок и корпоративных знаний до расчёта окупаемости и обучения команды.
-          </p>
+        <div className="container mx-auto px-4 max-w-7xl text-left bt-sketch-layout">
+          <div>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium text-foreground mb-6">
+              Блог об автоматизации <span className="font-semibold">бизнеса</span>
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-3xl">
+              Практические статьи для руководителей и специалистов. Выберите тему: от заявок и корпоративных знаний до расчёта окупаемости и обучения команды.
+            </p>
+          </div>
+          <BrandSketch name="audit" tone="graphite" className="bt-editorial-sketch"/>
+
         </div>
       </section>
 
       <div className="container mx-auto max-w-7xl px-4 pb-3">
         <Link to="/materials/plaud-guide" className="text-primary-dark underline underline-offset-4">Практическая инструкция по PLAUD Note</Link>
-        <span aria-hidden="true"> · </span>
-        <Link to="/materials/hermes-guide" className="text-primary-dark underline underline-offset-4">Практический гайд по Hermes Agent</Link>
       </div>
       {/* Category Tabs */}
       <section className="py-8 bg-background">
@@ -116,9 +119,9 @@ const Blog = () => {
       {/* Blog Posts Grid */}
       <section className="py-10 md:py-14 lg:py-16 bg-muted">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, index) => (
-              <Link to={`/materials/blog/${post.slug}`} key={index}>
+          <div className="bt-card-grid bt-blog-grid">
+            {filteredPosts.map((post) => (
+              <Link to={`/materials/blog/${post.slug}/`} key={post.slug}>
                 <article className="bg-card rounded-2xl p-4 sm:p-6 shadow-soft hover:shadow-card transition-all duration-300 cursor-pointer h-full border border-border">
                   <div className="flex items-center gap-3 mb-4">
                     <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">

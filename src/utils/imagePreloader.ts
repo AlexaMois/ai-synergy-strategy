@@ -1,33 +1,14 @@
-import alexandraHero from '@/assets/alexandra-hero.webp';
+import alexandraHero from "@/assets/alexandra-hero.webp";
+import alexandraHeroMobile from "@/assets/alexandra-hero-mobile.webp";
 
-/**
- * Preload critical images to improve LCP (Largest Contentful Paint)
- * Call this function early in the app lifecycle
- */
 export const preloadCriticalImages = () => {
-  // Critical above-the-fold images (LCP)
-  const criticalImages = [
-    alexandraHero,
-  ];
-
-  criticalImages.forEach((src) => {
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.href = src;
-    link.fetchPriority = 'high';
-    
-    // Set appropriate type based on extension
-    if (src.endsWith('.webp')) {
-      link.type = 'image/webp';
-    } else if (src.endsWith('.jpg') || src.endsWith('.jpeg')) {
-      link.type = 'image/jpeg';
-    } else if (src.endsWith('.png')) {
-      link.type = 'image/png';
-    }
-    
-    document.head.appendChild(link);
-  });
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "image";
+  link.href = matchMedia("(max-width: 767px)").matches ? alexandraHeroMobile : alexandraHero;
+  link.type = "image/webp";
+  link.fetchPriority = "high";
+  document.head.appendChild(link);
 };
 
 /**

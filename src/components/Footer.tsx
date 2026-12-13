@@ -3,10 +3,11 @@ import { Phone, Mail, MapPin, GraduationCap } from "lucide-react";
 const MaxIcon = ({ className }: { className?: string }) => (
   <img src="/max-icon.svg" alt="" aria-hidden="true" width={16} height={16} className={className} loading="lazy" />
 );
+import CookieConsent from "@/components/CookieConsent";
 import DisabledLink from "@/components/DisabledLink";
 import Contact from "@/components/Contact";
 import Partners from "@/components/Partners";
-const Footer = () => {
+const Footer = ({ showContact = true }: { showContact?: boolean }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -26,7 +27,7 @@ const Footer = () => {
     }
   };
   return <>
-    <Contact />
+    {showContact && <Contact />}
     {location.pathname !== '/' && <Partners placement="after-contact" />}
     <footer className="bg-dark-bg text-background py-12">
       <div className="container mx-auto px-4">
@@ -48,8 +49,8 @@ const Footer = () => {
               <DisabledLink to="/start" className="hover:text-primary transition-colors">С чего начать</DisabledLink>
               <DisabledLink to="/services" className="hover:text-primary transition-colors">Все решения</DisabledLink>
               <DisabledLink to="/products" className="hover:text-primary transition-colors">Продукты</DisabledLink>
-              <DisabledLink to="/mini-agents" className="hover:text-primary transition-colors">ИИ-агенты</DisabledLink>
-              <DisabledLink to="/ai-agents" className="hover:text-primary transition-colors">ИИ-агенты</DisabledLink>
+              <DisabledLink to="/mini-agents" className="hover:text-primary transition-colors">Готовые ИИ-агенты</DisabledLink>
+              <DisabledLink to="/ai-agents" className="hover:text-primary transition-colors">ИИ-агенты для бизнеса</DisabledLink>
               <DisabledLink to="/services/automation" className="hover:text-primary transition-colors">Автоматизация</DisabledLink>
               <DisabledLink to="/expert" className="hover:text-primary transition-colors">Экспертная работа</DisabledLink>
               <DisabledLink to="/cases" className="hover:text-primary transition-colors">Кейсы</DisabledLink>
@@ -57,7 +58,7 @@ const Footer = () => {
               <DisabledLink to="/materials" className="hover:text-primary transition-colors">Материалы</DisabledLink>
               <DisabledLink to="/materials/blog" className="hover:text-primary transition-colors">Блог</DisabledLink>
               <DisabledLink to="/pricing" className="hover:text-primary transition-colors">Цены</DisabledLink>
-              <DisabledLink to="/faq" className="hover:text-primary transition-colors">FAQ</DisabledLink>
+              <DisabledLink to="/faq" className="hover:text-primary transition-colors">Частые вопросы</DisabledLink>
               <a href="#contact" className="hover:text-primary transition-colors">Контакты</a>
             </div>
           </div>
@@ -113,19 +114,14 @@ const Footer = () => {
                   Политика в отношении обработки персональных данных
                 </Link>
                 <Link to="/legal/cookies" className="hover:text-primary transition-colors">
-                  Политика использования cookies
+                  Политика использования файлов браузера
                 </Link>
                 <Link to="/legal/terms" className="hover:text-primary transition-colors">
                   Договор-оферта
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
-                  className="text-left hover:text-primary transition-colors"
-                >
-                  Настройки cookies
-                </button>
               </div>
+              <p className="mt-2">Статистика посещений и скорости сайта собирается без файлов браузера.</p>
+              <CookieConsent />
               <p className="mt-3 text-background/50 text-xs">
                 ИП Моисеева А.А. / ИНН 245906802500 / ОГРНИП 323246800027635
               </p>

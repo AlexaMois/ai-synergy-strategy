@@ -1,16 +1,18 @@
 {
   "origin": "https://aleksamois.ru",
-  "defaultImage": "https://aleksamois.ru/og-aleksa-2026-v1.png",
+  "defaultImage": "https://aleksamois.ru/og-neuroresheniya-v1.png",
+  "siteName": "НейроРешения",
   "pages": {
     "/": {
       "title": "НейроРешения | Программные продукты, ИИ-агенты и автоматизация бизнеса",
-      "description": "Программные продукты, ИИ-агенты и автоматизация бизнеса. Сокращаем ручную работу, потери времени и ошибки. Проверяем результат на данных компании",
+      "description": "Внедряем ИИ и автоматизируем бизнес-процессы в Красноярске и по России. Связываем заявки, документы и учётные системы. Проверяем результат на данных компании.",
       "ogType": "website",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp"
     },
     "/start": {
-      "title": "Бесплатная диагностика бизнес-процесса с PDF | НейроРешения",
-      "description": "Бесплатная проверка одного рабочего процесса с результатом в PDF. Выездная консультация в Красноярске до часа за 8 000 ₽.",
+      "title": "Проверка бизнес-процесса, консультация и аудит | НейроРешения",
+      "description": "Бесплатная проверка бизнес-процесса с PDF, экспертная консультация за 8 000 ₽ онлайн или с выездом в Красноярске, комплексный аудит.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
@@ -18,7 +20,8 @@
       "title": "Александра Моисеева, архитектор цифрового развития бизнеса | НейроРешения",
       "description": "Александра Моисеева, основатель «НейроРешений», Красноярск. Проектирование цифровых систем, автоматизация процессов и внедрение ИИ.",
       "ogType": "profile",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "shareImage": "https://aleksamois.ru/og-aleksa-2026-v1.png"
     },
     "/faq": {
       "title": "Внедрение ИИ и автоматизация бизнеса: частые вопросы | НейроРешения",
@@ -28,7 +31,7 @@
     },
     "/pricing": {
       "title": "Цены на внедрение ИИ и автоматизацию бизнеса | НейроРешения",
-      "description": "Разовое внедрение, лицензии ИИ-агентов и расходы на эксплуатацию. Стоимость Hermes, проектов автоматизации, аудита и корпоративного обучения.",
+      "description": "Разовое внедрение, лицензии ИИ-агентов и расходы на эксплуатацию. Стоимость «Гермес», автоматизации, адаптации, экспертной консультации, аудита и трёх форматов корпоративного обучения.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
@@ -38,21 +41,127 @@
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
+    "/services/avtomatizaciya-transportnoy-kompanii": {
+      "title": "Автоматизация транспортной компании | НейроРешения",
+      "description": "Автоматизируем приём заявок на грузоперевозки, проверку дублей и передачу заказов в 1С. Кейс «Грузового Экспресса» и выездная консультация в Красноярске.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация транспортной компании",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-transportnoy-kompanii/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
+    "/services/avtomatizaciya-proizvodstva": {
+      "title": "Автоматизация производства с помощью ИИ | НейроРешения",
+      "description": "Поиск по технической документации в цехе. Проверяем ответы по действующим инструкциям и измеряем время поиска. Работаем в Красноярске и по России.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/vnedrenie-ii.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация производства с помощью ИИ",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-proizvodstva/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
+    "/services/avtomatizaciya-stroitelstva": {
+      "title": "Автоматизация строительства: расчёт закупки материалов | НейроРешения",
+      "description": "Переведём спецификацию в закупочную ведомость. Проверим единицы, упаковки, комплектующие и стоимость материалов. Выездная консультация в Красноярске.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация строительства",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-stroitelstva/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
+    "/services/avtomatizaciya-snabzheniya": {
+      "title": "Автоматизация снабжения и закупок для бизнеса | НейроРешения",
+      "description": "Настроим сравнение цен поставщиков по списку товаров. Покажем источники цен, расхождения и позиции для проверки. Работаем в Красноярске и по России.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация снабжения",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-snabzheniya/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
+    "/services/avtomatizaciya-otdela-prodazh": {
+      "title": "Автоматизация отдела продаж и обработки заявок | НейроРешения",
+      "description": "Свяжем форму сайта с системой учёта клиентов. Менеджер получит уведомление со ссылкой на карточку заявки. Консультации в Красноярске и онлайн.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация отдела продаж",
+        "url": "https://aleksamois.ru/services/avtomatizaciya-otdela-prodazh/",
+        "provider": {
+          "@id": "https://aleksamois.ru/#organization"
+        },
+        "areaServed": [
+          "Красноярск",
+          "Россия"
+        ]
+      }
+    },
     "/services/automation": {
-      "title": "Комплексная автоматизация бизнеса и интеграции 1С/CRM | НейроРешения",
-      "description": "Сокращаем ручную работу, потери времени и ошибки. Связываем заявки, документы, таблицы, 1С и CRM. Полноценные проекты от 260 000 ₽",
+      "title": "Интеграция сайта, таблиц и 1С | НейроРешения",
+      "description": "Настраиваем передачу заявок из чатов и заказов с сайта в таблицы и 1С. Проверяем обязательные поля, пропуски и дубли на контрольных заявках.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/services/digital-audit": {
-      "title": "Аудит бизнес-процессов компании перед внедрением | НейроРешения",
-      "description": "Разбираем работу отделов, данные и ручные операции. Результат аудита: карта процессов, точки потерь, риски и порядок внедрения. От 116 000 ₽.",
+      "title": "Аудит бизнес-процессов перед автоматизацией | НейроРешения",
+      "description": "Разбираем потери, ручные операции и причины остановки внедрения. Карта процессов, предварительная экономика и дорожная карта на 90 дней. Аудит от 116 000 ₽.",
+      "ogType": "website",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/services/ai-practice": {
+      "title": "Практический курс ИИ в Красноярске, 14–22 декабря 2026 | НейроРешения",
+      "description": "Пять очных занятий в компьютерном классе: документы, таблицы, проверка информации, презентации и персональный цифровой помощник. 20 академических часов, 12 мест, 19 990 ₽. Предварительное бронирование.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/services/digital-tools-program": {
       "title": "Обучение нейросетям для бизнеса: корпоративная программа | НейроРешения",
-      "description": "Обучаем сотрудников работе с ИИ на задачах компании: документы, таблицы, отчёты и поиск информации. Корпоративная программа от 68 000 ₽. Условия ДПО отдельно",
+      "description": "Три формата корпоративной программы «Цифровые инструменты для бизнеса»: компактная от 68 000 ₽, практическая 120 000 ₽, персонализированная 160 000 ₽.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
@@ -63,22 +172,25 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/services/avtomatizaciya-biznes-processov": {
-      "title": "Автоматизация бизнес-процессов: операции, потери и метрики | НейроРешения",
-      "description": "Как найти ручные операции в заявках, документах и отчётах, оценить затраты и выбрать подходящий способ автоматизации.",
+      "title": "Автоматизация бизнеса в Красноярске | НейроРешения",
+      "description": "Автоматизируем заявки, документы и сверку данных. Разбираем один рабочий процесс и оцениваем потери времени. Выездная консультация в Красноярске.",
       "ogType": "website",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/avtomatizaciya.webp"
     },
     "/services/cifrovizaciya-biznesa": {
-      "title": "Цифровизация бизнеса: процессы, данные и приоритеты | НейроРешения",
-      "description": "Как оценить состояние процессов, определить ответственных и выбрать цифровые изменения по потерям, качеству данных и готовности команды.",
+      "title": "Цифровизация бизнеса в Красноярске | С чего начать | НейроРешения",
+      "description": "Разберём, где компания теряет время и деньги. Выберем первый процесс и показатели результата. Консультация онлайн или с выездом в Красноярске за 8 000 ₽.",
       "ogType": "website",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/cifrovizaciya.webp"
     },
     "/services/vnedrenie-ii-v-biznes": {
-      "title": "Внедрение ИИ в бизнес: сценарии, пилот и приёмка | НейроРешения",
-      "description": "Внедряем ИИ в рабочие процессы: обработка документов и заявок, поиск информации, отчётность и контроль поручений. Проверяем результат на данных компании",
+      "title": "Внедрение ИИ в бизнес в Красноярске и по России | НейроРешения",
+      "description": "Проверим на ваших данных, как ИИ обрабатывает заявки, ищет документы и готовит отчёты. Согласуем точность и время обработки. Консультация за 8 000 ₽.",
       "ogType": "website",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "searchImage": "/search-images/vnedrenie-ii.webp"
     },
     "/cases": {
       "title": "Кейсы автоматизации бизнеса и внедрения ИИ | НейроРешения",
@@ -105,16 +217,61 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/cases/cargo-express": {
-      "title": "Автоматизация логистики: кейс Грузового Экспресса | НейроРешения",
+      "title": "Автоматизация заявок на грузоперевозки | НейроРешения",
       "description": "Голосовые заявки в Telegram, единый реестр и отчётность. Экономия 9–12 часов в неделю на обработке заявок для команды из трёх сотрудников",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
     "/cases/neurotenderolog": {
-      "title": "НейроТендеролог: кейс первичного отбора закупок | НейроРешения",
-      "description": "Профиль закупок, первичный отбор и карточки для специалиста. Оригинальные скриншоты и результаты эксплуатации НейроТендеролога.",
+      "title": "Автоматизация поиска закупок с ИИ: кейс НейроТендеролога",
+      "description": "Кейс НейроТендеролога за 20–27 ноября 2026 года. Из 350 закупок 6 подошли, 3 потребовали решения, 341 исключена. Скриншоты, пятничный Excel и расчёт времени.",
       "ogType": "article",
-      "robots": "index,follow,max-image-preview:large"
+      "robots": "index,follow,max-image-preview:large",
+      "structuredData": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Как «НейроРешения» автоматизировали поиск закупок для собственного бизнеса",
+            "mainEntityOfPage": "https://aleksamois.ru/cases/neurotenderolog/",
+            "temporalCoverage": "2026-11-20/2026-11-27",
+            "inLanguage": "ru-RU",
+            "author": {
+              "@type": "Organization",
+              "name": "НейроРешения",
+              "url": "https://aleksamois.ru/"
+            },
+            "about": {
+              "@type": "SoftwareApplication",
+              "name": "НейроТендеролог",
+              "url": "https://aleksamois.ru/services/neurotenderolog/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Главная",
+                "item": "https://aleksamois.ru/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Кейсы",
+                "item": "https://aleksamois.ru/cases/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "НейроТендеролог",
+                "item": "https://aleksamois.ru/cases/neurotenderolog/"
+              }
+            ]
+          }
+        ]
+      }
     },
     "/cases/caregiver-matching": {
       "title": "Подбор сиделок: кейс разработки под бизнес-процесс | НейроРешения",
@@ -147,26 +304,26 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/materials/hermes-guide": {
-      "title": "Hermes Agent на русском: установка, настройка и работа | НейроРешения",
-      "description": "Практический гайд по Hermes Agent: установка, выбор модели, Telegram и MAX, память, Skills, безопасность и стоимость. Сравнение с OpenClaw.",
+      "title": "Установка и настройка Hermes Agent на русском языке | НейроРешения",
+      "description": "Практикум по настройке ИИ-агента на примере трёх заказов. Подключите модель, проверьте сводку и определите, какие действия требуют согласования.",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
     "/materials/plaud-guide": {
-      "title": "PLAUD Note: инструкция на русском языке | НейроРешения",
-      "description": "Как выбрать модель, записать встречу, получить расшифровку и краткое содержание, проверить минуты и экспортировать результат.",
+      "title": "PLAUD Note: инструкция на русском и вход в PLAUD Web | НейроРешения",
+      "description": "Вход в личный кабинет с компьютера, синхронизация записей, расшифровка и сохранение итогов встречи. Инструкция на русском языке.",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
     "/neurostylist": {
-      "title": "Личный нейростилист — персональный стиль с ИИ | Александра Моисеева",
+      "title": "Личный нейростилист – персональный стиль с ИИ | Александра Моисеева",
       "description": "Личный нейростилист помогает собрать стиль, капсулы, список покупок и персональные рекомендации по образам, вещам, цветам и впечатлению.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/legal/cookies": {
-      "title": "Политика использования cookies | Александра Моисеева",
-      "description": "Политика использования файлов cookies на сайте aleksamois.ru. Информация о типах cookies, целях использования и управлении настройками.",
+      "title": "Политика использования файлов браузера | Александра Моисеева",
+      "description": "Политика использования файлов браузера. Типы файлов, цели использования и управление настройками.",
       "ogType": "website",
       "robots": "noindex,follow"
     },
@@ -195,8 +352,8 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/materials/blog/rag-dlya-biznesa": {
-      "title": "RAG для бизнеса: как работает поиск по документам | НейроРешения",
-      "description": "Как RAG ищет фрагменты в документах, где возникают ошибки и как проверить ответы по источникам до запуска.",
+      "title": "Поиск по документам для бизнеса: как ИИ находит ответы | НейроРешения",
+      "description": "Как ИИ находит фрагменты в документах, где возникают ошибки и как проверить ответы по источникам до запуска.",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
@@ -209,6 +366,42 @@
     "/materials/blog/testirovanie-ii-assistenta-baza-znanii": {
       "title": "Как проверить ИИ-ассистента по корпоративной базе знаний | НейроРешения",
       "description": "Как подготовить эталонные ответы, проверить источники, права доступа и оценить ошибки до запуска ассистента.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/hermes-agent-dlya-biznesa": {
+      "title": "Hermes Agent: что это, как работает и что умеет делать для бизнеса | НейроРешения",
+      "description": "Что такое Hermes Agent, какие задачи он решает для руководителя, как устроена память и инструменты, сколько стоит внедрение и как оценить экономию времени.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/openclaw-ili-hermes-agent": {
+      "title": "OpenClaw или Hermes Agent: какой ИИ-агент выбрать для бизнеса в 2026 году | НейроРешения",
+      "description": "Сравнение OpenClaw и Hermes Agent: архитектура, рабочие роли, память, стоимость эксплуатации, полномочия и критерии испытаний на задачах бизнеса.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/ii-agent-telegram-max": {
+      "title": "ИИ-агент в Telegram и MAX: как поручать задачи и получать результат | НейроРешения",
+      "description": "Как организовать работу ИИ-агента в Telegram и MAX: заявки, голосовые поручения, интеграции, безопасность, стоимость внедрения и расчёт экономии времени.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/claude-code-codex-cursor-opencode": {
+      "title": "Claude Code, Codex, Cursor и OpenCode: какой ИИ выбрать для разработки программ | НейроРешения",
+      "description": "Сравнение инструментов разработки с ИИ: возможности, стоимость, безопасность, контроль исходного кода и независимость цифровых решений бизнеса.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/mcp-dlya-biznesa": {
+      "title": "MCP для бизнеса: как подключить ИИ-агента к 1С, системе управления клиентами и документам | НейроРешения",
+      "description": "Как подключить ИИ-агента к корпоративным программам через MCP, организовать сверку заказов, ограничить полномочия и контролировать безопасность.",
+      "ogType": "article",
+      "robots": "index,follow,max-image-preview:large"
+    },
+    "/materials/blog/lovable-bolt-replit-dlya-biznesa": {
+      "title": "Lovable, Bolt и Replit: как создать приложение для бизнеса с помощью ИИ | НейроРешения",
+      "description": "Сравнение Lovable, Bolt и Replit, создание рабочей версии приложения, расчёт окупаемости, безопасность и контроль над цифровыми активами компании.",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
@@ -225,14 +418,14 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/materials/blog/ai-synergy-framework": {
-      "title": "AI Synergy Framework: авторская методология внедрения ИИ | НейроРешения",
+      "title": "Авторская методика внедрения ИИ | НейроРешения",
       "description": "Подход Александры Моисеевой к внедрению ИИ: бизнес-результат, процесс и ответственность, данные, технология и приёмка.",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
     "/materials/blog/ai-roi-calculation": {
-      "title": "Как рассчитать ROI и окупаемость внедрения ИИ | НейроРешения",
-      "description": "Расчёт эффекта, разовых и регулярных расходов. Пример ROI за период и оценка срока окупаемости.",
+      "title": "Как рассчитать рентабельность и срок окупаемости внедрения ИИ | НейроРешения",
+      "description": "Расчёт эффекта, разовых и регулярных расходов. Пример расчёта рентабельности и оценка срока окупаемости.",
       "ogType": "article",
       "robots": "index,follow,max-image-preview:large"
     },
@@ -256,43 +449,43 @@
     },
     "/products": {
       "title": "Программные продукты для бизнеса | НейроРешения",
-      "description": "НейроТендеролог отбирает закупки по профилю компании. Корпоративный портал знаний даёт сотрудникам поиск по документам и ролевой доступ.",
+      "description": "НейроТендеролог ищет закупки по профилю и готовит ИИ-разбор документации. Корпоративный портал знаний даёт сотрудникам поиск по документам и ролевой доступ.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/products/knowledge-management": {
-      "title": "Корпоративная база знаний с ИИ и поиском по документам | НейроРешения",
-      "description": "Корпоративный портал знаний для инструкций и регламентов. Поиск по документам, права сотрудников и контроль актуальности базы. Демо по запросу.",
+      "title": "Корпоративный портал знаний с ИИ: поиск по документам | НейроРешения",
+      "description": "Внутренний портал компании с ИИ-поиском по инструкциям и регламентам. Доступ к документам по ролям. Посмотрите, как устроен портал АкТрансСервиса.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/mini-agents": {
-      "title": "Готовые ИИ-агенты для бизнеса: каталог и цены | НейроРешения",
-      "description": "15 ИИ-агентов для документов, сроков, поручений, заявок и аналитики. В карточках указаны состав, стоимость внедрения и условия лицензии.",
+      "title": "Купить ИИ-агента для бизнеса | 15 решений и цены | НейроРешения",
+      "description": "Выберите готового ИИ-агента для обработки заявок, контроля документов или подготовки отчётов. Внедрение от 25 000 ₽. Условия лицензии указаны отдельно.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/ai-agents": {
-      "title": "ИИ-агенты для бизнеса: готовые решения, Hermes и разработка | НейроРешения",
-      "description": "Сравните три формата: готовый агент для одной операции, Hermes для поручений и индивидуальная разработка под процесс и системы компании.",
+      "title": "ИИ-агенты для бизнеса: готовые решения, «Гермес» и разработка | НейроРешения",
+      "description": "Сравните три формата: готовый агент для одной операции, «Гермес» для поручений и индивидуальная разработка под процесс и системы компании.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/ai-agents/hermes": {
-      "title": "ИИ-агент Hermes: установка и настройка для бизнеса | НейроРешения",
-      "description": "Два пакета Hermes: базовое развёртывание за 36 000 ₽ и настройка под бизнес-процессы от 126 000 ₽. Состав работ и действующие условия.",
+      "title": "ИИ-агент «Гермес»: установка и настройка для бизнеса | НейроРешения",
+      "description": "Персональный «Гермес» за 36 000 ₽, «Гермес» для руководителя от 126 000 ₽ и корпоративный «Гермес» по индивидуальному расчёту на основе модульной сметы.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/ai-agents/custom": {
       "title": "Разработка ИИ-агентов под процессы компании | НейроРешения",
-      "description": "Проектируем ИИ-агентов с корпоративными данными и интеграциями. Согласуем полномочия, контрольные сценарии и приёмку. Полноценные проекты от 260 000 ₽.",
+      "description": "Проектируем ИИ-агентов с корпоративными данными и интеграциями. Согласуем полномочия, контрольные сценарии и приёмку. Стоимость рассчитывается по объёму проекта.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
     "/expert": {
       "title": "Консультации по внедрению ИИ и автоматизации бизнеса | НейроРешения",
-      "description": "Разберите рабочую задачу и выберите следующий шаг: бесплатная проверка, выездная консультация в Красноярске, комплексный аудит или обучение команды.",
+      "description": "Разберите рабочую задачу и выберите следующий шаг: бесплатная проверка бизнес-процесса, экспертная консультация онлайн или в Красноярске, комплексный аудит или обучение команды.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
@@ -351,8 +544,8 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/mini-agents/website-crm-leads": {
-      "title": "Интеграция формы сайта с CRM | НейроРешения",
-      "description": "Переносим поля заявки в CRM и отправляем ответственному ссылку на карточку через выбранный канал. Внедрение от 40 000 ₽.",
+      "title": "Интеграция формы сайта с системой учёта клиентов | НейроРешения",
+      "description": "Переносим поля заявки в систему учёта клиентов и отправляем ответственному ссылку на карточку через выбранный канал. Внедрение от 40 000 ₽.",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },
@@ -375,7 +568,7 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/mini-agents/management-dashboards": {
-      "title": "Управленческий дашборд на данных компании | НейроРешения",
+      "title": "Управленческая панель на данных компании | НейроРешения",
       "description": "Ключевые показатели бизнеса на одном экране. Объединяем до двух источников данных, визуализируем план и факт, добавляем ИИ-анализ. Внедрение от 45 000 ₽",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
@@ -387,8 +580,8 @@
       "robots": "index,follow,max-image-preview:large"
     },
     "/services/neurotenderolog": {
-      "title": "НейроТендеролог: поиск и первичный отбор тендеров | НейроРешения",
-      "description": "Закупки по профилю компании: критерии отбора, карточки с обоснованием в MAX и обратная связь тендерного специалиста. Демонстрация по запросу.",
+      "title": "НейроТендеролог: поиск и отбор тендеров с ИИ для бизнеса",
+      "description": "НейроТендеролог ищет закупки по 400+ площадкам для ИП и тендерных команд. Карточки в MAX или Telegram, документы на Яндекс.Диске, разбор по кнопке «Подходит».",
       "ogType": "website",
       "robots": "index,follow,max-image-preview:large"
     },

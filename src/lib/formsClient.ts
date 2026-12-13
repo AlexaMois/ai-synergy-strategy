@@ -1,3 +1,5 @@
+import { getLeadAttribution, trackCommercialGoal } from "@/utils/analytics";
+
 // Единая точка отправки всех форм сайта.
 //
 // Этап 2 (постоянная схема): все формы уходят только на обработчик в Yandex Cloud
@@ -14,13 +16,14 @@ export const isRuFormsRouteEnabled = () => BASE.length > 0;
 export interface FormsResult<T = Record<string, unknown>> {
   ok: boolean;
   recordId?: string;
+  duplicate?: boolean;
   error?: string;
   fields?: Record<string, string[]>;
   data?: T;
 }
 
 const GENERIC_ERROR =
-  "Не удалось отправить заявку. Попробуйте ещё раз или напишите на ai@aleksamois.ru";
+  "Повторите отправку заявки или напишите на ai@aleksamois.ru";
 
 const NOT_CONFIGURED_ERROR =
   "Отправка форм временно недоступна. Напишите на ai@aleksamois.ru или в MAX.";
@@ -39,11 +42,14 @@ export async function submitForm(
     const res = await fetch(`${BASE}/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pageUrl, ...body }),
+      body: JSON.stringify({ pageUrl, ...body, ...(endpoint === "short-lead" ? getLeadAttribution() : {}) }),
     });
     const payload = (await res.json().catch(() => null)) as FormsResult | null;
     if (!res.ok || !payload?.ok) {
       return { ok: false, error: payload?.error || GENERIC_ERROR, fields: payload?.fields };
+    }
+    if (payload.recordId && !payload.duplicate) {
+      trackCommercialGoal(body.test_mode === true ? "lead_recorded_test" : "lead_recorded");
     }
     return payload;
   } catch {
@@ -70,16 +76,16 @@ export async function uploadFormFile(file: File, contentType: string): Promise<U
       | { ok?: boolean; url?: string; key?: string; error?: string }
       | null;
     if (!signRes.ok || !signed?.url || !signed?.key) {
-      return { ok: false, error: signed?.error || "Не удалось подготовить загрузку фото" };
+      return { ok: false, error: signed?.error || "Ошибка подготовки загрузки фото" };
     }
     const put = await fetch(signed.url, {
       method: "PUT",
       headers: { "Content-Type": contentType },
       body: file,
     });
-    if (!put.ok) return { ok: false, error: "Не удалось загрузить фото. Попробуйте снова." };
+    if (!put.ok) return { ok: false, error: "Ошибка загрузки фото. Повторите попытку." };
     return { ok: true, path: signed.key };
   } catch {
-    return { ok: false, error: "Не удалось загрузить фото. Проверьте интернет." };
+    return { ok: false, error: "Проверьте подключение к интернету и повторите загрузку фото." };
   }
 }

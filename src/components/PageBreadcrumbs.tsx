@@ -28,7 +28,7 @@ const PageBreadcrumbs = ({
   const backLabel = backButtonLabel || "Ко всем кейсам";
 
   return (
-    <nav className="breadcrumb-nav" aria-label="breadcrumb">
+    <nav className="breadcrumb-nav" aria-label="Путь к странице">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex items-center justify-between gap-3">
           <ol className="flex min-w-0 items-center gap-1.5 text-sm flex-wrap">

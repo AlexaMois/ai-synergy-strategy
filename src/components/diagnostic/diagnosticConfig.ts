@@ -103,7 +103,7 @@ export const budgetOptions: Option[] = [
   { id: "5", label: "500 000–1 000 000 ₽" },
   { id: "6", label: "Более 1 000 000 ₽" },
   { id: "7", label: "Бюджет зависит от расчёта окупаемости" },
-  { id: "8", label: "Бюджет пока не определён" },
+  { id: "8", label: "Бюджет предстоит определить" },
 ];
 
 export const decisionMakerOptions: Option[] = [
@@ -112,7 +112,7 @@ export const decisionMakerOptions: Option[] = [
   { id: "3", label: "Решение принимает собственник" },
   { id: "4", label: "Решение принимает директор" },
   { id: "5", label: "Решение принимают несколько человек" },
-  { id: "6", label: "Пока не определено" },
+  { id: "6", label: "Предстоит определить" },
 ];
 
 export const readyForCallOptions: Option[] = [

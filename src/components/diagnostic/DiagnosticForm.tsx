@@ -361,7 +361,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
         e.participants = "Укажите целое число сотрудников больше нуля";
       if (!form.frequency) e.frequency = "Выберите частоту повторения процесса";
       if (!validProcessTime(form.hoursPerWeek))
-        e.hoursPerWeek = "Укажите число часов больше нуля или выберите «Не знаю»";
+        e.hoursPerWeek = "Укажите число часов больше нуля или выберите «Часы предстоит оценить»";
     }
     if (s === 3) {
       if (form.losses.length === 0) e.losses = "Отметьте, что теряется или задерживается";
@@ -416,7 +416,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
   const request = (kind: "implementation" | "onsite") => {
     const source = scenario ? null : getDiagnosticSource();
     if (kind === "onsite" && source === "exit_popup") trackExitPopupEvent("exit_popup_meeting_click");
-    setContactIntent({ kind, process: form.process, assessment: assessmentText(form, result), source: source || undefined, context, ...(kind==="onsite"?{offerId:"expert-onsite",offerLabel:"Выездная консультация — 8 000 ₽",format:"onsite",sourcePath:"/start"}:{}) });
+    setContactIntent({ kind, process: form.process, assessment: assessmentText(form, result), source: source || undefined, context, ...(kind==="onsite"?{offerId:"expert-onsite",offerLabel:"Экспертная консультация по цифровому развитию бизнеса · 8 000 ₽",format:"consultation",sourcePath:"/start"}:{}) });
     scrollToContact();
   };
 
@@ -427,21 +427,21 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
           <AssessmentReport report={clientReport} scenarioId={scenarioId} />
           <div className="px-4 pb-4 sm:px-6 sm:pb-6">
           <div className="flex flex-col sm:flex-row flex-wrap gap-2">
-            <PillButton variant="outline-dark" size="md" className="w-full min-w-0 text-center sm:w-auto justify-between" disabled={pdfBusy} onClick={async () => {
+            <PillButton variant="outline-dark" size="md" className="bt-pdf-download w-full min-w-0 sm:w-auto justify-between" disabled={pdfBusy} onClick={async () => {
               setPdfBusy(true); setPdfError("");
               try {
                 await saveAssessmentPdf(form, result, clientReport);
                 trackExitPopupEvent("diagnostic_pdf_download", getDiagnosticSource() || "direct");
               }
-              catch { setPdfError("Не удалось сохранить PDF. Попробуйте ещё раз."); }
+              catch { setPdfError("Ошибка сохранения PDF. Повторите попытку."); }
               finally { setPdfBusy(false); }
-            }}><Download className="h-4 w-4 mr-2 shrink-0" />{pdfBusy ? "Готовим PDF…" : "Сохранить результат в PDF"}</PillButton>
+            }}><span className="inline-flex items-center gap-2 whitespace-nowrap"><Download aria-hidden="true" className="h-4 w-4 shrink-0" />{pdfBusy ? "Готовим PDF…" : "Сохранить результат в PDF"}</span></PillButton>
             <Button variant="ghost" className="!text-[#212121] hover:!bg-[#F3F5F6] focus-visible:!ring-[#212121]" onClick={() => { setCompleted(false); setStep(1); scrollTop(); }}>Изменить ответы</Button>
           </div>
           {pdfError && <p role="alert" className="!text-[#962D3A] mt-3">{pdfError}</p>}
           <div className="border-t border-border mt-4 pt-4 flex flex-col sm:flex-row flex-wrap gap-2">
             <PillButton onClick={() => request("implementation")} variant="dark" size="md" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#212121] focus-visible:outline-offset-2">Обсудить внедрение</PillButton>
-            <PillButton onClick={() => request("onsite")} variant="outline-dark" size="md" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#212121] focus-visible:outline-offset-2">Выездная консультация в Красноярске · 8 000 ₽</PillButton>
+            <PillButton onClick={() => request("onsite")} variant="outline-dark" size="md" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#212121] focus-visible:outline-offset-2">Экспертная консультация · 8 000 ₽</PillButton>
           </div>
           <Link to="/" className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#212121] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#212121] focus-visible:outline-offset-2" data-report-home><Home className="h-4 w-4 shrink-0" aria-hidden="true" />На главную</Link>
           </div>
@@ -549,7 +549,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
                 <Label required>{prompts?.hours.label || "Сколько часов в неделю уходит на процесс?"}</Label>
                 <div className="flex flex-wrap gap-3 mb-3" role="group" aria-label="Оценка времени">
                   <Button variant={form.hoursPerWeek === "unknown" ? "outline" : "default"} onClick={() => set("hoursPerWeek", "")}>Указать часы</Button>
-                  <Button variant={form.hoursPerWeek === "unknown" ? "default" : "outline"} aria-pressed={form.hoursPerWeek === "unknown"} onClick={() => set("hoursPerWeek", "unknown")}>Не знаю</Button>
+                  <Button variant={form.hoursPerWeek === "unknown" ? "default" : "outline"} aria-pressed={form.hoursPerWeek === "unknown"} onClick={() => set("hoursPerWeek", "unknown")}>Часы предстоит оценить</Button>
                 </div>
                 {form.hoursPerWeek !== "unknown" && <TextField
                   label="Часов в неделю, суммарно по всем участникам"
@@ -579,7 +579,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
                 label="К чему приводят текущие проблемы?"
                 value={form.consequences}
                 onChange={(v) => set("consequences", v)}
-                placeholder={prompts?.losses.placeholder || "Например: клиенты ждут ответа, руководитель не видит статус заявок"}
+                placeholder={prompts?.losses.placeholder || "Например: клиенты ждут ответа, статусы заявок приходится искать вручную"}
                 required
                 error={errors.consequences}
               />
@@ -622,7 +622,7 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
                 label={prompts?.successCriteria.label || "По какому критерию вы поймёте, что результат достигнут?"}
                 value={form.successCriteria}
                 onChange={(v) => set("successCriteria", v)}
-                placeholder={prompts?.successCriteria.placeholder || "Например: ни одна заявка не теряется"}
+                placeholder={prompts?.successCriteria.placeholder || "Например: все заявки зарегистрированы"}
                 required
                 error={errors.successCriteria}
               />

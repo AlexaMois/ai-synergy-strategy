@@ -77,7 +77,7 @@ const PillButton = (props: Props) => {
         ? "h-3.5 w-3.5 md:h-4 md:w-4"
         : "h-3 w-3";
 
-  const role = variant.startsWith("outline") ? "bt-cta-secondary" : "bt-cta-primary";
+  const role = variant === "light" || variant.startsWith("outline") ? "bt-cta-secondary" : "bt-cta-primary";
   const cls = `${role} group inline-flex items-center ${size === "sm" ? "gap-2" : "gap-3"} ${sizing} rounded-full font-semibold shadow-card hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300 ${styles[variant]} ${className}`;
 
   const inner = (
@@ -86,7 +86,7 @@ const PillButton = (props: Props) => {
       <span
         className={`flex items-center justify-center ${iconSize} rounded-full ${iconBg[variant]} group-hover:translate-x-0.5 transition-transform`}
       >
-        <ArrowRight className={arrow} />
+        <ArrowRight aria-hidden="true" className={arrow} />
       </span>
     </>
   );

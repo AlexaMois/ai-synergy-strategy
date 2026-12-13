@@ -1,10 +1,10 @@
 // SEO Configuration
 export const SEO = {
-  siteName: "НейроРешения — агентство цифрового развития бизнеса | Александра Моисеева",
+  siteName: "НейроРешения, агентство цифрового развития бизнеса | Александра Моисеева",
   siteUrl: "https://aleksamois.ru",
   
   // Default OG image for all pages (1200x630)
-  ogImage: "https://aleksamois.ru/og-aleksa-2026-v1.png",
+  ogImage: "https://aleksamois.ru/og-neuroresheniya-v1.png",
   
   // Twitter/X
   twitterCard: "summary_large_image",

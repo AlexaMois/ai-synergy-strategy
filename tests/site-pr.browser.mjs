@@ -70,6 +70,7 @@ try {
       const main = page.locator("main");
       const industries = page.locator("#industry-questions");
       const contact = page.locator("#contact form");
+      await visible(contact);
       assert.equal(await contact.count(), 1, "Exactly one contact form");
       // Compare generated root metadata with the rendered page.
       const html = await (await context.request.get(BASE.href)).text();
@@ -103,15 +104,31 @@ try {
         assert.equal(await question.getAttribute("aria-expanded"), "true", "Question expanded: " + label);
       }
       await checkLayout("expanded industry");
-      await main.getByRole("button", { name: "Пригласить специалиста", exact: true }).click();
+      await main.getByRole("button", { name: "Записаться на консультацию", exact: true }).click();
       await inView("#contact");
       await visible(contact.locator("#name"));
       await visible(contact.locator("#phone"));
       await visible(contact.locator("#comment"));
       await visible(contact.locator("#consent"));
 
-      // Free self-check must navigate and automatically open the diagnostic.
-      await main.getByRole("link", { name: "Проверить свой процесс бесплатно", exact: true }).click();
+      // At the scroll position where the floating callback used to cover the link,
+      // an ordinary tap must reach the link without forcing Playwright past an overlay.
+      const freeCheck = main.getByRole("link", { name: "Бесплатная проверка бизнес-процесса", exact: true });
+      const floatingCallback = page.getByRole("button", { name: "Заказать звонок", exact: true });
+      if (name === "mobile") {
+        await freeCheck.evaluate(link => {
+          const targetTop = window.innerHeight - 64;
+          window.scrollTo({ top: window.scrollY + link.getBoundingClientRect().top - targetTop, behavior: "instant" });
+        });
+        await floatingCallback.waitFor({ state: "hidden" });
+        await freeCheck.click({ trial: true });
+        await page.evaluate(() => {
+          const startSection = document.getElementById("home-start");
+          window.scrollTo({ top: window.scrollY + startSection.getBoundingClientRect().bottom + 80, behavior: "instant" });
+        });
+        await visible(floatingCallback);
+      }
+      await freeCheck.click();
       await page.waitForURL(url => url.pathname.replace(/\/$/, "") === "/start");
       await visible(page.locator("#self-check"));
       await visible(page.locator("#self-check").locator("input, textarea, select, button").first());
@@ -120,13 +137,13 @@ try {
 
       await goto("/");
       // The paid offer and secondary journey are explicit current homepage contracts.
-      const offer = main.getByRole("heading", { name: "Выездная консультация" });
+      const offer = main.getByRole("heading", { name: "Экспертная консультация по цифровому развитию бизнеса" });
       await visible(offer);
       await offer.scrollIntoViewIfNeeded();
       const offerCard = main.locator("#home-start .bt-start-card");
       assert.equal(await offerCard.count(), 1, "Exactly one consultation card");
-      await visible(offerCard.getByRole("heading", { name: "Выездная консультация", exact: true }));
-      await visible(offerCard.getByText("Красноярск · До 1 часа", { exact: true }));
+      await visible(offerCard.getByRole("heading", { name: "Экспертная консультация по цифровому развитию бизнеса", exact: true }));
+      await visible(offerCard.getByText("Онлайн или выезд в Красноярске · До 1 часа", { exact: true }));
       await visible(offerCard.getByText(/Стоимость консультации полностью засчитывается/));
       await visible(offerCard.getByText(/8[\s\u00a0\u202f]*000\s*₽/));
       assert.match(await offerCard.locator(".bt-start-price").innerText(), /^8[\s\u00a0\u202f]*000\s*₽$/u, "Exact fixed consultation price");
@@ -141,6 +158,30 @@ try {
       await footerContact.click();
       await inView("#contact");
       await checkLayout("/cases");
+      await goto("/");
+      const footer = page.locator("footer");
+      assert.equal(await footer.getByRole("link", { name: "Готовые ИИ-агенты", exact: true }).getAttribute("href"), "/mini-agents");
+      assert.equal(await footer.getByRole("link", { name: "ИИ-агенты для бизнеса", exact: true }).getAttribute("href"), "/ai-agents");
+      await footer.getByRole("link", { name: /Дипломированный специалист по ИИ/ }).click();
+      await inView("#qualifications");
+      await page.locator("#qualifications").getByRole("button", { name: /Продуктовый подход в НИОКР/ }).click();
+      const certificate = page.getByRole("dialog").getByRole("img", { name: /Продуктовый подход в НИОКР/ });
+      await visible(certificate);
+      await page.waitForFunction(() => document.querySelector('[role="dialog"] img')?.naturalWidth > 0);
+      await page.screenshot({ path: "artifacts/site-pr/" + name + "-mik-certificate.png" });
+      await page.keyboard.press("Escape");
+
+      await goto("/services/automation/");
+      await page.getByRole("link", { name: "Договорные условия эксплуатации" }).click();
+      await inView("#technical-obligations");
+      const obligations = page.getByRole("button", { name: "Какие технические обязательства действуют после запуска?" });
+      assert.equal(await obligations.getAttribute("aria-expanded"), "true");
+      // Visit the deep link from a different page so Playwright performs a document request.
+      await goto("/services/automation/");
+      await goto("/faq/#technical-obligations");
+      await inView("#technical-obligations");
+      assert.equal(await obligations.getAttribute("aria-expanded"), "true");
+
       assert.deepEqual(errors, [], name + ": uncaught JavaScript errors");
       console.log("PASS", name, "homepage, metadata, industries, contact, self-check, services, cases");
     } catch (error) {

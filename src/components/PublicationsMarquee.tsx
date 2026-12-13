@@ -37,9 +37,9 @@ const publications: Publication[] = [
   { id: 14, source: 'АБН', title: 'Новая реальность: как ИИ повлияет на образование в РФ', url: 'https://abnews.ru/news/2024/8/17/novaya-realnost-kak-ii-povliyaet-na-obrazovanie-v-rf', type: 'read', logo: logoAbn, alt: 'Статья АБН об ИИ в образовании', ariaLabel: 'Открыть статью об ИИ в образовании' },
   { id: 3, source: 'Деловой Квартал', title: 'ИИ — драйвер для бизнеса', url: 'https://read.flypdf.ru/v/b0f78794-edc0-4b7f-8058-82b8055de534#page/62', type: 'read', logo: logoDelovoyKvartal, alt: 'Статья об ИИ как драйвере бизнеса', ariaLabel: 'Открыть статью об ИИ как драйвере бизнеса' },
   { id: 15, source: '7 НЕБО', title: 'Александра Колибри — спикер на фестивале «7 НЕБО»', url: 'https://t.me/festival7nebo/11706', type: 'read', logo: logo7nebo, alt: 'Выступление на фестивале 7 НЕБО', ariaLabel: 'Открыть публикацию о фестивале' },
-  { id: 5, source: 'HR Bazaar', title: 'Как ИИ трансформирует HR-подбор в России', url: 'https://hrbazaar.ru/articles/kak-ii-transformiruet-hr-podbor/', type: 'read', logo: logoHrBazaar, alt: 'Статья об ИИ в HR', ariaLabel: 'Открыть статью об ИИ в HR' },
+  { id: 5, source: 'HR Bazaar', title: 'Как ИИ трансформирует HR-подбор в России', url: 'https://hrbazaar.ru/articles/kak-ii-transformiruet-hr-podbor/', type: 'read', logo: logoHrBazaar, alt: "Статья об ИИ в отдел кадров", ariaLabel: "Открыть статью об ИИ в отдел кадров" },
   { id: 16, source: 'Битех24', title: 'ИИ в праве: разбор основных юридических рисков', url: 'https://biteh24.ru/ii-v-prave-razbor-osnovnykh-yuridicheskikh-riskov/', type: 'read', logo: logoBiteh, alt: 'Статья о юридических рисках ИИ', ariaLabel: 'Открыть статью о юридических рисках' },
-  { id: 6, source: 'AI Summit', title: 'Участие в AI SUMMIT 2024', url: 'https://aisummit.ru/', type: 'read', logo: logoAiSummit, alt: 'Участие в AI Summit', ariaLabel: 'Открыть информацию об AI Summit' },
+  { id: 6, source: 'AI Summit', title: 'Участие в AI SUMMIT 2024', url: 'https://aisummit.ru/', type: 'read', logo: logoAiSummit, alt: "Участие в AI Summit", ariaLabel: "Открыть информацию об AI Summit" },
   { id: 2, source: 'ОПОРА РОССИИ', title: 'Победитель регионального этапа премии «Бизнес-Успех»', url: 'https://opora.ru/news/regions/predstavitel-krasnoyarskoy-opory-rossii-stala-odnim-iz-pobediteley-regionalnogo-etapa-natsionalnoy-premii-biznes-uspekh/', type: 'read', logo: logoOpora, alt: 'Публикация ОПОРЫ РОССИИ о премии Бизнес-Успех', ariaLabel: 'Открыть публикацию о премии Бизнес-Успех' },
   { id: 8, source: 'Data Fusion', title: 'Участие в конференции по машинному обучению', url: 'https://t.me/AI_Kolibri/305', type: 'read', logo: logoDataFusion, alt: 'Участие в Data Fusion', ariaLabel: 'Открыть публикацию о Data Fusion' },
   { id: 7, source: 'Зарплата.ру', title: 'Как нейросети выручают в работе психолога', url: 'https://www.journal.zarplata.ru/how-neural-networks-help-out-in-the-work-of-a-psychologist/', type: 'read', logo: logoZarplata, alt: 'Статья о нейросетях в психологии', ariaLabel: 'Открыть статью о нейросетях в психологии' },
@@ -52,9 +52,9 @@ const publications2: Publication[] = [
   { id: 13, source: 'Ангелы Бизнеса', title: 'Спикерство для фестиваля «Ангелы Бизнеса»', url: 'https://t.me/gorodangel/415', type: 'read', logo: logoAngelyBiznesa, alt: 'Выступление на фестивале Ангелы Бизнеса', ariaLabel: 'Открыть публикацию о фестивале' },
   { id: 18, source: 'Деловой Квартал', title: 'Колибри Александра — Wiki', url: 'https://krasnoyarsk.dk.ru/wiki/kolibri-aleksandra', type: 'read', logo: logoDelovoyKvartal, alt: 'Профиль в Деловом Квартале', ariaLabel: 'Открыть профиль в Деловом Квартале' },
   { id: 4, source: 'YouTube', title: 'ИИ как сотрудник 24/7: реальные кейсы внедрения', url: 'https://www.youtube.com/watch?v=GhdmiJiXYKQ', type: 'watch', logo: logoOpora, alt: 'Видео о кейсах внедрения ИИ', ariaLabel: 'Смотреть выступление об ИИ' },
-  { id: 21, source: '7 НЕБО', title: 'Партнёры фестиваля «7 НЕБО»', url: 'https://t.me/festival7nebo/11800', type: 'read', logo: logo7nebo, alt: 'НейроРешения — партнёр фестиваля', ariaLabel: 'Открыть публикацию о партнёрстве' },
+  { id: 21, source: '7 НЕБО', title: 'Партнёры фестиваля «7 НЕБО»', url: 'https://t.me/festival7nebo/11800', type: 'read', logo: logo7nebo, alt: "НейроРешения – партнёр фестиваля", ariaLabel: 'Открыть публикацию о партнёрстве' },
   
-  { id: 17, source: 'SET.KI', title: 'Как ИИ трансформирует HR-подбор: от цифр к практике', url: 'https://set.ki/post/3XjKrd2', type: 'read', logo: logoSetKi, alt: 'Статья об ИИ в HR', ariaLabel: 'Открыть статью об ИИ в HR' },
+  { id: 17, source: 'SET.KI', title: 'Как ИИ трансформирует HR-подбор: от цифр к практике', url: 'https://set.ki/post/3XjKrd2', type: 'read', logo: logoSetKi, alt: "Статья об ИИ в отдел кадров", ariaLabel: "Открыть статью об ИИ в отдел кадров" },
   { id: 19, source: 'ОПОРА РОССИИ', title: 'Красноярские предприниматели приняли участие в Альфа-Конфе', url: 'https://opora.ru/news/regions/krasnoyarskie-predprinimateli-prinyali-uchastie-v-alfa-konfe/', type: 'read', logo: logoOpora, alt: 'Публикация об Альфа-Конфе', ariaLabel: 'Открыть публикацию об Альфа-Конфе' },
   
   { id: 20, source: 'Панорама', title: 'От кисти к коду: трансформация роли художника в эпоху нейросетей', url: 'https://panor.ru/articles/ot-kisti-k-kodu-transformatsiya-roli-khudozhnika-v-epokhu-neyrosetey/118181.html#', type: 'read', logo: logoPanorama, alt: 'Статья о трансформации творческих профессий', ariaLabel: 'Открыть статью о трансформации творческих профессий' },
@@ -270,7 +270,7 @@ const PublicationsMarquee = () => {
           Публикации, СМИ <span className="font-semibold">и выступления</span>
         </h2>
         <p className="text-sm text-muted-foreground text-center mb-8 md:mb-12 italic">
-          *До 2024 года — под фамилией Колибри
+          *До 2024 года – под фамилией Колибри
         </p>
       </div>
       

@@ -34,8 +34,8 @@ export function setIndustryContext(context: IndustryContext | null) {
 export function intentTask(intent: ContactIntent | null) {
   if (!intent) return "";
   return [
-    intent.offerLabel ? `Выбранная услуга: ${intent.offerLabel} (${intent.offerId || ""}).` : intent.kind === "onsite" ? "Выездная консультация — 8 000 ₽, Красноярск, один процесс, до 1 часа." : "Запрос на внедрение цифрового решения.",
-    intent.format ? `Формат: ${intent.format}` : "",
+    intent.offerLabel ? `Выбранная услуга: ${intent.offerLabel} (${intent.offerId || ""}).` : intent.kind === "onsite" ? "Экспертная консультация по цифровому развитию бизнеса, 8 000 ₽, один процесс, до 1 часа." : "Запрос на внедрение цифрового решения.",
+    intent.format ? `Формат: ${({ online: "Онлайн", onsite: "Выезд в Красноярске", consultation: "Консультация" } as Record<string, string>)[intent.format] ?? intent.format}` : "",
     intent.licensePlan ? `Лицензия: ${intent.licensePlan}` : "",
     intent.sourcePath ? `Источник: ${intent.sourcePath}` : "",
     intent.source === "exit_popup" ? "Источник обращения: всплывающее приглашение к самостоятельной проверке (exit_popup)." : "",

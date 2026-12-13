@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Quote, Phone } from "lucide-react";
 import { scrollToContact } from "@/lib/scrollToContact";
 import { setContactIntent } from "@/lib/contactIntent";
-import { CommercialHome } from "@/pages/commercial/CommercialPages";
+import { CommercialHome } from "@/pages/commercial/CommercialCards";
+import PillButton from "@/components/PillButton";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import TrustMarquee from "@/components/TrustMarquee";
@@ -13,17 +14,14 @@ import Partners from "@/components/Partners";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import IndustryQuestions from "@/components/home/IndustryQuestions";
 import heroCharacter from "@/assets/alexandra-hero.webp";
-import iconPeople from "@/assets/how-we-work/icon-people.png";
-import iconProcess from "@/assets/how-we-work/icon-process.png";
-import iconBusiness from "@/assets/how-we-work/icon-business.png";
-import iconTech from "@/assets/how-we-work/icon-tech.png";
+import heroCharacterMobile from "@/assets/alexandra-hero-mobile.webp";
 import { requestDiagnosticAutostart } from "@/lib/diagnosticState";
 
 const workSteps = [
-  { icon: iconPeople, name: "Человек", desc: "Анализируем опыт и задачи людей" },
-  { icon: iconProcess, name: "Процессы", desc: "Выстраиваем понятные и эффективные процессы" },
-  { icon: iconBusiness, name: "Бизнес", desc: "Смотрим на цели и точки роста" },
-  { icon: iconTech, name: "Технологии", desc: "Подбираем и внедряем цифровые инструменты" },
+  { title: "Смотрим, как устроена работа", detail: "Разбираем задачу на реальном примере вместе с командой." },
+  { title: "Находим, где теряется время", detail: "Замеряем ручные операции, дублирование и ожидание." },
+  { title: "Считаем, что даст изменение", detail: "Сопоставляем потери со стоимостью внедрения и согласуем критерий результата." },
+  { title: "Внедряем и проверяем результат", detail: "Сверяем результат с критерием, передаём доступы и инструкции." },
 ];
 
 const stats: Array<{
@@ -40,54 +38,8 @@ const stats: Array<{
   { value: 4, suffix: "+", label: "года практики в ИИ", sub: "прикладные проекты в бизнесе" },
   { value: 80, suffix: "%", label: "клиентов приходят по рекомендации" },
   { value: 85, suffix: "%", label: "клиентов возвращаются" },
-  { value: 3, suffix: "", label: "месяца — средняя окупаемость решений" },
+  { value: 3, suffix: "", label: "месяца – средняя окупаемость решений" },
 ];
-
-/**
- * Pill-кнопка в стиле Точки: круглая, с иконкой-стрелкой в круге справа.
- */
-const PillButton = ({
-  to,
-  onClick,
-  children,
-  variant = "dark",
-  className = "",
-}: {
-  to?: string;
-  onClick?: () => void;
-  children: React.ReactNode;
-  variant?: "dark" | "light" | "turquoise" | "ghost-light";
-  className?: string;
-}) => {
-  const styles = {
-    dark: "bg-foreground text-background hover:bg-foreground/90",
-    light: "bg-background text-foreground hover:bg-background/90",
-    turquoise: "bg-accent text-accent-foreground hover:bg-primary-dark",
-    "ghost-light": "bg-transparent text-background border border-background/40 hover:bg-background/10",
-  }[variant];
-  const iconBg = {
-    dark: "bg-accent text-accent-foreground",
-    light: "bg-foreground text-background",
-    turquoise: "bg-background text-foreground",
-    "ghost-light": "bg-background text-foreground",
-  }[variant];
-  const buttonClass = `group inline-flex items-center gap-2.5 sm:gap-3 pl-4 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full font-semibold text-sm sm:text-base md:text-lg shadow-card hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300 ${styles} ${className}`;
-  const content = (
-    <>
-      <span>{children}</span>
-      <span
-        className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full ${iconBg} group-hover:translate-x-0.5 transition-transform`}
-      >
-        <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:h-5 md:w-5" />
-      </span>
-    </>
-  );
-  return to ? (
-    <Link to={to} className={buttonClass}>{content}</Link>
-  ) : (
-    <button type="button" onClick={onClick} className={buttonClass}>{content}</button>
-  );
-};
 
 const NewHome = () => {
   return (
@@ -103,7 +55,7 @@ const NewHome = () => {
         <meta property="og:description" content="Программные продукты, ИИ-агенты и автоматизация бизнеса. Выявляем потери, сокращаем ручную работу и проверяем результат на данных компании." />
         <meta property="og:url" content="https://aleksamois.ru/" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -114,8 +66,8 @@ const NewHome = () => {
         <section id="brand-hero" className="pt-20 md:pt-24 px-3 sm:px-4 md:px-6">
           <div className="container mx-auto max-w-7xl">
             <div data-brand-panel className="relative rounded-[28px] md:rounded-[40px] bg-accent overflow-hidden shadow-plate-lg ring-1 ring-foreground/5">
-              <div className="relative grid md:grid-cols-12 gap-4 md:gap-6 items-center px-5 sm:px-6 md:px-10 lg:px-12 pt-6 sm:pt-8 md:pt-8 pb-0">
-                <div className="min-w-0 md:col-span-7 pb-6 sm:pb-8 md:pb-8">
+              <div className="relative grid md:grid-cols-12 gap-4 md:gap-6 items-center xl:min-h-[518px] px-5 sm:px-6 md:px-10 lg:px-12 pt-6 sm:pt-8 md:pt-8 pb-0">
+                <div className="min-w-0 md:col-span-7 pb-6 sm:pb-8 md:pb-8 xl:mt-6 xl:self-start">
                   <div className="mb-4 md:mb-6">
                     <p data-brand-name className="font-golos font-bold text-[30px] max-[359px]:text-[26px] sm:text-[38px] lg:text-[48px] leading-[1.12] tracking-tight !text-white">
                       Александра <span data-brand-signature className="inline-block font-iriska font-normal italic !text-white">Моисеева</span>
@@ -131,32 +83,34 @@ const NewHome = () => {
                     Сокращаем потери времени и денег, автоматизируем рабочие процессы и возвращаем собственнику контроль над бизнесом. Выберите готовое решение или начните с проверки одного процесса
                   </p>
                   <div className="relative z-10 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 items-stretch sm:items-start">
-                    <PillButton to="/services" variant="light" className="!bg-white !text-[#212121] [&>span:last-child]:!bg-[#212121] [&>span:last-child]:!text-white hover:!bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#212121]">Выбрать решение</PillButton>
+                    <PillButton to="/services">Выбрать решение</PillButton>
                     <PillButton
                       variant="light"
-                      className="!bg-white !text-[#212121] [&>span:last-child]:!bg-[#212121] [&>span:last-child]:!text-white hover:!bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#212121]"
                       onClick={() =>
                         document.getElementById("industry-questions")?.scrollIntoView({ behavior: "smooth", block: "start" })
                       }
                     >
                       Узнать свою задачу
                     </PillButton>
-                    <PillButton variant="ghost-light" className="!bg-transparent !text-white !border-white/40 [&>span:last-child]:!bg-white [&>span:last-child]:!text-[#212121] hover:!bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#212121]" onClick={() => { setContactIntent(null); scrollToContact(); }}>
-                      Обсудить задачу
-                    </PillButton>
+                    <button type="button" className="bt-cta-text inline-flex min-h-12 items-center gap-2 self-start px-3 font-semibold text-white" onClick={() => { setContactIntent(null); scrollToContact(); }}>
+                      Обсудить задачу <ArrowRight size={18} aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
                 <div className="md:col-span-5 relative flex justify-center md:justify-end items-end self-end pointer-events-none">
                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-6 rounded-[50%] bg-black/30 blur-xl" aria-hidden="true" />
-                  <img
-                    src={heroCharacter}
-                    alt="Александра Моисеева"
-                    width={900}
-                    height={900}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="relative w-[85%] max-w-[295px] sm:max-w-[368px] md:max-w-[380px] lg:max-w-[420px] h-auto object-contain [filter:drop-shadow(0_25px_25px_rgba(0,0,0,0.25))_drop-shadow(0_10px_10px_rgba(0,0,0,0.15))]"
-                  />
+                  <picture className="contents">
+                    <source media="(max-width: 767px)" srcSet={heroCharacterMobile} />
+                    <img
+                      src={heroCharacter}
+                      alt="Александра Моисеева"
+                      width={922}
+                      height={1152}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="relative w-[85%] max-w-[295px] sm:max-w-[368px] md:max-w-[380px] lg:max-w-[420px] h-auto object-contain md:[filter:drop-shadow(0_25px_25px_rgba(0,0,0,0.25))_drop-shadow(0_10px_10px_rgba(0,0,0,0.15))]"
+                    />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -218,7 +172,7 @@ const NewHome = () => {
         <CommercialHome />
         <IndustryQuestions />
 
-        {/* С ЧЕГО НАЧАТЬ — выездная консультация */}
+        {/* С ЧЕГО НАЧАТЬ — экспертная консультация */}
         <section id="home-start" className="container mx-auto max-w-7xl px-4 py-8 md:py-12">
           <div className="max-w-3xl mb-6">
             <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-[1.05] mb-5">
@@ -226,19 +180,21 @@ const NewHome = () => {
               <span className="font-iriska font-normal italic text-accent">цифровизацию</span>?
             </h2>
             <p className="text-base md:text-lg text-foreground/80">
-              Начнём с конкретного рабочего процесса. Выявим потери времени и денег, определим приоритет и следующий шаг.
+              Выберите один процесс и посчитайте, где команда теряет время и деньги.{" "}
+              <Link to="/services/cifrovizaciya-biznesa/" className="font-semibold underline underline-offset-4">Как выбрать первый процесс для цифровизации</Link>
             </p>
           </div>
           <div className="bt-start-card relative rounded-[28px] bg-[#F2F2F2] p-7 md:p-9 overflow-hidden shadow-card ring-1 ring-foreground/5">
             <div className="bt-start-copy">
             <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3 leading-tight">
-              Выездная консультация
+              Экспертная консультация по цифровому развитию бизнеса
             </h3>
             <p className="text-sm md:text-base text-foreground/85 leading-relaxed mb-4">
-              На месте изучим один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.
+              Разберём один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.
             </p>
             <p className="text-sm md:text-base font-medium text-foreground mb-4">
-              Красноярск · До 1 часа
+              <span>Онлайн или выезд в Красноярске · До 1 часа</span>
+              <span className="block mt-2"><Link to="/services/avtomatizaciya-biznes-processov/" className="font-semibold underline underline-offset-4">Автоматизация бизнеса в Красноярске</Link></span>
             </p>
             <p className="flex items-start gap-2 text-sm md:text-base text-foreground/85 mb-6">
               <BadgeCheck className="h-4 w-4 shrink-0 text-accent mt-0.5" />
@@ -252,15 +208,15 @@ const NewHome = () => {
               <p className="text-sm md:text-base text-foreground/85">
                 Стоимость консультации полностью засчитывается в оплату последующего проекта автоматизации.
               </p>
-              <p className="text-sm text-foreground/85">Место и время выезда согласуем заранее.</p>
-              <PillButton onClick={() => { setContactIntent({kind:"onsite",offerId:"expert-onsite",offerLabel:"Выездная консультация — 8 000 ₽",format:"onsite",sourcePath:"/",context:null}); scrollToContact(); }} variant="dark" className="text-sm">
-                Пригласить специалиста
+              <p className="text-sm text-foreground/85">Формат и время согласуем заранее.</p>
+              <PillButton onClick={() => { setContactIntent({kind:"onsite",offerId:"expert-onsite",offerLabel:"Экспертная консультация по цифровому развитию бизнеса · 8 000 ₽",format:"consultation",sourcePath:"/",context:null}); scrollToContact(); }} variant="dark" className="text-sm">
+                Записаться на консультацию
               </PillButton>
             </div>
           </div>
           <div className="mt-10 text-center">
             <Link to="/start" onClick={requestDiagnosticAutostart} className="mb-5 flex justify-center items-center text-accent underline underline-offset-4 font-medium">
-              Проверить свой процесс бесплатно <ArrowRight className="ml-2 h-4 w-4" />
+              Бесплатная проверка бизнес-процесса <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
             <Link to="/services" className="inline-flex items-center text-accent hover:underline font-semibold text-lg">
               Все решения <ArrowRight className="ml-2 h-5 w-5" />
@@ -270,30 +226,22 @@ const NewHome = () => {
 
         <MarqueeText />
 
-        {/* КАК МЫ РАБОТАЕМ — тёмная плашка в тот же тон, что «Узнаёте свой бизнес»: заголовок сверху, картинка на всю ширину, пояснение снизу */}
-        <section id="home-process" className="px-4 md:px-6 py-10 md:py-14">
+        <section id="home-process" className="px-4 md:px-6 py-10 md:py-14" aria-labelledby="home-process-title">
           <div className="container mx-auto max-w-7xl">
-            <div className="relative rounded-[32px] md:rounded-[40px] bg-[#3D3D3D] overflow-hidden shadow-plate-lg ring-1 ring-foreground/5">
-              <div className="relative px-6 md:px-12 pt-10 md:pt-12 pb-7 md:pb-9 text-center">
-                <p className="text-xs md:text-sm uppercase tracking-[0.25em] text-background font-semibold mb-4">
-                  Как мы работаем
-                </p>
-                <h2 className="text-3xl md:text-[34px] font-bold text-background leading-[1.15]">
-                  От процессов <span className="block md:inline">к <span className="bt-process-accent">технологии</span></span>
-                </h2>
-              </div>
-              <ol className="bt-process-steps" aria-label="Четыре составляющие подхода">
-                {workSteps.map((step, index) => (
-                  <li className="bt-process-step" key={step.name}>
-                    <span className="bt-process-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="bt-process-label">{step.name}</span>
+            <div className="bt-process-panel rounded-[32px] md:rounded-[40px]">
+              <p className="bt-process-eyebrow">Как мы работаем</p>
+              <h2 id="home-process-title">От процессов <em className="bt-process-accent">к технологии</em></h2>
+              <ol className="bt-process-steps" role="list">
+                {workSteps.map(step => (
+                  <li className="bt-process-step" key={step.title}>
+                    <h3 className="bt-process-label">{step.title}</h3>
+                    <p>{step.detail}</p>
                   </li>
                 ))}
               </ol>
-              <p className="bt-process-description relative px-6 md:px-12 pt-5 md:pt-6 pb-9 md:pb-11 text-sm md:text-base text-background/80 leading-relaxed text-center">
-                Сначала разбираем процессы и считаем потери. До запуска согласуем правила работы с
-                данными, стоимость внедрения и договорные условия эксплуатации, критерии результата. После запуска
-                передаём доступы и инструкции в рамках согласованного проекта.
+              <p className="bt-process-description">
+                До запуска согласуем правила работы с данными и договорные условия эксплуатации.{" "}
+                <Link to="/services/vnedrenie-ii-v-biznes/" className="font-semibold underline underline-offset-4">Внедрение ИИ в бизнес</Link>
               </p>
             </div>
           </div>
@@ -358,7 +306,7 @@ const NewHome = () => {
                   </p>
                   <h3 className="text-lg md:text-xl font-bold text-foreground mb-2">Крайпотребсоюз</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Собирались потратить 1,5 млн ₽ на сервер. А он оказался не нужен.
+                    Рассматривали покупку сервера за 1,5 млн ₽. По итогам проверки от этой закупки отказались.
                   </p>
                   <p className="mt-2 text-sm text-foreground/80 leading-relaxed">
                     Разобрались, как решить задачи с документами и тендерами без покупки дорогого
@@ -386,7 +334,7 @@ const NewHome = () => {
                     Клиенты обращались, а часть заявок терялась в сообщениях и голосовых.
                   </p>
                   <p className="mt-2 text-sm text-foreground/80 leading-relaxed">
-                    Вместо сложной CRM сделали простую систему: сотрудники передают заявки голосом
+                    Вместо сложной системы учёта клиентов сделали простую систему: сотрудники передают заявки голосом
                     или текстом, а информация автоматически попадает в общий учёт.
                   </p>
                 </div>
@@ -436,7 +384,7 @@ const NewHome = () => {
               </blockquote>
               <figcaption className="text-sm md:text-base text-muted-foreground">
                 <span className="font-semibold text-foreground">Ольга Яковлевна</span>
-                <span> — руководитель юридического отдела, Крайпотребсоюз</span>
+                <span> – руководитель юридического отдела, Крайпотребсоюз</span>
               </figcaption>
             </figure>
             <figure className="max-w-2xl mx-auto border-l-2 border-accent pl-6 md:pl-8">
@@ -445,7 +393,7 @@ const NewHome = () => {
               </blockquote>
               <figcaption className="text-sm text-muted-foreground">
                 <span className="font-semibold text-foreground">Максим Андриянов</span>
-                <span> — генеральный директор, АкТрансСервис</span>
+                <span> – генеральный директор, АкТрансСервис</span>
               </figcaption>
             </figure>
           </div>

@@ -8,6 +8,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
 
   return (
     <Sonner
+      containerAriaLabel="Уведомления"
       theme={theme as ToasterProps["theme"]}
       className="bt-global-ui toaster group"
       toastOptions={{

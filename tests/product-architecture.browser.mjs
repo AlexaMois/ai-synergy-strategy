@@ -6,7 +6,7 @@ assert(["localhost","127.0.0.1"].includes(BASE.hostname));
 const catalog=JSON.parse(await readFile(new URL("../src/data/commercialCatalog.json",import.meta.url),"utf8"));
 assert.deepEqual(catalog.mini.map(x=>x.price),[35000,50000,25000,45000,40000,65000,65000,75000,45000,40000,60000,95000,145000,45000,95000]);
 assert.deepEqual(catalog.licenses.map(x=>x.price),[990,1490,3990]);
-assert.deepEqual(catalog.hermes.map(x=>x.price),[36000,126000]);
+assert.deepEqual(catalog.hermes.map(x=>x.price),[36000,126000,null]);
 const folder="artifacts/site-pr/product-architecture";
 await mkdir(folder,{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -25,6 +25,7 @@ try {
       try {
         const response=await page.goto(new URL(path,BASE).href,{waitUntil:"domcontentloaded"});
         assert(response?.ok(),"HTTP "+path);
+        await page.locator("[data-static-content]").waitFor({state:"detached",timeout:20000});
         await page.locator("main h1").first().waitFor({state:"visible",timeout:20000});
         await page.evaluate(()=>document.fonts.ready);
         if(["/start","/services/automation","/faq"].includes(path)){
@@ -45,6 +46,7 @@ try {
           for(const h of type)assert.equal(h.size,h.contact?(desktop?26:22):expected[h.tag],"Unified heading "+path+" "+JSON.stringify(h));
         }
         if(path!=="/"){
+          await page.locator(".breadcrumb-nav").first().waitFor({state:"visible",timeout:20000});
           const nav=await page.evaluate(()=>{const h=document.querySelector("[data-site-header]"),b=document.querySelector(".breadcrumb-nav");return {count:document.querySelectorAll(".breadcrumb-nav").length,headerBottom:h?.getBoundingClientRect().bottom,breadcrumbTop:b?.getBoundingClientRect().top,current:b?.querySelectorAll("[aria-current=page]").length};});
           assert.equal(nav.count,1,"One shared breadcrumb "+path);
           assert.equal(nav.current,1,"One current page "+path);
@@ -101,7 +103,13 @@ try {
           assert.equal(await page.locator("header img[alt=\"Нейрорешения\"]").first().getAttribute("src")!==null,true);
           // Black Titanium supersedes the historical low-contrast cyan hero exception.
           assert(evidence.text.every(x=>["rgb(255, 255, 255)","rgb(242, 242, 242)"].includes(x.color)&&x.ratio>=7),"Graphite hero text contrast "+JSON.stringify(evidence));
-          assert(evidence.ctas.length===3&&evidence.ctas.slice(0,2).every(x=>x.background==="rgb(255, 255, 255)"&&x.ratio>=7)&&evidence.ctas[2].transparent&&evidence.ctas[2].color==="rgb(255, 255, 255)"&&evidence.ctas[2].ratio>=7,"White capsule and ghost CTA contrast "+JSON.stringify(evidence));
+          const [primary, secondary, textAction] = evidence.ctas;
+          assert.equal(evidence.ctas.length,3);
+          assert(primary.background==="rgb(33, 33, 33)"&&primary.color==="rgb(255, 255, 255)"&&primary.ratio>=7,"Gloss hero CTA contrast "+JSON.stringify(primary));
+          assert(secondary.background==="rgb(217, 217, 217)"&&secondary.color==="rgb(33, 33, 33)"&&secondary.ratio>=7,"Steel hero CTA contrast "+JSON.stringify(secondary));
+          assert(textAction.transparent&&textAction.color==="rgb(255, 255, 255)"&&textAction.ratio>=7,"Hero text CTA contrast "+JSON.stringify(textAction));
+          const heroCircles=await hero.locator(".bt-cta-primary > span:last-child, .bt-cta-secondary > span:last-child").evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).backgroundColor));
+          assert.deepEqual(heroCircles,["rgb(61, 220, 232)","rgb(33, 33, 33)"],"Hero capsule arrow circle colors");
           assert(evidence.fit,"Hero text or CTA overflow "+JSON.stringify(evidence));
           assert.equal(await hero.getByRole("link",{name:"Выбрать решение",exact:true}).getAttribute("href"),"/services");
           await hero.getByRole("button",{name:"Узнать свою задачу",exact:true}).waitFor();
@@ -183,12 +191,13 @@ try {
             const arrow=document.querySelector("#home-start .bt-start-card button>span:last-child");
             const accent=document.querySelector("#home-process .bt-process-accent");
             const sample=n=>{const s=getComputedStyle(n);return {font:s.fontFamily,style:s.fontStyle,color:s.color,background:s.backgroundColor}};
-            return {price:sample(price),title:sample(title),arrow:sample(arrow),accent:sample(accent),steps:steps.map(n=>n.querySelector(".bt-process-label").textContent),form:getComputedStyle(document.querySelector("#contact")).backgroundImage};
+            return {price:sample(price),title:sample(title),arrow:sample(arrow),accent:sample(accent),processTitle:sample(accent.closest("h2")),steps:steps.map(n=>n.querySelector(".bt-process-label").textContent),form:getComputedStyle(document.querySelector("#contact")).backgroundImage};
           });
           assert(refinements.price.font.includes("Georgia")&&refinements.price.style==="italic"&&refinements.price.color==="rgb(33, 33, 33)","Graphite editorial consultation price");
           assert(refinements.title.font.includes("Georgia")&&refinements.title.style==="italic"&&refinements.title.color==="rgb(33, 33, 33)","Graphite editorial consultation title");
-          assert.equal(refinements.arrow.background,"rgb(255, 255, 255)","Neutral capsule arrow on steel");
-          assert.deepEqual(refinements.steps,["Человек","Процессы","Бизнес","Технологии"],"Four method steps");
+          assert.equal(refinements.arrow.background,"rgb(61, 220, 232)","Brand cyan capsule arrow on the consultation card");
+          assert.deepEqual(refinements.steps,["Смотрим, как устроена работа","Находим, где теряется время","Считаем, что даст изменение","Внедряем и проверяем результат"],"Four actions in order");
+          assert.equal(refinements.processTitle.color,"rgb(255, 255, 255)","White process heading");
           assert(refinements.accent.font.includes("Georgia")&&refinements.accent.style==="italic"&&refinements.accent.color==="rgb(255, 255, 255)","White editorial process title");
           assert(refinements.form.includes("linear-gradient"),"Preserve dark contact surface");
           for(const id of ["home-metrics","home-start","home-process","contact"]){await page.locator("#"+id).screenshot({path:folder+"/"+viewport.width+"-block-"+id+".png",style:blockStyle});}
@@ -219,7 +228,7 @@ try {
           assert(visual.steel.includes("repeating-linear-gradient"),"Solutions steel");assert(visual.font.includes("Georgia")&&visual.accent==="rgb(33, 33, 33)","Solutions editorial typography "+JSON.stringify(visual));
           assert.deepEqual(await page.locator(".bt-sol-card").evaluateAll(ns=>ns.map(n=>n.getAttribute("href"))),["/products","/ai-agents","/services/automation","/expert"]);
         }
-        if(path==="/expert"){assert.equal(await page.locator("#onsite h2").innerText(),"Выездная консультация");assert.match(await page.locator("#onsite").innerText(),/8\s*000\s*₽/);assert.equal(await page.locator("#dpo").count(),1);}
+        if(path==="/expert"){assert.equal(await page.locator("#onsite h2").innerText(),"Экспертная консультация по цифровому развитию бизнеса");assert.match(await page.locator("#onsite").innerText(),/8\s*000\s*₽/);assert.equal(await page.locator("#dpo").count(),1);}
         if(path==="/about"){const block=page.locator("#company-directions");assert.equal(await block.locator("ul a").count(),4);assert(!/сопровождение цифрового внедрения|стратегия цифрового развития/i.test(await block.innerText()));const contrast=await block.evaluate(el=>{const lum=c=>c.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);const bg=lum(getComputedStyle(el).backgroundColor);return [...el.querySelectorAll("p, h2, ul a")].map(n=>{const fg=lum(getComputedStyle(n).color);return {text:n.textContent.slice(0,70),ratio:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};});});assert(contrast.every(x=>x.ratio>=7),"About commercial block contrast "+JSON.stringify(contrast));await block.screenshot({path:folder+"/"+viewport.width+"-block-about-directions.png",style:blockStyle});}
         if(path==="/mini-agents"){
           assert.equal(await page.locator("#catalog .nr-mini-card").count(),15);
@@ -243,16 +252,17 @@ try {
       const desktop=viewport.width>=1024;
       const nav=page.getByRole("navigation",{name:desktop?"Основное меню":"Мобильное меню",exact:true});
       if(!desktop){
-        const toggle=page.getByRole("button",{name:"Toggle menu"});
+        const toggle=page.getByRole("button",{name:"Открыть или закрыть меню"});
         await toggle.click();
         await page.waitForFunction(()=>document.querySelector('[aria-controls="mobile-navigation"]')?.getAttribute("aria-expanded")==="true");
         await nav.waitFor({state:"visible"});
         await nav.getByRole("link",{name:"С чего начать",exact:true}).waitFor({state:"visible"});
       }
+      await nav.getByRole("link",{name:"С чего начать",exact:true}).waitFor({state:"visible"});
       const topLabels=await nav.locator(":scope > div > a, :scope > div > button, :scope > a").allTextContents();
       assert.deepEqual(topLabels.map(x=>x.trim()),["С чего начать","Продукты и автоматизация","Экспертная работа","Кейсы","Об Александре"]);
       for(const [label,expected] of [
-        ["Продукты и автоматизация",["/services/neurotenderolog","/products/knowledge-management","/ai-agents","/services/automation"]],
+        ["Продукты и автоматизация",["/services/neurotenderolog","/products/knowledge-management","/ai-agents","/services/automation","/services/automation#adaptation"]],
         ["Экспертная работа",["/expert#onsite","/services/digital-audit","/services/digital-tools-program","/expert#dpo"]]
       ]){
         const trigger=nav.getByRole(desktop?"link":"button",{name:label,exact:true});
@@ -270,13 +280,13 @@ try {
       await page.waitForURL(url=>url.pathname.replace(/\/$/,"")==="/services/digital-tools-program");
       if(!desktop){
         await page.waitForFunction(()=>document.querySelector('[aria-controls="mobile-navigation"]')?.getAttribute("aria-expanded")==="false");
-        assert.equal(await page.getByRole("button",{name:"Toggle menu"}).getAttribute("aria-expanded"),"false");
-        await page.getByRole("button",{name:"Toggle menu"}).click();
+        assert.equal(await page.getByRole("button",{name:"Открыть или закрыть меню"}).getAttribute("aria-expanded"),"false");
+        await page.getByRole("button",{name:"Открыть или закрыть меню"}).click();
         await page.waitForFunction(()=>document.querySelector('[aria-controls="mobile-navigation"]')?.getAttribute("aria-expanded")==="true");
         await nav.waitFor({state:"visible"});
       }
       await page.getByRole("button",{name:"Обсудить задачу",exact:true}).first().waitFor({state:"visible"});
-      if(!desktop) await page.getByRole("button",{name:"Toggle menu"}).click();
+      if(!desktop) await page.getByRole("button",{name:"Открыть или закрыть меню"}).click();
       report.push({width:viewport.width,path:"compact navigation and approved destinations",status:"pass"});
     }catch(e){report.push({width:viewport.width,path:"compact navigation and approved destinations",status:"fail",message:String(e)});await page.screenshot({path:folder+"/"+viewport.width+"-menu-failure.png"}).catch(()=>{});}
     let stage="open product";let payload;
@@ -315,7 +325,12 @@ try {
       await page.locator('[data-commercial-intent="mini-01"]').waitFor({timeout:10000});
       await page.reload();await page.locator('[data-commercial-intent="mini-01"]').waitFor({timeout:10000});
       const restored=await page.evaluate(()=>JSON.parse(sessionStorage.getItem("aleksamois.contactIntent")));assert.equal(restored.sourcePath,"/mini-agents/max-files");assert.equal(restored.licensePlan,"plus");
-      stage="reset commercial context";await page.getByRole("button",{name:"Обычное обращение",exact:true}).click();await page.waitForURL(url=>!url.searchParams.has("offer"));assert.equal(await page.locator("[data-commercial-intent]").count(),0);
+      stage="reset commercial context";
+      const resetIntent = page.getByRole("button",{name:"Обычное обращение",exact:true});
+      await resetIntent.evaluate(button=>button.scrollIntoView({block:"center",behavior:"instant"}));
+      await resetIntent.click();
+      await page.waitForURL(url=>!url.searchParams.has("offer")&&url.hash==="#contact");
+      assert.equal(await page.locator("[data-commercial-intent]").count(),0);
       for(const [route,id] of [["/services/digital-audit","expert-audit"],["/services/digital-solution-design","automation-custom-software"],["/services/digital-tools-program","expert-training"]]){stage="service route "+id;await page.goto(new URL(route,BASE).href);await page.locator('main a[href*="offer='+id+'"]').first().click();await page.waitForURL(url=>url.searchParams.get("offer")===id);await page.locator('[data-commercial-intent="'+id+'"]').waitFor();assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("aleksamois.contactIntent")).offerId),id);}
       report.push({width:viewport.width,path:"commercial CTA and form intent",status:"pass"});
     }catch(e){report.push({width:viewport.width,path:"commercial CTA and form intent",status:"fail",stage,message:String(e),payloadReceived:!!payload,visibleErrors:await page.locator("#contact .text-destructive").allTextContents().catch(()=>[])});await page.screenshot({path:folder+"/"+viewport.width+"-form-failure.png",fullPage:true}).catch(()=>{});}

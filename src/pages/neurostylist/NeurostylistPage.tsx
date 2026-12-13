@@ -158,14 +158,14 @@ const NeurostylistPage = () => {
   return (
     <>
       <Helmet>
-        <title>Личный нейростилист — персональный стиль с ИИ | Александра Моисеева</title>
+        <title>Личный нейростилист – персональный стиль с ИИ | Александра Моисеева</title>
         <meta
           name="description"
           content="Личный нейростилист помогает собрать стиль, капсулы, список покупок и персональные рекомендации по образам, вещам, цветам и впечатлению."
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://aleksamois.ru/neurostylist/" />
-        <meta property="og:title" content="Личный нейростилист — персональный стиль с ИИ | Александра Моисеева" />
+        <meta property="og:title" content="Личный нейростилист – персональный стиль с ИИ | Александра Моисеева" />
         <meta
           property="og:description"
           content="Личный нейростилист помогает собрать стиль, капсулы, список покупок и персональные рекомендации по образам, вещам, цветам и впечатлению."
@@ -786,7 +786,7 @@ const NeurostylistPage = () => {
                   title="Силуэты"
                   description="Линии, которые подчёркивают тебя."
                   image={cardSilhouette}
-                  imageAlt="Силуэт: топ на одно плечо и wide-leg брюки"
+                  imageAlt="Силуэт с топом на одно плечо и широкими брюками"
                   focal="50% 40%"
                 />
                 <BentoCard
@@ -795,7 +795,7 @@ const NeurostylistPage = () => {
                   title="Макияж"
                   description="Акценты, которые работают на образ."
                   image={cardMakeup}
-                  imageAlt="Чистый дорогой макияж в taupe и rose nude"
+                  imageAlt="Сдержанный макияж в серо-коричневых и естественных розовых тонах"
                   focal="55% 35%"
                 />
                 <BentoCard
@@ -822,7 +822,7 @@ const NeurostylistPage = () => {
                   title="Настроение"
                   description="Ощущение, которое ты транслируешь."
                   image={cardMood}
-                  imageAlt="Атмосферный fashion-портрет: уверенный взгляд и шёлк"
+                  imageAlt="Атмосферный портрет: уверенный взгляд и шёлк"
                   focal="50% 30%"
                 />
               </div>

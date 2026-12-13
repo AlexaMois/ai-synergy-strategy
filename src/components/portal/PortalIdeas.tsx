@@ -21,7 +21,7 @@ const ideaFormSchema = z.object({
   email: z.string()
     .trim()
     .email("Некорректный email адрес")
-    .max(255, "Email слишком длинный"),
+    .max(255, "Укажите адрес почты длиной до 255 знаков"),
   idea: z.string()
     .trim()
     .min(10, "Описание идеи должно содержать минимум 10 символов")
@@ -299,13 +299,13 @@ const PortalIdeas = () => {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">Электронная почта</Label>
                 <Input
                   id="email"
                   type="email"
                   value={formEmail}
                   onChange={(e) => setFormEmail(e.target.value)}
-                  placeholder="ivan@company.ru"
+                  placeholder="Введите адрес электронной почты"
                   className={formErrors.email ? "border-destructive" : ""}
                 />
                 {formErrors.email && (

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ChevronRight, Quote, Phone } from "lucide-react";
 import { scrollToContact } from "@/lib/scrollToContact";
 import { setContactIntent } from "@/lib/contactIntent";
-import { CommercialHome } from "@/pages/commercial/CommercialPages";
+import { CommercialHome } from "@/pages/commercial/CommercialCards";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import TrustMarquee from "@/components/TrustMarquee";
@@ -41,7 +41,7 @@ const stats: Array<{
   { value: 4, suffix: "+", label: "года практики в ИИ", sub: "прикладные проекты в бизнесе" },
   { value: 80, suffix: "%", label: "клиентов приходят по рекомендации" },
   { value: 85, suffix: "%", label: "клиентов возвращаются" },
-  { value: 3, suffix: "", label: "месяца — средняя окупаемость решений" },
+  { value: 3, suffix: "", label: "месяца – средняя окупаемость решений" },
 ];
 
 /**
@@ -105,7 +105,7 @@ const HomePreview = () => {
         <meta property="og:description" content="Программные продукты, ИИ-агенты и автоматизация бизнеса. Выявляем потери, сокращаем ручную работу и проверяем результат на данных компании." />
         <meta property="og:url" content="https://aleksamois.ru/home-preview/" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -221,7 +221,7 @@ const HomePreview = () => {
         <CommercialHome />
         <IndustryQuestions />
 
-        {/* С ЧЕГО НАЧАТЬ — выездная консультация */}
+        {/* С ЧЕГО НАЧАТЬ — экспертная консультация */}
         <section id="home-start" className="container mx-auto max-w-7xl px-4 py-16 md:py-24">
           <div className="max-w-3xl mb-12">
             <h2 className="text-3xl md:text-5xl font-bold text-foreground leading-[1.05] mb-5">
@@ -234,13 +234,13 @@ const HomePreview = () => {
           </div>
           <div className="preview-consultation relative flex flex-col rounded-[28px] bg-[#F2F2F2] p-7 md:p-9 overflow-hidden shadow-card ring-1 ring-foreground/5">
             <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3 leading-tight">
-              Выездная консультация
+              Экспертная консультация по цифровому развитию бизнеса
             </h3>
             <p className="text-sm md:text-base text-foreground/85 leading-relaxed mb-4">
-              На месте изучим один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.
+              Разберём один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.
             </p>
             <p className="text-sm md:text-base font-medium text-foreground mb-4">
-              Красноярск · До 1 часа
+              Онлайн или выезд в Красноярске · До 1 часа
             </p>
             <p className="flex items-start gap-2 text-sm md:text-base text-foreground/85 mb-6">
               <BadgeCheck className="h-4 w-4 shrink-0 text-accent mt-0.5" />
@@ -253,15 +253,15 @@ const HomePreview = () => {
               <p className="text-sm md:text-base text-foreground/85">
                 Стоимость консультации полностью засчитывается в оплату последующего проекта автоматизации.
               </p>
-              <p className="text-sm text-foreground/85">Место и время выезда согласуем заранее.</p>
-              <PillButton onClick={() => { setContactIntent({kind:"onsite",offerId:"expert-onsite",offerLabel:"Выездная консультация — 8 000 ₽",format:"onsite",sourcePath:"/",context:null}); scrollToContact(); }} variant="dark" className="text-sm">
-                Пригласить специалиста
+              <p className="text-sm text-foreground/85">Формат и время согласуем заранее.</p>
+              <PillButton onClick={() => { setContactIntent({kind:"onsite",offerId:"expert-onsite",offerLabel:"Экспертная консультация по цифровому развитию бизнеса · 8 000 ₽",format:"consultation",sourcePath:"/",context:null}); scrollToContact(); }} variant="dark" className="text-sm">
+                Записаться на консультацию
               </PillButton>
             </div>
           </div>
           <div className="preview-start-links mt-10 text-center">
             <Link to="/start" onClick={requestDiagnosticAutostart} className="mb-5 flex justify-center items-center text-accent underline underline-offset-4 font-medium">
-              Проверить свой процесс бесплатно <ArrowRight className="ml-2 h-4 w-4" />
+              Бесплатная проверка бизнес-процесса <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
             <Link to="/services" className="inline-flex items-center text-accent hover:underline font-semibold text-lg">
               Все решения <ArrowRight className="ml-2 h-5 w-5" />
@@ -352,7 +352,7 @@ const HomePreview = () => {
                   </p>
                   <h3 className="text-lg md:text-xl font-bold text-foreground mb-2">Крайпотребсоюз</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Собирались потратить 1,5 млн ₽ на сервер. А он оказался не нужен.
+                    Рассматривали покупку сервера за 1,5 млн ₽. По итогам проверки от этой закупки отказались.
                   </p>
                   <p className="mt-2 text-sm text-foreground/80 leading-relaxed">
                     Разобрались, как решить задачи с документами и тендерами без покупки дорогого
@@ -380,7 +380,7 @@ const HomePreview = () => {
                     Клиенты обращались, а часть заявок терялась в сообщениях и голосовых.
                   </p>
                   <p className="mt-2 text-sm text-foreground/80 leading-relaxed">
-                    Вместо сложной CRM сделали простую систему: сотрудники передают заявки голосом
+                    Вместо сложной системы учёта клиентов сделали простую систему: сотрудники передают заявки голосом
                     или текстом, а информация автоматически попадает в общий учёт.
                   </p>
                 </div>
@@ -430,7 +430,7 @@ const HomePreview = () => {
               </blockquote>
               <figcaption className="text-sm md:text-base text-muted-foreground">
                 <span className="font-semibold text-foreground">Ольга Яковлевна</span>
-                <span> — руководитель юридического отдела, Крайпотребсоюз</span>
+                <span> – руководитель юридического отдела, Крайпотребсоюз</span>
               </figcaption>
             </figure>
             <figure className="max-w-2xl mx-auto border-l-2 border-accent pl-6 md:pl-8">
@@ -439,7 +439,7 @@ const HomePreview = () => {
               </blockquote>
               <figcaption className="text-sm text-muted-foreground">
                 <span className="font-semibold text-foreground">Максим Андриянов</span>
-                <span> — генеральный директор, АкТрансСервис</span>
+                <span> – генеральный директор, АкТрансСервис</span>
               </figcaption>
             </figure>
           </div>

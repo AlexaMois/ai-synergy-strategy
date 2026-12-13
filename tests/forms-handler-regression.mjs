@@ -72,4 +72,15 @@ assert.equal(records.at(-1)['52'], undefined)
 const invalid = await send({ name: 'Синтетическая проверка', phone: '+79990000000', consent: true, offerId: 'unknown' }, '192.0.2.101')
 assert.equal(invalid.statusCode, 400)
 assert.equal(records.length, 28)
-console.log('PASS: 27 commercial routes, duplicate, test_mode, legacy, invalid offer; no live requests')
+const tenderTrial = await send({
+  name: 'Синтетическая проверка подписки', company: 'Учебная компания', phone: '+79990000000',
+  task: 'Тестирование НейроТендеролога: 7 дней за 1 590 ₽. Предпочтительный мессенджер: Telegram.',
+  offerId: 'product-neurotenderolog', format: 'connect', sourcePath: '/services/neurotenderolog',
+  formName: 'НейроТендеролог · заявка на тестирование', consent: true,
+}, '192.0.2.102')
+assert.equal(tenderTrial.statusCode, 200)
+assert.equal(records.at(-1)['8'], 'Учебная компания')
+assert.match(records.at(-1)['14'], /Предпочтительный мессенджер: Telegram/)
+assert.equal(records.at(-1)['45'], '6')
+assert.equal(notices.at(-1).formName, 'НейроТендеролог · заявка на тестирование')
+console.log('PASS: 27 commercial routes, duplicate, test_mode, legacy, invalid offer and tender trial; no live requests')

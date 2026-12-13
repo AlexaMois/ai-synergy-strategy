@@ -101,7 +101,7 @@ const IndustryQuestions = () => {
               ))}
             </div>
 
-            <p className="text-sm md:text-base text-background/60 mb-8">Нажмите на вопрос, чтобы увидеть, что можно сделать</p>
+            <p className="text-sm md:text-base text-background/85 mb-8">Нажмите на вопрос, чтобы увидеть, что можно сделать</p>
 
             <PillButton onClick={() => scrollToContact()} variant="turquoise">
               Обсудить задачу
@@ -124,7 +124,7 @@ const IndustryQuestions = () => {
 
           <div className="relative">
             {openItem && (
-              <div ref={answerRef} id="industry-question-answer" aria-live="polite" className="scroll-mt-24 mt-10 rounded-2xl bg-background/5 ring-1 ring-background/10 p-6 md:p-8">
+              <div ref={answerRef} id="industry-question-answer" aria-live="polite" className="scroll-mt-24 mt-10 rounded-2xl bg-background/5 ring-1 ring-background/20 p-4 md:p-6">
                 {openItem.topic && <p className="mb-3 text-sm font-semibold text-accent">{openItem.topic}</p>}
                 <p className="font-semibold text-background text-lg mb-5">{openItem.q}</p>
                 <div className="grid md:grid-cols-2 gap-6 md:gap-10">

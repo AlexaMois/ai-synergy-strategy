@@ -7,6 +7,7 @@ import { trackCaseOpen } from "@/utils/analytics";
 import portal from "@/assets/cases/aktrans/portal.webp";
 import dashboard from "@/assets/cases/aktrans/dashboard.webp";
 import jarvis from "@/assets/cases/aktrans/jarvis-menu.webp";
+import krayServerSketch from "@/assets/sketches/black-titanium/case-kray-server.webp";
 import krayMeeting from "@/assets/cases/kraypotrebsoyuz/kraypotrebsoyuz-meeting-2.jpg";
 
 const media: Record<string, string> = { portal, dashboard, jarvis, "kray-meeting": krayMeeting };
@@ -21,10 +22,19 @@ export default function CaseProjectCard({ project }: { project: CaseStudy }) {
   return (
     <article data-case-id={project.id} className={`min-w-0 w-full mb-5 break-inside-avoid overflow-hidden rounded-[28px] shadow-card ring-1 ring-foreground/5 ${featured ? "grid lg:grid-cols-12 bg-foreground" : `flex flex-col ${ink ? "bg-foreground" : mint ? "bg-surface-mint" : "bg-card"}`}`}>
       <div className={`flex flex-col items-start p-6 md:p-7 ${featured ? "lg:col-span-7 lg:p-10" : ""}`}>
-        <p className={`text-xs uppercase tracking-widest font-semibold mb-4 ${dark ? "text-accent" : "text-muted-foreground"}`}>{project.industry}</p>
+        {project.id === "kraypotrebsoyuz" ? (
+          <div className="flex w-full items-center justify-between gap-3 mb-3">
+            <p className="text-xs uppercase tracking-widest font-semibold text-muted-foreground">{project.industry}</p>
+            <img src={krayServerSketch} data-case-sketch="kray-server" alt="" width={60} height={64} loading="lazy"
+              decoding="async" className="w-[60px] h-16 shrink-0 object-contain" />
+          </div>
+        ) : (
+          <p className={`text-xs uppercase tracking-widest font-semibold mb-4 ${dark ? "text-accent" : "text-muted-foreground"}`}>{project.industry}</p>
+        )}
         <h2 className={`!text-2xl ${featured ? "md:!text-3xl" : ""} !leading-tight !font-bold mb-3 ${dark ? "!text-background" : "!text-foreground"}`}>{project.problem}</h2>
-        <p className={`text-sm font-semibold mb-3 ${dark ? "text-accent" : "text-primary-dark"}`}>{project.client}</p>
-        <p className={`text-sm ${featured ? "md:text-base" : ""} leading-relaxed mb-6 ${dark ? "text-background/85" : "text-muted-foreground"}`}>{project.solution}</p>
+        {project.client !== project.problem && <p className={`text-sm font-semibold mb-3 ${dark ? "text-accent" : "text-primary-dark"}`}>{project.client}</p>}
+        <p className={`text-sm ${featured ? "md:text-base" : ""} leading-relaxed ${project.period ? "mb-2" : "mb-6"} ${dark ? "text-background/85" : "text-muted-foreground"}`}>{project.solution}</p>
+        {project.period && <p className={`text-sm mb-5 ${dark ? "text-background/85" : "text-muted-foreground"}`}>{project.period}</p>}
         <dl className={`w-full mt-auto grid ${project.results.length > 1 ? "grid-cols-2" : "grid-cols-1"} gap-4 border-t pt-5 ${dark ? "border-background/15" : "border-foreground/10"}`}>
           {project.results.map(result => <div key={result.value}>
             <dd className={`text-3xl ${featured ? "md:text-5xl" : ""} font-bold leading-tight mb-2 ${dark ? "text-accent" : "text-foreground"}`} title={result.confirmation}>{result.value}</dd>

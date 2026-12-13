@@ -1,7 +1,8 @@
-import { useState, useMemo } from "react";
+import { hermesPriceSummary, licenseBoundaries, licenseCadence, licenseException, licensePriceSummary, operatingTerms } from "@/data/commercialTerms";
+import { useEffect, useState, useMemo } from "react";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
-import { useNavigate } from "react-router-dom";
-import { Compass, Wallet, Map, GraduationCap, LifeBuoy, Search, X, Shield } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { Compass, Wallet, Map, GraduationCap, LifeBuoy, Search, X, Shield, FileSearch } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
@@ -14,6 +15,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { tenderFaq } from "@/data/tenderCommercial";
+import { tenderProductPath } from "@/data/tenderCase";
 import { cn } from "@/lib/utils";
 import { getBreadcrumbs } from "@/utils/breadcrumbSchema";
 import { trackCTAClick } from "@/utils/analytics";
@@ -39,7 +42,7 @@ const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "Как понять, какой формат мне подходит?",
-        answer: "Выберите продукт для регулярной работы, ИИ-агент для одной повторяющейся задачи, Hermes или индивидуального ИИ-агента для согласованного сценария. Комплексная автоматизация объединяет процессы и системы. Бесплатная проверка, выездная консультация и аудит доступны для уточнения задачи.",
+        answer: "Выберите продукт для регулярной работы, ИИ-агент для одной повторяющейся задачи, «Гермес» или индивидуального ИИ-агента для согласованного сценария. Комплексная автоматизация объединяет процессы и системы. Бесплатная проверка, экспертная консультация и аудит доступны для уточнения задачи.",
         links: [
           { label: "Подобрать формат работы", href: "/start" },
           { label: "Все услуги", href: "/services" },
@@ -47,17 +50,17 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "Можно начать с короткого разбора?",
-        answer: "Да. Бесплатная проверка бизнес-процесса доступна самостоятельно. Выездная консультация за 8 000 ₽ в Красноярске охватывает один процесс до одного часа; результат — краткое письменное заключение. Стоимость полностью засчитывается в оплату последующего проекта автоматизации.",
+        answer: "Да. Бесплатная проверка бизнес-процесса доступна самостоятельно. Экспертная консультация за 8 000 ₽ охватывает один процесс и длится до часа. Для других городов доступен онлайн-формат, в Красноярске выезжаем на место. По итогам выдаём краткое письменное заключение. Стоимость полностью засчитывается в оплату последующего проекта автоматизации.",
         links: [{ label: "Подобрать формат работы", href: "/start" }],
       },
       {
-        question: "Что делать, если задача пока сформулирована не до конца?",
-        answer: "Начните с бесплатной проверки процесса или выездной консультации. Определим, какие операции требуют внимания и какой следующий шаг даст измеримый результат.",
+        question: "Как уточнить задачу перед началом проекта?",
+        answer: "Начните с бесплатной проверки процесса или экспертной консультации. Определим, какие операции требуют внимания и какой следующий шаг даст измеримый результат.",
         links: [{ label: "Подобрать формат работы", href: "/start" }],
       },
       {
         question: "Можно сразу заказать внедрение?",
-        answer: "Да, если задача уже понятна, есть процесс для цифровизации и ясно, какой результат нужен. Для уточнения объёма доступны бесплатная проверка бизнес-процесса, выездная консультация и комплексный аудит.",
+        answer: "Да, если задача уже понятна, есть процесс для цифровизации и ясно, какой результат нужен. Для уточнения объёма доступны бесплатная проверка бизнес-процесса, экспертная консультация и комплексный аудит.",
         links: [{ label: "Все услуги", href: "/services" }],
       }
     ]
@@ -69,7 +72,7 @@ const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "Сколько стоит работа?",
-        answer: "ИИ-агенты: внедрение от 25 000 ₽, ежемесячная лицензия 990, 1 490 или 3 990 ₽ по выбранному формату. Для Нейроаналитика условия эксплуатации индивидуальны. Hermes — 36 000 ₽, продвинутая настройка от 126 000 ₽; модели, инфраструктура и внешние сервисы отдельно. Полноценные индивидуальные проекты от 260 000 ₽. Выездная консультация 8 000 ₽, аудит от 116 000 ₽, корпоративная программа 68 000–152 000 ₽. Условия двух программных продуктов согласуем по задаче.",
+        answer: `Готовые ИИ-агенты: внедрение от 25 000 ₽, ежемесячная лицензия ${licensePriceSummary} ₽. ${licenseCadence} ${licenseException} ${hermesPriceSummary}. Модели, инфраструктура и внешние сервисы оплачиваются отдельно. Комплексная автоматизация бизнеса от 260 000 ₽, разовая адаптация по объёму работ. Экспертная консультация 8 000 ₽, комплексный аудит от 116 000 ₽. Корпоративное обучение за группу: компактная программа от 68 000 ₽, практическая 120 000 ₽, персонализированная 160 000 ₽. У НейроТендеролога тест на семь дней стоит 1 590 ₽. Стоимость корпоративного портала знаний согласуем по задаче.`,
         links: [{"label": "Цены и лицензии", "href": "/pricing"}],
       },
       {
@@ -79,7 +82,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "Можно заказать только одну услугу?",
-        answer: "Да. Выберите самостоятельное предложение по задаче. Бесплатная проверка, выездная консультация и аудит могут стать входом в проект автоматизации.",
+        answer: "Да. Выберите самостоятельное предложение по задаче. Бесплатная проверка, экспертная консультация и аудит могут стать входом в проект автоматизации.",
         links: [{ label: "Все услуги", href: "/services" }],
       },
       {
@@ -89,26 +92,41 @@ const faqCategories: FAQCategory[] = [
     ]
   },
   {
+    id: "neurotenderolog",
+    title: "НейроТендеролог",
+    icon: FileSearch,
+    questions: tenderFaq.flatMap(({ items }) => items.filter(({ question }) => [
+      "Кому подходит НейроТендеролог?",
+      "Где находятся документы закупки?",
+      "Как получить углублённый анализ закупки?",
+      "Можно ли получать пятничный Excel в Telegram?",
+      "Что происходит после семи дней тестирования?",
+    ].includes(question))).map(item => ({
+      ...item,
+      links: [{ label: "НейроТендеролог: все вопросы", href: tenderProductPath + "#tender-faq" }],
+    })),
+  },
+  {
     id: "strategy",
     title: "Проверка бизнес-процесса, консультация и аудит",
     icon: Map,
     questions: [
       {
-        question: "Чем бесплатная проверка отличается от выездной консультации?",
-        answer: "Бесплатная проверка формирует предварительный результат по вашим ответам. Выездная консультация предполагает изучение одного процесса на территории клиента в Красноярске и письменное заключение."
+        question: "Чем бесплатная проверка отличается от экспертной консультации?",
+        answer: "Бесплатная проверка формирует предварительный результат по вашим ответам. На экспертной консультации вместе разбираем один процесс онлайн или на выезде в Красноярске и готовим письменное заключение."
       },
       {
         question: "Когда нужен комплексный аудит?",
         answer: "Комплексный аудит подходит для подробного разбора компании: процессов, данных, документов, текущих инструментов, рисков и готовности к внедрению.",
-        links: [{"label": "Бесплатная проверка", "href": "/start"}, {"label": "Комплексный аудит", "href": "/services/digital-audit"}],
+        links: [{"label": "Бесплатная проверка бизнес-процесса", "href": "/start"}, {"label": "Комплексный аудит", "href": "/services/digital-audit"}],
       },
       {
         question: "Что я получу после аудита?",
-        answer: "Вы получите карту процессов и ручной нагрузки, точки потерь, риски, бюджетные ориентиры и дорожную карту внедрения."
+        answer: "Вы получите карту процессов и потерь, приоритеты, рекомендуемые решения, предварительную экономику и дорожную карту на 90 дней с этапами, ответственными и критериями результата."
       },
       {
-        question: "Что входит в глубокий аудит?",
-        answer: "В аудит входят интервью с руководителями и ключевыми сотрудниками, анализ процессов, документов, данных, текущих инструментов, точек потерь, рисков и подготовка дорожной карты внедрения."
+        question: "Что входит в комплексный аудит?",
+        answer: "В аудит входят интервью с руководителями и ключевыми сотрудниками, анализ процессов, документов, данных, текущих инструментов, точек потерь, рисков и подготовка дорожной карты на 90 дней."
       }
     ]
   },
@@ -127,13 +145,18 @@ const faqCategories: FAQCategory[] = [
         answer: "Сотрудники учатся применять цифровые инструменты в реальных рабочих задачах: готовить документы, искать информацию, формулировать запросы, работать с источниками и видеть процессы, которые можно упростить."
       },
       {
+        question: "Можно заказать доработку действующей системы?",
+        answer: "Да. Согласуем разовую адаптацию сценариев, интеграций, навыков, источников данных или правил. На приёмке проверим изменённый сценарий и передадим обновлённые инструкции.",
+        links: [{ label: "Адаптация и развитие систем", href: "/services/automation#adaptation" }],
+      },
+      {
         question: "Когда нужен индивидуальный проект автоматизации?",
         answer: "Индивидуальный проект подходит, когда требуется связать несколько процессов, сотрудников и систем или создать инструмент под специальные требования. Состав и критерии приёмки согласуем до начала работ."
       },
       {
         question: "Когда нужна разработка цифрового решения?",
         answer: "Индивидуальная разработка подходит, когда у компании свои правила, данные или интеграции и требуется отдельный инструмент. Для типовой операции сначала посмотрите готовых агентов.",
-        links: [{"label": "Проектирование и разработка", "href": "/services/digital-solution-design"}, {"label": "Готовые агенты", "href": "/mini-agents"}],
+        links: [{"label": "Проектирование и разработка", "href": "/services/digital-solution-design"}, {"label": "Готовые ИИ-агенты", "href": "/mini-agents"}],
       }
     ]
   },
@@ -144,7 +167,7 @@ const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "Какие технические обязательства действуют после запуска?",
-        answer: "Объём технического обслуживания созданных нами продуктов и проектов, сроки реакции, восстановление, обновления и резервное копирование закрепляются в договоре. Лицензии ИИ-агентов содержат указанный состав. Индивидуальные доработки, изменения внешних API, обновления систем и замена оборудования оцениваются по согласованному объёму.",
+        answer: `${operatingTerms} Состав тарифов указан в перечне цен. ${licenseBoundaries}`,
         links: [{"label": "Лицензии и стоимость", "href": "/pricing"}, {"label": "Договор-оферта", "href": "/legal/terms"}],
       },
       {
@@ -176,7 +199,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "Какие данные нужны для старта?",
-        answer: "Для бесплатной проверки бизнес-процесса достаточно описания процесса и задачи. Для глубокого аудита и разработки понадобятся примеры документов, выгрузки из систем, описание ролей и доступов. Состав данных всегда согласовывается заранее.",
+        answer: "Для бесплатной проверки бизнес-процесса достаточно описания процесса и задачи. Для комплексного аудита и разработки понадобятся примеры документов, выгрузки из систем, описание ролей и доступов. Состав данных всегда согласовывается заранее.",
         links: [{ label: "Подобрать формат работы", href: "/start" }],
       },
       {
@@ -191,15 +214,15 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "Что с персональными данными и 152-ФЗ?",
-        answer: "Решения проектируются с учётом 152-ФЗ. Где это применимо — используются локальные модели, шифрование каналов, ограниченный доступ и хранение данных в инфраструктуре компании."
+        answer: "Решения проектируются с учётом 152-ФЗ. Где это применимо – используются локальные модели, шифрование каналов, ограниченный доступ и хранение данных в инфраструктуре компании."
       },
       {
         question: "Работа проходит онлайн или офлайн?",
-        answer: "По умолчанию работа идёт онлайн: видеовстречи, переписка, общий рабочий канал и доступ к материалам через документы и таблицы. Очные встречи возможны в Красноярске и по договорённости в других городах — обычно для собственников и крупных проектов."
+        answer: "По умолчанию работа идёт онлайн: видеовстречи, переписка, общий рабочий канал и доступ к материалам через документы и таблицы. Очные встречи возможны в Красноярске и по договорённости в других городах – обычно для собственников и крупных проектов."
       },
       {
         question: "Где территориально вы работаете?",
-        answer: "Базируюсь в Красноярске, работаю с компаниями по всей России и СНГ. Часовые пояса и формат коммуникации согласовываются на старте, чтобы встречи и контроль не зависели от географии."
+        answer: "Базируюсь в Красноярске, работаю с компаниями по всей России и СНГ. В начале работы согласуем часовые пояса и формат общения, чтобы проводить встречи и проверять результат из любого региона."
       }
     ]
   }
@@ -208,10 +231,20 @@ const faqCategories: FAQCategory[] = [
 // Flatten all questions for Schema.org
 const allQuestions = faqCategories.flatMap(cat => cat.questions);
 
+const obligationsId = "technical-obligations";
+
 const FAQPage = () => {
-  const [activeCategory, setActiveCategory] = useState(window.location.hash === "#technical-obligations" ? "technical-obligations" : "start");
+  const { hash, key } = useLocation();
+  const opensObligations = hash === `#${obligationsId}`;
+  const [activeCategory, setActiveCategory] = useState(opensObligations ? obligationsId : "start");
   const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (opensObligations) {
+      setActiveCategory(obligationsId);
+      setSearchQuery("");
+    }
+  }, [opensObligations, key]);
 
   const scrollToContact = () => {
     trackCTAClick({ location: 'faq' });
@@ -264,18 +297,18 @@ const FAQPage = () => {
           name="description" 
           content="Ответы на вопросы о продуктах, ИИ-агентах, лицензиях, автоматизации, консультациях, проверке бизнес-процесса и обучении." 
         />
-        <meta name="keywords" content="FAQ цифровое развитие бизнеса, стоимость цифровизации, сроки внедрения, безопасность данных, обучение цифровым инструментам, аудит компании" />
+        <meta name="keywords" content="частые вопросы цифровое развитие бизнеса, стоимость цифровизации, сроки внедрения, безопасность данных, обучение цифровым инструментам, аудит компании" />
         <link rel="canonical" href="https://aleksamois.ru/faq/" />
         <meta property="og:title" content="FAQ по цифровому развитию бизнеса — Александра Моисеева, НейроРешения" />
         <meta property="og:description" content="Ответы на вопросы о продуктах, ИИ-агентах, лицензиях, автоматизации, консультациях, проверке бизнес-процесса и обучении." />
         <meta property="og:url" content="https://aleksamois.ru/faq" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta name="twitter:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
         </script>
@@ -286,7 +319,7 @@ const FAQPage = () => {
 
       
 
-      <PageBreadcrumbs currentPage="FAQ" />
+      <PageBreadcrumbs currentPage="частые вопросы" />
       <main className="pb-16">
         <div className="container mx-auto px-4">
 
@@ -332,23 +365,25 @@ const FAQPage = () => {
           {/* Category Tabs - hidden when searching */}
           {!isSearching && (
             <section className="mb-8">
-              <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-hide justify-center">
+              <div className="bt-faq-categories flex flex-wrap justify-start gap-2 pb-4">
                 {faqCategories.map((category) => {
                   const Icon = category.icon;
                   return (
                     <button
                       key={category.id}
+                      type="button"
+                      aria-pressed={activeCategory === category.id}
                       onClick={() => setActiveCategory(category.id)}
                       className={cn(
-                        "flex items-center gap-2 px-4 py-3 rounded-lg whitespace-nowrap transition-all duration-200 font-medium text-sm",
+                        "flex min-h-11 max-w-full items-center gap-2 rounded-full border border-transparent px-4 py-2 text-left text-sm font-medium transition-colors",
                         activeCategory === category.id
-                          ? "bg-primary !text-[#212121] shadow-md"
+                          ? "shadow-sm"
                           : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
                       )}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{category.title}</span>
-                      <span className="text-xs opacity-70">({category.questions.length})</span>
+                      <span className="shrink-0 text-xs">({category.questions.length})</span>
                     </button>
                   );
                 })}
@@ -404,10 +439,17 @@ const FAQPage = () => {
             ) : (
               // Category view
               activeData && (
-                <Accordion type="single" collapsible className="bt-faq-list">
+                <Accordion
+                  key={`${activeCategory}-${key}`}
+                  type="single"
+                  collapsible
+                  defaultValue={opensObligations && activeCategory === obligationsId ? "item-0" : undefined}
+                  className="bt-faq-list"
+                >
                   {activeData.questions.map((item, index) => (
                     <AccordionItem
                       key={`${activeCategory}-${index}`}
+                      id={activeCategory === obligationsId && index === 0 ? obligationsId : undefined}
                       value={`item-${index}`}
                       className="bt-faq-item"
                     >
@@ -449,14 +491,14 @@ const FAQPage = () => {
               <PillButton
                 size="lg"
                 variant="dark"
-                onClick={() => navigate("/start")}
+                to="/start"
               >
                 Подобрать формат работы
               </PillButton>
               <PillButton
                 size="lg"
                 variant="outline-dark"
-                onClick={() => navigate("/services")}
+                to="/services"
               >
                 Посмотреть услуги
               </PillButton>

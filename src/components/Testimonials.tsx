@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -54,26 +53,26 @@ const reviews: Review[] = [
   // Telegram тёмная тема
   { id: "1", image: reviewNeurotech, type: "telegram-dark", alt: "Благодарность от NeuroTech Russia 2025" },
   { id: "2", image: reviewKirill, type: "telegram-dark", alt: "Отзыв Кирилла о практическом применении ИИ" },
-  { id: "3", image: reviewGeneralGroup, type: "telegram-dark", alt: "Отзывы из группы General" },
+  { id: "3", image: reviewGeneralGroup, type: "telegram-dark", alt: "Отзывы из общей группы" },
   { id: "9", image: reviewAnastasia, type: "telegram-dark", alt: "Отзыв Анастасии об автоматизации" },
   { id: "10", image: reviewSalesGroup, type: "telegram-dark", alt: "Отзывы из группы Продажи" },
-  { id: "11", image: reviewPraktika1, type: "telegram-dark", alt: "Чат практики — благодарности от участников" },
-  { id: "12", image: reviewPraktika2, type: "telegram-dark", alt: "Чат практики — отзыв Алёны Рябцевой" },
-  { id: "13", image: reviewPraktika3, type: "telegram-dark", alt: "Чат практики — отзывы Максима и Сергея" },
-  { id: "14", image: reviewPraktika4, type: "telegram-dark", alt: "Чат практики — Dragon Born благодарность" },
-  { id: "15", image: reviewGeneralOlga, type: "telegram-dark", alt: "General — отзывы Ольги, Артёма, Лидии, Михаила" },
-  { id: "16", image: reviewGeneralTati, type: "telegram-dark", alt: "General — отзыв TaTi об ОГРОМНОЙ пользе" },
+  { id: "11", image: reviewPraktika1, type: "telegram-dark", alt: "Чат практики – благодарности от участников" },
+  { id: "12", image: reviewPraktika2, type: "telegram-dark", alt: "Чат практики – отзыв Алёны Рябцевой" },
+  { id: "13", image: reviewPraktika3, type: "telegram-dark", alt: "Чат практики – отзывы Максима и Сергея" },
+  { id: "14", image: reviewPraktika4, type: "telegram-dark", alt: "Чат практики – Dragon Born благодарность" },
+  { id: "15", image: reviewGeneralOlga, type: "telegram-dark", alt: "Общая группа, отзывы Ольги, Артёма, Лидии и Михаила" },
+  { id: "16", image: reviewGeneralTati, type: "telegram-dark", alt: "Общая группа, отзыв TaTi о пользе курса" },
   { id: "20", image: reviewYuliyaBot, type: "telegram-dark", alt: "Отзыв Юлии о боте для постов" },
   
   // Telegram светлая тема
   { id: "4", image: reviewElena, type: "telegram-light", alt: "Отзыв Елены о семинаре" },
-  { id: "5", image: reviewOlgaElena, type: "telegram-light", alt: "Отзывы от Ольги Плотниковой и Elena Kopytova" },
+  { id: "5", image: reviewOlgaElena, type: "telegram-light", alt: "Отзывы от Ольги Плотниковой и Елены Копытовой" },
   { id: "6", image: reviewElenaMarina, type: "telegram-light", alt: "Отзывы с мероприятия" },
   { id: "7", image: reviewNatalya, type: "telegram-light", alt: "Отзыв Натальи Черкашиной" },
   { id: "8", image: reviewFamilyUnion, type: "telegram-light", alt: "Благодарность от Союза семей России" },
-  { id: "17", image: reviewChatSmm, type: "telegram-light", alt: "Чат для общения — SMM помощник" },
-  { id: "18", image: reviewChatDosug, type: "telegram-light", alt: "Чат для общения — генерация картинок" },
-  { id: "19", image: reviewChatProgress, type: "telegram-light", alt: "Чат для общения — вот он прогресс" },
+  { id: "17", image: reviewChatSmm, type: "telegram-light", alt: "Чат для общения – помощник по работе с социальными сетями" },
+  { id: "18", image: reviewChatDosug, type: "telegram-light", alt: "Чат для общения – генерация картинок" },
+  { id: "19", image: reviewChatProgress, type: "telegram-light", alt: "Чат для общения – вот он прогресс" },
   
   // Благодарственные письма
   { id: "21", image: reviewSistemExpert, type: "letter", alt: "Письмо поддержки от ООО Систем Эксперт" },
@@ -155,78 +154,10 @@ const Testimonials = () => {
     })
   );
 
-  // Schema.org structured data for reviews
-  const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Александра Моисеева — Независимый инженер по ИИ",
-    "description": "Консалтинг и внедрение ИИ-решений для бизнеса",
-    "url": "https://aleksamois.ru",
-    "image": "https://aleksamois.ru/og-aleksa-2026-v1.png",
-    "telephone": "+7 995 078 88 37",
-    "email": "ai@aleksamois.ru",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Красноярск",
-      "addressCountry": "RU"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "bestRating": "5",
-      "worstRating": "1",
-      "ratingCount": reviews.length.toString(),
-      "reviewCount": reviews.length.toString()
-    },
-    "review": [
-      {
-        "@type": "Review",
-        "author": { "@type": "Organization", "name": "NeuroTech Russia" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Благодарность за вклад в развитие нейротехнологий в России"
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Кирилл" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Практическое применение ИИ — отличные результаты"
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Елена" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Семинар превзошёл ожидания, много практики"
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Наталья Черкашина" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Профессиональный подход к автоматизации бизнес-процессов"
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Organization", "name": "Союз семей России" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Благодарим за помощь во внедрении ИИ-решений"
-      },
-      {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Анастасия" },
-        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-        "reviewBody": "Автоматизация работает отлично, экономит время"
-      }
-    ]
-  };
-
   // Если отзывов нет, показываем заглушку
   if (reviews.length === 0) {
     return (
       <section className="py-16 md:py-24 bg-background" id="testimonials">
-        <Helmet>
-          <script type="application/ld+json">
-            {JSON.stringify(reviewSchema)}
-          </script>
-        </Helmet>
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="section-title mb-4">Что говорят <span className="font-semibold">клиенты</span></h2>
@@ -250,11 +181,6 @@ const Testimonials = () => {
 
   return (
     <section className="py-8 bg-background" id="testimonials">
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify(reviewSchema)}
-        </script>
-      </Helmet>
       <div className="container">
         <div className="text-center mb-8">
           <h2 className="section-title mb-4">Что говорят <span className="font-semibold">клиенты</span></h2>
