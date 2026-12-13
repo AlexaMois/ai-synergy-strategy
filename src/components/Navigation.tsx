@@ -270,7 +270,7 @@ const Navigation = () => {
       <div className="lg:hidden">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-14">
-            <Link to="/" className="flex items-center">
+            <Link to="/" aria-label="На главную" className="flex h-14 items-center overflow-hidden">
               <img src={logoHorizontal} alt="Нейрорешения" className="h-32 w-auto" width={256} height={128} />
             </Link>
             {tenderHeader && mobileMenuButton}

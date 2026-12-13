@@ -30,8 +30,10 @@ const CommercialPricingPage = lazy(() => import("./pages/commercial/CommercialPa
 
 // Lazy load pages
 const StartPage = lazy(() => import("./pages/start/StartPage"));
+const IndustryAutomationPage = lazy(() => import("./pages/services/IndustryAutomationPage"));
 const AutomationHubPage = lazy(() => import("./pages/services/AutomationHubPage"));
 const TenderServicePage = lazy(() => import("./pages/services/TenderServicePage"));
+const AiPracticePage = lazy(() => import("./pages/services/AiPracticePage"));
 const ServiceDetailPage = lazy(() => import("./pages/services/ServiceDetailPage"));
 const PillarPage = lazy(() => import("./pages/services/PillarPage"));
 const CasesPage = lazy(() => import("./pages/CasesPage"));
@@ -121,7 +123,13 @@ const AppContent = () => {
           
           {/* Services */}
           <Route path="/services" element={<CommercialSolutions />} />
+          <Route path="/services/avtomatizaciya-transportnoy-kompanii" element={<IndustryAutomationPage industry="transport" />} />
+          <Route path="/services/avtomatizaciya-proizvodstva" element={<IndustryAutomationPage industry="production" />} />
+          <Route path="/services/avtomatizaciya-stroitelstva" element={<IndustryAutomationPage industry="construction" />} />
+          <Route path="/services/avtomatizaciya-snabzheniya" element={<IndustryAutomationPage industry="supply" />} />
+          <Route path="/services/avtomatizaciya-otdela-prodazh" element={<IndustryAutomationPage industry="sales" />} />
           <Route path="/services/automation" element={<AutomationHubPage />} />
+          <Route path="/services/ai-practice" element={<AiPracticePage />} />
           <Route path="/services/neurotenderolog" element={<TenderServicePage />} />
           <Route path="/services/neurotenderolog/" element={<TenderServicePage />} />
           {/* Legacy slugs → 301-style redirects to current service pages */}

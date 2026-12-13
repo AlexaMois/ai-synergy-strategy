@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import PhoneMaxConsent from "@/components/PhoneMaxConsent";
+import { phoneMaxConsentPayload } from "@/lib/phoneMaxConsent";
 import { X, ArrowLeft, ArrowRight, Check, Loader2, Upload, ImagePlus, Trash2, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { submitForm, uploadFormFile, STYLIST_CONSENT_VERSION, STYLIST_PHOTO_CONSENT_VERSION, STYLIST_PHOTOS_AVAILABLE } from "@/lib/formsClient";
@@ -132,6 +134,7 @@ const ConsentedStylistQuiz = ({ onClose, photoConsent }: StylistQuizProps & { ph
   const [otherText, setOtherText] = useState<Record<string, string>>(draft?.otherText ?? {});
   const [website, setWebsite] = useState<string>(draft?.website ?? "");
   const [submitting, setSubmitting] = useState(false);
+  const [phoneMaxConsentFor, setPhoneMaxConsentFor] = useState("");
   const [done, setDone] = useState(false);
   const [draftRestored] = useState<boolean>(!!draft);
 
@@ -142,6 +145,8 @@ const ConsentedStylistQuiz = ({ onClose, photoConsent }: StylistQuizProps & { ph
   }, []);
 
   const total = QUIZ_QUESTIONS.length;
+  const phoneContact = ((answers.contacts as Record<string, string> | undefined)?.contact || "").trim();
+  const hasPhoneContact = /^[+\d\s()-]+$/.test(phoneContact) && phoneContact.replace(/\D/g, "").length >= 7;
   const current: Question | undefined = QUIZ_QUESTIONS[step];
 
   // Section index (1..11) for current question
@@ -295,10 +300,7 @@ const ConsentedStylistQuiz = ({ onClose, photoConsent }: StylistQuizProps & { ph
       const name = (contacts.name || "").trim();
       const contactRaw = (contacts.contact || "").trim();
       const city = (contacts.city || "").trim();
-      const contact_type: "telegram" | "phone" =
-        /^[+\d\s()-]+$/.test(contactRaw) && contactRaw.replace(/\D/g, "").length >= 7
-          ? "phone"
-          : "telegram";
+      const contact_type: "telegram" | "phone" = hasPhoneContact ? "phone" : "telegram";
 
       type PayloadAnswer = {
         section: string;
@@ -416,6 +418,7 @@ const ConsentedStylistQuiz = ({ onClose, photoConsent }: StylistQuizProps & { ph
         name,
         contact: contactRaw,
         contact_type,
+        ...phoneMaxConsentPayload(hasPhoneContact && phoneMaxConsentFor === contactRaw),
         answers: payload,
         photos: photoPayload,
         items_count: filledReviewItems.length,
@@ -636,6 +639,12 @@ const ConsentedStylistQuiz = ({ onClose, photoConsent }: StylistQuizProps & { ph
           className="relative z-10 px-5 sm:px-10 py-5 border-t border-white/10"
           style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
         >
+          {step === total - 1 && hasPhoneContact && (
+            <div className="max-w-2xl mx-auto">
+              <PhoneMaxConsent checked={phoneMaxConsentFor === phoneContact}
+                onChange={(selected) => setPhoneMaxConsentFor(selected ? phoneContact : "")} />
+            </div>
+          )}
           <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
             <button
               onClick={handleBack}

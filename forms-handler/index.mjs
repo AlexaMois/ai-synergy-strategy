@@ -12,12 +12,19 @@ import { z } from 'zod'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { enqueueNotifyRetry } from './notify-queue.mjs'
+import { withPhoneMaxConsent } from './phone-consent.mjs'
 
 // Домен Bpium только из окружения: рабочий стенд один, но зашивать его в код нельзя.
 const BPIUM_BASE = (process.env.BPIUM_BASE_URL || 'https://neiroresheniyasandra.bpium.ru').replace(/\/+$/, '')
 const BPIUM_LOGIN = process.env.BPIUM_LOGIN ?? ''
 const BPIUM_PASSWORD = process.env.BPIUM_PASSWORD ?? ''
 const CATALOG_ID = process.env.BPIUM_CATALOG_ID ?? '81'
+const PHONE_MAX_CONSENT = {
+  field: process.env.SITE_LEAD_PHONE_CONSENT_FIELD?.trim(),
+  versionField: process.env.SITE_LEAD_PHONE_CONSENT_VERSION_FIELD?.trim(),
+  atField: process.env.SITE_LEAD_PHONE_CONSENT_AT_FIELD?.trim(),
+  version: process.env.SITE_LEAD_PHONE_CONSENT_VERSION?.trim(),
+}
 
 // Уведомления: готовый API НейроСекретаря (он сам доставляет сообщение в MAX).
 const NOTIFY_URL =
@@ -157,10 +164,19 @@ async function postNotification(payload) {
 // Контракт уведомления проверен в бою и на стороне бота не меняется:
 // именно recordId / formName / pageUrl / createdAt. Snake_case бот отвергает
 // с ответом 400 «recordId required».
+// Only a site path can leave the CRM boundary, never query parameters or contact details.
+function publicPage(value) {
+  try {
+    const url = new URL(value)
+    if (url.origin !== 'https://aleksamois.ru' || !/^\/(?:[a-z][a-z0-9-]*\/)*[a-z0-9-]*$/.test(url.pathname) || /\d{7}/.test(url.pathname)) return ''
+    return url.origin + url.pathname
+  } catch { return '' }
+}
+
 export const buildNotifyPayload = (recordId, formType, pageUrl) => ({
   recordId: String(recordId),
   formName: formType,
-  pageUrl: pageUrl || '',
+  pageUrl: publicPage(pageUrl),
   createdAt: isoWithOffset(),
 })
 
@@ -223,7 +239,10 @@ const commercialRoutes = {
   'expert-audit': ['2', 'Согласовать объём аудита и данные'],
 }
 
+const phoneMaxConsentVersion = z.string().trim().max(120).optional()
+
 const ShortLeadSchema = z.object({
+  phoneMaxConsentVersion,
   offerId: z.enum(Object.keys(commercialRoutes)).optional(),
   format: z.enum(['demo', 'connect', 'setup', 'adaptation', 'project', 'onsite', 'online', 'consultation', 'audit', 'training']).optional(),
   licensePlan: z.enum(['license', 'plus', 'managed']).optional(),
@@ -245,6 +264,7 @@ const ShortLeadSchema = z.object({
 })
 
 const DiagnosticSchema = z.object({
+  phoneMaxConsentVersion,
   process: str(500),
   manualActions: ids,
   processDescription: str(3000),
@@ -286,6 +306,7 @@ const StylistLeadSchema = z.object({
   adult: z.literal(true),
   photoConsent: z.boolean().default(false),
   photoConsentVersion: z.literal('stylist-photo-2026-12-06').optional(),
+  phoneMaxConsentVersion,
   name: str(150),
   contact: str(150),
   contact_type: z.enum(['telegram', 'phone', 'email', 'max']).default('telegram'),
@@ -467,7 +488,11 @@ const ROUTES = {
     max: 5,
     form: 'Короткая заявка',
     values: shortLeadValues,
-    formName: (d) => d.formName || 'Короткая заявка',
+    formName: (d) => [
+      'НейроТендеролог · заявка на тестирование', 'Заказать звонок', 'Обсудить задачу',
+      'Обучение · предварительная бронь 14 декабря 2026', 'Форма обратной связи',
+      'Экспертная консультация по цифровому развитию бизнеса · 8 000 ₽',
+    ].includes(d.formName) ? d.formName : commercialRoutes[d.offerId]?.[1] || 'Короткая заявка',
   },
   '/diagnostic': {
     schema: DiagnosticSchema,
@@ -584,7 +609,11 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
     return reply({ error: 'Исход первой отправки не подтверждён. Напишите на ai@aleksamois.ru' }, 503)
   }
 
-  const values = route.values(d)
+  const phone = cleanPath === '/stylist-lead'
+    ? (d.contact_type === 'phone' ? d.contact : '')
+    : d.phone
+  const values = withPhoneMaxConsent(route.values(d), d.phoneMaxConsentVersion,
+    Boolean(normalizePhone(phone || '')), PHONE_MAX_CONSENT)
   // Evidence travels with the record in the existing additional-information field (28).
   // Old cached clients remain compatible, but their document version is explicitly unknown.
   const evidence = [
@@ -592,6 +621,7 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
     `Документ: ${d.consentVersion || 'версия отсутствует (прежний клиент)'}`,
     `Время получения сервером (UTC): ${new Date().toISOString()}`,
     `Источник: ${cleanPath}`,
+    `Страница: ${publicPage(d.pageUrl) || 'адрес отсутствует'}`,
     `Цель: ${cleanPath === '/stylist-lead' ? 'индивидуальный разбор стиля' : 'обработка обращения'}`,
     `ID запроса: ${requestId}`,
     ...(cleanPath === '/stylist-lead' && d.photoConsent ? [`Согласие на фото: ${d.photoConsentVersion || 'версия отсутствует'}`] : []),

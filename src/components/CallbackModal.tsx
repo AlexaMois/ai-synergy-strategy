@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import PhoneMaxConsent from "@/components/PhoneMaxConsent";
+import { phoneMaxConsentPayload } from "@/lib/phoneMaxConsent";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -51,6 +53,7 @@ const CallbackModal = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const [phoneMaxConsent, setPhoneMaxConsent] = useState(false);
   const [variant, setVariant] = useState<CallbackVariant>("callback");
   const location = useLocation();
 
@@ -79,6 +82,7 @@ const CallbackModal = () => {
         trackZakazatZvonok();
       }
       setIsSubmitted(false);
+      setPhoneMaxConsent(false);
       reset({ name: "", phone: "+7", comment: "", consent: false });
       setOpen(true);
     };
@@ -116,6 +120,7 @@ const CallbackModal = () => {
           task: data.comment?.trim() || "",
           formName: "Обсудить задачу",
           consent: true,
+          ...phoneMaxConsentPayload(phoneMaxConsent),
           website: honeypot,
         });
         if (!taskResult.ok) {
@@ -130,13 +135,13 @@ const CallbackModal = () => {
         trackFormSubmission("task");
         return;
       }
-      // Заказ звонка: контакты уходят только в CRM (Bpium), в MAX — только номер записи.
       const callbackResult = await submitForm("short-lead", {
         name: data.name.trim(),
         phone: data.phone,
         task: data.comment?.trim() || "Заказ обратного звонка",
         formName: "Заказать звонок",
         consent: true,
+        ...phoneMaxConsentPayload(phoneMaxConsent),
         website: honeypot,
       });
       if (!callbackResult.ok) {
@@ -243,6 +248,7 @@ const CallbackModal = () => {
                 </Label>
               </div>
               {errors.consent && <p className="text-sm text-destructive">{errors.consent.message}</p>}
+              <PhoneMaxConsent checked={phoneMaxConsent} onChange={setPhoneMaxConsent} />
               <PillButton type="submit" variant="dark" className="w-full justify-between" disabled={isSubmitting}>
                 {isSubmitting ? "Отправка..." : submitLabel}
               </PillButton>

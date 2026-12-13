@@ -30,7 +30,7 @@ const ServicesPage = () => (
       <meta property="og:description" content="От рабочей задачи к измеримому результату. Четыре понятных маршрута." />
       <meta property="og:url" content="https://aleksamois.ru/services/" />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+      <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
     </Helmet>
     <div className="min-h-screen bg-background">
       <PageBreadcrumbs currentPage="Услуги" />

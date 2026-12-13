@@ -1,4 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
+import PhoneMaxConsent from "@/components/PhoneMaxConsent";
+import { phoneMaxConsentInput, phoneMaxConsentPayload } from "@/lib/phoneMaxConsent";
 import { Link } from "react-router-dom";
 import PillButton from "@/components/PillButton";
 import { submitForm } from "@/lib/formsClient";
@@ -39,6 +41,7 @@ export default function TenderTrialForm() {
       formName: "НейроТендеролог · заявка на тестирование",
       task: `Тестирование НейроТендеролога: ${tenderTrial.days} дней за ${rubles(tenderTrial.price)}. Предпочтительный мессенджер: ${messenger}.`,
       consent: true,
+      ...phoneMaxConsentPayload(data.get(phoneMaxConsentInput) === "on"),
       website: String(data.get("website") ?? ""),
     });
     active.current = false;
@@ -81,6 +84,7 @@ export default function TenderTrialForm() {
             </label>
           </div>
           <Link to="/legal/consent" target="_blank" className="bt-cta-text nt-consent-link">Текст согласия</Link>
+          <PhoneMaxConsent />
           {error && <p role="alert" className="nt-error">{error}</p>}
           <PillButton type="submit" disabled={status === "sending"} size="md">
             {status === "sending" ? "Отправляем заявку…" : tenderTrialAction}

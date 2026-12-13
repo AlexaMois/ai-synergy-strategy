@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import PhoneMaxConsent from "@/components/PhoneMaxConsent";
+import { phoneMaxConsentPayload } from "@/lib/phoneMaxConsent";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -197,6 +199,7 @@ const Contact = ({ defaultComment = "", sectionId = "contact" }: ContactProps) =
 
   // Honeypot state - hidden from users, bots will fill it
   const [honeypot, setHoneypot] = useState("");
+  const [phoneMaxConsent, setPhoneMaxConsent] = useState(false);
 
   const onSubmit = async (data: ContactFormData) => {
     if (sendingRef.current || isSubmitted) return;
@@ -204,8 +207,10 @@ const Contact = ({ defaultComment = "", sectionId = "contact" }: ContactProps) =
     setIsSubmitting(true);
     
     try {
-      // Персональные данные уходят только в CRM (Bpium). В MAX — только номер записи.
-      const result = await submitForm('short-lead', buildContactSubmission(data, contactContext, honeypot, intentRef.current, currentCase?.client));
+      const result = await submitForm('short-lead', {
+        ...buildContactSubmission(data, contactContext, honeypot, intentRef.current, currentCase?.client),
+        ...phoneMaxConsentPayload(phoneMaxConsent),
+      });
 
       if (!result.ok) {
         toast.error(result.error || "Произошла ошибка при отправке. Попробуйте ещё раз.");
@@ -423,6 +428,7 @@ const Contact = ({ defaultComment = "", sectionId = "contact" }: ContactProps) =
                 {errors.consent && (
                   <p className="text-sm text-destructive mt-2">{errors.consent.message}</p>
                 )}
+                <PhoneMaxConsent checked={phoneMaxConsent} onChange={setPhoneMaxConsent} />
               </div>
 
               <PillButton

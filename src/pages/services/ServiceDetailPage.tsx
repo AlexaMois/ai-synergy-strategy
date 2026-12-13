@@ -52,7 +52,7 @@ const ServiceDetailPage = () => {
         <meta property="og:description" content={meta.description} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
       </Helmet>
       <div className="min-h-screen bg-background">
         <PageBreadcrumbs currentPage={service.shortTitle} parentPages={[{label:"Услуги",href:"/services"},{label:journey.title,href:journey.href}]} />
@@ -79,6 +79,10 @@ const ServiceDetailPage = () => {
               </div>
             </div>
           </section>
+
+          {service.slug === "digital-tools-program" && <div className="container mx-auto max-w-7xl px-4 pt-5 md:px-6">
+            <Link to="/services/ai-practice" className="bt-cta-text inline-flex items-center gap-2 font-medium">Очный курс для взрослых, 14–22 декабря 2026 года <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+          </div>}
 
           <section className="container mx-auto max-w-7xl px-4 py-14 md:py-20">
             <div className="grid gap-6 md:grid-cols-12">

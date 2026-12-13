@@ -46,7 +46,7 @@ const AutomationHubPage = () => (
       <meta property="og:description" content="Убираем ручную передачу заявок и документов между почтой, мессенджерами, таблицами и 1С/CRM. Измеряем время, ошибки и стоимость операции. Проектирование, внедрение и контроль результата." />
       <meta property="og:url" content="https://aleksamois.ru/services/automation/" />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+      <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
     </Helmet>
     <div className="min-h-screen bg-background">
       <PageBreadcrumbs currentPage="Автоматизация операций" parentPages={[{ label:"Услуги",href:"/services" }]} />
@@ -57,11 +57,11 @@ const AutomationHubPage = () => (
               <div className="min-w-0 md:col-span-7">
                 <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-primary-dark">Основной маршрут · Сквозные операции</p>
                 <h1 className="text-3xl font-bold leading-[1.07] tracking-tight text-foreground md:text-5xl">Комплексная автоматизация <span className="font-iriska font-normal italic text-accent">бизнеса</span></h1>
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/75 md:text-lg">Устраняем потери при обмене данными между системами. Связываем действующие программы, измеряем исходные показатели и проверяем результат на реальных данных. Полноценные индивидуальные проекты от 260 000 ₽.</p>
+                <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/75 md:text-lg">Связываем сайт, таблицы и учётные системы, чтобы сотрудники видели, какие заказы дошли до 1С и где нужна проверка. До внедрения сверяем пропуски, дубли и время ручной работы.</p>
                 <p className="mt-4 text-lg font-semibold">Проекты от 260 000 ₽</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Inquiry label="Обсудить проект" />
-                  <Link className="bt-cta-text inline-flex min-h-12 items-center gap-2 px-3 font-semibold text-foreground hover:text-primary-dark" to="/cases">Реальные кейсы <ArrowUpRight className="h-4 w-4" /></Link>
+                  <Link className="bt-cta-text inline-flex min-h-12 items-center gap-2 px-3 font-semibold text-foreground hover:text-primary-dark" to="/cases/">Реальные кейсы <ArrowUpRight className="h-4 w-4" /></Link>
                 </div>
               </div>
               <div className="min-w-0 rounded-[26px] bg-background p-5 shadow-card md:col-span-5 md:p-7">
@@ -119,10 +119,12 @@ const AutomationHubPage = () => (
               <li>На контрольной партии проверим повторную передачу, отсутствие дублей и журнал заказов, которые требуют внимания сотрудника.</li>
             </ol>
             <p className="mt-4 max-w-3xl leading-relaxed"><strong>Доработка конфигурации 1С.</strong> Если она нужна для обмена, согласуем объём и оценим эту работу отдельно.</p>
+            <h3 className="mt-6 text-xl font-bold">Как передавать заявки из чата в 1С</h3>
+            <p className="mt-3 max-w-3xl leading-relaxed">Согласуем, где приходит заявка, какие поля обязательны и куда записывать данные в 1С. Голосовое сообщение превращается в заполненную заявку, которую проверяет сотрудник. На контрольных примерах проверим запись, защиту от дублей и уведомление при ошибке передачи.</p>
             <p className="mt-4 max-w-3xl leading-relaxed">В кейсе «Грузовой Экспресс» единый реестр заявок из Telegram в Google Таблицах высвободил 9–12 часов в неделю у команды из трёх человек. Результат обмена с 1С проверяется отдельно на данных заказчика.</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <PillButton to="/start?offer=automation-integration&format=project#contact">Проверить маршрут одного заказа</PillButton>
-              <Link className="font-semibold underline underline-offset-4" to="/cases/cargo-express">Кейс «Грузовой Экспресс»</Link>
+              <PillButton to="/start/?offer=automation-integration&format=project#contact">Проверить передачу заявок и заказов</PillButton>
+              <Link className="font-semibold underline underline-offset-4" to="/cases/cargo-express/#cargo-solution">Кейс «Грузовой Экспресс»</Link>
             </div>
           </div>
         </section>
@@ -159,8 +161,9 @@ const AutomationHubPage = () => (
             <Link to="/services/digital-audit" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Комплексный аудит · от 116 000 ₽</Link>
             <Link to="/services/digital-solution-design" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Индивидуальное программное решение</Link>
             <Link to="/services/avtomatizaciya-biznes-processov" className="bt-cta-text rounded-full border border-border px-4 py-3">Как автоматизировать бизнес-процесс</Link>
+            <Link to="/services/vnedrenie-ii-v-biznes/" className="bt-cta-text rounded-full border border-border px-4 py-3">Как проходит пилот внедрения ИИ</Link>
             <Link to="/services/cifrovizaciya-biznesa" className="bt-cta-text rounded-full border border-border px-4 py-3">С чего начать цифровизацию бизнеса</Link>
-            <Link to="/faq#technical-obligations" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Договорные условия эксплуатации</Link>
+            <Link to="/faq/#technical-obligations" className="rounded-full border border-border px-4 py-3 font-semibold text-foreground hover:border-primary-dark">Договорные условия эксплуатации</Link>
           </div>
         </section>
 
@@ -188,6 +191,31 @@ const AutomationHubPage = () => (
           </div>
         </section>
 
+        <section className="container mx-auto max-w-7xl px-4 pb-12">
+          <h2 className="mb-5">Автоматизация по отраслям и отделам</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Link to="/services/avtomatizaciya-transportnoy-kompanii/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация транспортной компании</h3>
+              <p>От голосовой заявки до передачи заказа диспетчеру</p>
+            </Link>
+            <Link to="/services/avtomatizaciya-proizvodstva/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация производства с помощью ИИ</h3>
+              <p>Поиск по действующим инструкциям на рабочем месте</p>
+            </Link>
+            <Link to="/services/avtomatizaciya-stroitelstva/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация строительства</h3>
+              <p>Расчёт материалов по спецификации, проверка упаковок и бюджета закупки</p>
+            </Link>
+            <Link to="/services/avtomatizaciya-snabzheniya/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация снабжения</h3>
+              <p>Сравнение предложений поставщиков по артикулам, единицам и ценам</p>
+            </Link>
+            <Link to="/services/avtomatizaciya-otdela-prodazh/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация отдела продаж</h3>
+              <p>Передача заявок с сайта в систему учёта и уведомления менеджерам</p>
+            </Link>
+          </div>
+        </section>
         <section className="px-4 pb-8 md:px-6 md:pb-10">
           <div className="container mx-auto flex max-w-7xl flex-col gap-6 rounded-[30px] bg-surface-sand p-7 md:flex-row md:items-center md:justify-between md:p-12">
             <div>

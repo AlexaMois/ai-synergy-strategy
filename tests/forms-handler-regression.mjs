@@ -13,6 +13,12 @@ process.env.NEUROSECRETARY_NOTIFY_SECRET = 'mock'
 process.env.STATE_DIR = mkdtempSync(join(tmpdir(), 'forms-handler-ci-'))
 process.on('exit', () => rmSync(process.env.STATE_DIR, { recursive: true, force: true }))
 
+Object.assign(process.env, {
+  SITE_LEAD_PHONE_CONSENT_FIELD: 'test_max',
+  SITE_LEAD_PHONE_CONSENT_VERSION_FIELD: 'test_version',
+  SITE_LEAD_PHONE_CONSENT_AT_FIELD: 'test_at',
+  SITE_LEAD_PHONE_CONSENT_VERSION: 'max-phone-2026-12-13-v3',
+})
 const records = []
 const notices = []
 globalThis.fetch = async (url, init) => {
@@ -103,4 +109,21 @@ assert.equal((await sendStylist({ ...approved, answers: [{ section: 'Данны�
 assert.equal((await sendStylist({ ...approved, photos: [{ slotId: 'face', slotLabel: 'synthetic', path: 'synthetic.jpg' }] }, '192.0.2.107')).statusCode, 400)
 const upload = await handleRequest({ path: '/upload-url', rawBody: JSON.stringify({ fileName: 'synthetic.jpg', contentType: 'image/jpeg', size: 10 }), headers: { origin: 'https://aleksamois.ru', 'x-forwarded-for': '192.0.2.108' } })
 assert.equal(upload.statusCode, 400)
+assert.equal(records[0].test_max, undefined)
+const consentTest = {
+  name: 'Проверка', phone: '+79990000005', consent: true, consentVersion: '2026-12-06',
+  phoneMaxConsentVersion: 'max-phone-2026-12-13-v3',
+  formName: 'Телефон +79990000005', pageUrl: 'https://aleksamois.ru/start/?tel=79990000005#contact',
+}
+const countBefore = records.length
+assert.equal((await send(consentTest, '192.0.2.160')).statusCode, 200)
+assert.equal(records.length, countBefore + 1)
+const recorded = records.at(-1)
+assert.equal(recorded.test_max, true)
+assert.equal(recorded.test_version, consentTest.phoneMaxConsentVersion)
+assert.ok(Date.parse(recorded.test_at))
+assert.match(recorded['28'], /2026-12-06/)
+assert.match(recorded['28'], /aleksamois\.ru\/start\//)
+assert.equal(notices.at(-1).pageUrl, 'https://aleksamois.ru/start/')
+assert.equal(JSON.stringify(notices.at(-1)).includes('79990000005'), false)
 console.log('PASS: commercial routes, legacy and versioned consent, stylist consent and age, upload gate; no live requests')

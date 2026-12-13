@@ -57,12 +57,12 @@ const Blog = () => {
           <meta property="og:description" content="Экспертные статьи о цифровизации, автоматизации бизнес-процессов, ИИ-инструментах, аудите процессов, ROI и внедрении решений." />
           <meta property="og:url" content="https://aleksamois.ru/materials/blog" />
           <meta property="og:type" content="website" />
-          <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+          <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
           <meta property="og:image:type" content="image/png" />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+          <meta name="twitter:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
           <script type="application/ld+json">
             {JSON.stringify(getBreadcrumbs.blog())}
           </script>
@@ -121,7 +121,7 @@ const Blog = () => {
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="bt-card-grid bt-blog-grid">
             {filteredPosts.map((post) => (
-              <Link to={`/materials/blog/${post.slug}`} key={post.slug}>
+              <Link to={`/materials/blog/${post.slug}/`} key={post.slug}>
                 <article className="bg-card rounded-2xl p-4 sm:p-6 shadow-soft hover:shadow-card transition-all duration-300 cursor-pointer h-full border border-border">
                   <div className="flex items-center gap-3 mb-4">
                     <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">

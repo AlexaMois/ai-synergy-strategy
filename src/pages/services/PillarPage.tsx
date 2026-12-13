@@ -8,6 +8,7 @@ import FAQTeaser from "@/components/FAQTeaser";
 import RelatedBlogPosts from "@/components/RelatedBlogPosts";
 import BrandSketch from "@/components/BrandSketch";
 import PillButton from "@/components/PillButton";
+import { consultation } from "@/data/expertOffers";
 import { getPillarBySlug } from "@/data/pillarPages";
 import { serviceJourneyById } from "@/data/serviceJourneys";
 import { trackCtaPillar, trackPillarToService } from "@/utils/analytics";
@@ -20,11 +21,11 @@ const PillarPage = () => {
   if (!data) return <Navigate to="/services" replace />;
 
   const route = serviceJourneyById(slug === "cifrovizaciya-biznesa" ? "priority" : "operation");
-  const routeLead = slug === "cifrovizaciya-biznesa"
-    ? "Сначала выясняем, где компания теряет время и управляемость. Затем выбираем главное ограничение, ответственного и последовательность изменений."
-    : slug === "vnedrenie-ii-v-biznes"
-      ? "Используем ИИ для анализа документов, обращений и контекста там, где он приносит измеримую пользу. Проверяем качество и сохраняем решения человека."
-      : "Находим повторяющиеся ручные действия, связываем существующие программы и проверяем экономику одной операции на реальных данных.";
+  const routeLead = data.hero.subtitle;
+  const localAutomation = data.slug === "avtomatizaciya-biznes-processov";
+  const implementation = data.slug === "vnedrenie-ii-v-biznes";
+  const consultationHero = localAutomation || implementation;
+  const primaryAction = consultationHero ? data.hero.primaryCta : { to: route.href, label: route.action };
   const canonicalUrl = `https://aleksamois.ru${data.url}`;
 
   return (
@@ -37,7 +38,7 @@ const PillarPage = () => {
         <meta property="og:description" content={data.seo.description} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -69,47 +70,59 @@ const PillarPage = () => {
           <section className="pt-8 md:pt-12 px-4 md:px-6">
             <div className="container mx-auto max-w-7xl">
               <div className="relative rounded-[32px] md:rounded-[40px] bg-surface-mint overflow-hidden shadow-plate-lg ring-1 ring-foreground/5 bt-sketch-layout">
-                <div className="px-6 md:px-12 lg:px-16 py-12 md:py-20">
+                <div className={`px-6 md:px-12 lg:px-16 md:py-20 ${consultationHero ? "py-8" : "py-12"}`}>
                   <p className="text-sm uppercase tracking-widest text-accent font-semibold mb-6">
-                    {route.eyebrow} · Подробный разбор
+                    {implementation ? "Пилот перед внедрением" : `${route.eyebrow} · Подробный разбор`}
                   </p>
                   <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tight text-foreground mb-6 max-w-4xl">
                     {data.seo.h1}
                   </h1>
-                  <p className="text-lg md:text-xl text-foreground/75 mb-10 max-w-3xl leading-snug">
+                  <p className={`text-lg md:text-xl text-foreground/75 max-w-3xl leading-snug ${implementation ? "mb-4" : "mb-10"}`}>
                     {routeLead}
                   </p>
 
-                  <div className="flex flex-wrap gap-2 mb-10 max-w-4xl">
-                    {data.hero.miniBlocks.map((b, i) => {
-                      const Icon = b.icon;
-                      return (
-                        <div
-                          key={i}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/80 ring-1 ring-foreground/10 backdrop-blur"
-                        >
-                          <Icon className="w-4 h-4 text-accent flex-shrink-0" />
-                          <span className="text-sm font-medium text-foreground leading-tight">
-                            {b.label}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  {!consultationHero && (
+                    <div className="flex flex-wrap gap-2 mb-10 max-w-4xl">
+                      {data.hero.miniBlocks.map((b, i) => {
+                        const Icon = b.icon;
+                        return (
+                          <div
+                            key={i}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/80 ring-1 ring-foreground/10 backdrop-blur"
+                          >
+                            <Icon className="w-4 h-4 text-accent flex-shrink-0" />
+                            <span className="text-sm font-medium text-foreground leading-tight">
+                              {b.label}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
+                  {implementation && (
+                    <p className="mb-5 max-w-xl text-sm leading-relaxed text-foreground/80">
+                      <strong>{consultation.price}</strong> за консультацию. До часа на разбор задачи. Дадим письменные рекомендации и ориентир по бюджету.
+                    </p>
+                  )}
                   <div className="flex flex-wrap gap-3">
-                    <PillButton to={route.href} variant="dark" onClick={trackCtaPillar}>
-                      {route.action}
+                    <PillButton to={primaryAction.to} variant="dark" onClick={trackCtaPillar}>
+                      {primaryAction.label}
                     </PillButton>
                     <Link
                       to={data.hero.secondaryCta.to}
                       onClick={trackCtaPillar}
                       className="inline-flex items-center text-foreground/80 hover:text-foreground underline-offset-4 hover:underline font-semibold text-base md:text-lg px-2 py-2"
                     >
-                      Все направления
+                      {consultationHero ? data.hero.secondaryCta.label : "Все направления"}
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                   </div>
+                  {localAutomation && (
+                    <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/80">
+                      <strong>{consultation.price}</strong> за консультацию с выездом. До часа на разбор одного процесса. По итогам дадим письменные рекомендации и ориентир по бюджету.
+                    </p>
+                  )}
                 </div>
                 <BrandSketch name={slug === "vnedrenie-ii-v-biznes" ? "routing" : slug === "cifrovizaciya-biznesa" ? "audit" : "automation"} tone="graphite" className="bt-editorial-sketch"/>
               </div>
@@ -120,13 +133,13 @@ const PillarPage = () => {
             <div className="grid gap-5 rounded-[24px] bg-card p-6 shadow-card md:grid-cols-12 md:items-center md:p-9">
               <div className="md:col-span-7">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary-dark">Как это превращается в работу</p>
-                <h2 className="text-2xl font-bold text-foreground md:text-3xl">{route.title}</h2>
-                <p className="mt-3 text-base leading-relaxed text-foreground/75">{route.whatChanges}</p>
+                <h2 className="text-2xl font-bold text-foreground md:text-3xl">{implementation ? "Что проверяем на пилоте" : route.title}</h2>
+                <p className="mt-3 text-base leading-relaxed text-foreground/75">{implementation ? "Согласуем контрольные примеры и пороги приёмки. Сравниваем точность, время обработки и работу с исключениями." : route.whatChanges}</p>
               </div>
               <div className="md:col-span-5">
-                <p className="mb-3 text-sm text-foreground/65">Что можно измерить: {route.evidence}</p>
-                <Link to={route.href} className="bt-cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-5 font-semibold text-background hover:bg-foreground/85">
-                  {route.action} <ArrowRight className="h-4 w-4" />
+                {!implementation && <p className="mb-3 text-sm text-foreground/65">Что можно измерить: {route.evidence}</p>}
+                <Link to={implementation ? "#pilot-acceptance" : route.href} className="bt-cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-5 font-semibold text-background hover:bg-foreground/85">
+                  {implementation ? "Критерии приёмки пилота" : route.action} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>

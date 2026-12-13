@@ -55,7 +55,7 @@ const NewHome = () => {
         <meta property="og:description" content="Программные продукты, ИИ-агенты и автоматизация бизнеса. Выявляем потери, сокращаем ручную работу и проверяем результат на данных компании." />
         <meta property="og:url" content="https://aleksamois.ru/" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aleksamois.ru/og-aleksa-2026-v1.png" />
+        <meta property="og:image" content="https://aleksamois.ru/og-neuroresheniya-v1.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -180,7 +180,8 @@ const NewHome = () => {
               <span className="font-iriska font-normal italic text-accent">цифровизацию</span>?
             </h2>
             <p className="text-base md:text-lg text-foreground/80">
-              Начнём с конкретного рабочего процесса. Выявим потери времени и денег, определим приоритет и следующий шаг.
+              Выберите один процесс и посчитайте, где команда теряет время и деньги.{" "}
+              <Link to="/services/cifrovizaciya-biznesa/" className="font-semibold underline underline-offset-4">Как выбрать первый процесс для цифровизации</Link>
             </p>
           </div>
           <div className="bt-start-card relative rounded-[28px] bg-[#F2F2F2] p-7 md:p-9 overflow-hidden shadow-card ring-1 ring-foreground/5">
@@ -192,7 +193,8 @@ const NewHome = () => {
               Разберём один рабочий процесс, выясним, где теряются время и деньги, определим приоритетную задачу.
             </p>
             <p className="text-sm md:text-base font-medium text-foreground mb-4">
-              Онлайн или выезд в Красноярске · До 1 часа
+              <span>Онлайн или выезд в Красноярске · До 1 часа</span>
+              <span className="block mt-2"><Link to="/services/avtomatizaciya-biznes-processov/" className="font-semibold underline underline-offset-4">Автоматизация бизнеса в Красноярске</Link></span>
             </p>
             <p className="flex items-start gap-2 text-sm md:text-base text-foreground/85 mb-6">
               <BadgeCheck className="h-4 w-4 shrink-0 text-accent mt-0.5" />
@@ -237,7 +239,10 @@ const NewHome = () => {
                   </li>
                 ))}
               </ol>
-              <p className="bt-process-description">До запуска согласуем правила работы с данными и договорные условия эксплуатации.</p>
+              <p className="bt-process-description">
+                До запуска согласуем правила работы с данными и договорные условия эксплуатации.{" "}
+                <Link to="/services/vnedrenie-ii-v-biznes/" className="font-semibold underline underline-offset-4">Внедрение ИИ в бизнес</Link>
+              </p>
             </div>
           </div>
         </section>
