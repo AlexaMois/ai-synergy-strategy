@@ -9,6 +9,8 @@ export const ALLOWED_ROUTES = [
   '/ai-agents/hermes',
   '/ai-agents/custom',
   '/expert',
+  '/services/avtomatizaciya-transportnoy-kompanii',
+  '/services/avtomatizaciya-proizvodstva',
   '/services/automation',
   '/services/neurotenderolog',
   '/services/diagnostics',

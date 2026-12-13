@@ -191,6 +191,19 @@ const AutomationHubPage = () => (
           </div>
         </section>
 
+        <section className="container mx-auto max-w-7xl px-4 pb-12">
+          <h2 className="mb-5">Автоматизация по отраслям</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Link to="/services/avtomatizaciya-transportnoy-kompanii/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация транспортной компании</h3>
+              <p>От голосовой заявки до передачи заказа диспетчеру</p>
+            </Link>
+            <Link to="/services/avtomatizaciya-proizvodstva/" className="rounded-3xl border border-border p-6 hover:shadow-card">
+              <h3 className="mb-3">Автоматизация производства с помощью ИИ</h3>
+              <p>Поиск по действующим инструкциям на рабочем месте</p>
+            </Link>
+          </div>
+        </section>
         <section className="px-4 pb-8 md:px-6 md:pb-10">
           <div className="container mx-auto flex max-w-7xl flex-col gap-6 rounded-[30px] bg-surface-sand p-7 md:flex-row md:items-center md:justify-between md:p-12">
             <div>

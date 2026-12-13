@@ -126,6 +126,9 @@ const BusinessCaseContent = ({ story, project }: Props) => (
           <h2 className="!text-2xl !leading-tight !text-background md:!text-3xl">Обсудим вашу задачу</h2>
           {project && relatedCaseOffers[project.id] && <div className="mt-4">
             <p className="mb-2 text-background">Для аналогичной задачи</p>
+            {project.id === "production-doc-search" && (
+              <Link to="/services/avtomatizaciya-proizvodstva/" className="mb-3 block text-sm font-semibold text-background underline underline-offset-4">Автоматизация производства с помощью ИИ</Link>
+            )}
             <Link to={relatedCaseOffers[project.id].to} className="text-sm font-semibold text-background underline underline-offset-4">{relatedCaseOffers[project.id].label}</Link>
           </div>}
         </div>
