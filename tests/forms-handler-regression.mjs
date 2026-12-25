@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+process.env.UPLOADS_BUCKET = ''
 process.env.BPIUM_BASE_URL = 'https://bpium.invalid'
 process.env.BPIUM_CATALOG_ID = '81'
 process.env.BPIUM_LOGIN = 'mock'
@@ -104,3 +105,28 @@ for (const test_mode of [true, false]) {
   assert.deepEqual(records.at(-1)['51'], ['2'])
 }
 console.log('PASS diagnostic: test flag, source and type')
+
+const localPost = (path, body) => handleRequest({ path, rawBody: JSON.stringify(body), headers: {} })
+assert.equal(JSON.parse((await localPost('/upload-status', {})).body).enabled, false)
+const noUpload = await localPost('/upload-url', { fileName: 'test.jpg', contentType: 'image/jpeg', size: 1024 })
+assert.equal(noUpload.statusCode, 409)
+assert.equal(JSON.parse(noUpload.body).code, 'uploads_disabled')
+assert.equal((await localPost('/upload-url', { fileName: 'test.exe', contentType: 'application/octet-stream', size: 1 })).statusCode, 400)
+const stylist = await localPost('/stylist-lead', { name: 'CI', contact: '+70000000000', contact_type: 'phone', answers: [], photos: [], test_mode: true })
+assert.equal(stylist.statusCode, 200)
+assert.equal(records.at(-1)['52'], true)
+console.log('PASS photo availability, file validation, stylist without attachments')
+
+process.env.UPLOADS_BUCKET = 'geo-ci-bucket'
+process.env.STORAGE_ACCESS_KEY_ID = 'mock-only'
+process.env.STORAGE_SECRET_ACCESS_KEY = 'mock-only'
+process.env.STORAGE_ENDPOINT = 'https://storage.invalid'
+const configuredForms = await import('../forms-handler/index.mjs?configured-storage')
+const configured = await configuredForms.handleRequest({ path: '/upload-status', rawBody: '{}' })
+assert.deepEqual(JSON.parse(configured.body), { enabled: true })
+const signed = await configuredForms.handleRequest({
+  path: '/upload-url', rawBody: JSON.stringify({ fileName: 'ci.jpg', contentType: 'image/jpeg', size: 1024 }),
+})
+assert.equal(signed.statusCode, 200)
+assert.equal(new URL(JSON.parse(signed.body).url).hostname, 'storage.invalid')
+console.log('PASS mock storage configured: signed URL generated locally, zero uploads')

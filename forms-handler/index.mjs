@@ -411,8 +411,12 @@ function stylistLeadValues(d) {
 
 // ─── Presigned URL для фото (Object Storage, ru-central1) ───────────────────
 
+function uploadsConfigured() {
+  return Boolean(UPLOADS_BUCKET && process.env.STORAGE_ACCESS_KEY_ID && process.env.STORAGE_SECRET_ACCESS_KEY)
+}
+
 async function issueUploadUrl(d) {
-  if (!UPLOADS_BUCKET) return null
+  if (!uploadsConfigured()) return null
   const s3 = new S3Client({
     region: STORAGE_REGION,
     endpoint: STORAGE_ENDPOINT,
@@ -490,6 +494,7 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
   if (method !== 'POST') return reply({ error: 'Method not allowed' }, 405)
 
   const cleanPath = String(path).replace(/\/+$/, '')
+  if (cleanPath === '/upload-status') return reply({ enabled: uploadsConfigured() })
   const route = ROUTES[cleanPath]
   const isUploadUrl = cleanPath === '/upload-url'
   if (!route && !isUploadUrl) return reply({ error: 'Not found' }, 404)
@@ -516,8 +521,8 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
     if (!checkRate(`up:${rateKey}`, 60)) return reply({ error: 'Слишком много загрузок. Попробуйте позже.' }, 429)
     const issued = await issueUploadUrl(parsed.data)
     if (!issued) {
-      log(requestId, 'upload-url', 500, 'storage_not_configured')
-      return reply({ error: 'Загрузка файлов временно недоступна' }, 500)
+      log(requestId, 'upload-url', 409, 'uploads_disabled')
+      return reply({ code: 'uploads_disabled', error: 'Загрузка фото отключена. Анкету можно отправить без фото.' }, 409)
     }
     log(requestId, 'upload-url', 200, 'url_issued')
     return reply({ ok: true, ...issued })
