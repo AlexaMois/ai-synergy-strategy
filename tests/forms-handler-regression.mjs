@@ -112,7 +112,15 @@ const noUpload = await localPost('/upload-url', { fileName: 'test.jpg', contentT
 assert.equal(noUpload.statusCode, 409)
 assert.equal(JSON.parse(noUpload.body).code, 'uploads_disabled')
 assert.equal((await localPost('/upload-url', { fileName: 'test.exe', contentType: 'application/octet-stream', size: 1 })).statusCode, 400)
-const stylist = await localPost('/stylist-lead', { name: 'CI', contact: '+70000000000', contact_type: 'phone', answers: [], photos: [], test_mode: true })
+const stylistBody = { name: 'CI', contact: '+70000000000', contact_type: 'phone', answers: [], photos: [], test_mode: true }
+const priorCount = records.length
+for (const consent of [undefined, false]) {
+  const denied = await localPost('/stylist-lead', { ...stylistBody, consent })
+  assert.equal(denied.statusCode, 400)
+  assert.equal(records.length, priorCount)
+}
+const stylist = await localPost('/stylist-lead', { ...stylistBody, consent: true })
+assert.equal(records.at(-1)['31'], true)
 assert.equal(stylist.statusCode, 200)
 assert.equal(records.at(-1)['52'], true)
 console.log('PASS photo availability, file validation, stylist without attachments')

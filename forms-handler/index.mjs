@@ -282,6 +282,7 @@ const DiagnosticSchema = z.object({
 })
 
 const StylistLeadSchema = z.object({
+  consent: z.literal(true),
   name: str(150),
   contact: str(150),
   contact_type: z.enum(['telegram', 'phone', 'email', 'max']).default('telegram'),
@@ -400,7 +401,7 @@ function stylistLeadValues(d) {
     '2': d.name,
     '4': [{ contact: contactValue }],
     '6': '3',
-    '31': true,
+    '31': d.consent,
     '14': 'Анкета НейроСтилист',
     '28': [answersText, photosText && `Фото:\n${photosText}`].filter(Boolean).join('\n\n').slice(0, 20000),
     ...serviceValues,
