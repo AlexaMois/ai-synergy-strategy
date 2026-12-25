@@ -41,6 +41,10 @@ const old=await handleRequest({path:"/short-lead",rawBody:JSON.stringify({name:"
 assert.equal(old.statusCode,200);assert.equal(captured.at(-1)["45"],"6");assert.equal(captured.at(-1).intake_next_action,captured.at(-1)["47"]);
 const invalid=await handleRequest({path:"/short-lead",rawBody:JSON.stringify({name:"CI Mock",phone:"+79990000000",task:"Invalid",consent:true,offerId:"unknown"}),headers:{"x-forwarded-for":"192.0.2.101"}});
 assert.equal(invalid.statusCode,400);assert.equal(captured.length,cases.length+1);assert.equal(notified.length,captured.length);
+for (const [i, trafficSource] of ["chatgpt","perplexity","gemini","claude","copilot","deepseek","grok","qwen","mistral","alice","paid"].entries()) {
+ const result=await handleRequest({path:"/short-lead",rawBody:JSON.stringify({name:"CI Mock",phone:"+799900000"+String(i).padStart(2,"0"),task:"GEO attribution "+trafficSource,consent:true,entryPath:"/pricing/",trafficSource}),headers:{"x-forwarded-for":"192.0.2."+(150+i)}});
+ assert.equal(result.statusCode,200);assert(captured.at(-1)["14"].includes("Канал привлечения: "+trafficSource));assert(captured.at(-1)["14"].includes("Страница входа: /pricing/"));
+}
 console.log("PASS",cases.length,"commercial Bpium mock routes, legacy compatibility, invalid offer rejection, notification field contract; zero live requests");
 
 const submission = {

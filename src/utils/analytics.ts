@@ -6,7 +6,8 @@ declare global {
     loadAnalytics?: () => void;
     disableAnalytics?: () => void;
     trackMetrikaPage?: () => void;
-    ym?: (counterId: number, action: string, goalName?: string, params?: object) => void;
+    trackAcquisition?: () => void;
+    ym?: (counterId: number, action: string, goalName?: string | object, params?: object) => void;
   }
 }
 
@@ -16,7 +17,7 @@ const YANDEX_COUNTER_ID = 106050098;
 
 const ymGoal = (counterId: number, goal: string) => {
   if (hasAnalyticsConsent() && typeof window.ym === 'function') {
-    window.ym(counterId, 'reachGoal', goal);
+    window.ym(counterId, 'reachGoal', goal, acquisitionParams());
   }
 };
 
@@ -270,16 +271,36 @@ export const trackCommercialGoal = (goal: "offer_view" | "click_max" | "click_te
   ymGoal(YANDEX_COUNTER_ID, goal);
 };
 
-let initialEntry: {entryPath: string; trafficSource: string} | undefined;
+export const AI_TRAFFIC_SOURCES = ["chatgpt", "perplexity", "gemini", "claude", "copilot", "deepseek", "grok", "qwen", "mistral", "alice"] as const;
+type TrafficSource = typeof AI_TRAFFIC_SOURCES[number] | "yandex" | "google" | "referral" | "direct" | "paid";
+const assistantHosts: Record<string, typeof AI_TRAFFIC_SOURCES[number]> = {
+  "chatgpt.com": "chatgpt", "chat.openai.com": "chatgpt", "perplexity.ai": "perplexity",
+  "gemini.google.com": "gemini", "bard.google.com": "gemini", "claude.ai": "claude",
+  "copilot.microsoft.com": "copilot", "deepseek.com": "deepseek", "grok.com": "grok",
+  "qwen.ai": "qwen", "chat.mistral.ai": "mistral", "alice.yandex.ru": "alice",
+};
+const matchesDomain = (host: string, domain: string) => host === domain || host.endsWith("." + domain);
 
+export function classifyTrafficSource(referrer: string, search: string, ownHost: string): TrafficSource {
+  const params = new URLSearchParams(search);
+  const medium = (params.get("utm_medium") || "").trim().toLowerCase();
+  if (params.has("yclid") || params.has("gclid") || /^(cpc|ppc|cpm|paid|paid_search|paid_social|display|retargeting|cpa)$/.test(medium)) return "paid";
+  let host = "";
+  try { host = new URL(referrer).hostname.toLowerCase(); } catch { /* empty or malformed referrer */ }
+  const tag = (params.get("utm_source") || "").trim().toLowerCase();
+  const normalizedTag = tag.replace(/^www\./, "");
+  for (const [domain, source] of Object.entries(assistantHosts)) {
+    if (matchesDomain(host, domain) || normalizedTag === domain || normalizedTag === source) return source;
+  }
+  if (tag === "openai") return "chatgpt";
+  if (/(^|\.)yandex\.(ru|com|by|kz)$|^ya\.ru$/.test(host)) return "yandex";
+  if (/(^|\.)google\.(com|ru|lv|de|co\.uk)$/.test(host)) return "google";
+  return host && host !== ownHost ? "referral" : "direct";
+}
+let initialEntry: {entryPath: string; trafficSource: TrafficSource} | undefined;
 export function captureEntryPage() {
   try {
-    if (initialEntry) return;
-    const host = document.referrer ? new URL(document.referrer).hostname : "";
-    const source = /(^|\.)yandex\.(ru|com|by|kz)$|^ya\.ru$/.test(host)
-      ? "yandex" : /(^|\.)google\.(com|ru|lv|de|co\.uk)$/.test(host) ? "google"
-        : host && host !== location.hostname ? "referral" : "direct";
-    initialEntry = { entryPath: location.pathname, trafficSource: source };
+    initialEntry ??= { entryPath: location.pathname, trafficSource: classifyTrafficSource(document.referrer, location.search, location.hostname) };
     if (!hasAnalyticsConsent() || sessionStorage.getItem("lead_entry_path")) return;
     sessionStorage.setItem("lead_entry_path", initialEntry.entryPath);
     sessionStorage.setItem("lead_traffic_source", initialEntry.trafficSource);
@@ -287,10 +308,10 @@ export function captureEntryPage() {
     // Storage can be disabled. Submission still works.
   }
 }
-
 export function getLeadAttribution() {
   if (!hasAnalyticsConsent()) return {};
   try {
+    captureEntryPage();
     const path = sessionStorage.getItem("lead_entry_path") || initialEntry?.entryPath;
     const source = sessionStorage.getItem("lead_traffic_source") || initialEntry?.trafficSource;
     return {
@@ -300,4 +321,16 @@ export function getLeadAttribution() {
   } catch {
     return {};
   }
+}
+function acquisitionParams() {
+  const source = getLeadAttribution().trafficSource;
+  return source ? { traffic_source: source, ...(AI_TRAFFIC_SOURCES.some(item => item === source) ? { ai_assistant: source } : {}) } : {};
+}
+let acquisitionReported = false;
+export function trackAcquisition() {
+  if (acquisitionReported || !hasAnalyticsConsent() || typeof window.ym !== "function") return;
+  const params = acquisitionParams();
+  if (!params.traffic_source) return;
+  window.ym(YANDEX_COUNTER_ID, "params", params);
+  acquisitionReported = true;
 }

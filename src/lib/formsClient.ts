@@ -42,7 +42,7 @@ export async function submitForm(
     const res = await fetch(`${BASE}/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pageUrl, ...body, ...(endpoint === "short-lead" ? getLeadAttribution() : {}) }),
+      body: JSON.stringify({ pageUrl, ...body, ...(endpoint === "short-lead" || endpoint === "diagnostic" ? getLeadAttribution() : {}) }),
     });
     const payload = (await res.json().catch(() => null)) as FormsResult | null;
     if (!res.ok || !payload?.ok) {

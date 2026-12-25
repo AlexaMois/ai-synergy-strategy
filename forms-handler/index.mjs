@@ -227,7 +227,7 @@ const ShortLeadSchema = z.object({
   licensePlan: z.enum(['license', 'plus', 'managed']).optional(),
   sourcePath: z.string().trim().max(300).optional(),
   entryPath: z.string().regex(/^\/[a-z0-9/._-]{0,299}$/).optional().catch(undefined),
-  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct']).optional().catch(undefined),
+  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct', 'paid', 'chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'deepseek', 'grok', 'qwen', 'mistral', 'alice']).optional().catch(undefined),
   name: str(150),
   phone: z.string().trim().min(6).max(30),
   email: z.string().trim().email().max(200).optional().or(z.literal('')),
@@ -242,6 +242,8 @@ const ShortLeadSchema = z.object({
 })
 
 const DiagnosticSchema = z.object({
+  entryPath: z.string().regex(/^\/[a-z0-9/._-]{0,299}$/).optional().catch(undefined),
+  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct', 'paid', 'chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'deepseek', 'grok', 'qwen', 'mistral', 'alice']).optional().catch(undefined),
   process: str(500),
   manualActions: ids,
   processDescription: str(3000),
@@ -379,7 +381,7 @@ function diagnosticValues(d) {
   if (d.email) values['5'] = [{ contact: d.email }]
   if (d.website) values['11'] = [{ contact: d.website }]
   if (d.companyOwner) values['30'] = d.companyOwner
-  if (d.notes) values['28'] = d.notes
+  if (d.notes || d.entryPath || d.trafficSource) values['28'] = [d.notes, d.entryPath && `Страница входа: ${d.entryPath}`, d.trafficSource && `Канал привлечения: ${d.trafficSource}`].filter(Boolean).join('\n\n')
   return values
 }
 

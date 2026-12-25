@@ -189,3 +189,23 @@ if (process.argv.includes("--prerendered")) {
   }
   console.log("Verified accessible static content on every indexable route");
 }
+
+// GEO coverage and catalog synchronization.
+const geoCatalog=JSON.parse(fs.readFileSync('src/data/commercialCatalog.json','utf8'));
+const bots=fs.readFileSync('dist/robots.txt','utf8');
+assert.match(bots,/User-agent: OAI-SearchBot\r?\nAllow: \//);
+for (const item of geoCatalog.mini) {
+  const route='/mini-agents/'+item.slug;
+  const schema=m.pages[route].structuredData;
+  assert.equal(schema['@type'],'Service');
+  assert.equal(schema.offers.priceSpecification.minPrice,item.price);
+  assert.ok(read(route).includes(JSON.stringify(schema)),route+' GEO schema');
+  for(const file of ['llms.txt','llms-full.txt']) assert.ok(fs.readFileSync('dist/'+file,'utf8').includes(canonical(route)),file+' '+route);
+}
+for (const route of ['/products/knowledge-management','/services/neurotenderolog']) assert.equal(m.pages[route].structuredData['@type'],'SoftwareApplication');
+for(const [route,meta] of Object.entries(m.pages).filter(([route])=>route.startsWith('/cases/'))) assert.ok(meta.structuredData,route+' article schema');
+const analyticsSource=fs.readFileSync('src/utils/analytics.ts','utf8');
+const analyticsJs=ts.transpileModule(analyticsSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {classifyTrafficSource}=await import('data:text/javascript;base64,'+Buffer.from(analyticsJs).toString('base64'));
+for(const [ref,query,want] of [['https://chatgpt.com/','','chatgpt'],['','?utm_source=chatgpt.com','chatgpt'],['https://www.perplexity.ai/','','perplexity'],['https://gemini.google.com/','','gemini'],['https://claude.ai/','','claude'],['https://copilot.microsoft.com/','','copilot'],['https://chat.deepseek.com/','','deepseek'],['https://grok.com/','','grok'],['https://chat.qwen.ai/','','qwen'],['https://chat.mistral.ai/','','mistral'],['https://alice.yandex.ru/','','alice'],['https://google.com/','','google'],['https://yandex.ru/','','yandex'],['https://fakechatgpt.com/','','referral'],['https://chatgpt.com/','?utm_medium=cpc','paid'],['','?yclid=1','paid'],['','','direct']]) assert.equal(classifyTrafficSource(ref,query,'aleksamois.ru'),want,ref+query);
+console.log('PASS GEO robots, catalog, case schemas and assistant attribution');
