@@ -18,6 +18,8 @@ const BPIUM_BASE = (process.env.BPIUM_BASE_URL || 'https://neiroresheniyasandra.
 const BPIUM_LOGIN = process.env.BPIUM_LOGIN ?? ''
 const BPIUM_PASSWORD = process.env.BPIUM_PASSWORD ?? ''
 const CATALOG_ID = process.env.BPIUM_CATALOG_ID ?? '81'
+// Optional dedicated CRM text field; set only after verifying the schema in catalog 81.
+const TRAFFIC_SOURCE_FIELD = process.env.BPIUM_TRAFFIC_SOURCE_FIELD ?? ''
 
 // Уведомления: готовый API НейроСекретаря (он сам доставляет сообщение в MAX).
 const NOTIFY_URL =
@@ -341,6 +343,7 @@ function shortLeadValues(d) {
   if (d.entryPath || d.trafficSource) {
     values['14'] = [values['14'], d.entryPath && `Страница входа: ${d.entryPath}`, d.trafficSource && `Канал привлечения: ${d.trafficSource}`].filter(Boolean).join('\n\n')
   }
+  if (TRAFFIC_SOURCE_FIELD && d.trafficSource && !Object.hasOwn(values, TRAFFIC_SOURCE_FIELD)) values[TRAFFIC_SOURCE_FIELD] = d.trafficSource
   values['intake_next_action'] = values['47']
   if (d.test_mode) values['52'] = true
   return values
@@ -382,6 +385,7 @@ function diagnosticValues(d) {
   if (d.website) values['11'] = [{ contact: d.website }]
   if (d.companyOwner) values['30'] = d.companyOwner
   if (d.notes || d.entryPath || d.trafficSource) values['28'] = [d.notes, d.entryPath && `Страница входа: ${d.entryPath}`, d.trafficSource && `Канал привлечения: ${d.trafficSource}`].filter(Boolean).join('\n\n')
+  if (TRAFFIC_SOURCE_FIELD && d.trafficSource && !Object.hasOwn(values, TRAFFIC_SOURCE_FIELD)) values[TRAFFIC_SOURCE_FIELD] = d.trafficSource
   return values
 }
 
