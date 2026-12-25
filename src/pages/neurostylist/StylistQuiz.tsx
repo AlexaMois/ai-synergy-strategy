@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { X, ArrowLeft, ArrowRight, Check, Loader2, Upload, ImagePlus, Trash2, Plus } from "lucide-react";
 import { toast } from "sonner";
-import { submitForm, uploadFormFile } from "@/lib/formsClient";
+import { checkPhotoUploads, submitForm, uploadFormFile } from "@/lib/formsClient";
 import {
   QUIZ_QUESTIONS,
   SECTIONS,
@@ -1016,6 +1016,24 @@ async function uploadFileToStorage(file: File, _keyPrefix: string): Promise<stri
   return null;
 }
 
+function usePhotoUploads() {
+  const [enabled, setEnabled] = useState<boolean | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    checkPhotoUploads(controller.signal)
+      .then(setEnabled)
+      .catch(() => { if (!controller.signal.aborted) setEnabled(false); });
+    return () => controller.abort();
+  }, []);
+  return enabled;
+}
+
+const UploadStatus = ({ pending }: { pending: boolean }) => (
+  <p role="status" className="text-sm">
+    {pending ? "Проверяем доступность загрузки…" : "Загрузка фото сейчас недоступна. Можно продолжить без фото и описать вещи словами."}
+  </p>
+);
+
 const TypedPhotoUploadView = ({
   q,
   photos,
@@ -1087,12 +1105,14 @@ const TypedPhotoUploadView = ({
     setPhotos((prev) => prev.map((p) => (p.path === path ? { ...p, type } : p)));
   };
 
+  const uploads = usePhotoUploads();
   const count = photos.length;
   const reachedMax = count >= max;
 
   return (
     <div className="grid gap-4">
-      {hint.length > 0 && (
+      {!uploads && <UploadStatus pending={uploads === null} />}
+      {uploads && hint.length > 0 && (
         <div
           className="rounded-2xl border p-4 text-sm leading-relaxed"
           style={{
@@ -1120,7 +1140,7 @@ const TypedPhotoUploadView = ({
         </div>
         <button
           onClick={() => inputRef.current?.click()}
-          disabled={uploading || reachedMax}
+          disabled={!uploads || uploading || reachedMax}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors disabled:opacity-50"
           style={{
             background: "hsl(20 60% 75% / 0.15)",
@@ -1144,6 +1164,7 @@ const TypedPhotoUploadView = ({
         <input
           ref={inputRef}
           type="file"
+          disabled={!uploads || uploading || reachedMax}
           accept="image/*"
           multiple
           className="hidden"
@@ -1222,6 +1243,7 @@ const ReviewItemsView = ({
   setItems: React.Dispatch<React.SetStateAction<ReviewItem[]>>;
 }) => {
   const max = q.maxItems ?? 5;
+  const uploads = usePhotoUploads();
   const questionOptions = q.reviewQuestionOptions ?? [];
 
   const addItem = () => {
@@ -1260,6 +1282,7 @@ const ReviewItemsView = ({
 
   return (
     <div className="grid gap-4">
+      {!uploads && <UploadStatus pending={uploads === null} />}
       {items.length === 0 && (
         <div
           className="rounded-2xl border-2 border-dashed p-6 text-center text-sm opacity-70"
@@ -1272,6 +1295,7 @@ const ReviewItemsView = ({
       {items.map((it, idx) => (
         <ReviewItemCard
           key={it.id}
+          uploads={uploads === true}
           index={idx}
           item={it}
           questionOptions={questionOptions}
@@ -1300,6 +1324,7 @@ const ReviewItemsView = ({
 };
 
 const ReviewItemCard = ({
+  uploads,
   index,
   item,
   questionOptions,
@@ -1308,6 +1333,7 @@ const ReviewItemCard = ({
   onToggleQuestion,
 }: {
   index: number;
+  uploads: boolean;
   item: ReviewItem;
   questionOptions: { value: string; label: string }[];
   onChange: (patch: Partial<ReviewItem>) => void;
@@ -1358,7 +1384,7 @@ const ReviewItemCard = ({
         <div className="flex items-center gap-3">
           <button
             onClick={() => inputRef.current?.click()}
-            disabled={uploading}
+            disabled={!uploads || uploading}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors disabled:opacity-50"
             style={{
               background: "hsl(20 60% 75% / 0.15)",
@@ -1375,6 +1401,7 @@ const ReviewItemCard = ({
           <input
             ref={inputRef}
             type="file"
+            disabled={!uploads || uploading}
             accept="image/*"
             className="hidden"
             onChange={(e) => {

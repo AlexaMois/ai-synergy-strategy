@@ -57,6 +57,15 @@ export async function submitForm(
   }
 }
 
+export async function checkPhotoUploads(signal: AbortSignal): Promise<boolean> {
+  if (!BASE) return false;
+  const response = await fetch(BASE + "/upload-status", {
+    method: "POST",
+    signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+  });
+  return response.ok && (await response.json()).enabled === true;
+}
+
 export interface UploadResult {
   ok: boolean;
   path?: string;
