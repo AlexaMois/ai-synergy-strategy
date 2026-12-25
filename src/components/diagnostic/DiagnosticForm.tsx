@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, AlertCircle, Download, Home } from "lucide-react";
 import { Link } from "react-router-dom";
 import PillButton from "@/components/PillButton";
@@ -315,8 +315,8 @@ const DiagnosticForm = ({ scenario }: { scenario?: IndustryScenario }) => {
   const [pdfError, setPdfError] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
 
-  // сохраняем черновик после каждого изменения
-  useEffect(() => {
+  // При немедленном обновлении страницы видимый шаг уже должен быть в sessionStorage.
+  useLayoutEffect(() => {
     saveDraft(completed ? 6 : step, form);
   }, [step, form, completed]);
 

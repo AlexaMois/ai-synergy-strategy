@@ -87,6 +87,7 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
   const [otherText, setOtherText] = useState<Record<string, string>>(draft?.otherText ?? {});
   const [website, setWebsite] = useState<string>(draft?.website ?? "");
   const [submitting, setSubmitting] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [done, setDone] = useState(false);
   const [draftRestored] = useState<boolean>(!!draft);
 
@@ -240,6 +241,7 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
   };
 
   const handleSubmit = async () => {
+    if (!consent || submitting) return;
     setSubmitting(true);
     try {
       const contacts = (answers["contacts"] as Record<string, string>) || {};
@@ -359,6 +361,7 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
       });
 
       const result = await submitForm("stylist-lead", {
+        consent,
         name,
         contact: contactRaw,
         contact_type,
@@ -582,6 +585,23 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
           className="relative z-10 px-5 sm:px-10 py-5 border-t border-white/10"
           style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
         >
+          {step === total - 1 && (
+            <div className="max-w-2xl mx-auto flex items-start gap-3 mb-4 text-sm">
+              <input
+                id="stylist-consent"
+                type="checkbox"
+                checked={consent}
+                required
+                disabled={submitting}
+                onChange={(event) => setConsent(event.target.checked)}
+                className="mt-1 h-4 w-4 shrink-0"
+              />
+              <div>
+                <label htmlFor="stylist-consent">Я даю согласие на обработку персональных данных.</label>{" "}
+                <a className="underline" href="/legal/consent/" target="_blank" rel="noopener noreferrer">Текст согласия</a>
+              </div>
+            </div>
+          )}
           <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
             <button
               onClick={handleBack}
@@ -593,7 +613,7 @@ const StylistQuiz = ({ onClose }: StylistQuizProps) => {
             </button>
             <button
               onClick={handleNext}
-              disabled={submitting}
+              disabled={submitting || (step === total - 1 && !consent)}
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-[1.02] disabled:opacity-60"
               style={{
                 background: "linear-gradient(135deg, hsl(20 60% 75%), hsl(45 60% 88%))",
