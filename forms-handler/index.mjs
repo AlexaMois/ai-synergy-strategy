@@ -276,6 +276,7 @@ const DiagnosticSchema = z.object({
   notes: z.string().trim().max(3000).optional().default(''),
   wantsDraft: optId,
   consent: z.literal(true),
+  test_mode: z.boolean().optional().default(false),
   pageUrl: z.string().trim().max(300).optional().default(''),
   company_extra: z.string().max(0).optional(),
 })
@@ -386,6 +387,7 @@ function diagnosticValues(d) {
   if (d.companyOwner) values['30'] = d.companyOwner
   if (d.notes || d.entryPath || d.trafficSource) values['28'] = [d.notes, d.entryPath && `Страница входа: ${d.entryPath}`, d.trafficSource && `Канал привлечения: ${d.trafficSource}`].filter(Boolean).join('\n\n')
   if (TRAFFIC_SOURCE_FIELD && d.trafficSource && !Object.hasOwn(values, TRAFFIC_SOURCE_FIELD)) values[TRAFFIC_SOURCE_FIELD] = d.trafficSource
+  if (d.test_mode) values['52'] = true
   return values
 }
 

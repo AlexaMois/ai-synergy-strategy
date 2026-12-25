@@ -84,3 +84,23 @@ assert.match(records.at(-1)['14'], /Предпочтительный мессе�
 assert.equal(records.at(-1)['45'], '6')
 assert.equal(notices.at(-1).formName, 'НейроТендеролог · заявка на тестирование')
 console.log('PASS: 27 commercial routes, duplicate, test_mode, legacy, invalid offer and tender trial; no live requests')
+
+const diagnostic = {
+  process: 'GEO', manualActions: ['1'], processDescription: 'Manual input', participants: 1,
+  frequency: '1', hoursPerWeek: 1, losses: ['1'], consequences: 'Delay', systems: ['1'],
+  aiUsage: '1', dataStorage: '1', goal: 'Reduce delay', successCriteria: 'One hour',
+  urgency: '1', budget: '1', decisionMaker: '1', readyForCall: '1', companyName: 'CI',
+  industry: 'Test', city: 'Test', teamSize: '1', name: 'CI Mock', position: 'QA',
+  phone: '+70000000000', wantsDraft: '1', consent: true, trafficSource: 'perplexity',
+}
+for (const test_mode of [true, false]) {
+  const result = await handleRequest({
+    path: '/diagnostic', rawBody: JSON.stringify({ ...diagnostic, test_mode }),
+    headers: { 'x-forwarded-for': '192.0.2.111' },
+  })
+  assert.equal(result.statusCode, 200)
+  assert.equal(records.at(-1)['52'], test_mode || undefined)
+  assert.equal(records.at(-1)['41'], '1')
+  assert.deepEqual(records.at(-1)['51'], ['2'])
+}
+console.log('PASS diagnostic: test flag, source and type')
