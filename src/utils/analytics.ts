@@ -322,7 +322,7 @@ export function getLeadAttribution() {
     return {};
   }
 }
-function acquisitionParams() {
+function acquisitionParams(): { traffic_source?: string; ai_assistant?: string } {
   const source = getLeadAttribution().trafficSource;
   return source ? { traffic_source: source, ...(AI_TRAFFIC_SOURCES.some(item => item === source) ? { ai_assistant: source } : {}) } : {};
 }
