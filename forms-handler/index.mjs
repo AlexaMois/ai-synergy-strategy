@@ -18,6 +18,8 @@ const BPIUM_BASE = (process.env.BPIUM_BASE_URL || 'https://neiroresheniyasandra.
 const BPIUM_LOGIN = process.env.BPIUM_LOGIN ?? ''
 const BPIUM_PASSWORD = process.env.BPIUM_PASSWORD ?? ''
 const CATALOG_ID = process.env.BPIUM_CATALOG_ID ?? '81'
+// Optional dedicated CRM text field; set only after verifying the schema in catalog 81.
+const TRAFFIC_SOURCE_FIELD = process.env.BPIUM_TRAFFIC_SOURCE_FIELD ?? ''
 
 // Уведомления: готовый API НейроСекретаря (он сам доставляет сообщение в MAX).
 const NOTIFY_URL =
@@ -227,7 +229,7 @@ const ShortLeadSchema = z.object({
   licensePlan: z.enum(['license', 'plus', 'managed']).optional(),
   sourcePath: z.string().trim().max(300).optional(),
   entryPath: z.string().regex(/^\/[a-z0-9/._-]{0,299}$/).optional().catch(undefined),
-  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct']).optional().catch(undefined),
+  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct', 'paid', 'chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'deepseek', 'grok', 'qwen', 'mistral', 'alice']).optional().catch(undefined),
   name: str(150),
   phone: z.string().trim().min(6).max(30),
   email: z.string().trim().email().max(200).optional().or(z.literal('')),
@@ -242,6 +244,8 @@ const ShortLeadSchema = z.object({
 })
 
 const DiagnosticSchema = z.object({
+  entryPath: z.string().regex(/^\/[a-z0-9/._-]{0,299}$/).optional().catch(undefined),
+  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct', 'paid', 'chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'deepseek', 'grok', 'qwen', 'mistral', 'alice']).optional().catch(undefined),
   process: str(500),
   manualActions: ids,
   processDescription: str(3000),
@@ -339,6 +343,7 @@ function shortLeadValues(d) {
   if (d.entryPath || d.trafficSource) {
     values['14'] = [values['14'], d.entryPath && `Страница входа: ${d.entryPath}`, d.trafficSource && `Канал привлечения: ${d.trafficSource}`].filter(Boolean).join('\n\n')
   }
+  if (TRAFFIC_SOURCE_FIELD && d.trafficSource && !Object.hasOwn(values, TRAFFIC_SOURCE_FIELD)) values[TRAFFIC_SOURCE_FIELD] = d.trafficSource
   values['intake_next_action'] = values['47']
   if (d.test_mode) values['52'] = true
   return values
@@ -379,7 +384,8 @@ function diagnosticValues(d) {
   if (d.email) values['5'] = [{ contact: d.email }]
   if (d.website) values['11'] = [{ contact: d.website }]
   if (d.companyOwner) values['30'] = d.companyOwner
-  if (d.notes) values['28'] = d.notes
+  if (d.notes || d.entryPath || d.trafficSource) values['28'] = [d.notes, d.entryPath && `Страница входа: ${d.entryPath}`, d.trafficSource && `Канал привлечения: ${d.trafficSource}`].filter(Boolean).join('\n\n')
+  if (TRAFFIC_SOURCE_FIELD && d.trafficSource && !Object.hasOwn(values, TRAFFIC_SOURCE_FIELD)) values[TRAFFIC_SOURCE_FIELD] = d.trafficSource
   return values
 }
 
