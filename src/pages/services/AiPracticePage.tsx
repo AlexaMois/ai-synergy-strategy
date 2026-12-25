@@ -5,11 +5,12 @@ import Footer from "@/components/Footer";
 import { submitForm } from "@/lib/formsClient";
 import "./ai-practice.css";
 
-const COURSE = "NR-COURSE-2026-12-14";
+const COURSE = "NR-COURSE-NEXT";
 const PATH = "/services/ai-practice";
-const DEADLINE = Date.parse("2026-12-14T18:30:00+07:00");
 const TITLE = "Искусственный интеллект: от первого запроса до собственного цифрового помощника";
-const FORM_NAME = "Обучение · предварительная бронь 14 декабря 2026";
+const FORM_NAME = "Обучение · предварительная запись на следующий поток";
+const NEXT_STREAM = "Открыта предварительная запись на следующий поток. Даты обучения будут объявлены дополнительно.";
+const PRICE = "19 990 ₽";
 
 const channels: Record<string, string> = {
   max: "MAX", vk: "ВКонтакте", college: "Техникум", opora: "ОПОРА РОССИИ",
@@ -23,14 +24,14 @@ const outcomes = [
   ["ИИ-агент «Промпт-инженер»", "Готовый помощник для формулирования и улучшения запросов, с настройкой в пределах возможностей выбранного сервиса и тарифа."],
   ["Паспорт цифрового рабочего места", "Заполните документ с задачами, функциями, знаниями и правилами работы помощника."],
   ["Персональный цифровой помощник", "Самостоятельно настроите помощника по паспорту под свою профессию и проверите его на конкретной задаче."],
-  ["Практические инструкции и общий чат", "Материалы курса и разбор профессиональных задач с 14 по 22 декабря."],
+  ["Практические инструкции и общий чат", "Материалы курса и разбор профессиональных задач."],
 ];
 const lessons = [
-  ["14", "Понедельник", "ИИ как рабочий инструмент", "Выбор сервиса, настройка аккаунта, постановка задач. Первая рабочая задача и агент «Промпт-инженер»."],
-  ["15", "Вторник", "Проверка информации и безопасность", "Проверка ответов по первоисточникам, выявление ошибок, защита данных."],
-  ["16", "Среда", "Поиск, исследования, таблицы и расчёты", "Сравнительная таблица и проверенный аналитический вывод."],
-  ["21", "Понедельник", "Тексты, деловая переписка и документы", "Подготовка рабочего документа и проверка его содержания по исходным данным."],
-  ["22", "Вторник", "Визуализация и цифровой помощник", "Презентация, заполнение паспорта и настройка персонального помощника."],
+  ["01", "ИИ как рабочий инструмент", "Выбор сервиса, настройка аккаунта, постановка задач. Первая рабочая задача и агент «Промпт-инженер»."],
+  ["02", "Проверка информации и безопасность", "Проверка ответов по первоисточникам, выявление ошибок, защита данных."],
+  ["03", "Поиск, исследования, таблицы и расчёты", "Сравнительная таблица и проверенный аналитический вывод."],
+  ["04", "Тексты, деловая переписка и документы", "Подготовка рабочего документа и проверка его содержания по исходным данным."],
+  ["05", "Визуализация и цифровой помощник", "Презентация, заполнение паспорта и настройка персонального помощника."],
 ];
 
 function BookingForm() {
@@ -50,10 +51,6 @@ function BookingForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (active.current || status === "sent") return;
-    if (Date.now() >= DEADLINE) {
-      setError("Приём заявок на этот поток завершён.");
-      return;
-    }
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
     const rawPhone = String(data.get("phone") ?? "").trim();
@@ -70,8 +67,9 @@ function BookingForm() {
     const channelKey = new URLSearchParams(window.location.search).get("utm_source")?.toLowerCase() || "";
     const channel = Object.prototype.hasOwnProperty.call(channels, channelKey) ? channels[channelKey] : "";
     const request = [
-      COURSE, TITLE, "Поток 14–22 декабря 2026. Цена 19 990 ₽. Запрос предварительной брони.",
-      "Подтвердить наличие места или включить в лист ожидания. Оплату согласовать отдельно.",
+      COURSE, TITLE, NEXT_STREAM,
+      "Интерес к следующему потоку. Цена полного курса " + PRICE + ".",
+      "Количество мест, состав преподавателей, расписание и время занятий уточняются. Оплату согласовать отдельно.",
       profession ? "Профессия или должность: " + profession : "",
       task ? "Рабочая задача: " + task : "",
       channel ? "Рекламный канал: " + channel : "",
@@ -100,9 +98,9 @@ function BookingForm() {
 
   if (status === "sent") return (
     <div className="ap-confirmation" role="status">
-      <h3 ref={confirmationHeading} tabIndex={-1}>Заявка на бронирование принята</h3>
+      <h3 ref={confirmationHeading} tabIndex={-1}>Заявка на следующий поток принята</h3>
       <p>Номер заявки: {recordId}.</p>
-      <p>Организатор свяжется с вами, подтвердит наличие места и сообщит порядок оплаты. При полной группе предложит лист ожидания.</p>
+      <p>Организатор свяжется с вами, когда будут объявлены даты, и сообщит порядок оплаты.</p>
     </div>
   );
 
@@ -128,8 +126,8 @@ function BookingForm() {
       </div>
       <p className="ap-note"><Link to="/legal/consent" target="_blank" rel="noopener noreferrer">Текст согласия на обработку персональных данных</Link></p>
       {error && <p className="ap-error" role="alert">{error}</p>}
-      <PillButton type="submit" disabled={status === "sending"}>{status === "sending" ? "Отправляем заявку…" : "Забронировать место"}</PillButton>
-      <p className="ap-note">Предварительное бронирование без оплаты.</p>
+      <PillButton type="submit" disabled={status === "sending"}>{status === "sending" ? "Отправляем заявку…" : "Записаться на следующий поток"}</PillButton>
+      <p className="ap-note">Предварительная запись без оплаты.</p>
     </form>
   );
 }
@@ -154,13 +152,6 @@ function WinterSnow() {
 }
 
 export default function AiPracticePage() {
-  const [closed, setClosed] = useState(() => Date.now() >= DEADLINE);
-  useEffect(() => {
-    const check = () => setClosed(Date.now() >= DEADLINE);
-    const timer = window.setInterval(check, 60000);
-    window.addEventListener("focus", check);
-    return () => { window.clearInterval(timer); window.removeEventListener("focus", check); };
-  }, []);
   return <>
     <main className="ai-practice">
       <nav className="ap-crumb" aria-label="Хлебные крошки"><Link to="/">Главная</Link><span aria-hidden="true"> · </span><Link to="/services/digital-tools-program">Обучение</Link><span aria-hidden="true"> · </span><span aria-current="page">Практический курс</span></nav>
@@ -168,46 +159,46 @@ export default function AiPracticePage() {
         <WinterSnow />
         <div className="ap-hero-layout">
           <div className="ap-hero-copy">
-            <p className="ap-tag">Очный декабрьский курс · Красноярск</p>
+            <p className="ap-tag">Очный курс · Красноярск</p>
             <h1 id="ap-title" aria-label={TITLE}><span className="ap-hatted">И</span>скусственный интеллект: от первого запроса до <span className="ap-title-accent">собственного цифрового помощника</span></h1>
             <p className="ap-intro">Пять практических занятий в компьютерном классе. Освойте ИИ и создайте цифрового помощника под свою профессию.</p>
-            {closed ? <p className="ap-hero-note">Приём заявок на этот поток завершён.</p> : <>
-              <PillButton href="#booking">Забронировать место</PillButton>
-              <p className="ap-hero-note">Предварительное бронирование без оплаты</p>
-            </>}
+            <p className="ap-hero-note">{NEXT_STREAM}</p>
+            <PillButton href="#booking">Записаться на следующий поток</PillButton>
           </div>
           <WinterCrystal />
         </div>
         <div className="ap-facts">
-          <div><b>19 990 ₽</b><span>Полный курс</span></div>
-          <div><b>12</b><span>Мест для взрослых</span></div>
-          <div><b>14–22</b><span>Декабря 2026 года</span></div>
+          <div><b>{PRICE}</b><span>Полный курс</span></div>
+          <div><b>5</b><span>Практических занятий</span></div>
+          <div><b>Даты</b><span>Будут объявлены дополнительно</span></div>
           <div><b>20</b><span>Академических часов</span></div>
         </div>
       </section>
       <section className="ap-section ap-two" aria-labelledby="ap-results">
-        <div className="ap-results-heading"><div><p className="ap-kicker">Практический результат</p><h2 id="ap-results">Что вы получите к <span className="ap-hatted">22</span> декабря</h2></div><p>Рабочие инструменты и навыки, которые останутся у вас после курса.</p></div>
+        <div className="ap-results-heading"><div><p className="ap-kicker">Практический результат</p><h2 id="ap-results">Что вы получите по итогам курса</h2></div><p>Рабочие инструменты и навыки, которые останутся у вас после курса.</p></div>
         <div className="ap-items">{outcomes.map(([title, detail]) => <div key={title}><strong>{title}</strong><p>{detail}</p></div>)}</div>
       </section>
       <section className="ap-section ap-two" aria-labelledby="ap-program">
-        <div><h2 id="ap-program">Программа пяти занятий</h2><p>18:30–21:45 по красноярскому времени. В каждом занятии 4 академических часа и 15 минут перерыва.</p></div>
-        <ol className="ap-lessons">{lessons.map(([day, weekday, title, detail]) => <li key={day}>
-          <div><time dateTime={"2026-12-" + day}>{day} дек.</time><span>{weekday}</span></div>
+        <div><h2 id="ap-program">Программа пяти занятий</h2><p>Занятия обозначены порядковыми номерами. Расписание и время занятий уточняются.</p></div>
+        <ol className="ap-lessons">{lessons.map(([number, title, detail]) => <li key={number}>
+          <div><span>Занятие {number}</span></div>
           <div><strong>{title}</strong><p>{detail}</p></div>
         </li>)}</ol>
       </section>
       <section className="ap-section ap-two" aria-labelledby="ap-format">
         <h2 id="ap-format">Как проходит обучение</h2>
         <div><p>Преподаватель показывает рабочий сценарий. Каждый участник выполняет задания за компьютером в собственном аккаунте. Подходит для освоения с нуля и для тех, кто уже использует ИИ.</p>
-          <p><strong>Преподаватель:</strong> Татьяна Матчина.<br /><strong>Место:</strong> компьютерный класс техникума, Красноярск, ул. Аэровокзальная, 2И.<br /><strong>Итоговый документ:</strong> сертификат.</p>
+          <p>Количество мест, состав преподавателей, место проведения, расписание и время занятий уточняются.</p>
           <p>При пропуске занятия материалы и задание передаются в общем чате для самостоятельной отработки. Возможные расходы на подписку уточняются до оплаты курса.</p>
         </div>
       </section>
       <section className="ap-booking" id="booking" aria-labelledby="ap-booking-title">
-        <div><h2 id="ap-booking-title">{closed ? "Набор завершён" : "Забронируйте место"}</h2><p className="ap-price">19 990 ₽</p>
-          {closed ? <p>Приём заявок на декабрьский поток завершён.</p> : <><p>Оставьте контакты для предварительного бронирования. Организатор свяжется с вами, подтвердит наличие места и сообщит порядок оплаты.</p><p><strong>12 мест · Старт 14 декабря</strong></p><p className="ap-note">Окончательное участие подтверждается после оплаты.</p></>}
+        <div><h2 id="ap-booking-title">Предварительная запись</h2><p className="ap-price">{PRICE}</p>
+          <p>{NEXT_STREAM}</p>
+          <p>Оставьте контакты. Организатор свяжется с вами и сообщит даты, условия участия и порядок оплаты.</p>
+          <p className="ap-note">Окончательное участие подтверждается после оплаты.</p>
         </div>
-        {!closed && <BookingForm />}
+        <BookingForm />
       </section>
     </main>
     <Footer showContact={false} />
