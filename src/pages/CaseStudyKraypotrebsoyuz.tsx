@@ -29,9 +29,7 @@ const CaseStudyKraypotrebsoyuz = () => {
         "headline": "Крайпотребсоюз: аудит и экономия на ИТ-инфраструктуре",
         "description": "Аудит процессов и выбор цифровой архитектуры. 1,3 млн ₽ предотвращённых капитальных расходов на серверное оборудование",
         "author": {
-          "@type": "Person",
-          "name": "Александра Моисеева",
-          "url": "https://aleksamois.ru/"
+          "@id": "https://aleksamois.ru/#person"
         },
         "publisher": { "@id": "https://aleksamois.ru/#organization" },
         "dateModified": "2025-12-26",

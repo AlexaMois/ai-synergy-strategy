@@ -52,7 +52,7 @@ export const caseStudies: CaseStudy[] = [
     id: "production-doc-search", client: "Производственная компания", industry: "Производство",
     problem: "Станок простаивает, пока сотрудник ищет нужную инструкцию?",
     solution: "Создали поиск по технической документации. Сотрудник получает доступ через QR-код и находит информацию по рабочему запросу.",
-    images: [], results: [{ value: "3 секунды", label: "Ответ на технический запрос", confirmation: "Время ответа, опубликованное в существующем подробном кейсе." }],
+    images: [], results: [{ value: "Поиск", label: "Ответ на технический запрос", confirmation: "Время ответа, опубликованное в существующем подробном кейсе." }],
     problems: ["documents", "manual"], visibility: "public", link: "/cases/production-doc-search",
     linkLabel: "Посмотреть, как это работает",
   },

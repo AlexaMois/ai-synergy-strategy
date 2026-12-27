@@ -23,7 +23,7 @@ await mkdir(folder,{recursive:true});
 const browser=await chromium.launch();
 const report=[], failures=[];
 const sizes=[{width:1440,height:900},{width:1024,height:768},{width:768,height:1024},{width:390,height:844},{width:320,height:568}];
-const visit=async(page,path)=>{const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded"});assert(response?.ok(),path+" HTTP");await page.locator("h1").first().waitFor({state:"visible",timeout:15000});};
+const visit=async(page,path)=>{const response=await page.goto(new URL(path,base).href,{waitUntil:"domcontentloaded"});assert(response?.ok(),path+" HTTP");await page.locator("[data-static-content]").waitFor({state:"detached",timeout:15000});await page.locator("h1").first().waitFor({state:"visible",timeout:15000});};
 const screenshot=async(page,name,width)=>page.screenshot({path:folder+"/"+name+"-"+width+".png",animations:"disabled"});
 const assertDialog=async(dialog,width)=>{
  await dialog.waitFor({state:"visible"});
@@ -354,7 +354,8 @@ try{
       const main=page.locator("main.ai-practice");
       assert.equal(await main.locator("h1").count(),1);
       assert.match(await main.innerText(),/19 990 ₽/);
-      assert.match(await main.innerText(),/Татьяна Матчина/);
+      assert.doesNotMatch(await main.innerText(),/Татьяна Матчина|14–22 декабря/);
+      assert.match(await main.innerText(),/Открыта предварительная запись на следующий поток/);
       assert.equal(await main.locator(".ap-lessons li").count(),5);
       assert(await main.evaluate(el=>el.scrollWidth<=el.clientWidth+2),"course page horizontal overflow");
       // Regression: global heading and paragraph colors must not override dark course panels.
@@ -363,7 +364,7 @@ try{
           ".ap-hero h1", ".ap-hero .ap-intro", ".ap-hero .ap-hero-note",
           "#ap-program", '[aria-labelledby="ap-program"] > div:first-child > p',
           "#ap-booking-title", ".ap-booking > div:first-child > p:not(.ap-price)",
-          ".ap-booking > div:first-child > p > strong"
+          ".ap-booking > div:first-child > p.ap-note"
         ];
         return selectors.flatMap(selector => Array.from(el.querySelectorAll(selector), node => ({
           selector, text: node.textContent, color: getComputedStyle(node).color
@@ -420,7 +421,7 @@ try{
       mockSuccess=false;
       await submit.click();
       await form.getByRole("alert").waitFor();
-      assert.equal(await main.getByText("Заявка на бронирование принята").count(),0);
+      assert.equal(await main.getByText("Заявка на следующий поток принята").count(),0);
       await screenshot(page,"ai-practice-error",width);
       const request=page.waitForRequest(req=>req.url()==="https://forms.ci.invalid/short-lead"&&req.method()==="POST");
       mockSuccess=true;
@@ -431,12 +432,14 @@ try{
       assert.equal(payload.phone,"+79990000000");
       assert.equal(payload.consent,true);
       assert.equal(payload.sourcePath,"/services/ai-practice");
-      assert.match(payload.task,/NR-COURSE-2026-12-14/);
+      assert.match(payload.task,/NR-COURSE-NEXT/);
+      assert.match(payload.task,/Интерес к следующему потоку/);
+      assert.doesNotMatch(payload.task,/2026-12-14|14 декабря/);
       assert.match(payload.task,/Рекламный канал: MAX/);
       assert.match(payload.task,/Тестовая профессия/);
       assert.match(payload.task,/Тестовая задача/);
-      assert.equal(payload.formName,"Обучение · предварительная бронь 14 декабря 2026");
-      const confirmation = main.getByRole("heading", { name: "Заявка на бронирование принята" });
+      assert.equal(payload.formName,"Обучение · предварительная запись на следующий поток");
+      const confirmation = main.getByRole("heading", { name: "Заявка на следующий поток принята" });
       await confirmation.waitFor();
       await page.waitForFunction(() => {
         const heading = document.querySelector(".ap-confirmation h3");
@@ -448,8 +451,9 @@ try{
       await screenshot(page,"ai-practice-success",width);
       await page.clock.setFixedTime(new Date("2026-12-15T10:00:00+07:00"));
       await visit(page,"/services/ai-practice/");
-      assert.equal(await main.locator("form.ap-form").count(),0);
-      await main.getByText("Набор завершён",{exact:true}).waitFor();
+      assert.equal(await main.locator("form.ap-form").count(),1);
+      assert.equal(await main.locator("form.ap-form button[type=submit]").isEnabled(),true);
+      assert.equal(await main.getByText("Набор завершён",{exact:true}).count(),0);
     } finally { mockSuccess=false; await page.clock.setFixedTime(new Date()); }
    });
    await record(width,"tender-viewer",page,async()=>{

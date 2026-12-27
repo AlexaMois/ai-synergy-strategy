@@ -36,7 +36,7 @@ const FAQTeaser = ({ items, title = "Частые вопросы", showAllLink =
               <AccordionTrigger className="bt-faq-trigger">
                 {item.question}
               </AccordionTrigger>
-              <AccordionContent className="bt-faq-answer whitespace-pre-line">
+              <AccordionContent forceMount className="data-[state=closed]:hidden bt-faq-answer whitespace-pre-line">
                 {item.answer}
               </AccordionContent>
             </AccordionItem>

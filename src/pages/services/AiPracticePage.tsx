@@ -69,7 +69,7 @@ function BookingForm() {
     const request = [
       COURSE, TITLE, NEXT_STREAM,
       "Интерес к следующему потоку. Цена полного курса " + PRICE + ".",
-      "Количество мест, состав преподавателей, расписание и время занятий уточняются. Оплату согласовать отдельно.",
+
       profession ? "Профессия или должность: " + profession : "",
       task ? "Рабочая задача: " + task : "",
       channel ? "Рекламный канал: " + channel : "",
@@ -175,7 +175,7 @@ export default function AiPracticePage() {
         </div>
       </section>
       <section className="ap-section ap-two" aria-labelledby="ap-results">
-        <div className="ap-results-heading"><div><p className="ap-kicker">Практический результат</p><h2 id="ap-results">Что вы получите по итогам курса</h2></div><p>Рабочие инструменты и навыки, которые останутся у вас после курса.</p></div>
+        <div className="ap-results-heading"><div><p className="ap-kicker">Практический результат</p><h2 id="ap-results">Что вы получите по итогам <span className="ap-hatted">курса</span></h2></div><p>Рабочие инструменты и навыки, которые останутся у вас после курса.</p></div>
         <div className="ap-items">{outcomes.map(([title, detail]) => <div key={title}><strong>{title}</strong><p>{detail}</p></div>)}</div>
       </section>
       <section className="ap-section ap-two" aria-labelledby="ap-program">
@@ -188,7 +188,7 @@ export default function AiPracticePage() {
       <section className="ap-section ap-two" aria-labelledby="ap-format">
         <h2 id="ap-format">Как проходит обучение</h2>
         <div><p>Преподаватель показывает рабочий сценарий. Каждый участник выполняет задания за компьютером в собственном аккаунте. Подходит для освоения с нуля и для тех, кто уже использует ИИ.</p>
-          <p>Количество мест, состав преподавателей, место проведения, расписание и время занятий уточняются.</p>
+
           <p>При пропуске занятия материалы и задание передаются в общем чате для самостоятельной отработки. Возможные расходы на подписку уточняются до оплаты курса.</p>
         </div>
       </section>

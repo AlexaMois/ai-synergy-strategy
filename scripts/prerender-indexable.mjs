@@ -53,7 +53,7 @@ try {
       const text = clone.textContent.trim();
       const heading = clone.querySelector("h1")?.textContent.trim();
       const markup = clone.tagName === "MAIN" ? clone.outerHTML : "<main>" + clone.innerHTML + "</main>";
-      const schema = [...document.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent));
+      const schema = [...document.querySelectorAll('script[type="application/ld+json"]:not(#seo-entity-graph)')].map(node => JSON.parse(node.textContent));
       return { markup, textLength: text.length, heading, schema };
     }, { origin, canonicalPaths });
     if (!data.heading || data.textLength < 100) throw new Error("Missing rendered content: " + route);

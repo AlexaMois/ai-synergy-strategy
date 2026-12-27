@@ -34,14 +34,13 @@ const stats: Array<{
   sub?: string;
   decimals?: number;
 }> = [
-  { value: 360, suffix: "", label: "консультаций" },
-  { value: 40, suffix: "", label: "внедрённых проектов", sub: "решения, которые дошли до рабочего применения" },
   { value: 7, suffix: "", label: "городов", sub: "работаю онлайн по России" },
   { value: 10, suffix: "", label: "отраслей" },
-  { value: 4, suffix: "+", label: "года практики в ИИ", sub: "прикладные проекты в бизнесе" },
-  { value: 80, suffix: "%", label: "клиентов приходят по рекомендации" },
-  { value: 85, suffix: "%", label: "клиентов возвращаются" },
-  { value: 3, suffix: "", label: "месяца – средняя окупаемость решений" },
+  { value: 1.7, decimals: 1, suffix: "", label: "млн ₽ за квартал", sub: "экономия по всему проекту АкТрансСервиса" },
+  { value: 1.3, decimals: 1, suffix: "", label: "млн ₽ на серверах", sub: "Крайпотребсоюз избежал расходов на закупку" },
+  { value: 0, suffix: "%", label: "потерянных заявок", sub: "Грузовой Экспресс после внедрения" },
+  { value: 9, suffix: "–12", label: "часов в неделю", sub: "экономия команды Грузового Экспресса" },
+  { value: 3, suffix: "", label: "сотрудника", sub: "в команде Грузового Экспресса" },
 ];
 
 /**
@@ -179,17 +178,17 @@ const HomePreview = () => {
                   Компания в цифрах
                 </p>
                 <div className="font-iriska font-bold text-accent leading-none mb-4 text-[7rem] md:text-[12rem]">
-                  <AnimatedNumber value={360} suffix="" />
+                  <AnimatedNumber value={4} suffix="+" />
                 </div>
                 <p className="text-2xl md:text-3xl font-bold text-foreground mb-3 leading-tight">
-                  консультаций
+                  года практики в ИИ
                 </p>
                 <p className="text-sm md:text-base text-muted-foreground max-w-md">
-                  Консультации по бизнес-процессам и цифровым решениям за 4+ года практики в ИИ.
+                  Консультации по бизнес-процессам и цифровым решениям.
                 </p>
               </div>
               <div className="md:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-px bg-border rounded-2xl overflow-hidden shadow-card">
-                {stats.slice(1).map(({ value, suffix, label, decimals, sub }) => (
+                {stats.map(({ value, suffix, label, decimals, sub }) => (
                   <div key={label} className="bg-[#F2F2F2] p-3.5 md:p-6 flex items-center gap-3.5 md:gap-5">
                     <div className="font-iriska font-bold text-accent leading-[0.85] shrink-0 text-4xl md:text-6xl">
                       <AnimatedNumber value={value} suffix={suffix} decimals={decimals ?? 0} />
@@ -206,10 +205,10 @@ const HomePreview = () => {
                 ))}
                 <div className="bg-[#07536A] text-white p-5 md:p-7 flex flex-col justify-center">
                   <div className="font-iriska text-2xl md:text-4xl leading-tight mb-2">
-                    Клиенты возвращаются за следующим этапом
+                    Развитие проекта
                   </div>
                   <p className="text-xs md:text-sm !text-white leading-snug">
-                    Большинство клиентов продолжают работу после первого проекта: новые цифровые инструменты, развитие и автоматизация процессов.
+                    После первого проекта можно расширить набор цифровых инструментов и автоматизировать другие процессы.
                   </p>
                 </div>
               </div>

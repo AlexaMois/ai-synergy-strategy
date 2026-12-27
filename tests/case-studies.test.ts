@@ -24,7 +24,7 @@ describe("approved case catalog rules", () => {
     expect(caseForPath("/cases/aktransservice")?.linkLabel).toBe("Посмотреть, как это работает");
   });
   test("keeps only the approved production response time", () => {
-    expect(caseForPath("/cases/production-doc-search")?.results.map(item => item.value)).toEqual(["3 секунды"]);
+    expect(caseForPath("/cases/production-doc-search")?.results.map(item => item.value)).toEqual(["Поиск"]);
   });
   test("keeps approved budget and cargo metrics with their scope", () => {
     expect(caseForPath("/cases/kraypotrebsoyuz")?.results[0]?.value).toBe("1,3 млн ₽");

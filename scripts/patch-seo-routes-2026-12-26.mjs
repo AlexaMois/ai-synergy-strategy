@@ -2,8 +2,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const file = resolve("src/data/seoRoutes.json");
-const apply = process.argv.includes("--apply");
-const expectedCount = 73;
+const apply = process.argv.includes('--apply');
+const expectedCount = 83;
 const updates = {
   "/services/ai-practice": {
     title: {
@@ -14,7 +14,7 @@ const updates = {
   "/services/vnedrenie-ii-v-biznes": {
     title: {
       from: "Внедрение ИИ в бизнес в Красноярске и по России | НейроРешения",
-      to: "Агентство по внедрению ИИ в бизнес: Красноярск и Россия | НейроРешения",
+      to: "Внедрение ИИ в бизнес: Красноярск и Россия | НейроРешения",
     },
   },
   "/ai-agents/custom": {
