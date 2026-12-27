@@ -49,6 +49,12 @@ try {
       await page.locator("footer details").filter({ hasText: "Настройки файлов браузера" }).waitFor();
       const testNotice = page.getByRole("complementary", { name: "Аналитика сайта" });
       if (url === base + "/") {
+        await page.locator("footer").getByRole("link", { name: "Цены", exact: true }).click();
+        await page.waitForURL("**/pricing*");
+        await page.reload();
+        await page.waitForLoadState("networkidle");
+        assert.equal(await page.evaluate(() => JSON.parse(localStorage.cookie_consent).consent.analytics), true);
+        assert.equal(await page.evaluate(() => sessionStorage.nr_internal_test), "1");
         await page.evaluate(() => window.loadAnalytics());
         assert.equal(await page.evaluate(() => window.ym), undefined);
       } else {
