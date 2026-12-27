@@ -3,13 +3,9 @@ import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 const Trust = () => {
   const { ref, isVisible } = useIntersectionObserver({ threshold: 0.3 });
   const facts = [
-    "360 разборов бизнес-процессов",
-    "40 внедрённых проектов",
     "7 городов",
     "10 отраслей",
     "4+ года практики в ИИ",
-    "80% клиентов приходят по рекомендации",
-    "85% клиентов возвращаются",
     
     "Резидент IT-Парк Казань",
     "Резидент КРИТБИ",

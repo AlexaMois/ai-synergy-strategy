@@ -58,7 +58,7 @@ const publications2: Publication[] = [
   { id: 19, source: 'ОПОРА РОССИИ', title: 'Красноярские предприниматели приняли участие в Альфа-Конфе', url: 'https://opora.ru/news/regions/krasnoyarskie-predprinimateli-prinyali-uchastie-v-alfa-konfe/', type: 'read', logo: logoOpora, alt: 'Публикация об Альфа-Конфе', ariaLabel: 'Открыть публикацию об Альфа-Конфе' },
   
   { id: 20, source: 'Панорама', title: 'От кисти к коду: трансформация роли художника в эпоху нейросетей', url: 'https://panor.ru/articles/ot-kisti-k-kodu-transformatsiya-roli-khudozhnika-v-epokhu-neyrosetey/118181.html#', type: 'read', logo: logoPanorama, alt: 'Статья о трансформации творческих профессий', ariaLabel: 'Открыть статью о трансформации творческих профессий' },
-  { id: 23, source: 'Деловой Квартал', title: 'AI-агентство НейроРешения — Wiki', url: 'https://krasnoyarsk.dk.ru/wiki/ai-agentstvo-neyroresheniya', type: 'read', logo: logoDelovoyKvartal, alt: 'Профиль НейроРешения в ДК', ariaLabel: 'Открыть профиль НейроРешения' },
+  { id: 23, source: 'Деловой Квартал', title: 'НейроРешения в справочнике', url: 'https://krasnoyarsk.dk.ru/wiki/ai-agentstvo-neyroresheniya', type: 'read', logo: logoDelovoyKvartal, alt: 'Профиль НейроРешения в ДК', ariaLabel: 'Открыть профиль НейроРешения' },
   { id: 24, source: 'Зарплата.ру', title: 'Новые возможности AI для рекрутинга', url: 'https://krasnoyarsk.dk.ru/news/237229366', type: 'read', logo: logoZarplata, alt: 'Новости бизнеса', ariaLabel: 'Открыть новости бизнеса' },
   { id: 25, source: 'Битех24', title: 'Практика внедрения ИИ в компаниях', url: 'https://krasnoyarsk.dk.ru/news/237222687', type: 'read', logo: logoBiteh, alt: 'Публикация о развитии ИИ', ariaLabel: 'Открыть публикацию о развитии ИИ' },
 ];

@@ -102,9 +102,30 @@ if (process.argv.includes("--prerendered")) {
     }
   }
   assert.ok(digital.includes('href="/cases/aktransservice/"') && digital.includes("1,7 млн ₽"));
-  const homeGraph = [...read("/").matchAll(/<script type="application\/ld\+json" data-static-schema>([\s\S]*?)<\/script>/g)]
+  const homeGraph = [...read("/").matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap(([, value]) => { const data = JSON.parse(value); return data["@graph"] ?? [data]; });
   const businesses = homeGraph.filter(item => ["Organization", "LocalBusiness"].includes(item["@type"]));
+  for (const [route, meta] of Object.entries(m.pages)) {
+    if (meta.robots.includes("noindex")) continue;
+    const html = read(route);
+    const nodes = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .flatMap(([, value]) => {
+        const data = JSON.parse(value);
+        return data["@graph"] ?? [data];
+      });
+    for (const type of ["Organization", "Person", "WebSite"]) {
+      assert.equal(nodes.filter(node => node["@type"] === type).length, 1, route + " " + type);
+    }
+    for (const post of nodes.filter(node => node["@type"] === "BlogPosting")) {
+      assert.equal(post.publisher["@id"], m.origin + "/#organization", route);
+      assert.equal(post.author["@id"], m.origin + "/#person", route);
+    }
+    if (route === "/services/ai-practice") {
+      assert.ok(html.includes("Открыта предварительная запись на следующий поток."));
+      assert.doesNotMatch(html, /14–22 декабря|12 мест/);
+    }
+    if (route === "/mini-agents") assert.ok(html.includes("Как купить"));
+  }
   assert.equal(businesses.length, 1, "single company on homepage");
   assert.equal(businesses[0].name, "НейроРешения");
   assert.equal(businesses[0].address.addressLocality, "Красноярск");
@@ -143,7 +164,7 @@ if (process.argv.includes("--prerendered")) {
   }
   for (const [slug, example, result, offer] of [
     ["transportnoy-kompanii", "cargo-express", "9–12 часов", "automation-process"],
-    ["proizvodstva", "production-doc-search", "3 секунды", "product-knowledge-management"],
+    ["proizvodstva", "production-doc-search", "Поиск по технической документации", "product-knowledge-management"],
   ]) {
     const route = "/services/avtomatizaciya-" + slug;
     const html = read(route);

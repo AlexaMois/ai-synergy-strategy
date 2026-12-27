@@ -117,8 +117,8 @@ const BlogPost = () => {
       "image": articleImage,
       "inLanguage": "ru",
       "wordCount": wordCount,
-      "author": { "@type": "Person", "name": "Александра Моисеева", "url": "https://aleksamois.ru/about" },
-      "publisher": { "@type": "Organization", "name": "НейроРешения", "url": "https://aleksamois.ru" },
+      "author": { "@id": "https://aleksamois.ru/#person" },
+      "publisher": { "@id": "https://aleksamois.ru/#organization" },
       "keywords": post.seo.keywords.join(", ")
     };
 

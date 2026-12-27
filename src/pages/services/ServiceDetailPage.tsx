@@ -18,7 +18,7 @@ const seo: Record<string,{title:string;h1:string;description:string}> = {
   "digital-solution-design": { title:"Проектирование и разработка цифрового решения",h1:"Рабочее цифровое решение для одной задачи бизнеса",description:"Проектирование, интеграции, тестирование, запуск и передача решения. Разработка под процесс от 260 000 ₽." },
   "implementation-support": { title:"Управление и сопровождение цифрового внедрения",h1:"Доведём цифровое внедрение до рабочего результата",description:"Ответственные, этапы, подрядчики, сроки, приёмка и обучение сотрудников. Сопровождение внедрения 89 000–170 000 ₽ в месяц." },
   "digital-tools-support": { title:"Эксплуатация и сопровождение цифровых инструментов",h1:"Работающая система под контролем",description:"Мониторинг обращений, исправления, инструкции и развитие внедрённых решений. Сопровождение 35 000–89 000 ₽ в месяц." },
-  "digital-tools-program": { title:"Обучение команды цифровым инструментам и ИИ",h1:trainingTitle,description:"Корпоративная программа: компактная от 68 000 ₽, практическая 120 000 ₽, персонализированная 160 000 ₽ за группу." },
+  "digital-tools-program": { title:"Обучение сотрудников ИИ: корпоративная программа",h1:"Обучение сотрудников работе с ИИ",description:"Корпоративная программа «Цифровые инструменты для бизнеса»: компактная от 68 000 ₽, практическая 120 000 ₽, персонализированная 160 000 ₽ за группу." },
 };
 const fixed = (price:string)=> !/(от|–|-|\/мес)/.test(price);
 
@@ -63,6 +63,7 @@ const ServiceDetailPage = () => {
                 <div className="min-w-0 md:col-span-8">
                   
                   <h1 className="max-w-4xl text-3xl font-bold leading-tight text-foreground md:text-5xl">{meta.h1}</h1>
+                  {service.slug === "digital-tools-program" && <p className="mt-3 max-w-3xl text-base text-foreground/75">{trainingTitle}</p>}
                   <p className="mt-5 max-w-3xl text-base leading-relaxed text-foreground/75 md:text-lg">{service.subtitle}</p>
                   <div className="mt-7 flex flex-wrap items-center gap-4">
                     <Link to={inquiryHref} onClick={openInquiry} className="bt-cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 font-semibold text-background hover:bg-foreground/85">
@@ -81,7 +82,7 @@ const ServiceDetailPage = () => {
           </section>
 
           {service.slug === "digital-tools-program" && <div className="container mx-auto max-w-7xl px-4 pt-5 md:px-6">
-            <Link to="/services/ai-practice" className="bt-cta-text inline-flex items-center gap-2 font-medium">Очный курс для взрослых, 14–22 декабря 2026 года <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+            <Link to="/services/ai-practice" className="bt-cta-text inline-flex items-center gap-2 font-medium">Очный практический курс ИИ в Красноярске. Открыта предварительная запись на следующий поток. Даты обучения будут объявлены дополнительно. <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
           </div>}
 
           <section className="container mx-auto max-w-7xl px-4 py-14 md:py-20">

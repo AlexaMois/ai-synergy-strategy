@@ -49,9 +49,7 @@ const PillarPage = () => {
             name: data.cluster,
             url: canonicalUrl,
             provider: {
-              "@type": "Person",
-              name: "Александра Моисеева",
-              url: "https://aleksamois.ru/about",
+              "@id": "https://aleksamois.ru/#person",
             },
             areaServed: "RU",
             description: data.seo.description,
