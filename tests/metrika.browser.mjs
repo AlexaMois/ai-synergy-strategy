@@ -11,17 +11,22 @@ const types = { ".html": "text/html", ".js": "application/javascript", ".css": "
 try {
   for (const width of checkWebKit ? [390] : [320, 390, 768, 1024, 1440]) {
     const height = width === 320 ? 568 : 900;
-    const page = await browser.newPage({
+    const options = {
       ...(checkWebKit ? devices["iPhone 13"] : { viewport: { width, height } }),
       reducedMotion: "reduce",
-    });
+    };
     // The production-shaped visitor fixture uses local build files and synthetic counters.
-    await page.addInitScript(() => Object.defineProperty(navigator, "webdriver", {
-      get: () => location.search.includes("automated-test"),
-    }));
+    const visitor = async () => {
+      const tab = await browser.newPage(options);
+      await tab.addInitScript(() => Object.defineProperty(navigator, "webdriver", {
+        get: () => location.search.includes("automated-test"),
+      }));
+      await tab.route("**/*", intercept);
+      return tab;
+    };
     let requests = 0;
     let cloudflareRequests = 0;
-    await page.route("**/*", async route => {
+    const intercept = async route => {
       const url = new URL(route.request().url());
       if (url.hostname === "mc.yandex.ru" && url.pathname === "/metrika/tag.js") {
         requests++;
@@ -42,17 +47,34 @@ try {
       } catch {
         return route.fulfill({ status: 404 });
       }
-    });
+    };
+    let page = await visitor();
     const commands = () => page.evaluate(() => (window.metrikaCalls || []).map(call => call[1]));
-    for (const url of [preview + "/", base + "/?automated-test=1"]) {
+    for (const url of [preview + "/", base + "/?automated-test=1", base + "/?nr_internal_test=1", base + "/"]) {
       await page.goto(url);
       await page.locator("footer details").filter({ hasText: "Настройки файлов браузера" }).waitFor();
       const testNotice = page.getByRole("complementary", { name: "Аналитика сайта" });
-      await testNotice.getByRole("button", { name: "Разрешить аналитику Яндекса" }).click();
+      if (url === base + "/") {
+        await page.locator("footer").getByRole("link", { name: "Цены", exact: true }).click();
+        await page.waitForURL("**/pricing*");
+        await page.reload();
+        await page.waitForLoadState("networkidle");
+        assert.equal(await page.evaluate(() => JSON.parse(localStorage.cookie_consent).consent.analytics), true);
+        assert.equal(await page.evaluate(() => sessionStorage.nr_internal_test), "1");
+        await page.evaluate(() => window.loadAnalytics());
+        assert.equal(await page.evaluate(() => window.ym), undefined);
+      } else {
+        await testNotice.getByRole("button", { name: "Разрешить аналитику Яндекса" }).click();
+      }
       assert.equal(cloudflareRequests, 0);
       assert.equal(requests, 0);
-      await page.evaluate(() => localStorage.removeItem("cookie_consent"));
+      if (!url.includes("nr_internal_test")) await page.evaluate(() => localStorage.removeItem("cookie_consent"));
     }
+    // Install the simulated clock in a fresh visitor context, away from SPA timers.
+    await page.close();
+    assert.equal(requests, 0);
+    assert.equal(cloudflareRequests, 0);
+    page = await visitor();
     await page.clock.install();
     await page.goto(base + "/?utm_source=synthetic&utm_medium=qa&utm_content=qa%40example.invalid&offer=private&yclid=123456");
     await page.waitForFunction(() => document.querySelector("script[data-cf-beacon]") !== null);

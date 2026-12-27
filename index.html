@@ -20,7 +20,14 @@
     
     <!-- Deferred Analytics Loading — только Яндекс.Метрика, запуск строго после согласия на аналитические cookies -->
     <script>
-      var publicAnalytics = location.hostname === "aleksamois.ru" && !navigator.webdriver;
+      function internalTest() {
+        var marked = new URLSearchParams(location.search).has("nr_internal_test");
+        try {
+          if (marked) sessionStorage.setItem("nr_internal_test", "1");
+          return marked || sessionStorage.getItem("nr_internal_test") === "1";
+        } catch (_) { return marked; }
+      }
+      var publicAnalytics = location.hostname === "aleksamois.ru" && !navigator.webdriver && !internalTest();
       var counterActive = false;
       var lastPage = "";
       var metrikaTag = "https://mc.yandex.ru/metrika/tag.js";

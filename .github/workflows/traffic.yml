@@ -1,0 +1,31 @@
+name: Cloudflare daily
+on:
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Дата UTC в формате ГГГГ-ММ-ДД
+        required: false
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tests/cloudflare-daily.mjs
+      - run: node scripts/cloudflare-daily.mjs "$REPORT_DAY"
+        env:
+          REPORT_DAY: ${{ inputs.day }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: traffic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: traffic/
+          retention-days: 90
+          if-no-files-found: error
