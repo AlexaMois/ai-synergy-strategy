@@ -1,12 +1,7 @@
 name: Cloudflare daily
 on:
-  schedule:
-    - cron: '15 2 * * *'
-  workflow_dispatch:
-    inputs:
-      day:
-        description: Дата UTC в формате ГГГГ-ММ-ДД
-        required: false
+  push:
+    branches: [qa/traffic-live-2026-12-27]
 permissions:
   contents: read
 jobs:
@@ -18,9 +13,10 @@ jobs:
         with:
           node-version: 24
       - run: node tests/cloudflare-daily.mjs
-      - run: node scripts/cloudflare-daily.mjs "$REPORT_DAY"
+      - run: |
+          node scripts/cloudflare-daily.mjs 2026-12-25
+          node scripts/cloudflare-daily.mjs 2026-12-26
         env:
-          REPORT_DAY: ${{ inputs.day }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       - uses: actions/upload-artifact@v4
