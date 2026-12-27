@@ -269,7 +269,7 @@ const StartPage = () => {
         <main>
           <div className="bt-start-wrap">
             <section className="bt-start-hero">
-              <div><span className="bt-start-line" aria-hidden="true"/><h1>С чего начать <em>цифровизацию бизнеса</em></h1></div>
+              <div><span className="bt-start-line" aria-hidden="true"/><h1>Проверка бизнес-процесса, <em>консультация и аудит</em></h1></div>
               <p>Выберите формат по ситуации. Для каждого указан результат, который Вы получите на руки.</p>
             </section>
             <section className="bt-start-choices" aria-label="Форматы начала работы">
