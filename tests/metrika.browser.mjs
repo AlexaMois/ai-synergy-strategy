@@ -44,15 +44,21 @@ try {
       }
     });
     const commands = () => page.evaluate(() => (window.metrikaCalls || []).map(call => call[1]));
-    for (const url of [preview + "/", base + "/?automated-test=1"]) {
+    for (const url of [preview + "/", base + "/?automated-test=1", base + "/?nr_internal_test=1", base + "/"]) {
       await page.goto(url);
       await page.locator("footer details").filter({ hasText: "Настройки файлов браузера" }).waitFor();
       const testNotice = page.getByRole("complementary", { name: "Аналитика сайта" });
-      await testNotice.getByRole("button", { name: "Разрешить аналитику Яндекса" }).click();
+      if (url === base + "/") {
+        await page.evaluate(() => window.loadAnalytics());
+        assert.equal(await page.evaluate(() => window.ym), undefined);
+      } else {
+        await testNotice.getByRole("button", { name: "Разрешить аналитику Яндекса" }).click();
+      }
       assert.equal(cloudflareRequests, 0);
       assert.equal(requests, 0);
-      await page.evaluate(() => localStorage.removeItem("cookie_consent"));
+      if (!url.includes("nr_internal_test")) await page.evaluate(() => localStorage.removeItem("cookie_consent"));
     }
+    await page.evaluate(() => sessionStorage.removeItem("nr_internal_test"));
     await page.clock.install();
     await page.goto(base + "/?utm_source=synthetic&utm_medium=qa&utm_content=qa%40example.invalid&offer=private&yclid=123456");
     await page.waitForFunction(() => document.querySelector("script[data-cf-beacon]") !== null);
