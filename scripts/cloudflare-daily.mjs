@@ -11,7 +11,7 @@ if (new Date(start).toISOString() !== start.replace("Z", ".000Z") || Date.parse(
   throw Error("Укажите завершённый день UTC");
 
 const group = (dimension, limit, filter = "") => `rumPageloadEventsAdaptiveGroups(limit: ${limit}, filter: {
-  datetime_geq: $start, datetime_lt: $end, requestHost: $host ${filter}
+  datetime_geq: $start, datetime_lt: $end, requestHost: $host, siteTag: "e490c9fe6b3e421bbcc539423494f0fa", bot: 0 ${filter}
 }) {
   dimensions { ${dimension} }
   count
@@ -36,7 +36,9 @@ if (!response.ok) throw Error("Cloudflare HTTP " + response.status);
 const { data, errors } = await response.json();
 if (errors?.length) throw Error(errors.map(e => e.message).join(", "));
 const leads = process.argv[3] ? JSON.parse(await readFile(process.argv[3], "utf8")) : null;
-const report = summarize(day, data.viewer.accounts[0], leads);
+const accounts = data?.viewer?.accounts;
+if (!Array.isArray(accounts) || accounts.length !== 1) throw Error("Не получен аккаунт Cloudflare");
+const report = summarize(day, accounts[0], leads);
 await mkdir("traffic", { recursive: true });
 await writeFile("traffic/" + day + ".json", JSON.stringify(report, null, 2), { flag: "wx" });
 await writeFile("traffic/" + day + ".md", markdown(report), { flag: "wx" });

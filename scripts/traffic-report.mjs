@@ -39,8 +39,12 @@ function breakdown(rows, label) {
 }
 
 export function summarize(day, { hours, countries: geo, sources, pages }, leads) {
-  if (!hours.length || !geo.length || geo.length >= 300 || sources.length >= 1000 || pages.length >= 1000)
-    throw Error("Пустая выгрузка или достигнут предел групп");
+  if (![hours, geo, sources, pages].every(Array.isArray))
+    throw Error("Неполная выгрузка Cloudflare");
+  if (hours.length > 24 || geo.length >= 300 || sources.length >= 1000 || pages.length >= 1000)
+    throw Error("Достигнут предел групп Cloudflare");
+  if ((hours.length === 0) !== (geo.length === 0))
+    throw Error("Расхождение итогов Cloudflare");
   const total = metrics(hours);
   const report = { day, host, collected: new Date(), ...total, hours, geography: {} };
   for (const region of ["RU", "foreign", "unknown"]) {
