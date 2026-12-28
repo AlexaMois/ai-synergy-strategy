@@ -288,6 +288,7 @@ export function classifyTrafficSource(referrer: string, search: string, ownHost:
   let host = "";
   try { host = new URL(referrer).hostname.toLowerCase(); } catch { /* empty or malformed referrer */ }
   const tag = (params.get("utm_source") || "").trim().toLowerCase();
+  if (/^(max|telegram|tg|vk|vkontakte|tenchat)$/.test(tag)) return "referral";
   const normalizedTag = tag.replace(/^www\./, "");
   for (const [domain, source] of Object.entries(assistantHosts)) {
     if (matchesDomain(host, domain) || normalizedTag === domain || normalizedTag === source) return source;

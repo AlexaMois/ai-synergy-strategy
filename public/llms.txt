@@ -20,22 +20,22 @@
 
 ## Страницы
 - [Главная](https://aleksamois.ru/): обзор практики, подход и ключевые результаты.
-- [С чего начать](https://aleksamois.ru/start): как выбрать первый шаг цифрового развития.
-- [Услуги](https://aleksamois.ru/services): полный каталог форматов работы.
-- [Автоматизация бизнес-процессов](https://aleksamois.ru/services/automation): документооборот, продажи, отчётность, поиск по знаниям.
-- [Комплексный аудит бизнес-процессов](https://aleksamois.ru/services/digital-audit): карта потерь, предварительная экономика и план на 90 дней.
-- [Проектирование и разработка цифрового решения](https://aleksamois.ru/services/digital-solution-design): проектирование решений без привязки к поставщикам.
-- [Программа «Цифровые инструменты для бизнеса»](https://aleksamois.ru/services/digital-tools-program): обучение команды.
+- [С чего начать](https://aleksamois.ru/start/): как выбрать первый шаг цифрового развития.
+- [Услуги](https://aleksamois.ru/services/): полный каталог форматов работы.
+- [Автоматизация бизнес-процессов](https://aleksamois.ru/services/automation/): документооборот, продажи, отчётность, поиск по знаниям.
+- [Комплексный аудит бизнес-процессов](https://aleksamois.ru/services/digital-audit/): карта потерь, предварительная экономика и план на 90 дней.
+- [Проектирование и разработка цифрового решения](https://aleksamois.ru/services/digital-solution-design/): проектирование решений без привязки к поставщикам.
+- [Программа «Цифровые инструменты для бизнеса»](https://aleksamois.ru/services/digital-tools-program/): обучение команды.
 - [Адаптация и развитие цифровых систем](https://aleksamois.ru/services/automation/#adaptation): разовые доработки.
 - [Hermes](https://aleksamois.ru/ai-agents/hermes/): три формата установки и настройки.
-- [Цены](https://aleksamois.ru/pricing): стоимость запуска и условия эксплуатации.
-- [Кейсы](https://aleksamois.ru/cases): внедрения с измеримыми показателями.
-- [Материалы](https://aleksamois.ru/materials): чек-листы, инструкции и статьи.
-- [Блог](https://aleksamois.ru/materials/blog): статьи о цифровых инструментах для бизнеса.
-- [Чек-лист «30 вопросов»](https://aleksamois.ru/materials/checklist-30): проверка работы ИИ-ассистента.
-- [Инструкция по PLAUD AI](https://aleksamois.ru/materials/plaud-guide): руководство на русском языке.
-- [Об Александре](https://aleksamois.ru/about): опыт, подход и принципы работы.
-- [FAQ](https://aleksamois.ru/faq): ответы на главные вопросы руководителей.
+- [Цены](https://aleksamois.ru/pricing/): стоимость запуска и условия эксплуатации.
+- [Кейсы](https://aleksamois.ru/cases/): внедрения с измеримыми показателями.
+- [Материалы](https://aleksamois.ru/materials/): чек-листы, инструкции и статьи.
+- [Блог](https://aleksamois.ru/materials/blog/): статьи о цифровых инструментах для бизнеса.
+- [Чек-лист «30 вопросов»](https://aleksamois.ru/materials/checklist-30/): проверка работы ИИ-ассистента.
+- [Инструкция по PLAUD AI](https://aleksamois.ru/materials/plaud-guide/): руководство на русском языке.
+- [Об Александре](https://aleksamois.ru/about/): опыт, подход и принципы работы.
+- [FAQ](https://aleksamois.ru/faq/): ответы на главные вопросы руководителей.
 
 ## Дополнительно
 - [Контакты](https://aleksamois.ru/#contact): email, телефон и Telegram.

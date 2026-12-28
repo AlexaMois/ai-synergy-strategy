@@ -218,7 +218,7 @@ const Contact = ({ defaultComment = "", sectionId = "contact" }: ContactProps) =
       setIsSubmitting(false);
       setContactIntent(null);
       setIsSubmitted(true);
-      trackFormSubmission('contact');
+      if (result.recordId && !result.duplicate) trackFormSubmission('contact');
     } catch (error) {
       console.error("Error submitting form:", error);
       toast.error("Произошла ошибка при отправке. Попробуйте ещё раз.");
