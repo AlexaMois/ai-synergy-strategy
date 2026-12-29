@@ -72,7 +72,7 @@ const NewHome = () => {
                       Александра <span data-brand-signature className="inline-block font-iriska font-normal italic !text-white">Моисеева</span>
                     </p>
                     <p className="font-raleway text-sm md:text-base leading-relaxed !text-white mt-2">
-                      основатель и инженер-архитектор цифрового развития бизнеса
+                      архитектор цифрового развития бизнеса, основатель компании «НейроРешения»
                     </p>
                   </div>
                   <h1 className="font-golos text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug tracking-normal !text-white mb-4 md:mb-5">
