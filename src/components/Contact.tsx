@@ -71,17 +71,35 @@ type ContactFormData = z.infer<typeof contactSchema>;
 
 type ContactContext = IndustryContext;
 
-export const buildContactSubmission = (data: ContactFormData, currentContext: ContactContext | null, honeypot: string, intent: ContactIntent | null = null, caseName?: string) => {
+// Only published paths: never copy search parameters or treat a page visit as a product choice.
+const servicePages: ReadonlyMap<string, readonly [string, string]> = new Map<string, [string, string]>([
+  ["/services/avtomatizaciya-transportnoy-kompanii", ["Автоматизация транспортной компании", "Транспорт"]],
+  ["/services/avtomatizaciya-proizvodstva", ["Автоматизация производства с помощью ИИ", "Производство"]],
+  ["/services/avtomatizaciya-stroitelstva", ["Автоматизация строительства: расчёт закупки материалов", "Строительство"]],
+  ["/services/avtomatizaciya-otdela-prodazh", ["Автоматизация отдела продаж и обработки заявок", ""]],
+  ["/services/avtomatizaciya-biznes-processov", ["Автоматизация бизнеса в Красноярске", ""]],
+  ["/services/vnedrenie-ii-v-biznes", ["Внедрение ИИ в бизнес: Красноярск и Россия", ""]],
+  ["/ai-agents/custom", ["Разработка ИИ-агентов под ключ для бизнеса", ""]],
+  ["/mini-agents/fleet-docs-maintenance", ["Контроль ТО автопарка и документов транспорта", "Транспорт"]],
+  ["/mini-agents/management-dashboards", ["Управленческая панель на данных компании", ""]],
+]);
+
+export const buildContactSubmission = (data: ContactFormData, currentContext: ContactContext | null, honeypot: string, intent: ContactIntent | null = null, caseName?: string, pagePath = "") => {
   const contactContext = intent?.context !== undefined ? intent.context : currentContext;
+  const route = pagePath.split(/[?#]/, 1)[0].replace(/\/+$/, "");
+  const service = servicePages.get(route);
+  const industry = data.industry?.trim() || contactContext?.industry?.trim() || service?.[1] || "";
   return ({
   name: data.name.trim(),
   phone: data.phone,
   email: data.email?.trim() || '',
   company: data.company?.trim() || '',
-  industry: data.industry?.trim() || contactContext?.industry || '',
+  industry,
   task: [
     caseName ? `Просмотренный кейс: ${caseName}` : '',
     intentTask(intent),
+    service && !intent?.offerId ? `Услуга на странице: ${service[0]}\nСтраница услуги: ${route}/` : "",
+    industry && service && !data.industry?.trim() && !contactContext?.industry?.trim() ? "Отрасль определена по странице, уточнить при контакте." : "",
     data.comment.trim(),
     intent && data.budget ? `Бюджет: ${labelOf(budgetOptions, data.budget)}` : "",
     intent && data.readyForCall ? `Готовность к разговору: ${labelOf(readyForCallOptions, data.readyForCall)}` : "",
@@ -205,7 +223,7 @@ const Contact = ({ defaultComment = "", sectionId = "contact" }: ContactProps) =
     
     try {
       // Персональные данные уходят только в CRM (Bpium). В MAX — только номер записи.
-      const result = await submitForm('short-lead', buildContactSubmission(data, contactContext, honeypot, intentRef.current, currentCase?.client));
+      const result = await submitForm('short-lead', buildContactSubmission(data, contactContext, honeypot, intentRef.current, currentCase?.client, location.pathname));
 
       if (!result.ok) {
         toast.error(result.error || "Произошла ошибка при отправке. Попробуйте ещё раз.");
