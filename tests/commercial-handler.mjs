@@ -57,11 +57,14 @@ const send = (payload, ip) => handleRequest({
   path: "/short-lead", rawBody: JSON.stringify(payload), headers: { "x-forwarded-for": ip },
 });
 const before = captured.length;
-const [created, duplicate] = await Promise.all([send(submission, "192.0.2.102"), send(submission, "192.0.2.102")]);
-assert.equal(created.statusCode, 200);
-assert.equal(duplicate.statusCode, 200);
-assert.equal(JSON.parse(duplicate.body).duplicate, true);
-assert.equal(JSON.parse(duplicate.body).recordId, JSON.parse(created.body).recordId);
+const responses = await Promise.all([send(submission, "192.0.2.102"), send(submission, "192.0.2.102")]);
+// The asynchronous hash may finish in either order. Only one insert is allowed.
+for (const response of responses) assert.equal(response.statusCode, 200);
+const bodies = responses.map(response => JSON.parse(response.body));
+assert.equal(bodies.filter(body => body.duplicate === true).length, 1);
+assert.equal(bodies.filter(body => !body.duplicate).length, 1);
+assert.ok(bodies[0].recordId);
+assert.equal(bodies[1].recordId, bodies[0].recordId);
 assert.equal(captured.length, before + 1);
 for (const part of [submission.task, submission.offerId, submission.licensePlan, submission.sourcePath]) {
   assert(captured.at(-1)["14"].includes(part), part);

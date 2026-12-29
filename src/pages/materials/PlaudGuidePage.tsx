@@ -1,3 +1,4 @@
+import { trackCTAClick } from "@/utils/analytics";
 import { RouteHelmet as Helmet } from "@/components/RouteSeo";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
@@ -518,7 +519,7 @@ const PlaudGuidePage = () => {
                     </a>
                   </div>
                   <p className="mt-4 text-sm">
-                    <Link to={PLAUD_AGENT_PATH} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+                    <Link to={PLAUD_AGENT_PATH} onClick={() => trackCTAClick({ location: "plaud_guide_intro", buttonText: "ИИ-агент для протоколов из PLAUD" })} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
                       ИИ-агент для протоколов из PLAUD <ArrowRight size={16} aria-hidden="true" />
                     </Link>
                   </p>
@@ -1136,7 +1137,7 @@ const PlaudGuidePage = () => {
               <h3 className="mb-2 text-xl font-semibold text-foreground">Протоколы и итоги встреч из PLAUD</h3>
               <p className="mb-4 text-muted-foreground">ИИ-агент берёт готовые расшифровки, оформляет протокол по шаблону вашей компании и собирает решения, поручения, сроки и ответственных в общей сводке.</p>
               <p className="mb-4 text-muted-foreground">Например, после планёрки передайте агенту готовую расшифровку и проверьте, все ли решения, ответственные и сроки попали в протокол.</p>
-              <PillButton to={PLAUD_AGENT_PATH}>Посмотреть готового ИИ-агента</PillButton>
+              <PillButton to={PLAUD_AGENT_PATH} onClick={() => trackCTAClick({ location: "plaud_guide_end", buttonText: "Посмотреть готового ИИ-агента" })}>Посмотреть готового ИИ-агента</PillButton>
             </div>
             <div className="rounded-xl bg-secondary/30 p-5 text-center">
               <p className="text-muted-foreground mb-2">Узнать больше о PLAUD и выбрать устройство:</p>

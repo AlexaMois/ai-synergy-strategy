@@ -55,7 +55,7 @@ const BlogRichContent = ({ blocks }: { blocks: BlogRichBlock[] }) => (
             </table>
           </div>;
         case "cta":
-          return <p key={index} className="text-lg text-foreground leading-relaxed">Пройдите <Link className="text-foreground underline underline-offset-4" to="/start/">бесплатную проверку бизнес-процесса</Link> или изучите <Link className="text-foreground underline underline-offset-4" to="/ai-agents/hermes/">варианты установки и внедрения Hermes</Link>.</p>;
+          return <p key={index} className="text-lg text-foreground leading-relaxed">Пройдите <Link className="text-foreground underline underline-offset-4" to="/start/" onClick={() => trackCTAClick({ location: "blog_inline_start", buttonText: "бесплатная проверка бизнес-процесса" })}>бесплатную проверку бизнес-процесса</Link> или изучите <Link className="text-foreground underline underline-offset-4" to="/ai-agents/hermes/" onClick={() => trackCTAClick({ location: "blog_inline_hermes", buttonText: "варианты установки и внедрения Hermes" })}>варианты установки и внедрения Hermes</Link>.</p>;
         case "link":
           return <p key={index}><Link className="text-foreground underline underline-offset-4" to={block.href ?? "/start/"}>{block.text}</Link>.</p>;
         case "inlineLinks":
@@ -421,8 +421,8 @@ const BlogPost = () => {
           {post.editorial && <div className="border-t border-border pt-12 mt-12">
             <div className="bg-muted rounded-2xl p-4 sm:p-6 md:p-8 text-center">
               <h3 className="text-2xl text-foreground mb-4">Следующий шаг</h3>
-              <div onClickCapture={() => trackCTAClick({ location: 'blog_post' })}>
-                <PillButton size="lg" variant="dark" to={post.editorial.cta.href}>{post.editorial.cta.label}</PillButton>
+              <div>
+                <PillButton size="lg" variant="dark" onClick={() => trackCTAClick({ location: 'blog_post', buttonText: post.editorial.cta.label })} to={post.editorial.cta.href}>{post.editorial.cta.label}</PillButton>
               </div>
             </div>
           </div>}
