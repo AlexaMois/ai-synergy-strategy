@@ -37,7 +37,7 @@ const Footer = ({ showContact = true }: { showContact?: boolean }) => {
           <div>
             <p className="text-xl font-bold mb-2">Александра Моисеева</p>
             <p className="text-background/80 text-base leading-relaxed">
-              Независимый инженер и архитектор цифрового развития бизнеса<br />
+              Архитектор цифрового развития бизнеса, основатель компании «НейроРешения»<br />
               Даю честную оценку, считаю экономику и заранее определяю критерии результата<br />
             </p>
           </div>
