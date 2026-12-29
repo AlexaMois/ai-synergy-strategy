@@ -67,6 +67,8 @@
 - [Экспертная работа](https://aleksamois.ru/expert/): проверка процесса, консультация, аудит, корпоративное обучение и ДПО.
 
 ## Услуги
+- [Автоматизация транспортной компании](https://aleksamois.ru/services/avtomatizaciya-transportnoy-kompanii/)
+- [Автоматизация производства с помощью ИИ](https://aleksamois.ru/services/avtomatizaciya-proizvodstva/)
 - [Автоматизация строительства](https://aleksamois.ru/services/avtomatizaciya-stroitelstva/)
 - [Автоматизация снабжения и закупок для бизнеса](https://aleksamois.ru/services/avtomatizaciya-snabzheniya/)
 
