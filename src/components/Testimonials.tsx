@@ -30,6 +30,9 @@ import reviewChatSmm from "@/assets/reviews/review-chat-smm.jpg";
 import reviewChatDosug from "@/assets/reviews/review-chat-dosug.jpg";
 import reviewChatProgress from "@/assets/reviews/review-chat-progress.jpg";
 import reviewYuliyaBot from "@/assets/reviews/review-yuliya-bot.jpg";
+import reviewAnastasiaWorkshop from "@/assets/reviews/review-anastasia-workshop-202612.webp";
+import reviewNeurostylist from "@/assets/reviews/review-neurostylist-202612.webp";
+import reviewOlgaCorporateTraining from "@/assets/reviews/review-olga-corporate-training-202612.webp";
 // Письма и дипломы
 import reviewSistemExpert from "@/assets/reviews/review-sistem-expert.png";
 import review7NeboFestival from "@/assets/reviews/review-7nebo-festival.png";
@@ -65,6 +68,9 @@ const reviews: Review[] = [
   { id: "20", image: reviewYuliyaBot, type: "telegram-dark", alt: "Отзыв Юлии о боте для постов" },
   
   // Telegram светлая тема
+  { id: "27", image: reviewAnastasiaWorkshop, type: "telegram-light", alt: "Отзыв Анастасии о практической пользе мастер-класса" },
+  { id: "28", image: reviewNeurostylist, type: "telegram-light", alt: "Отзыв о нейростилисте и выборе покупок" },
+  { id: "29", image: reviewOlgaCorporateTraining, type: "telegram-light", alt: "Отзыв Ольги о корпоративном обучении ИИ" },
   { id: "4", image: reviewElena, type: "telegram-light", alt: "Отзыв Елены о семинаре" },
   { id: "5", image: reviewOlgaElena, type: "telegram-light", alt: "Отзывы от Ольги Плотниковой и Елены Копытовой" },
   { id: "6", image: reviewElenaMarina, type: "telegram-light", alt: "Отзывы с мероприятия" },
