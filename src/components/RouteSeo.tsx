@@ -124,14 +124,20 @@ export function RouteHelmet({ children }: { children?: ReactNode }) {
     const entity = pages[path].structuredData as Record<string, unknown> | undefined;
     if (!entity?.["@id"]) return child;
     try {
-      const row = JSON.parse(child.props.children);
-      if (row?.["@type"] !== entity["@type"] || row.url !== entity.url || row["@id"]) return child;
-      const details = { ...row };
-      // The manifest owns the type, public name and summary for this ID.
-      for (const key of ["@type", "name", "description", "url"]) delete details[key];
-      return <script key={child.key} type="application/ld+json">{JSON.stringify({
-        ...details, "@id": entity["@id"],
-      }).replace(/</g, "\\u003c")}</script>;
+      const raw = JSON.parse(child.props.children);
+      const rows = Array.isArray(raw) ? raw : [raw];
+      let matched = false;
+      const normalized = rows.map(row => {
+        if (row?.["@type"] !== entity["@type"] || row.url !== entity.url || row["@id"]) return row;
+        matched = true;
+        const details = { ...row };
+        // Name, URL and public summary already belong to this ID in the manifest.
+        for (const key of ["@type", "name", "description", "url"]) delete details[key];
+        return { ...details, "@id": entity["@id"] };
+      });
+      if (!matched) return child;
+      const result = Array.isArray(raw) ? normalized : normalized[0];
+      return <script key={child.key} type="application/ld+json">{JSON.stringify(result).replace(/</g, "\\u003c")}</script>;
     } catch { return child; }
   });
   return <OriginalHelmet defer={false}>{additions}</OriginalHelmet>;
