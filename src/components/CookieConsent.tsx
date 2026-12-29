@@ -54,14 +54,14 @@ const CookieConsent = ({ banner = false }: { banner?: boolean }) => {
         </p>
         <button
           type="button"
-          className="mt-3 min-h-11 rounded-full bg-[#212121] px-4 text-sm font-semibold text-white hover:bg-[#363636] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
+          className="mt-3 block min-h-14 w-full rounded-full bg-black px-3 py-3 text-base font-semibold leading-5 text-white hover:bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
           onClick={() => saveConsent(true)}
         >
           Разрешить аналитику Яндекса
         </button>
         <button
           type="button"
-          className="mt-2 min-h-11 rounded-full border border-[#212121] px-4 text-sm font-semibold text-[#212121] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
+          className="mx-auto mt-1 block min-h-11 max-w-full border-0 bg-transparent px-1 py-2 text-sm font-medium leading-5 text-[#212121] underline underline-offset-4 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121]"
           onClick={() => saveConsent(false)}
         >
           Продолжить без аналитики Яндекса
