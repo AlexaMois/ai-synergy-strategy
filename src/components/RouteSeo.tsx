@@ -10,15 +10,69 @@ const canonical = (p: string) => manifest.origin + (p === "/" ? "/" : p + "/");
 const controlledNames = new Set(["description", "robots", "twitter:card", "twitter:title", "twitter:description", "twitter:url", "twitter:image"]);
 const controlledProperties = new Set(["og:title", "og:description", "og:url", "og:type", "og:image", "og:image:type", "og:image:width", "og:image:height", "og:locale", "og:site_name"]);
 
+
+// Commercial destinations: use only existing indexed headings and URLs.
+// Keep the full schema in the manifest and attach page-local facts by identity.
+const commercialPaths = new Set([
+  "/services/vnedrenie-ii-v-biznes",
+  "/services/avtomatizaciya-biznes-processov",
+  "/ai-agents/custom",
+  "/services/avtomatizaciya-proizvodstva",
+  "/services/avtomatizaciya-otdela-prodazh",
+  "/mini-agents/management-dashboards",
+  "/services/avtomatizaciya-stroitelstva",
+  "/services/avtomatizaciya-snabzheniya",
+  "/services/avtomatizaciya-transportnoy-kompanii",
+  "/mini-agents/fleet-docs-maintenance",
+  "/products/knowledge-management",
+  "/services/neurotenderolog",
+  "/services/digital-tools-program",
+  "/materials/blog/rag-dlya-biznesa",
+  "/services/automation",
+]);
+const localDetails = new Set([
+  "/services/vnedrenie-ii-v-biznes",
+  "/services/avtomatizaciya-biznes-processov",
+  "/services/neurotenderolog",
+]);
+function commercialGraph(path: string, meta: Meta, url: string) {
+  if (!commercialPaths.has(path)) return null;
+  const section = path.slice(0, path.lastIndexOf("/"));
+  const pathList = ["", section, path];
+  const entity = meta.structuredData as Record<string, unknown> | undefined;
+  const trail = {
+    "@type": "BreadcrumbList",
+    "@id": url + "#breadcrumbs",
+    itemListElement: pathList.map((route, i) => ({
+      "@type": "ListItem", position: i + 1,
+      name: pages[route || "/"].title.split(" | ")[0], item: canonical(route || "/"),
+    })),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage", "@id": url + "#webpage", url,
+        name: meta.title, description: meta.description, inLanguage: "ru-RU",
+        isPartOf: { "@id": manifest.origin + "/#website" },
+        ...(path === "/services/neurotenderolog" ? {} : { breadcrumb: { "@id": trail["@id"] } }),
+        ...(entity?.["@id"] ? { mainEntity: { "@id": entity["@id"] } } : {}),
+        ...(meta.searchImage ? { primaryImageOfPage: manifest.origin + meta.searchImage } : {}),
+      },
+      ...(path === "/services/neurotenderolog" ? [] : [trail]),
+    ],
+  };
+}
+
 function PageHead({ meta, path, children }: { meta: Meta; path: string; children?: ReactNode }) {
   const url = canonical(path);
   const shareImage = meta.shareImage ?? manifest.defaultImage;
-  const imageSchema = meta.searchImage && {
+  const imageSchema = commercialGraph(path, meta, url) ?? (meta.searchImage && {
     "@context": "https://schema.org",
     "@type": "WebPage",
     url,
     primaryImageOfPage: manifest.origin + meta.searchImage,
-  };
+  });
   return <OriginalHelmet defer={false}>
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
@@ -39,7 +93,7 @@ function PageHead({ meta, path, children }: { meta: Meta; path: string; children
     <meta name="twitter:description" content={meta.description} />
     <meta name="twitter:url" content={url} />
     <meta name="twitter:image" content={shareImage} />
-    {imageSchema && <script type="application/ld+json">{JSON.stringify(imageSchema)}</script>}
+    {imageSchema && <script type="application/ld+json">{JSON.stringify(imageSchema).replace(/</g, "\\u003c")}</script>}
     {meta.structuredData && <script type="application/ld+json">{JSON.stringify(meta.structuredData).replace(/</g, "\\u003c")}</script>}
     {children}
   </OriginalHelmet>;
@@ -64,5 +118,21 @@ export function RouteHelmet({ children }: { children?: ReactNode }) {
     if (child.type === "meta" && (controlledNames.has(child.props.name || "") || controlledProperties.has(child.props.property || ""))) return false;
     return true;
   });
-  return <OriginalHelmet defer={false}>{remaining}</OriginalHelmet>;
+  const additions = remaining.map(child => {
+    if (!localDetails.has(path) || !isValidElement<{ type?: string; children?: unknown }>(child)
+      || child.type !== "script" || child.props.type !== "application/ld+json" || typeof child.props.children !== "string") return child;
+    const entity = pages[path].structuredData as Record<string, unknown> | undefined;
+    if (!entity?.["@id"]) return child;
+    try {
+      const row = JSON.parse(child.props.children);
+      if (row?.["@type"] !== entity["@type"] || row.url !== entity.url || row["@id"]) return child;
+      const details = { ...row };
+      // The manifest owns the type, public name and summary for this ID.
+      for (const key of ["@type", "name", "description", "url"]) delete details[key];
+      return <script key={child.key} type="application/ld+json">{JSON.stringify({
+        ...details, "@id": entity["@id"],
+      }).replace(/</g, "\\u003c")}</script>;
+    } catch { return child; }
+  });
+  return <OriginalHelmet defer={false}>{additions}</OriginalHelmet>;
 }
