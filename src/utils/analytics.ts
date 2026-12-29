@@ -292,14 +292,22 @@ export function classifyTrafficSource(referrer: string, search: string, ownHost:
   let host = "";
   try { host = new URL(referrer).hostname.toLowerCase(); } catch { /* empty or malformed referrer */ }
   const tag = (params.get("utm_source") || "").trim().toLowerCase();
-  if (/^(max|telegram|tg|vk|vkontakte|tenchat)$/.test(tag)) return "referral";
+  if (/^(max|telegram|tg|vk|vkontakte|tenchat|2gis|2gis\.ru|dk\.ru|promportal|promportal\.su)$/.test(tag)) return "referral";
   const normalizedTag = tag.replace(/^www\./, "");
+  // Без Referer переходы из приложений иначе попадут в прямые.
+  if (/^(yandex|ya\.ru|yandex\.ru|yandex\.com)$/.test(normalizedTag)) return "yandex";
+  if (/^(google|google\.com|google\.ru)$/.test(normalizedTag)) return "google";
+  if (normalizedTag === "openai") return "chatgpt";
   for (const [domain, source] of Object.entries(assistantHosts)) {
-    if (matchesDomain(host, domain) || normalizedTag === domain || normalizedTag === source) return source;
+    if (normalizedTag === domain || normalizedTag === source) return source;
   }
-  if (tag === "openai") return "chatgpt";
+  for (const [domain, source] of Object.entries(assistantHosts)) {
+    if (matchesDomain(host, domain)) return source;
+  }
+
   if (/(^|\.)yandex\.(ru|com|by|kz)$|^ya\.ru$/.test(host)) return "yandex";
   if (/(^|\.)google\.(com|ru|lv|de|co\.uk)$/.test(host)) return "google";
+  if (!host && medium === "referral" && tag) return "referral";
   return host && host !== ownHost ? "referral" : "direct";
 }
 let initialEntry: {entryPath: string; trafficSource: TrafficSource} | undefined;
