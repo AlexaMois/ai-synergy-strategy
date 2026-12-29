@@ -69,7 +69,11 @@
         "areaServed": [
           "Красноярск",
           "Россия"
-        ]
+        ],
+        "@id": "https://aleksamois.ru/services/avtomatizaciya-transportnoy-kompanii/#service",
+        "mainEntityOfPage": "https://aleksamois.ru/services/avtomatizaciya-transportnoy-kompanii/",
+        "description": "Автоматизируем приём заявок на грузоперевозки, проверку дублей и передачу заказов в 1С. Кейс «Грузового Экспресса» и выездная консультация в Красноярске.",
+        "serviceType": "Автоматизация транспортной компании"
       }
     },
     "/services/avtomatizaciya-proizvodstva": {
@@ -89,7 +93,11 @@
         "areaServed": [
           "Красноярск",
           "Россия"
-        ]
+        ],
+        "@id": "https://aleksamois.ru/services/avtomatizaciya-proizvodstva/#service",
+        "mainEntityOfPage": "https://aleksamois.ru/services/avtomatizaciya-proizvodstva/",
+        "description": "Поиск по технической документации в цехе. Проверяем ответы по действующим инструкциям и измеряем время поиска. Работаем в Красноярске и по России.",
+        "serviceType": "Автоматизация производства с помощью ИИ"
       }
     },
     "/services/avtomatizaciya-stroitelstva": {
@@ -109,7 +117,11 @@
         "areaServed": [
           "Красноярск",
           "Россия"
-        ]
+        ],
+        "@id": "https://aleksamois.ru/services/avtomatizaciya-stroitelstva/#service",
+        "mainEntityOfPage": "https://aleksamois.ru/services/avtomatizaciya-stroitelstva/",
+        "description": "Переведём спецификацию в закупочную ведомость. Проверим единицы, упаковки, комплектующие и стоимость материалов. Выездная консультация в Красноярске.",
+        "serviceType": "Автоматизация строительства"
       }
     },
     "/services/avtomatizaciya-snabzheniya": {
@@ -129,7 +141,11 @@
         "areaServed": [
           "Красноярск",
           "Россия"
-        ]
+        ],
+        "@id": "https://aleksamois.ru/services/avtomatizaciya-snabzheniya/#service",
+        "mainEntityOfPage": "https://aleksamois.ru/services/avtomatizaciya-snabzheniya/",
+        "description": "Настроим сравнение цен поставщиков по списку товаров. Покажем источники цен, расхождения и позиции для проверки. Работаем в Красноярске и по России.",
+        "serviceType": "Автоматизация снабжения"
       }
     },
     "/services/avtomatizaciya-otdela-prodazh": {
@@ -149,7 +165,11 @@
         "areaServed": [
           "Красноярск",
           "Россия"
-        ]
+        ],
+        "@id": "https://aleksamois.ru/services/avtomatizaciya-otdela-prodazh/#service",
+        "mainEntityOfPage": "https://aleksamois.ru/services/avtomatizaciya-otdela-prodazh/",
+        "description": "Свяжем форму сайта с системой учёта клиентов. Менеджер получит уведомление со ссылкой на карточку заявки. Консультации в Красноярске и онлайн.",
+        "serviceType": "Автоматизация отдела продаж"
       }
     },
     "/services/automation": {
