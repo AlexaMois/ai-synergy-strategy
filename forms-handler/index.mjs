@@ -326,6 +326,8 @@ const DiagnosticSchema = z.object({
 })
 
 const StylistLeadSchema = z.object({
+  entryPath: z.string().regex(/^\/[a-z0-9/._-]{0,299}$/).optional().catch(undefined),
+  trafficSource: z.enum(['yandex', 'google', 'referral', 'direct', 'paid', 'chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'deepseek', 'grok', 'qwen', 'mistral', 'alice']).optional().catch(undefined),
   consent: z.literal(true),
   name: str(150),
   contact: str(150),
@@ -602,7 +604,8 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
   }
   const previous = recentSubmissions.get(submissionKey)
   if (previous && previous.expiresAt > Date.now()) {
-    const priorId = await previous.result
+    let priorId
+    try { priorId = await previous.result } catch { priorId = null }
     if (priorId) {
       log(requestId, route.form, 200, 'duplicate', { recordId: priorId, test: d.test_mode })
       return reply({ ok: true, recordId: priorId, duplicate: true })
@@ -614,7 +617,24 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
 
   const values = route.values(d)
   const received = new Date().toISOString()
-  values['28'] = [values['28'], 'requestId: ' + requestId, 'UTC: ' + received].filter(Boolean).join('\n')
+  // Страница формы отличается от страницы входа. Никогда не копируем строку запроса.
+  let page = ''
+  try {
+    const url = new URL(d.pageUrl)
+    if (ALLOWED_ORIGINS.includes(url.origin) && /^\/[a-z0-9/_.-]{0,299}$/.test(url.pathname)) {
+      page = url.pathname
+    }
+  } catch { /* Для старых форм остаётся источник 41 и тип формы. */ }
+  const routeNotes = [page && 'Страница формы: ' + page]
+  if (cleanPath === '/stylist-lead') {
+    if (d.entryPath) routeNotes.push('Страница входа: ' + d.entryPath)
+    if (d.trafficSource) routeNotes.push('Канал привлечения: ' + d.trafficSource)
+    if (TRAFFIC_SOURCE_FIELD && d.trafficSource && !Object.hasOwn(values, TRAFFIC_SOURCE_FIELD)) values[TRAFFIC_SOURCE_FIELD] = d.trafficSource
+  }
+  if (cleanPath === '/short-lead' && !d.offerId && d.sourcePath && /^\/[a-z0-9/_.-]{0,299}$/.test(d.sourcePath)) {
+    routeNotes.push('Источник: ' + d.sourcePath)
+  }
+  values['28'] = [values['28'], ...routeNotes, 'requestId: ' + requestId, 'UTC: ' + received].filter(Boolean).join('\n')
   log(requestId, route.form, 0, 'bpium_submit', { test: d.test_mode })
   const result = createBpiumRecord(values, requestId, route.form)
   recentSubmissions.set(submissionKey, { result, expiresAt: Date.now() + SUBMISSION_TTL_MS })
@@ -626,7 +646,7 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
   }
 
   log(requestId, route.form, 200, 'record_created', { recordId, test: d.test_mode })
-  await notifyNeurosecretary(recordId, route.formName(d), d.pageUrl)
+  await notifyNeurosecretary(recordId, route.formName(d), page ? new URL(d.pageUrl).origin + page : '')
 
   return reply({ ok: true, recordId })
 }
