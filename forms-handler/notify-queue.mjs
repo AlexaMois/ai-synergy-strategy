@@ -61,16 +61,19 @@ async function loadQueue() {
 // Пишем через временный файл: если процесс умрёт посреди записи, на диске
 // останется целый предыдущий вариант, а не половина JSON.
 async function saveQueue() {
-  await (writing = (async () => {
+  writing = (writing || Promise.resolve()).then(async () => {
     try {
       await mkdir(STATE_DIR, { recursive: true })
       const tmp = `${QUEUE_FILE}.tmp`
       await writeFile(tmp, JSON.stringify(queue), 'utf8')
       await rename(tmp, QUEUE_FILE)
+      return true
     } catch {
       notifyLog('-', 0, 0, 'notify_queue_save_failed')
+      return false
     }
-  })())
+  })
+  return writing
 }
 
 async function postNotification(payload) {
@@ -151,9 +154,9 @@ export async function enqueueNotifyRetry(payload) {
     attempt: 1,                       // первая попытка уже сделана в запросе формы
     nextAt: Date.now() + RETRY_DELAYS_MS[0],
   })
-  await saveQueue()
-  notifyLog(payload.recordId, 1, 0, 'notify_retry_enqueued')
-  return true
+  const saved = await saveQueue()
+  notifyLog(payload.recordId, 1, 0, saved ? 'notify_retry_enqueued' : 'notify_retry_memory_only')
+  return saved
 }
 
 /** Поднять очередь с диска и запустить обработку. Вызывается один раз при старте. */
