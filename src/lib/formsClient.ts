@@ -33,6 +33,37 @@ export async function submitForm(
   body: Record<string, unknown>,
 ): Promise<FormsResult> {
   if (!BASE) return { ok: false, error: NOT_CONFIGURED_ERROR };
+  // Сервер повторяет проверку. До fetch не создаём запись и не отправляем цель.
+  const contact = endpoint === "stylist-lead" ? body.contact : body.phone;
+  const raw = typeof contact === "string" ? contact.trim() : "";
+  const digits = raw.replace(/\D/g, "");
+  const phoneRequired = endpoint !== "stylist-lead" || body.contact_type === "phone" ||
+    (/^\+?[\d ()-]+$/.test(raw) && body.contact_type !== "email");
+  if (phoneRequired && (!/^\+?[\d ()\u00a0.-]+$/.test(raw) || !(raw.startsWith("+")
+    ? /^[1-9]\d{9,14}$/.test(digits) && (!digits.startsWith("7") || digits.length === 11)
+    : /^(?:[78]\d{10}|[1-9]\d{9})$/.test(digits)))) {
+    const field = endpoint === "stylist-lead" ? "contact" : "phone";
+    const error = "Некорректный номер телефона";
+    return { ok: false, error, fields: { [field]: [error] } };
+  }
+  if (endpoint === "stylist-lead") {
+    const answered = Array.isArray(body.answers) && body.answers.some((answer: unknown) => {
+      if (!answer || typeof answer !== "object") return false;
+      const item = answer as Record<string, unknown>;
+      return typeof item.question === "string" && item.question.trim().length >= 3 &&
+        typeof item.value === "string" && !!item.value.trim();
+    });
+    if (!answered) return { ok: false, error: "Проверьте заполнение полей", fields: { answers: ["Проверьте заполнение полей"] } };
+  }
+  if (endpoint === "short-lead" && !body.offerId) {
+    const task = typeof body.task === "string" ? body.task.trim() : "";
+    if (!task && body.formName === "Заказать звонок") {
+      body = { ...body, task: "Заказ обратного звонка" };
+    } else if (!/\p{L}/u.test(task) || !/[\p{L}\d]{2}/u.test(task) || task === "Заявка с сайта: запрос не указан") {
+      const error = "Опишите задачу";
+      return { ok: false, error, fields: { task: [error] } };
+    }
+  }
   try {
     // Страница отправки — единственное дополнительное поле для уведомления в MAX (без ПДн).
     const pageUrl =

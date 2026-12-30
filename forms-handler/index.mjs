@@ -40,8 +40,8 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ??
 
 // ─── Служебное ──────────────────────────────────────────────────────────────
 
-const log = (requestId, form, code, event) =>
-  console.log(JSON.stringify({ requestId, ts: new Date().toISOString(), form, code, event }))
+const log = (requestId, form, code, event, details = {}) =>
+  console.log(JSON.stringify({ requestId, ts: new Date().toISOString(), form, code, event, ...details }))
 
 // Лог уведомлений: только record_id, номер попытки, HTTP-код и технический статус.
 const notifyLog = (recordId, attempt, code, status) =>
@@ -223,6 +223,50 @@ const commercialRoutes = {
   'expert-audit': ['2', 'Согласовать объём аудита и данные'],
 }
 
+// Проверяем формат до создания записи. Валидный формат не подтверждает личность.
+function intakePhone(raw) {
+  const clean = raw.trim()
+  if (!/^\+?[\d ()\u00a0.-]+$/.test(clean)) return ''
+  const digits = clean.replace(/\D/g, '')
+  if (clean.startsWith('+')) {
+    if (!/^[1-9]\d{9,14}$/.test(digits)) return ''
+    if (digits.startsWith('7') && digits.length !== 11) return ''
+    return '+' + digits
+  }
+  if (!/^(?:[78]\d{10}|[1-9]\d{9})$/.test(digits)) return ''
+  return normalizePhone(clean)
+}
+
+function validateIntake(d, path) {
+  const fields = {}
+  if (d.phone !== undefined) {
+    const phone = intakePhone(d.phone)
+    if (phone) d.phone = phone
+    else fields.phone = ['Некорректный номер телефона']
+  }
+  if (path === '/short-lead') {
+    // Пустой комментарий допустим при явном выборе услуги или обратного звонка.
+    const described = /\p{L}/u.test(d.task) && /[\p{L}\d]{2}/u.test(d.task) && d.task !== 'Заявка с сайта: запрос не указан'
+    if (!d.offerId && !described) {
+      if (!d.task && d.formName === 'Заказать звонок') d.task = 'Заказ обратного звонка'
+      else fields.task = ['Проверьте заполнение полей']
+    }
+  }
+  if (path === '/stylist-lead') {
+    if (d.contact_type === 'phone' || (/^\+?[\d ()-]+$/.test(d.contact) && d.contact_type === 'max')) {
+      const phone = intakePhone(d.contact)
+      if (phone) d.contact = phone
+      else fields.contact = ['Некорректный номер телефона']
+    } else if (d.contact_type === 'email') {
+      if (!z.string().email().safeParse(d.contact).success) fields.contact = ['Проверьте заполнение полей']
+    } else if (/^[+\d ().-]+$/.test(d.contact)) {
+      fields.contact = ['Проверьте заполнение полей']
+    }
+    if (!d.answers.some(a => a.question.trim().length >= 3 && a.value.trim())) fields.answers = ['Проверьте заполнение полей']
+  }
+  return fields
+}
+
 const ShortLeadSchema = z.object({
   offerId: z.enum(Object.keys(commercialRoutes)).optional(),
   format: z.enum(['demo', 'connect', 'setup', 'adaptation', 'project', 'onsite', 'online', 'consultation', 'audit', 'training']).optional(),
@@ -319,7 +363,7 @@ function shortLeadValues(d) {
   const values = {
     '51': ['1'], // тип обращения: Короткая заявка
     '2': d.name,
-    '4': [{ contact: normalizePhone(d.phone) || d.phone }],
+    '4': [{ contact: d.phone }],
     '6': '3', // способ связи: MAX
     '31': true, // согласие на обработку
     ...serviceValues,
@@ -327,7 +371,7 @@ function shortLeadValues(d) {
   if (d.email) values['5'] = [{ contact: d.email }]
   if (d.company) values['8'] = d.company
   if (d.industry) values['9'] = d.industry
-  values['14'] = d.task || 'Заявка с сайта: запрос не указан'
+  values['14'] = d.task
   if (d.offerId) {
     const [category, next] = commercialRoutes[d.offerId]
     values['45'] = category
@@ -356,7 +400,7 @@ function diagnosticValues(d) {
     '51': ['2'], // тип обращения: Полная диагностика
     '2': d.name,
     '3': d.position,
-    '4': [{ contact: normalizePhone(d.phone) || d.phone }],
+    '4': [{ contact: d.phone }],
     '6': '3',
     '8': d.companyName,
     '9': d.industry,
@@ -395,7 +439,7 @@ function diagnosticValues(d) {
 function stylistLeadValues(d) {
   const answersText = d.answers.map((a) => `[${a.section}] ${a.question}: ${a.value}`).join('\n')
   const photosText = d.photos.map((p) => `${p.slotLabel}: ${p.path}`).join('\n')
-  const contactValue = d.contact_type === 'phone' ? normalizePhone(d.contact) || d.contact : d.contact
+  const contactValue = d.contact
   const values = {
     '51': ['1'], // тип обращения: Короткая заявка (анкета нейростилиста)
     '2': d.name,
@@ -544,9 +588,10 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
   }
   const d = parsed.data
 
-  if (d.phone !== undefined && !normalizePhone(d.phone)) {
-    log(requestId, route.form, 400, 'bad_phone')
-    return reply({ error: 'Некорректный номер телефона' }, 400)
+  const invalid = validateIntake(d, cleanPath)
+  if (Object.keys(invalid).length) {
+    log(requestId, route.form, 400, invalid.phone ? 'bad_phone' : 'invalid_intake')
+    return reply({ error: invalid.phone?.[0] || 'Проверьте заполнение полей', fields: invalid }, 400)
   }
 
   const submissionKey = await hashKey(`${cleanPath}:${JSON.stringify(d)}`)
@@ -559,7 +604,7 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
   if (previous && previous.expiresAt > Date.now()) {
     const priorId = await previous.result
     if (priorId) {
-      log(requestId, route.form, 200, 'duplicate')
+      log(requestId, route.form, 200, 'duplicate', { recordId: priorId, test: d.test_mode })
       return reply({ ok: true, recordId: priorId, duplicate: true })
     }
     // Исход первого POST в Bpium мог потеряться после записи. Повторная
@@ -567,7 +612,11 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
     return reply({ error: 'Исход первой отправки не подтверждён. Напишите на ai@aleksamois.ru' }, 503)
   }
 
-  const result = createBpiumRecord(route.values(d), requestId, route.form)
+  const values = route.values(d)
+  const received = new Date().toISOString()
+  values['28'] = [values['28'], 'requestId: ' + requestId, 'UTC: ' + received].filter(Boolean).join('\n')
+  log(requestId, route.form, 0, 'bpium_submit', { test: d.test_mode })
+  const result = createBpiumRecord(values, requestId, route.form)
   recentSubmissions.set(submissionKey, { result, expiresAt: Date.now() + SUBMISSION_TTL_MS })
   let recordId
   try { recordId = await result } catch { recordId = null }
@@ -576,7 +625,7 @@ export const handleRequest = async ({ method = 'POST', path = '', rawBody = '', 
     return reply({ error: 'Не удалось отправить заявку. Попробуйте ещё раз или напишите на ai@aleksamois.ru' }, 502)
   }
 
-  log(requestId, route.form, 200, 'record_created')
+  log(requestId, route.form, 200, 'record_created', { recordId, test: d.test_mode })
   await notifyNeurosecretary(recordId, route.formName(d), d.pageUrl)
 
   return reply({ ok: true, recordId })
