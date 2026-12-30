@@ -145,6 +145,7 @@ try {
   assert.equal((await localPost('/stylist-lead',{ ...stylistBody, answers: [], consent: true })).statusCode,400)
   assert.equal((await localPost('/stylist-lead',{ ...stylistBody, contact: '79990001', consent: true })).statusCode,400)
   assert.equal((await handleRequest({ path: '/stylist-lead', headers: { 'x-forwarded-for': '192.0.2.165' }, rawBody: JSON.stringify({ ...stylistBody, contact_type:'telegram', contact:'79990001', consent:true }) })).statusCode,400)
+  assert.equal((await handleRequest({ path: '/stylist-lead', headers: { 'x-forwarded-for': '192.0.2.166' }, rawBody: JSON.stringify({ ...stylistBody, answers:[{ section:'S', question:'Q', value:'V' }], consent:true, test_mode:false }) })).statusCode,400)
   assert.equal(records.length, beforeGuard)
   assert.equal(notices.length, beforeAlerts)
   const [a,b] = await Promise.all([send(valid,'192.0.2.162'),send({...valid,phone:'89995552344'},'192.0.2.163')])
