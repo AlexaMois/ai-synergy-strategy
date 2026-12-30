@@ -178,3 +178,18 @@ const signed = await configuredForms.handleRequest({
 assert.equal(signed.statusCode, 200)
 assert.equal(new URL(JSON.parse(signed.body).url).hostname, 'storage.invalid')
 console.log('PASS mock storage configured: signed URL generated locally, zero uploads')
+
+const tracePage = 'https://aleksamois.ru/services/demo/'
+const traceInput = { ...stylistBody, consent: true, entryPath:'/start', trafficSource:'yandex', pageUrl:tracePage+'?tag=ignored' }
+const recoverable = await handleRequest({ path:'/stylist-lead', headers:{ 'x-forwarded-for':'192.0.2.183' },rawBody:JSON.stringify(traceInput) })
+assert.equal(recoverable.statusCode, 200)
+const saved = records.at(-1)['28']
+for (const part of ['requestId: ', 'UTC: ', '/services/demo/', '/start', 'yandex']) assert.ok(saved.includes(part))
+assert.ok(!saved.includes('tag=ignored'))
+assert.equal(notices.at(-1).pageUrl,tracePage)
+assert.equal(notices.at(-1).recordId, JSON.parse(recoverable.body).recordId)
+const callback = await send({ consent:true, name:'CI', formName:'Заказать звонок', phone:'+70000001234', test_mode:true, pageUrl:tracePage },'192.0.2.184')
+assert.equal(callback.statusCode,200)
+assert.equal(records.at(-1)['14'],'Заказ обратного звонка')
+assert.ok(records.at(-1)['28'].includes('/services/demo/'))
+console.log('PASS page, first landing, channel, no-photo stylist, callback without task')
