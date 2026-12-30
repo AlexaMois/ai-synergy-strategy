@@ -246,7 +246,7 @@ function validateIntake(d, path) {
   }
   if (path === '/short-lead') {
     // Пустой комментарий допустим при явном выборе услуги или обратного звонка.
-    if (!d.offerId && ((d.task.match(/\p{L}/gu) || []).length < 3 || d.task === 'Заявка с сайта: запрос не указан')) {
+    if (!d.offerId && ((!/\p{L}/u.test(d.task) || !/[\p{L}\d]{2}/u.test(d.task)) || d.task === 'Заявка с сайта: запрос не указан')) {
       if (!d.task && d.formName === 'Заказать звонок') d.task = 'Заказ обратного звонка'
       else fields.task = ['Проверьте заполнение полей']
     }
@@ -258,10 +258,10 @@ function validateIntake(d, path) {
       else fields.contact = ['Некорректный номер телефона']
     } else if (d.contact_type === 'email') {
       if (!z.string().email().safeParse(d.contact).success) fields.contact = ['Проверьте заполнение полей']
-    } else if (!/^@?[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(d.contact)) {
+    } else if (/^[+\d ().-]+$/.test(d.contact)) {
       fields.contact = ['Проверьте заполнение полей']
     }
-    if (!d.answers.some(a => a.question.trim() && a.value.trim()) && !d.photos.some(p => p.path.trim())) fields.answers = ['Проверьте заполнение полей']
+    if (!d.answers.some(a => a.question.trim() && a.value.trim())) fields.answers = ['Проверьте заполнение полей']
   }
   return fields
 }
