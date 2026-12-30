@@ -246,7 +246,8 @@ function validateIntake(d, path) {
   }
   if (path === '/short-lead') {
     // Пустой комментарий допустим при явном выборе услуги или обратного звонка.
-    if (!d.offerId && ((!/\p{L}/u.test(d.task) || !/[\p{L}\d]{2}/u.test(d.task)) || d.task === 'Заявка с сайта: запрос не указан')) {
+    const described = /\p{L}/u.test(d.task) && /[\p{L}\d]{2}/u.test(d.task) && d.task !== 'Заявка с сайта: запрос не указан'
+    if (!d.offerId && !described) {
       if (!d.task && d.formName === 'Заказать звонок') d.task = 'Заказ обратного звонка'
       else fields.task = ['Проверьте заполнение полей']
     }
@@ -261,7 +262,7 @@ function validateIntake(d, path) {
     } else if (/^[+\d ().-]+$/.test(d.contact)) {
       fields.contact = ['Проверьте заполнение полей']
     }
-    if (!d.answers.some(a => a.question.trim() && a.value.trim())) fields.answers = ['Проверьте заполнение полей']
+    if (!d.answers.some(a => a.question.trim().length >= 3 && a.value.trim())) fields.answers = ['Проверьте заполнение полей']
   }
   return fields
 }
