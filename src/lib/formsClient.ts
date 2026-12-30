@@ -46,6 +46,15 @@ export async function submitForm(
     const error = "Некорректный номер телефона";
     return { ok: false, error, fields: { [field]: [error] } };
   }
+  if (endpoint === "stylist-lead") {
+    const answered = Array.isArray(body.answers) && body.answers.some((answer: unknown) => {
+      if (!answer || typeof answer !== "object") return false;
+      const item = answer as Record<string, unknown>;
+      return typeof item.question === "string" && item.question.trim().length >= 3 &&
+        typeof item.value === "string" && !!item.value.trim();
+    });
+    if (!answered) return { ok: false, error: "Проверьте заполнение полей", fields: { answers: ["Проверьте заполнение полей"] } };
+  }
   if (endpoint === "short-lead" && !body.offerId) {
     const task = typeof body.task === "string" ? body.task.trim() : "";
     if (!task && body.formName === "Заказать звонок") {
