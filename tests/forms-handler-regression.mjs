@@ -65,9 +65,9 @@ for (const [i, offerId] of offers.entries()) {
 assert.equal(records.length, 27)
 assert.equal(notices.length, 27)
 assert.deepEqual(Object.keys(notices[0]).sort(), ['createdAt', 'formName', 'pageUrl', 'recordId'])
-const legacy = await send({ name: 'Синтетическая проверка', phone: '+79990000000', consent: true }, '192.0.2.100')
+const legacy = await send({ formName: 'Заказать звонок', name: 'Синтетическая проверка', phone: '+79990000000', consent: true }, '192.0.2.100')
 assert.equal(legacy.statusCode, 200)
-assert.equal(records.at(-1)['14'], 'Заявка с сайта: запрос не указан')
+assert.equal(records.at(-1)['14'], 'Заказ обратного звонка')
 assert.equal(records.at(-1)['45'], '6')
 assert.equal(records.at(-1)['52'], undefined)
 const invalid = await send({ name: 'Синтетическая проверка', phone: '+79990000000', consent: true, offerId: 'unknown' }, '192.0.2.101')
@@ -112,7 +112,7 @@ const noUpload = await localPost('/upload-url', { fileName: 'test.jpg', contentT
 assert.equal(noUpload.statusCode, 409)
 assert.equal(JSON.parse(noUpload.body).code, 'uploads_disabled')
 assert.equal((await localPost('/upload-url', { fileName: 'test.exe', contentType: 'application/octet-stream', size: 1 })).statusCode, 400)
-const stylistBody = { name: 'CI', contact: '+70000000000', contact_type: 'phone', answers: [], photos: [], test_mode: true }
+const stylistBody = { name: 'CI', contact: '+70000000000', contact_type: 'phone', answers: [{ section: 'CI', question: 'Формат', value: 'Съёмка' }], photos: [], test_mode: true }
 const priorCount = records.length
 for (const consent of [undefined, false]) {
   const denied = await localPost('/stylist-lead', { ...stylistBody, consent })
@@ -124,6 +124,44 @@ assert.equal(records.at(-1)['31'], true)
 assert.equal(stylist.statusCode, 200)
 assert.equal(records.at(-1)['52'], true)
 console.log('PASS photo availability, file validation, stylist without attachments')
+
+
+const beforeGuard = records.length
+const beforeAlerts = notices.length
+const logs = []
+const originalLog = console.log
+console.log = entry => logs.push(JSON.parse(entry))
+try {
+  const valid = { consent: true, phone: '+7 (999) 555-23-44', name: 'CI local', task: 'Сверить данные отдела' }
+  for (const [j, bad] of ['+79990001', '123456', '      ', '123456789012', 'abc79995552344', '+7 (999) 555-23-4'].entries()) {
+    const failure = await send({ ...valid, phone: bad }, '192.0.2.' + (134+j))
+    assert.equal(failure.statusCode, 400)
+    assert.ok(JSON.parse(failure.body).fields.phone)
+  }
+  for (const [j, task] of ['', ' ', 'a\'b', 'Заявка с сайта: запрос не указан'].entries()) {
+    assert.equal((await send({ ...valid, task }, '192.0.2.' + (145+j))).statusCode, 400)
+  }
+  assert.equal((await localPost('/diagnostic',{ ...diagnostic, phone: '79990001' })).statusCode,400)
+  assert.equal((await localPost('/stylist-lead',{ ...stylistBody, answers: [], consent: true })).statusCode,400)
+  assert.equal((await localPost('/stylist-lead',{ ...stylistBody, contact: '79990001', consent: true })).statusCode,400)
+  assert.equal(records.length, beforeGuard)
+  assert.equal(notices.length, beforeAlerts)
+  const [a,b] = await Promise.all([send(valid,'192.0.2.162'),send({...valid,phone:'89995552344'},'192.0.2.163')])
+  assert.equal(a.statusCode,200)
+  assert.equal(b.statusCode,200)
+  assert.equal(records.length,beforeGuard+1)
+  assert.equal(notices.length,beforeAlerts+1)
+  assert.equal(records.at(-1)['4'][0].contact,'+79995552344')
+  const created = logs.find(x=>x.event==='record_created')
+  assert.equal(created.recordId,JSON.parse(a.body).recordId)
+  assert.ok(records.at(-1)['28'].includes(created.requestId))
+  assert.ok(logs.some(x=>x.event==='bpium_submit' && x.requestId===created.requestId))
+  assert.ok(logs.some(x=>x.event==='duplicate' && x.recordId===created.recordId))
+  assert.ok(!JSON.stringify(logs).includes('999555') && !JSON.stringify(logs).includes(valid.name))
+  assert.equal((await send({...valid, task:'Другая задача на том же номере'},'192.0.2.164')).statusCode,200)
+  assert.equal(records.length,beforeGuard+2)
+} finally { console.log = originalLog }
+console.log('PASS intake integrity: phone, task, form evidence, retry, privacy, different task')
 
 process.env.UPLOADS_BUCKET = 'geo-ci-bucket'
 process.env.STORAGE_ACCESS_KEY_ID = 'mock-only'
